@@ -1,6 +1,10 @@
 # Accord
 
-Accord helps neighbours negotiate a group price for solar panels and battery storage. A household can ask an independent supplier what it would charge for a street of 15 or 20 homes before anyone shares an address or commits to buying.
+**Accord is an open protocol for AI agents on independent websites to coordinate conditional group agreements.** Participants sign the terms they’re willing to accept, and anyone can independently verify the settlement against the published records.
+
+**Agents discover opportunities. People authorise commitments. Accord verifies agreements.**
+
+Neighbourhood solar purchasing is the first working demonstration. With 19 simulated households, the projected price is £8,900 per installation. Join as the twentieth and it drops to £8,500. Your exact budget stays in the private field in your browser. You decide whether to approve the advertised price and group size.
 
 ## Try the public demo
 
@@ -18,7 +22,11 @@ Harbourlight is a simulated supplier. The agent exchange displays an unsigned ex
 
 The protocol extends the offer demo with conditional pledges and signed approvals. Each household screens an offer against its exact ceiling locally. Its approval names the offer, the highest **advertised tier price** it accepts, and the smallest group it will join.
 
-At expiry, the settlement algorithm finds the largest group whose members all accept its size and price. If 20 approve and one drops out, the remaining 19 can settle at £8,900 only if all 19 accepted that price and group size. If just 14 qualify at that tier, nobody is committed. Anyone with the published signed inputs can recompute the result. This verifies the calculation against those records. A relay that omits an approval presents a separate completeness problem.
+At expiry, the settlement algorithm finds the largest group whose members all accept its size and price. If only 19 of 20 pledging households approve, the remaining 19 can settle at £8,900 only if all 19 accepted that price and group size. If just 14 qualify at that tier, nobody is committed. The same conditions could apply to a neighbourhood broadband installation or a group equipment order.
+
+### What verification establishes
+
+A signature attributes a record to a signing key and makes changes to its contents detectable. Deterministic settlement lets an independent reader take the published offer and approvals and reproduce the participants, group size and price. One person can control several keys. A relay can also omit a submitted record and publish a result consistent with the remaining inputs. Real-world household uniqueness and log completeness are outside those guarantees.
 
 | Component | Role |
 | --- | --- |
