@@ -1,0 +1,102 @@
+name: CI
+
+# "code" checks what was pushed. "live" checks what is deployed (the public sites and the
+# relay); it also runs daily, so a broken deployment or an upstream spec change shows up
+# even on quiet days.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the organisers' repo (tooling and checks)
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          path: .upstream
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: accord-core tests (frozen settlement tests and attacks)
+        working-directory: packages/accord-core
+        run: npm test
+
+      - name: Vendored accord-core is up to date
+        run: |
+          for site in sites/household sites/suppliers/*/; do
+            if [ -d "$site/vendor/accord-core" ]; then
+              node ops/sync-core.mjs "$site" --check
+            fi
+          done
+
+      - name: Organisers' build check, household
+        run: >
+          node .upstream/skills/agentify-website/scripts/build_network.mjs
+          sites/household/accord_household.hocon
+          --manifest sites/household/agent-manifest.json --check
+
+      - name: Organisers' build check, supplier A
+        run: >
+          node .upstream/skills/agentify-website/scripts/build_network.mjs
+          sites/suppliers/supplier-a/harbourlight.hocon
+          --manifest sites/suppliers/supplier-a/agent-manifest.json --check
+
+      - name: Relay bundles
+        working-directory: relay
+        run: npx --yes wrangler@4.169.1 deploy --dry-run --outdir "$RUNNER_TEMP/relay-build"
+
+      - name: Two-origin browser test (scripted model, no API key)
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          node sites/check-local-offer.mjs
+
+  live:
+    needs: code
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out the organisers' repo
+        uses: actions/checkout@v4
+        with:
+          repository: cognizant-ai-labs/agentic-web
+          path: .upstream
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Partner check, supplier as seen from the household origin
+        run: >
+          node .upstream/skills/agentify-website/scripts/check_partner.mjs
+          https://accord-supplier-a.pages.dev/harbourlight
+          --origin https://accord-household.pages.dev
+
+      - name: Partner check, household
+        run: >
+          node .upstream/skills/agentify-website/scripts/check_partner.mjs
+          https://accord-household.pages.dev/accord_household
+
+      - name: Relay smoke test (11 checks, creates one demo coalition)
+        run: node relay/test/smoke.mjs https://accord-relay.accord-relay.workers.dev
