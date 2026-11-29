@@ -1,0 +1,107 @@
+// Run from the repo root with Node 22 and Chrome. Set CHROME_PATH outside Windows.
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {mkdtemp, readFile} from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
+import {setTimeout as pause} from 'node:timers/promises';
+
+const profile = await mkdtemp(path.join(os.tmpdir(), 'accord-browser-'));
+const scripts = '.upstream/skills/agentify-website/scripts/';
+const children = [];
+function start(command, args) {
+  const child = spawn(command, args, {windowsHide: true, stdio: ['ignore', 'pipe', 'pipe']});
+  children.push(child);
+  return child;
+}
+async function until(check, label) {
+  for (let i = 0; i < 120; i++) {
+    const value = await check();
+    if (value) return value;
+    await pause(150);
+  }
+  throw new Error('Timed out waiting for ' + label);
+}
+async function serve(folder, port, host) {
+  const child = start(process.execPath, [scripts + 'serve_site.mjs',folder,'--port',port,'--open-as',host]);
+  await new Promise((resolve, reject) => {
+    child.stdout.once('data', resolve);
+    child.once('exit', code => reject(new Error('Preview server exited: ' + code)));
+    child.once('error', reject);
+  });
+}
+let ws;
+try {
+  await serve('sites/household','8081','127.0.0.1');
+  await serve('sites/suppliers/supplier-a','8082','localhost');
+  for (const args of [['http://localhost:8082/harbourlight','--origin','http://127.0.0.1:8081'],
+                      ['http://127.0.0.1:8081/accord_household']]) {
+    const child = start(process.execPath, [scripts + 'check_partner.mjs', ...args]);
+    child.stdout.pipe(process.stdout);
+    child.stderr.pipe(process.stderr);
+    assert.equal(await new Promise(resolve => child.once('exit', resolve)), 0);
+  }
+  start(process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    ['--headless','--disable-background-networking','--disable-extensions','--no-first-run',
+     '--remote-debugging-port=0','--user-data-dir=' + profile,'about:blank']);
+  const port = await until(async () => {
+    try { return (await readFile(path.join(profile,'DevToolsActivePort'),'utf8')).split(/\r?\n/)[0]; }
+    catch { return false; }
+  }, 'test browser');
+  const tabs = await (await fetch('http://127.0.0.1:' + port + '/json/list')).json();
+  ws = new WebSocket(tabs.find(t => t.type === 'page').webSocketDebuggerUrl);
+  await new Promise((resolve,reject) => { ws.onopen = resolve; ws.onerror = reject; });
+  let seq = 0;
+  const pending = new Map();
+  ws.onmessage = ({data}) => {
+    const message = JSON.parse(data);
+    if (pending.has(message.id)) {
+      pending.get(message.id)(message);
+      pending.delete(message.id);
+    }
+  };
+  async function call(method, params) {
+    const id = ++seq;
+    const reply = new Promise(resolve => pending.set(id, resolve));
+    ws.send(JSON.stringify({id,method,params}));
+    const response = await reply;
+    if (response.error) throw new Error(response.error.message);
+    return response.result;
+  }
+  async function evaluate(expression) {
+    const result = await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
+    if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
+    return result.result.value;
+  }
+  await call('Page.navigate',{url:'http://127.0.0.1:8081/'});
+  await until(() => evaluate('Boolean(window.__nsweb && !document.querySelector("#request").disabled)'), 'household runtime');
+  // Replace only model inference. The consent UI, registry, iframe and supplier action run normally.
+  await evaluate(`(async () => {
+    const {LlmClient} = await import('./runtime/llm.js');
+    const {requestText} = await import('./peer.js');
+    window.__nsweb.engine.byokKey = 'local-test-placeholder';
+    LlmClient.prototype.chat = async ({tools, messages}) => {
+      if (messages.at(-1).role === 'tool') return {content:'Scripted explanation',toolCalls:[]};
+      const supplier = tools.some(t => t.function.name === 'website_get_group_offer');
+      return {content:'',toolCalls:[{id:crypto.randomUUID(),type:'function',function:{
+        name:supplier ? 'website_get_group_offer' : 'harbourlight',
+        arguments:JSON.stringify(supplier ? {} : {request:requestText})}}]};
+    };
+  })()`);
+  for (const choice of ['decline','allow']) {
+    await evaluate('document.querySelector("#request").click()');
+    await until(() => evaluate('Boolean(document.querySelector(".ns-consent-actions"))'), 'consent card');
+    await evaluate('document.querySelector("[data-d=' + choice + ']").click()');
+    await until(() => evaluate('!document.querySelector("#request").disabled'), 'completed request');
+    const card = await evaluate('document.querySelector("#offer").textContent');
+    if (choice === 'decline') assert.equal(card,'');
+    else {
+      for (const term of ['Harbourlight Solar (simulated)','http://localhost:8082','£8,500','20 households','£8,900','15 households','31 Jan 2027, 23:59 UTC'])
+        assert.ok(card.includes(term), 'Missing term: ' + term + ' in ' + card);
+    }
+  }
+  console.log('PASS: declined request displays no terms; approved peer read displays the supplier receipt.');
+} finally {
+  ws?.close();
+  for (const child of children.reverse()) if (child.exitCode === null) child.kill();
+}

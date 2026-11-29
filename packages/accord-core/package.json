@@ -1,0 +1,14 @@
+{
+  "name": "@accord/core",
+  "version": "0.1.0",
+  "description": "Deterministic Accord protocol logic: canonical records, signatures, offer validation and settlement. No dependencies; runs in browsers, Node 22+ and Cloudflare Workers.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": "./src/index.js",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

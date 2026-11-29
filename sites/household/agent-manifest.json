@@ -1,0 +1,68 @@
+{
+  "brand": "Accord",
+  "networks": [
+    {
+      "name": "accord_household",
+      "front_man": "household_agent",
+      "hocon": "./accord_household.network.json",
+      "description": "Request group pricing for solar panels and battery storage.",
+      "tags": [
+        "group-buying"
+      ],
+      "sample_queries": [
+        "Request the group offer for solar-4kw-battery-5kwh.",
+        "Can I book an installation?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8082",
+    "https://accord-supplier-a.pages.dev"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Supplier offer requests only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "accord_household",
+    "front_man": "household_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#205647"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "accord_household",
+        "front_man": "household_agent",
+        "aliases": [
+          "accord_household",
+          "household_agent"
+        ],
+        "url": "accord_household"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  }
+}

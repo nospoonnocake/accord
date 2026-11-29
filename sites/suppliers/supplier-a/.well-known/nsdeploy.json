@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harbourlight",
+      "front_man": "supplier_agent",
+      "aliases": [
+        "harbourlight",
+        "supplier_agent"
+      ],
+      "url": "harbourlight"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

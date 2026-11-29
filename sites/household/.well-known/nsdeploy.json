@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "accord_household",
+      "front_man": "household_agent",
+      "aliases": [
+        "accord_household",
+        "household_agent"
+      ],
+      "url": "accord_household"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

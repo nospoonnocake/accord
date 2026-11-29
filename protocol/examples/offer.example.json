@@ -1,0 +1,22 @@
+{
+  "type": "accord.offer",
+  "version": "0.1-draft",
+  "offer_id": "offer-supplier-a-0001",
+  "supplier": {
+    "name": "Harbourlight Solar (simulated)",
+    "origin": "https://accord-supplier-a.pages.dev"
+  },
+  "package": {
+    "id": "solar-4kw-battery-5kwh",
+    "description": "4 kWp solar panels and a 5 kWh battery, installed"
+  },
+  "currency": "GBP",
+  "tiers": [
+    { "min_group": 20, "price_minor": 850000 },
+    { "min_group": 15, "price_minor": 890000 }
+  ],
+  "min_group": 15,
+  "issued_at": "2026-12-03T09:00:00Z",
+  "expires_at": "2026-12-05T09:00:00Z",
+  "signature": null
+}
