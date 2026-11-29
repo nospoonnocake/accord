@@ -12,6 +12,7 @@ export {
 } from "./crypto.js";
 export {
   approvalProblem,
+  projectFromPledges,
   selectApprovals,
   settle,
   tierPrice,

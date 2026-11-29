@@ -1,0 +1,279 @@
+// One Durable Object per coalition: an ordered, append-only log of signed records, the
+// relay's signed acks, and settlements. No LLM, no visitor keys, no personal data.
+// Rules: protocol/semantics.md. Logic: packages/accord-core (the same code verifiers run).
+
+import { DurableObject } from "cloudflare:workers";
+import {
+  approvalProblem,
+  canonicalize,
+  generateIdentity,
+  importIdentity,
+  projectFromPledges,
+  sha256,
+  signRecord,
+  validateOffer,
+  verifyAndSettle,
+  verifyRecord,
+} from "../../packages/accord-core/src/index.js";
+
+const VERSION = "0.1";
+const MAX_ENTRIES = 300;
+const SIMULATED_HOUSEHOLDS = 19;
+const isPosInt = (n) => Number.isSafeInteger(n) && n > 0;
+
+export class Coalition extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.env = env;
+  }
+
+  async relayIdentity() {
+    if (!this.relay) this.relay = await importIdentity(JSON.parse(this.env.RELAY_KEY));
+    return this.relay;
+  }
+
+  async meta() {
+    return (await this.ctx.storage.get("meta")) || null;
+  }
+
+  async entries() {
+    const map = await this.ctx.storage.list({ prefix: "e:" });
+    return [...map.values()];
+  }
+
+  // ---- Creation ------------------------------------------------------------------
+
+  /**
+   * Create a demo coalition: the given signed offer plus 19 simulated households, each with
+   * its own throwaway key, a signed pledge and a signed approval, all labelled simulated.
+   */
+  async initDemo(coalitionId, offer) {
+    if (await this.meta()) throw new Error("coalition already exists");
+    const meta = {
+      coalition_id: coalitionId,
+      package_id: offer.package.id,
+      demo: true,
+      created_at: new Date().toISOString(),
+    };
+    await this.ctx.storage.put("meta", meta);
+    await this.ctx.storage.put("seq", 0);
+    await this.append(offer);
+    for (let i = 1; i <= SIMULATED_HOUSEHOLDS; i++) {
+      const household = await generateIdentity();
+      const common = { version: VERSION, coalition_id: coalitionId, simulated: true, label: `Simulated household ${i}` };
+      await this.append(await signRecord({
+        ...common,
+        type: "accord.pledge",
+        package_id: meta.package_id,
+        band_max_minor: 900000,
+        min_group: 15,
+      }, household));
+      await this.append(await signRecord({
+        ...common,
+        type: "accord.approval",
+        offer_id: offer.offer_id,
+        expires_at: offer.expires_at,
+        max_price_minor: 890000,
+        min_group: 15,
+      }, household));
+    }
+    await this.scheduleAlarm();
+    return this.summary();
+  }
+
+  // ---- Writes --------------------------------------------------------------------
+
+  /** Append a record that has already been checked, with a signed ack. */
+  async append(record) {
+    const seq = ((await this.ctx.storage.get("seq")) || 0) + 1;
+    const received_at = new Date().toISOString();
+    const recordHash = await sha256(canonicalize(record));
+    const ack = await signRecord({
+      type: "accord.ack",
+      version: VERSION,
+      coalition_id: (await this.meta()).coalition_id,
+      seq,
+      record_hash: recordHash,
+      received_at,
+    }, await this.relayIdentity());
+    const entry = { seq, record, received_at, ack };
+    await this.ctx.storage.put({ seq, [`e:${String(seq).padStart(6, "0")}`]: entry, [`h:${recordHash}`]: seq });
+    return entry;
+  }
+
+  /**
+   * Check and append one signed record from a client. Returns { ack } or { error }.
+   */
+  async submit(record) {
+    const meta = await this.meta();
+    if (!meta) return { error: "unknown_coalition", status: 404 };
+    // A replay is the exact same record (hash of its canonical form), not merely the same
+    // signature: a tampered copy that reuses the signature must fail verification below.
+    let recordHash;
+    try {
+      recordHash = await sha256(canonicalize(record));
+    } catch {
+      return { error: "malformed", status: 400 };
+    }
+    const known = await this.ctx.storage.get(`h:${recordHash}`);
+    if (known) {
+      const entry = await this.ctx.storage.get(`e:${String(known).padStart(6, "0")}`);
+      return { ack: entry.ack, duplicate: true };
+    }
+    if (((await this.ctx.storage.get("seq")) || 0) >= MAX_ENTRIES) return { error: "coalition_full", status: 409 };
+    if (!(await verifyRecord(record))) return { error: "bad_signature", status: 400 };
+    if (record.type !== "accord.offer" && record.coalition_id !== meta.coalition_id) {
+      return { error: "wrong_coalition", status: 400 };
+    }
+    const problem = await this.problemWith(record, meta);
+    if (problem) return { error: problem, status: 400 };
+    const entry = await this.append(record);
+    if (record.type === "accord.offer") await this.scheduleAlarm();
+    return { ack: entry.ack };
+  }
+
+  async problemWith(record, meta) {
+    const now = Date.now();
+    if (record.type === "accord.pledge") {
+      if (record.package_id !== meta.package_id) return "wrong_package";
+      if (!isPosInt(record.band_max_minor) || !isPosInt(record.min_group)) return "malformed";
+      return null;
+    }
+    if (record.type === "accord.approval") {
+      const offer = (await this.offers()).find((o) => o.offer_id === record.offer_id);
+      if (!offer) return "unknown_offer";
+      if (await this.ctx.storage.get(`s:${offer.offer_id}`)) return "already_settled";
+      if (now > Date.parse(offer.expires_at)) return "late";
+      return approvalProblem(record, offer);
+    }
+    if (record.type === "accord.offer") {
+      const allowed = String(this.env.SUPPLIER_IDS || "").split(",").map((s) => s.trim());
+      if (!allowed.includes(record.signer)) return "unknown_supplier";
+      if (!validateOffer(record).ok) return "invalid_offer";
+      if (record.package.id !== meta.package_id) return "wrong_package";
+      if ((await this.offers()).some((o) => o.offer_id === record.offer_id)) return "duplicate_offer";
+      if (now > Date.parse(record.expires_at)) return "late";
+      return null;
+    }
+    return "unsupported_type";
+  }
+
+  // ---- Reads ---------------------------------------------------------------------
+
+  async offers() {
+    return (await this.entries()).filter((e) => e.record.type === "accord.offer").map((e) => e.record);
+  }
+
+  /** Latest pledge per signer, in log order. */
+  async pledges() {
+    const bySigner = new Map();
+    for (const e of await this.entries()) {
+      if (e.record.type === "accord.pledge") bySigner.set(e.record.signer, e.record);
+    }
+    return [...bySigner.values()];
+  }
+
+  async summary() {
+    const meta = await this.meta();
+    if (!meta) return null;
+    const pledges = await this.pledges();
+    const offers = [];
+    for (const offer of await this.offers()) {
+      const settlement = (await this.ctx.storage.get(`s:${offer.offer_id}`)) || null;
+      const projection = projectFromPledges(offer, pledges);
+      const expired = Date.now() > Date.parse(offer.expires_at);
+      const status = settlement ? "settled" : expired ? "expired" : projection.outcome === "SETTLED" ? "provisional" : "open";
+      offers.push({ offer, status, projection, settlement });
+    }
+    return {
+      ...meta,
+      relay_signer: (await this.relayIdentity()).id,
+      pledges: { count: pledges.length, simulated: pledges.filter((p) => p.simulated === true).length },
+      offers,
+    };
+  }
+
+  async log() {
+    const meta = await this.meta();
+    if (!meta) return null;
+    const settlements = [...(await this.ctx.storage.list({ prefix: "s:" })).values()];
+    return { coalition: meta, entries: await this.entries(), settlements };
+  }
+
+  async settlement(offerId) {
+    const offer = (await this.offers()).find((o) => o.offer_id === offerId);
+    if (!offer) return null;
+    const settled = await this.ctx.storage.get(`s:${offerId}`);
+    return settled || { status: "pending", settles_at: offer.expires_at };
+  }
+
+  /** A household's receipt: the settlement, and whether its key is included. */
+  async receipt(offerId, signer) {
+    const s = await this.settlement(offerId);
+    if (!s || s.status === "pending") return s;
+    return { ...s, signer, included: s.included.includes(signer) };
+  }
+
+  // ---- Settlement ----------------------------------------------------------------
+
+  async settleOffer(offer, deadline) {
+    const existing = await this.ctx.storage.get(`s:${offer.offer_id}`);
+    if (existing) return existing;
+    const meta = await this.meta();
+    const entries = (await this.entries())
+      .filter((e) => e.record.type === "accord.approval" && e.record.offer_id === offer.offer_id && e.record.coalition_id === meta.coalition_id)
+      .map((e) => ({ record: e.record, received_at: e.received_at }));
+    const result = await verifyAndSettle(offer, entries);
+    const record = await signRecord({
+      type: "accord.settlement",
+      version: VERSION,
+      coalition_id: meta.coalition_id,
+      offer_id: offer.offer_id,
+      outcome: result.outcome,
+      size: result.size,
+      price_minor: result.price_minor,
+      included: result.included,
+      inputs_hash: result.inputs_hash,
+      deadline,
+      settled_at: new Date().toISOString(),
+    }, await this.relayIdentity());
+    await this.ctx.storage.put(`s:${offer.offer_id}`, record);
+    return record;
+  }
+
+  /** Demo only: close the approval window now ("simulated deadline"), then settle. */
+  async closeDemo(offerId) {
+    const meta = await this.meta();
+    if (!meta || !meta.demo) return { error: "not_a_demo_coalition", status: 400 };
+    const offer = (await this.offers()).find((o) => o.offer_id === offerId);
+    if (!offer) return { error: "unknown_offer", status: 404 };
+    return { settlement: await this.settleOffer(offer, "demo_close") };
+  }
+
+  async scheduleAlarm() {
+    const pending = [];
+    for (const o of await this.offers()) {
+      if (!(await this.ctx.storage.get(`s:${o.offer_id}`))) pending.push(Date.parse(o.expires_at));
+    }
+    if (pending.length) await this.ctx.storage.setAlarm(Math.min(...pending) + 1000);
+  }
+
+  async alarm() {
+    for (const o of await this.offers()) {
+      if (Date.now() > Date.parse(o.expires_at)) await this.settleOffer(o, "expiry");
+    }
+    await this.scheduleAlarm();
+  }
+}
+
+/** Fixed-window counter keyed by a hashed client address. */
+export class Limiter extends DurableObject {
+  async hit(limit, windowMs) {
+    const now = Date.now();
+    const state = (await this.ctx.storage.get("w")) || { start: now, count: 0 };
+    if (now - state.start > windowMs) Object.assign(state, { start: now, count: 0 });
+    state.count += 1;
+    await this.ctx.storage.put("w", state);
+    return state.count <= limit;
+  }
+}

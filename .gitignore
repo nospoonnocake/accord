@@ -3,6 +3,9 @@
 .env.*
 !.env.example
 
+.secrets/
+.dev.vars
+
 # Upstream organisers' repo, cloned for reference and tooling
 .upstream/
 

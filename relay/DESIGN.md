@@ -16,10 +16,26 @@ The runtime's client (`runtime/mcp.js`) speaks Streamable HTTP, protocol `2025-0
 
 | Tool | Input | Returns |
 |---|---|---|
-| `get_coalition` | `coalition_id` | Package, region, bands, threshold, current distinct pledge count |
-| `get_offers` | `coalition_id` | Signed offers, with status (`open` / `provisional` / `settled` / `expired`) |
-| `get_settlement` | `offer_id` | Signed settlement, or "pending until <time>" |
-| `get_receipt` | `offer_id`, `signer` | Included or not, size, price |
+| `get_coalition` | `coalition_id` | Package, distinct pledge count (and how many are simulated), each offer with tiers, status (`open` / `provisional` / `settled` / `expired`) and projected size and price |
+| `get_settlement` | `coalition_id`, `offer_id` | Signed settlement, or "pending until <time>" |
+| `get_receipt` | `coalition_id`, `offer_id`, `signer` | Included or not, size, price |
+
+**Implemented (v0.1, 29 Nov).** Code: `relay/src/`. End-to-end check: `node relay/test/smoke.mjs [base URL]` (11 checks, all passing against `wrangler dev`).
+
+### HTTP routes (as built)
+
+| Route | Who calls it | Notes |
+|---|---|---|
+| `POST /v0/demo-coalitions` | household page | New coalition seeded with Harbourlight's signed offer and 19 simulated households (signed pledge + approval each). Rate-limited per IP. |
+| `GET /v0/coalitions/:id` | anyone | Summary, including `offers[].projection` (the price before/after your pledge) |
+| `POST /v0/coalitions/:id/records` | page code only | Body `{ "record": <signed record> }` → `{ ack }` (201), `{ ack, duplicate: true }` (200) or `{ error }` |
+| `GET /v0/coalitions/:id/log` | anyone | Every record with `received_at` and the relay's signed ack, plus settlements |
+| `GET /v0/coalitions/:id/settlements/:offer` | anyone | Signed settlement or `{ status: "pending", settles_at }` |
+| `GET /v0/coalitions/:id/receipts/:offer/:signer` | household | Settlement plus `included: true/false` for that key |
+| `POST /v0/coalitions/:id/demo-close/:offer` | household page (demo) | Closes the window now and settles; the settlement says `deadline: "demo_close"` so it's never mistaken for a real expiry |
+| `POST /mcp` | agents | Read-only MCP (3 tools above) |
+
+Supplier offers aren't bound to a coalition: one signed offer can be used by many coalitions. Approvals are bound to both the coalition and the offer. The relay accepts offers only from supplier keys listed in `SUPPLIER_IDS`.
 **The MCP endpoint is read-only. There is no write tool on it at all** (agreed with Astra, 29 Nov). That's stronger than filtering tool names in the household's MCP descriptor, because a misconfigured descriptor still can't expose a write. The household page submits pledges and approvals from **site code** to the plain HTTP endpoint below, after the signing site action and user confirmation. This mirrors the commerce demo's rule that agents have no authorisation or settlement power. If another agentic site later needs to write, it gets a separate `/mcp-write` endpoint that accepts only signed records. It's out of scope for now.
 
 **19 simulated households** (agreed with Astra): each has its own throwaway key, and `"simulated": true` is inside the signed record. All 19 run through the same verifier as the visitor's pledge. **Each demo run gets its own coalition**, seeded with the 19, so one visitor's pledge never changes the next visitor's starting count.

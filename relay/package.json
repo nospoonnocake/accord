@@ -1,0 +1,12 @@
+{
+  "name": "accord-relay",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes wrangler@4.169.1 dev --port 8787",
+    "deploy": "npx --yes wrangler@4.169.1 deploy",
+    "smoke": "node test/smoke.mjs"
+  }
+}

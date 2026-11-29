@@ -1,0 +1,25 @@
+name = "accord-relay"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+# Origins allowed to POST (browsers). Reads of public coalition data allow any origin.
+[vars]
+ALLOWED_ORIGINS = "https://accord-household.pages.dev,https://accord-supplier-a.pages.dev,http://127.0.0.1:8081,http://localhost:8082"
+# Supplier signer IDs whose offers the relay accepts (comma-separated JWK thumbprints).
+SUPPLIER_IDS = "MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4"
+DEMO_CREATES_PER_HOUR = "30"
+
+[[durable_objects.bindings]]
+name = "COALITION"
+class_name = "Coalition"
+
+[[durable_objects.bindings]]
+name = "LIMITER"
+class_name = "Limiter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Coalition", "Limiter"]
+
+# RELAY_KEY (private JWK) is a secret: `node ops/keys.mjs relay-secret`; locally it comes
+# from relay/.dev.vars, written by `node ops/keys.mjs init`.

@@ -16,8 +16,8 @@ Every record is a JSON object, canonicalised (RFC 8785 JCS) before signing, with
 | Type | Signed by | Key fields | Reveals |
 |---|---|---|---|
 | `accord.coalition` | relay | package id, region (coarse, e.g. postcode district), price bands, pledge threshold | public |
-| `accord.pledge` | household | package id, price band, min group size | the band and min size only |
-| `accord.offer` | supplier | `offer_id`, package, `tiers[]` (min_group, price_minor), `min_group`, `expires_at` | public |
+| `accord.pledge` | household | `package_id`, `band_max_minor` (top of the household's chosen price band), `min_group`; optional `simulated`, `label` | the band and min size only |
+| `accord.offer` | supplier | `offer_id`, package, `tiers[]` (min_group, price_minor), `min_group`, `expires_at`. **No `coalition_id`**: one signed offer can serve many coalitions. | public |
 | `accord.approval` | household | `offer_id`, `expires_at`, `max_price_minor`, `min_group` | the authorised price and min size; **never the private ceiling** |
 | `accord.ack` | relay | hash of the received record, `received_at` | public |
 | `accord.settlement` | relay | `offer_id`, outcome (`SETTLED` / `NO_DEAL`), size, price, included signers, hash of the input set | public |
@@ -32,7 +32,9 @@ Every record is a JSON object, canonicalised (RFC 8785 JCS) before signing, with
 
 **R3. Tiers.** An offer's tiers, sorted by `min_group` descending, must have non-decreasing prices as `min_group` falls (i.e. bigger group → same or lower price). The relay rejects offers that break this.
 
-**R4. Provisional offer.** When the number of distinct valid pledges whose band covers a supplier's tier price at that size reaches the tier's `min_group`, that offer becomes provisional and the approval window opens.
+**R4. Provisional offer.** Run R6 over the pledges, treating each `band_max_minor` as an authorised price (`projectFromPledges` in accord-core). If that projection settles, the offer is provisional at the projected size and price and the approval window opens. A projection commits nobody.
+
+**R4a. Demo deadline.** In demo coalitions only, the page may close the approval window early. The resulting settlement carries `deadline: "demo_close"`; real coalitions settle only at `expires_at` (`deadline: "expiry"`).
 
 **R5. Approval meaning.** The Accept button text: "I agree to buy at up to £{max_price} if at least {min_group} households confirm by {expires_at}." The browser screens the offer against the private ceiling first; the household chooses `max_price_minor` (≤ ceiling) and `min_group`.
 
