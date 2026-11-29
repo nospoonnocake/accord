@@ -1,0 +1,15 @@
+Accord
+Copyright 2026 nospoonnocake and contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It includes, unmodified, the browser runtime from the Open Agentic Web
+Challenge starter kit (cognizant-ai-labs/agentic-web,
+skills/agentify-website/runtime), licensed under the Apache License,
+Version 2.0. Its licence is kept alongside it in each site's
+runtime/LICENSE.txt.
+
+Accord's settlement design builds on ideas from agent-commerce-demo
+(github.com/babakatwork/agent-commerce-demo, Apache License 2.0):
+policy-bound mandates, sealed bids, deterministic settlement and
+auditable receipts. No code from that project is included.

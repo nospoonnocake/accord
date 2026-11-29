@@ -1,0 +1,72 @@
+# Accord threat model (v0.1)
+
+Owner: Claude · 2026-11-29 · Rules: `protocol/semantics.md` · Code: `packages/accord-core`, `relay/`
+
+Accord lets households that don't trust each other, or the suppliers, form a buying group without handing their budget or address to a broker. This page says what it protects, against whom, and **what it doesn't**. Every "stopped" claim links to a test that runs in CI.
+
+## What we protect
+
+| Asset | Where it lives | Who must never get it |
+|---|---|---|
+| A household's **exact price ceiling** | A local form field in the household's browser; used only to screen offers locally | Neighbours, suppliers, the relay, the LLM provider |
+| The visitor's **LLM key** | The browser, on the household origin only (spec §4) | Peer sites (suppliers), the relay, any other origin |
+| **What a household agreed to** (band, authorised price, minimum group) | Signed records in the public log | Nobody may alter it, or forge one in the household's name |
+| **The settlement outcome** | The relay's signed settlement | Nobody may misstate the size, price or who's included |
+
+## Who we defend against
+
+- **A malicious or curious supplier:** wants buyers' limits, wants to tip a group over its threshold, or wants to change its offer after people approve.
+- **A dishonest or faulty relay:** could alter, drop, reorder or invent records, or announce a false result.
+- **A malicious peer network:** its instructions run in the household's browser as model input (spec §5, "untrusted instructions").
+- **Another script or site:** wants the visitor's key or records.
+- **The model itself:** may hallucinate prices or try to act without the user.
+
+## Threats and controls
+
+### Stopped (by construction, and tested)
+
+| Threat | Control | Test |
+|---|---|---|
+| Forged or altered pledge or approval | ECDSA P-256 signature over canonical JSON; the signer ID is the key's thumbprint | `settle.test.js`: forged approval, swapped signer; smoke: tampered pledge |
+| Replay to inflate the count ("19 becomes 20") | One record per key; the relay matches the hash of the whole record | `settle.test.js`: replayed approval; smoke: replay keeps the count at 20 |
+| Extra data riding inside a signed record (an address, the ceiling) | Closed JSON Schemas, checked before the signature | `schemas.test.js`; smoke: signed pledge with `address` rejected |
+| Supplier changes its offer after approvals | Offers are signed; approvals bind to `offer_id` and `expires_at` | `settle.test.js`: tampered offer |
+| Supplier offer whose price rises with group size (makes settlement ambiguous) | `validateOffer` rule R3; relay rejects | `settle.test.js`: rising tiers |
+| Late approvals counted | Approvals after `expires_at` are rejected by the relay and ignored by settlement | `settle.test.js`: late approval |
+| Relay announces a false result | Settlement is deterministic (R6); anyone re-runs it from the public log, and `inputs_hash` pins the inputs | Smoke: independent recompute matches; Astra's street page verifies in the browser and catches a modified log |
+| Model invents a price or offer | Prices shown come from the signed offer and tool receipts, never from model text | CI browser test: the offer card reads the action receipt |
+| Model submits on the user's behalf | The relay's MCP endpoint has no write tool; page code submits only after the user confirms the exact record | Smoke: MCP lists 3 read-only tools |
+| Key exfiltration by an injected script | CSP: `script-src 'self'`; `connect-src` limited to the site, its peers, the relay and the listed LLM routers | `ops/check-headers.mjs`: `example.com` blocked |
+| Clickjacking the household page | `frame-ancestors 'none'` (except `bridge/`) | `ops/check-headers.mjs` |
+| Peer receives the key or private context | The runtime sends the key only to the selected router (spec §4); no `sly_data` is passed to peers | 🟡 To be automated (`protocol/CONFORMANCE.md`, checks 5 and 6) |
+
+### Detected, not prevented
+
+| Threat | What happens |
+|---|---|
+| **Relay drops a valid approval** and publishes a result consistent with the rest | Signatures can't show an omission. But the relay signs an `accord.ack` for every record it accepts, so **the omitted household holds proof the relay had its approval**. Its page can compare the receipt with its ack and flag the omission publicly |
+| Relay withholds the log or goes offline | Visible to everyone; nothing settles. Records already acknowledged stay provable |
+
+### Not stopped (stated limits)
+
+| Limit | Why | What we do instead |
+|---|---|---|
+| **One person controlling many keys** (fake households) | A signature proves which key signed, not that a home exists. There's no identity layer | Say so. Real deployments would add identity or proof of residence (e.g. via a registry such as NANDA's), which is out of scope for six weeks |
+| **Information each round reveals** | Publishing a band, a projection or an outcome leaks something; even one rejected offer does | Bands are coarse; the exact ceiling never leaves the device. We claim *controlled disclosure*, not zero leakage |
+| **Truthful reporting** | The tier rule isn't designed to make suppliers or households reveal true values | Like the commerce arbiter demo, we claim a deterministic, verifiable rule, not an incentive-compatible mechanism |
+| **What the LLM provider sees** | Anything typed in the chat goes to the visitor's chosen provider | The page says so next to the chat box; the ceiling is a form field, not chat text |
+| **Malicious peer instructions** influencing the household's model | Spec §5: peer definitions are untrusted model input | Writes need user confirmation in page code; prices come from signed data, so a manipulated model can mislead in chat but can't commit the household |
+| **Payment and supplier liability** | Out of scope | A settlement is a signed agreement to buy, not a payment |
+| **Relay availability** | A single relay instance | Cloudflare Durable Objects; open-source relay so anyone can run another |
+
+## Trust boundaries at a glance
+
+```
+Household browser (ceiling, key, signing key)  ──signed records only──▶  Relay (log, acks, settlement)
+        │                                                                    ▲
+        │ consent card, then the peer network runs locally                   │ signed offers
+        ▼                                                                    │
+Supplier network (untrusted instructions)  ◀── shared read action (offer.json) ── Supplier site
+        │
+        └── model calls go only to the visitor's chosen LLM router (CSP-enforced)
+```
