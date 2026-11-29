@@ -1,7 +1,7 @@
 // Stage an agentic site and deploy it to its own Cloudflare Pages project (its own origin).
 //
 // Usage:
-//   node ops/deploy.mjs <site folder> <pages project name> [--dry-run] [--create]
+//   node ops/deploy.mjs <site folder> <pages project name> [--dry-run] [--create] [--allow-dirty]
 //
 //   --dry-run  Stage the files and write _headers, but deploy nothing.
 //   --create   Create the Pages project first (only needed once per project).
@@ -9,13 +9,18 @@
 // Before the first real deploy, Jack runs `npx wrangler@4.169.1 login` once, in his own
 // terminal. This script never reads .env or any API key.
 //
-// Headers follow the skill's references/bundle_and_hosting.md ("Static hosting") and match
-// what scripts/serve_site.mjs sends locally:
+// It refuses to deploy a site folder with uncommitted changes (the checkout is shared, so
+// the working tree may hold the other agent's work in progress). --allow-dirty overrides.
+//
+// Headers (Cloudflare Pages `_headers`), following the skill's bundle_and_hosting.md
+// ("Static hosting") and spec §4 ("deploy a restrictive Content Security Policy"):
 //   - Access-Control-Allow-Origin: * only on the public agent files the manifest names.
-//   - The coded-tool worker CSP on runtime/sandbox-worker.js.
-//   - No X-Frame-Options or frame-ancestors anywhere, because partners load bridge/ in a
-//     hidden frame.
-// The page-level CSP comes later (task C7), when partner origins and the relay are known.
+//   - A page CSP on every path: scripts only from this origin, no plugins, no <base>, and
+//     network access only to this origin, the manifest's allowed peers, the Accord relay
+//     and the LLM routers the runtime offers. Any script that did run could not send the
+//     visitor's key anywhere else.
+//   - frame-ancestors 'none' everywhere except bridge/, which partners load in a hidden frame.
+//   - The coded-tool worker keeps its own, stricter CSP (the page CSP is detached there).
 
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -26,20 +31,70 @@ import { fileURLToPath } from "node:url";
 const WRANGLER = "wrangler@4.169.1";
 const WORKER_CSP = "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'";
 const OPS_DIR = path.dirname(fileURLToPath(import.meta.url));
+const RELAY_ORIGIN = "https://accord-relay.accord-relay.workers.dev";
+// The routers the runtime's settings panel offers (runtime/ui.js, otari-connect.js,
+// openrouter-connect.js). A router not listed here is blocked by the CSP on purpose.
+const LLM_ROUTERS = [
+  "https://api.openai.com",
+  "https://openrouter.ai",
+  "https://api.otari.ai",
+  "https://eu.api.otari.ai",
+  "https://otari.ai",
+  "https://api.anthropic.com",
+  "https://generativelanguage.googleapis.com",
+  "https://api.groq.com",
+];
 
 /**
- * List the public agent files of a site, using the same rules as serve_site.mjs.
+ * Read a site's manifest.
  *
  * :param siteDir: The site folder.
- * :return: URL paths that need the CORS header.
+ * :return: The parsed agent-manifest.json.
  */
-async function publicPaths(siteDir) {
-  const paths = new Set(["/agent-manifest.json", "/links.json", "/agent-mcp.json"]);
+async function readManifest(siteDir) {
   const manifestFile = path.join(siteDir, "agent-manifest.json");
   if (!existsSync(manifestFile)) {
     throw new Error(`No agent-manifest.json in ${siteDir}. Build the site first.`);
   }
-  const manifest = JSON.parse(await readFile(manifestFile, "utf8"));
+  return JSON.parse(await readFile(manifestFile, "utf8"));
+}
+
+/**
+ * The page Content-Security-Policy for a site.
+ *
+ * :param manifest: The site's manifest (its allowed_peers become connect-src and frame-src).
+ * :param framable: Whether other sites may frame this path (bridge/ only).
+ * :return: The policy string.
+ */
+export function pageCsp(manifest, framable) {
+  const peers = (Array.isArray(manifest.allowed_peers) ? manifest.allowed_peers : [])
+    .filter((p) => /^https?:\/\/[^/]+$/.test(p));
+  const connect = ["'self'", ...peers, RELAY_ORIGIN, ...LLM_ROUTERS];
+  const directives = [
+    "default-src 'self'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob:",
+    "font-src 'self'",
+    `connect-src ${connect.join(" ")}`,
+    `frame-src ${peers.length ? peers.join(" ") : "'none'"}`,
+    "worker-src 'self' blob:",
+    "object-src 'none'",
+    "base-uri 'none'",
+    "form-action 'self'",
+  ];
+  if (!framable) directives.push("frame-ancestors 'none'");
+  return directives.join("; ");
+}
+
+/**
+ * List the public agent files of a site, using the same rules as serve_site.mjs.
+ *
+ * :param manifest: The site's manifest.
+ * :return: URL paths that need the CORS header.
+ */
+function publicPaths(manifest) {
+  const paths = new Set(["/agent-manifest.json", "/links.json", "/agent-mcp.json"]);
   for (const entry of Array.isArray(manifest.networks) ? manifest.networks : []) {
     const file = entry && typeof entry.hocon === "string" ? entry.hocon : "";
     if (file && !/^[a-z][a-z0-9+.-]*:/i.test(file)) {
@@ -55,18 +110,50 @@ async function publicPaths(siteDir) {
 }
 
 /**
- * Build the Cloudflare Pages _headers file.
+ * Build the Cloudflare Pages _headers file. "! Name" detaches a header set by an earlier,
+ * broader rule (Pages syntax), so bridge/ and the worker get their own policy instead of
+ * two policies that would both be enforced.
  *
- * :param corsPaths: URL paths that get the CORS header.
+ * :param manifest: The site's manifest.
  * :return: The file's text.
  */
-function headersFile(corsPaths) {
-  const lines = ["/*", "  X-Content-Type-Options: nosniff", "  Referrer-Policy: no-referrer", ""];
-  for (const p of corsPaths) {
+export function headersFile(manifest) {
+  const lines = [
+    "/*",
+    "  X-Content-Type-Options: nosniff",
+    "  Referrer-Policy: no-referrer",
+    "  Strict-Transport-Security: max-age=31536000",
+    "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+    `  Content-Security-Policy: ${pageCsp(manifest, false)}`,
+    "",
+    "/bridge/*",
+    "  ! Content-Security-Policy",
+    `  Content-Security-Policy: ${pageCsp(manifest, true)}`,
+    "",
+  ];
+  for (const p of publicPaths(manifest)) {
     lines.push(p, "  Access-Control-Allow-Origin: *", "");
   }
-  lines.push("/runtime/sandbox-worker.js", `  Content-Security-Policy: ${WORKER_CSP}`, "");
+  lines.push(
+    "/runtime/sandbox-worker.js",
+    "  ! Content-Security-Policy",
+    `  Content-Security-Policy: ${WORKER_CSP}`,
+    "",
+  );
   return lines.join("\n");
+}
+
+/**
+ * Refuse to deploy a site folder with uncommitted changes.
+ *
+ * :param siteDir: The site folder.
+ */
+function assertClean(siteDir) {
+  const result = spawnSync("git", ["status", "--porcelain", "--", siteDir], { encoding: "utf8" });
+  if (result.status !== 0) throw new Error("git status failed; is this a git checkout?");
+  if (result.stdout.trim()) {
+    throw new Error(`${siteDir} has uncommitted changes:\n${result.stdout}Commit them first, or pass --allow-dirty.`);
+  }
 }
 
 /**
@@ -98,15 +185,17 @@ async function main() {
     recursive: true,
     filter: (src) => !/(^|[\\/])(\.env.*|node_modules|\.git)$/.test(src),
   });
-  const corsPaths = await publicPaths(stage);
-  await writeFile(path.join(stage, "_headers"), headersFile(corsPaths));
+  const manifest = await readManifest(stage);
+  await writeFile(path.join(stage, "_headers"), headersFile(manifest));
   console.log(`Staged ${siteDir} -> ${stage}`);
-  console.log(`CORS on: ${corsPaths.join(", ")}`);
+  console.log(`CORS on: ${publicPaths(manifest).join(", ")}`);
+  console.log(`Page CSP: ${pageCsp(manifest, false)}`);
 
   if (flags.has("--dry-run")) {
     console.log("Dry run: nothing deployed.");
     return;
   }
+  if (!flags.has("--allow-dirty")) assertClean(siteArg);
   if (flags.has("--create")) {
     // --force keeps classic Pages (a <project>.pages.dev origin). Without it, wrangler 4.169
     // delegates to Workers static assets and fails to find the staged folder.
@@ -116,7 +205,9 @@ async function main() {
   console.log(`Deployed. Expected URL: https://${project}.pages.dev`);
 }
 
-main().catch((error) => {
-  console.error(`ERROR: ${error.message}`);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main().catch((error) => {
+    console.error(`ERROR: ${error.message}`);
+    process.exit(1);
+  });
+}
