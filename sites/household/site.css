@@ -22,3 +22,21 @@ h2 { margin: 0; font-size: 1.4rem }
 .street pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem }
 .street details { margin: 1rem 0 }
 .street [hidden] { display: none }
+
+header, main { width: min(100% - 2rem, 64rem) }
+.solar-hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-items: center; gap: clamp(1rem, 3vw, 3rem) }
+.solar-hero h1 { line-height: .99; letter-spacing: -.035em; text-wrap: balance }
+.solar-hero .intro { max-width: 34ch }
+.solar-hero img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; border-radius: 1.2rem }
+.solar-hero a:not(.primary-link) { color: #205647; text-underline-offset: .25em }
+@media (max-width: 40rem) {
+  .solar-hero { grid-template-columns: 1fr }
+  .solar-hero img { width: min(100%, 24rem); justify-self: center }
+  main { padding-top: 1.6rem }
+}
+.compact { grid-template-columns: minmax(0, 1fr) minmax(0, 15rem) }
+.compact .intro { max-width: 52ch }
+@media (max-width: 40rem) {
+  .compact { grid-template-columns: minmax(0, 1fr) 5rem; align-items: start; gap: .5rem }
+  .compact img { margin-top: .25rem }
+}
