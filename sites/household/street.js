@@ -1,0 +1,156 @@
+import {canonicalize, generateIdentity, sha256, signRecord, validateOffer, verifyRecord} from './vendor/accord-core/index.js';
+
+const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
+const supplierSigner = 'MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4';
+const el = id => document.getElementById(id);
+const currency = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP', minimumFractionDigits: 0});
+const pounds = minor => currency.format(minor / 100);
+let identity, coalition, offer, route, pending, retry;
+let phase = 'pledge';
+let busy = false;
+
+async function request(path, method = 'GET', data) {
+  const response = await fetch(relay + path, {
+    method, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
+    headers: data ? {'Content-Type': 'application/json'} : {},
+    body: data ? JSON.stringify(data) : undefined,
+    signal: AbortSignal.timeout(30000)
+  });
+  if (!response.ok) {
+    const reason = (await response.json().catch(() => ({}))).error;
+    throw new Error(reason || 'Relay returned HTTP ' + response.status);
+  }
+  return response.json();
+}
+
+async function run(task) {
+  if (busy) return;
+  busy = true;
+  el('retry').hidden = true;
+  for (const button of document.querySelectorAll('button')) button.disabled = true;
+  try {
+    await task();
+  } catch (error) {
+    el('message').textContent = 'Could not complete this step. ' + error.message;
+    retry = task;
+    el('retry').hidden = false;
+  } finally {
+    busy = false;
+    for (const button of document.querySelectorAll('button')) button.disabled = false;
+  }
+}
+
+function showProjection(summary) {
+  const view = summary.offers.find(item => item.offer.offer_id === offer.offer_id);
+  el('count').textContent = summary.pledges.count;
+  el('price').textContent = view.projection.price_minor == null ? 'Pending' : pounds(view.projection.price_minor);
+  el('simulation').textContent = summary.pledges.simulated + ' of these households are simulated.';
+}
+
+async function openStreet() {
+  identity = await generateIdentity();
+  coalition = await request('/demo-coalitions', 'POST');
+  offer = coalition.offers[0]?.offer;
+  if (!validateOffer(offer).ok || offer.signer !== supplierSigner || !await verifyRecord(offer))
+    throw new Error('The signed supplier offer could not be verified.');
+  route = '/coalitions/' + encodeURIComponent(coalition.coalition_id);
+  el('package').textContent = offer.supplier.name + ' · ' + offer.package.description;
+  for (const tier of offer.tiers) {
+    const item = document.createElement('li');
+    item.textContent = pounds(tier.price_minor) + ' at ' + tier.min_group + ' or more households';
+    el('tiers').append(item);
+    el('band').add(new Option(pounds(tier.price_minor), tier.price_minor));
+  }
+  showProjection(coalition);
+  if (Date.parse(offer.expires_at) <= Date.now()) {
+    el('message').textContent = 'This supplier offer has expired.';
+    return;
+  }
+  el('choices').hidden = false;
+  el('message').textContent = '';
+}
+
+async function review() {
+  const ceiling = el('ceiling'), minimum = el('minimum');
+  if (!ceiling.reportValidity() || !minimum.reportValidity()) return;
+  const maxPrice = Number(el('band').value);
+  if (Math.round(ceiling.valueAsNumber * 100) < maxPrice) {
+    el('message').textContent = 'The selected tier exceeds your private ceiling. Choose a lower tier or leave the group.';
+    return;
+  }
+  const record = {type: 'accord.' + phase, version: '0.1', coalition_id: coalition.coalition_id,
+    min_group: minimum.valueAsNumber};
+  if (phase === 'pledge') Object.assign(record, {package_id: offer.package.id, band_max_minor: maxPrice});
+  else Object.assign(record, {offer_id: offer.offer_id, expires_at: offer.expires_at, max_price_minor: maxPrice});
+  // Signing in memory allows the visitor to inspect every outgoing byte before authorising publication.
+  pending = await signRecord(record, identity);
+  el('review-heading').textContent = 'Review your ' + phase;
+  el('terms').textContent = 'Up to ' + pounds(maxPrice) + ' per household with at least ' + record.min_group +
+    ' households. Your public signing ID and these terms will appear in the street’s log.';
+  el('record').textContent = JSON.stringify(pending, null, 2);
+  el('confirm').textContent = phase === 'pledge' ? 'Send my pledge' : 'Send my approval';
+  el('message').textContent = '';
+  el('choices').hidden = true;
+  el('preview').hidden = false;
+  el('review-heading').focus();
+}
+
+async function submit() {
+  // Preserve the identical signed bytes if the write succeeds but its response is lost.
+  el('preview').hidden = true;
+  el('message').textContent = 'Sending your ' + phase + '…';
+  const {ack} = await request(route + '/records', 'POST', {record: pending});
+  if (ack?.signer !== coalition.relay_signer || ack.coalition_id !== coalition.coalition_id ||
+      ack.record_hash !== await sha256(canonicalize(pending)) || !await verifyRecord(ack))
+    throw new Error('The relay acknowledgement could not be verified.');
+  showProjection(await request(route));
+  pending = null;
+  el('record').textContent = '';
+  if (phase === 'pledge') {
+    phase = 'approval';
+    el('step').textContent = 'Approve the group offer';
+    el('instructions').textContent = 'Your pledge was counted. Choose the highest supplier tier and smallest group you would accept at settlement.';
+    el('review').textContent = 'Preview approval';
+    el('choices').hidden = false;
+    el('skip').hidden = false;
+    el('message').textContent = 'You can still finish without approving.';
+  } else {
+    el('finish').hidden = false;
+    el('message').textContent = 'Your approval was acknowledged by the relay.';
+  }
+}
+
+async function settle() {
+  const result = await request(route + '/demo-close/' + encodeURIComponent(offer.offer_id), 'POST');
+  if (result.type !== 'accord.settlement' || result.signer !== coalition.relay_signer ||
+      result.offer_id !== offer.offer_id || result.coalition_id !== coalition.coalition_id || !await verifyRecord(result))
+    throw new Error('The signed settlement could not be verified.');
+  const included = result.included.includes(identity.id);
+  el('result').textContent = result.outcome === 'SETTLED'
+    ? result.size + ' households settled at ' + pounds(result.price_minor) + ' each. ' +
+      (included ? 'Your household is included.' : 'Your household is outside the settled group.')
+    : 'No deal. No households are committed.';
+  el('log').href = relay + route + '/log';
+  el('finish').hidden = true;
+  el('receipt').hidden = false;
+  el('message').textContent = 'Relay signature checked in this browser.';
+}
+
+el('review').onclick = () => run(review);
+el('confirm').onclick = () => run(submit);
+el('retry').onclick = () => run(retry);
+el('close').onclick = () => run(settle);
+el('cancel').onclick = () => {
+  pending = null;
+  el('record').textContent = '';
+  el('preview').hidden = true;
+  el('choices').hidden = false;
+  el('message').textContent = 'Declined. No record was sent.';
+  el('review').focus();
+};
+el('skip').onclick = () => {
+  el('choices').hidden = true;
+  el('finish').hidden = false;
+  el('message').textContent = 'You have not approved the offer.';
+};
+run(openStreet);

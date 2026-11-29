@@ -4,11 +4,15 @@ Accord helps neighbours negotiate a group price for solar panels and battery sto
 
 ## Try the public demo
 
+**Become the twentieth household.** Open [the demo street](https://accord-household.pages.dev/street). The relay creates a fresh group with 19 labelled simulated neighbours. Enter a private ceiling, review your public pledge, and watch the projected price change. Approval is a separate choice. Close the demo window using the on-page button to see the signed settlement and whether your household was included. This flow requires no AI provider key.
+
+**Ask the supplier through the agent.** To see the cross-site agent exchange:
+
 1. Open the [household site](https://accord-household.pages.dev/) and enter your provider key under **AI model settings**. The demo defaults to OpenAI with `gpt-4.1-mini`. Your chat messages go to your selected provider, so keep addresses and personal budgets out of chat.
 2. Select **Request group offer**. The consent card shows the supplier and the exact request for a 4 kWp solar installation with a 5 kWh battery.
 3. Select **Allow** to see Harbourlight Solar’s terms. The household page reads the prices directly from the supplier’s action receipt. The example quotes **£8,900 per household for 15 or more homes** and **£8,500 for 20 or more**.
 
-Harbourlight is a simulated supplier. The public demo displays an unsigned example offer and makes no purchase or pledge. You can also inspect the terms directly on the [supplier site](https://accord-supplier-a.pages.dev/).
+Harbourlight is a simulated supplier. The agent exchange displays an unsigned example quote. The demo street uses a signed supplier offer and simulated buying commitments. You can also inspect the terms directly on the [supplier site](https://accord-supplier-a.pages.dev/).
 
 ## How group approval works
 
@@ -22,7 +26,7 @@ At expiry, the settlement algorithm finds the largest group whose members all ac
 | [Supplier site](sites/suppliers/supplier-a/) | Publishes Harbourlight’s price tiers through a read-only site action. |
 | [Protocol core](packages/accord-core/) | Dependency-free JavaScript for P-256 signing, offer validation and deterministic settlement. |
 | [Protocol rules](protocol/semantics.md) | Defines the public records, consent conditions and settlement examples. |
-| [Relay design](relay/DESIGN.md) | Describes how coalition records persist and settlement runs after household browsers close. Relay integration with the public demo is in development. |
+| [Relay design](relay/DESIGN.md) | A Cloudflare Durable Object stores each street’s signed records and settles its group offer. |
 
 ## Run the checks
 

@@ -30,16 +30,19 @@ async function serve(folder, port, host) {
     child.once('error', reject);
   });
 }
+const publicStreet = process.argv.includes('--public-street');
 let ws;
 try {
-  await serve('sites/household','8081','127.0.0.1');
-  await serve('sites/suppliers/supplier-a','8082','localhost');
-  for (const args of [['http://localhost:8082/harbourlight','--origin','http://127.0.0.1:8081'],
-                      ['http://127.0.0.1:8081/accord_household']]) {
-    const child = start(process.execPath, [scripts + 'check_partner.mjs', ...args]);
-    child.stdout.pipe(process.stdout);
-    child.stderr.pipe(process.stderr);
-    assert.equal(await new Promise(resolve => child.once('exit', resolve)), 0);
+  if (!publicStreet) {
+    await serve('sites/household','8081','127.0.0.1');
+    await serve('sites/suppliers/supplier-a','8082','localhost');
+    for (const args of [['http://localhost:8082/harbourlight','--origin','http://127.0.0.1:8081'],
+                        ['http://127.0.0.1:8081/accord_household']]) {
+      const child = start(process.execPath, [scripts + 'check_partner.mjs', ...args]);
+      child.stdout.pipe(process.stdout);
+      child.stderr.pipe(process.stderr);
+      assert.equal(await new Promise(resolve => child.once('exit', resolve)), 0);
+    }
   }
   start(process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe',
     ['--headless','--disable-background-networking','--disable-extensions','--no-first-run',
@@ -73,34 +76,40 @@ try {
     if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
     return result.result.value;
   }
-  await call('Page.navigate',{url:'http://127.0.0.1:8081/'});
-  await until(() => evaluate('Boolean(window.__nsweb && !document.querySelector("#request").disabled)'), 'household runtime');
-  // Replace only model inference. The consent UI, registry, iframe and supplier action run normally.
-  await evaluate(`(async () => {
-    const {LlmClient} = await import('./runtime/llm.js');
-    const {requestText} = await import('./peer.js');
-    window.__nsweb.engine.byokKey = 'local-test-placeholder';
-    LlmClient.prototype.chat = async ({tools, messages}) => {
-      if (messages.at(-1).role === 'tool') return {content:'Scripted explanation',toolCalls:[]};
-      const supplier = tools.some(t => t.function.name === 'website_get_group_offer');
-      return {content:'',toolCalls:[{id:crypto.randomUUID(),type:'function',function:{
-        name:supplier ? 'website_get_group_offer' : 'harbourlight',
-        arguments:JSON.stringify(supplier ? {} : {request:requestText})}}]};
-    };
-  })()`);
-  for (const choice of ['decline','allow']) {
-    await evaluate('document.querySelector("#request").click()');
-    await until(() => evaluate('Boolean(document.querySelector(".ns-consent-actions"))'), 'consent card');
-    await evaluate('document.querySelector("[data-d=' + choice + ']").click()');
-    await until(() => evaluate('!document.querySelector("#request").disabled'), 'completed request');
-    const card = await evaluate('document.querySelector("#offer").textContent');
-    if (choice === 'decline') assert.equal(card,'');
-    else {
-      for (const term of ['Harbourlight Solar (simulated)','http://localhost:8082','£8,500','20 households','£8,900','15 households','31 Jan 2027, 23:59 UTC'])
-        assert.ok(card.includes(term), 'Missing term: ' + term + ' in ' + card);
+  if (!publicStreet) {
+    await call('Page.navigate',{url:'http://127.0.0.1:8081/'});
+    await until(() => evaluate('Boolean(window.__nsweb && !document.querySelector("#request").disabled)'), 'household runtime');
+    // Replace only model inference. The consent UI, registry, iframe and supplier action run normally.
+    await evaluate(`(async () => {
+      const {LlmClient} = await import('./runtime/llm.js');
+      const {requestText} = await import('./peer.js');
+      window.__nsweb.engine.byokKey = 'local-test-placeholder';
+      LlmClient.prototype.chat = async ({tools, messages}) => {
+        if (messages.at(-1).role === 'tool') return {content:'Scripted explanation',toolCalls:[]};
+        const supplier = tools.some(t => t.function.name === 'website_get_group_offer');
+        return {content:'',toolCalls:[{id:crypto.randomUUID(),type:'function',function:{
+          name:supplier ? 'website_get_group_offer' : 'harbourlight',
+          arguments:JSON.stringify(supplier ? {} : {request:requestText})}}]};
+      };
+    })()`);
+    for (const choice of ['decline','allow']) {
+      await evaluate('document.querySelector("#request").click()');
+      await until(() => evaluate('Boolean(document.querySelector(".ns-consent-actions"))'), 'consent card');
+      await evaluate('document.querySelector("[data-d=' + choice + ']").click()');
+      await until(() => evaluate('!document.querySelector("#request").disabled'), 'completed request');
+      const card = await evaluate('document.querySelector("#offer").textContent');
+      if (choice === 'decline') assert.equal(card,'');
+      else {
+        for (const term of ['Harbourlight Solar (simulated)','http://localhost:8082','£8,500','20 households','£8,900','15 households','31 Jan 2027, 23:59 UTC'])
+          assert.ok(card.includes(term), 'Missing term: ' + term + ' in ' + card);
+      }
     }
+    console.log('PASS: declined request displays no terms; approved peer read displays the supplier receipt.');
   }
-  console.log('PASS: declined request displays no terms; approved peer read displays the supplier receipt.');
+  if (process.argv.includes('--street') || publicStreet) {
+    const {checkStreet} = await import('./check-street.mjs');
+    await checkStreet({call, evaluate, until, publicSite: publicStreet});
+  }
 } finally {
   ws?.close();
   for (const child of children.reverse()) if (child.exitCode === null) child.kill();

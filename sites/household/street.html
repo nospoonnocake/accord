@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://accord-relay.accord-relay.workers.dev; form-action 'none'; base-uri 'none'">
+  <title>Your demo street · Accord</title>
+  <link rel="stylesheet" href="./site.css">
+  <script type="module" src="./street.js"></script>
+</head>
+<body>
+<header><a href="./">Accord</a> <span>/ Household demo</span></header>
+<main class="street">
+  <h1>Your demo street</h1>
+  <p class="intro">Join 19 simulated neighbours buying the same solar installation. This demo uses signed records and makes no purchase. Reloading starts a new street.</p>
+  <section aria-labelledby="group-heading">
+    <h2 id="group-heading">Group offer</h2>
+    <p id="package"></p>
+    <div class="numbers"><div><strong id="count">—</strong> households pledged</div><div><strong id="price">—</strong> projected per household</div></div>
+    <p id="simulation"></p><ul id="tiers"></ul>
+  </section>
+  <section id="choices" hidden>
+    <h2 id="step">Your pledge</h2>
+    <p id="instructions">Choose the terms you are willing to publish. Your exact ceiling stays in this page.</p>
+    <div class="fields">
+      <label>Your private ceiling (£)<input id="ceiling" type="number" min="0.01" step="0.01" inputmode="decimal" autocomplete="off" required></label>
+      <label>Highest advertised price (£)<select id="band"></select></label>
+      <label>Smallest group you accept<input id="minimum" type="number" min="1" step="1" value="20" required></label>
+    </div>
+    <button id="review">Preview pledge</button>
+    <button id="skip" hidden>Finish without approving</button>
+  </section>
+  <section id="preview" hidden>
+    <h2 tabindex="-1" id="review-heading">Review your record</h2><p id="terms"></p>
+    <details><summary>Exact record to be sent to the public Accord relay</summary><pre id="record"></pre></details>
+    <button id="confirm">Confirm and send</button> <button id="cancel">Decline</button>
+  </section>
+  <section id="finish" hidden><h2>Finish this demo</h2><p>Close the approval window now to calculate the group’s final price.</p><button id="close">Close window and show receipt</button></section>
+  <section id="receipt" hidden><h2>Your settlement receipt</h2><p id="result"></p><a id="log">View this street’s signed log</a></section>
+  <p role="status" id="message">Opening a fresh demo street…</p>
+  <button id="retry" hidden>Retry</button>
+</main>
+</body>
+</html>
