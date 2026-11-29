@@ -104,7 +104,7 @@ export default {
           const { record } = await readJson(request);
           if (!record || typeof record !== "object") return json({ error: "record_required" }, 400, cors);
           const result = await stub.submit(record);
-          if (result.error) return json({ error: result.error }, result.status || 400, cors);
+          if (result.error) return json({ error: result.error, details: result.details }, result.status || 400, cors);
           return json(result, result.duplicate ? 200 : 201, cors);
         }
         if (rest[0] === "settlements" && rest.length === 2 && request.method === "GET") {

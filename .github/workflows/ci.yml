@@ -40,6 +40,9 @@ jobs:
         working-directory: packages/accord-core
         run: npm test
 
+      - name: Published JSON Schemas match accord-core
+        run: node packages/accord-core/scripts/export-schemas.mjs --check
+
       - name: Vendored accord-core is up to date
         run: |
           for site in sites/household sites/suppliers/*/; do

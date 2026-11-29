@@ -12,6 +12,7 @@ import {
   sha256,
   signRecord,
   validateOffer,
+  validateRecord,
   verifyAndSettle,
   verifyRecord,
 } from "../../packages/accord-core/src/index.js";
@@ -121,6 +122,8 @@ export class Coalition extends DurableObject {
       return { ack: entry.ack, duplicate: true };
     }
     if (((await this.ctx.storage.get("seq")) || 0) >= MAX_ENTRIES) return { error: "coalition_full", status: 409 };
+    const shape = validateRecord(record);
+    if (!shape.ok) return { error: "schema", details: shape.errors.slice(0, 10), status: 400 };
     if (!(await verifyRecord(record))) return { error: "bad_signature", status: 400 };
     if (record.type !== "accord.offer" && record.coalition_id !== meta.coalition_id) {
       return { error: "wrong_coalition", status: 400 };

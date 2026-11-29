@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nospoonnocake/accord/protocol/schemas/pledge.schema.json",
+  "title": "Accord pledge",
+  "description": "A household's conditional commitment: in for this package if at least min_group join and the price is within its band. Reveals only the band maximum and min_group.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "type",
+    "version",
+    "coalition_id",
+    "package_id",
+    "band_max_minor",
+    "min_group",
+    "signer",
+    "signer_key",
+    "signature"
+  ],
+  "properties": {
+    "type": {
+      "const": "accord.pledge"
+    },
+    "version": {
+      "$ref": "#/$defs/version"
+    },
+    "coalition_id": {
+      "$ref": "#/$defs/shortId"
+    },
+    "package_id": {
+      "$ref": "#/$defs/shortId"
+    },
+    "band_max_minor": {
+      "$ref": "#/$defs/minor"
+    },
+    "min_group": {
+      "$ref": "#/$defs/groupSize"
+    },
+    "simulated": {
+      "$ref": "#/$defs/simulated"
+    },
+    "label": {
+      "$ref": "#/$defs/label"
+    },
+    "signer": {
+      "$ref": "#/$defs/b64id"
+    },
+    "signer_key": {
+      "$ref": "#/$defs/signerKey"
+    },
+    "signature": {
+      "$ref": "#/$defs/signature"
+    }
+  },
+  "$defs": {
+    "b64id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{43}$",
+      "description": "SHA-256 as base64url (key thumbprints and hashes)"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{86}$",
+      "description": "ECDSA P-256 signature, IEEE P1363, base64url"
+    },
+    "signerKey": {
+      "type": "object",
+      "required": [
+        "crv",
+        "kty",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "crv": {
+          "const": "P-256"
+        },
+        "kty": {
+          "const": "EC"
+        },
+        "x": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        },
+        "y": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{43}$"
+        }
+      }
+    },
+    "minor": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000000,
+      "description": "Money in minor units (pence)"
+    },
+    "groupSize": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d{1,3})?Z$",
+      "description": "UTC ISO 8601"
+    },
+    "shortId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,64}$"
+    },
+    "version": {
+      "const": "0.1"
+    },
+    "simulated": {
+      "type": "boolean",
+      "description": "True for demo households; part of the signed record"
+    },
+    "label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    }
+  }
+}

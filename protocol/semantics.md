@@ -22,6 +22,8 @@ Every record is a JSON object, canonicalised (RFC 8785 JCS) before signing, with
 | `accord.ack` | relay | hash of the received record, `received_at` | public |
 | `accord.settlement` | relay | `offer_id`, outcome (`SETTLED` / `NO_DEAL`), size, price, included signers, hash of the input set | public |
 
+**Schemas (frozen with this file):** each record type has a closed JSON Schema in `protocol/schemas/` (draft 2020-12). The source of truth is `packages/accord-core/src/schemas.js`, exported with `scripts/export-schemas.mjs`; CI fails if they differ. A field the schema doesn't define is rejected, even in a validly signed record, so nothing extra (an address, the private ceiling) can ride along. The relay checks the schema before the signature and returns `{ "error": "schema", "details": [...] }`. The rule that tier prices don't rise with group size can't be expressed in a schema, so it's checked separately by `validateOffer`.
+
 **Private and never sent anywhere:** the exact ceiling, the household's free-text needs, address. Anything typed in the chat goes to the visitor's chosen LLM provider; the UI says so next to the chat box.
 
 ## 3. Rules

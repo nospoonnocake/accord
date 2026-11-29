@@ -11,6 +11,7 @@ export {
   toBase64Url,
   verifyRecord,
 } from "./crypto.js";
+export { SCHEMAS, validateRecord } from "./schemas.js";
 export {
   approvalProblem,
   projectFromPledges,

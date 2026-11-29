@@ -2,7 +2,7 @@
 // Usage: node relay/test/smoke.mjs [base URL]   (default http://127.0.0.1:8787)
 
 import assert from "node:assert/strict";
-import { generateIdentity, signRecord, verifyAndSettle, verifyRecord } from "../../packages/accord-core/src/index.js";
+import { generateIdentity, signRecord, validateRecord, verifyAndSettle, verifyRecord } from "../../packages/accord-core/src/index.js";
 
 const BASE = (process.argv[2] || "http://127.0.0.1:8787").replace(/\/$/, "");
 const ORIGIN = "http://127.0.0.1:8081";
@@ -40,6 +40,7 @@ const pledge = await signRecord({
 const p = await call("POST", `/v0/coalitions/${id}/records`, { record: pledge });
 assert.equal(p.status, 201, JSON.stringify(p.data));
 assert.ok(await verifyRecord(p.data.ack), "ack must be signed by the relay");
+assert.ok(validateRecord(p.data.ack).ok, "ack must match its schema");
 assert.equal(p.headers.get("access-control-allow-origin"), ORIGIN);
 ok("visitor pledge accepted with a relay-signed ack");
 
@@ -60,6 +61,16 @@ const forged = await call("POST", `/v0/coalitions/${id}/records`, { record: { ..
 assert.equal(forged.status, 400);
 assert.equal(forged.data.error, "bad_signature");
 ok("tampered pledge rejected (bad_signature)");
+
+const leaky = await signRecord({
+  type: "accord.pledge", version: "0.1", coalition_id: id,
+  package_id: offer.package.id, band_max_minor: 860000, min_group: 20, address: "12 Harbour Row",
+}, await generateIdentity());
+const shaped = await call("POST", `/v0/coalitions/${id}/records`, { record: leaky });
+assert.equal(shaped.status, 400);
+assert.equal(shaped.data.error, "schema");
+assert.ok(shaped.data.details.includes("$.address: not allowed"));
+ok("validly signed pledge with an extra field (an address) rejected by schema");
 
 const approval = await signRecord({
   type: "accord.approval", version: "0.1", coalition_id: id,
@@ -87,6 +98,7 @@ assert.equal(settled.data.size, 20);
 assert.equal(settled.data.price_minor, 850000);
 assert.ok(settled.data.included.includes(me.id));
 assert.ok(await verifyRecord(settled.data), "settlement must be signed by the relay");
+assert.ok(validateRecord(settled.data).ok, "settlement must match its schema");
 ok("demo close settles 20 at £8,500, visitor included, relay-signed");
 
 const log = (await call("GET", `/v0/coalitions/${id}/log`, undefined, "https://example.org")).data;
