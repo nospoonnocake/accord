@@ -1,0 +1,81 @@
+<svg id="still" xmlns="http://www.w3.org/2000/svg" width="660" height="360" viewBox="0 0 660 360">
+  <title>Solar neighbourhood</title>
+  <desc>An isometric street of panelled roofs and trees, with a slow glint of sunlight and a pulse along the street.</desc>
+  <defs>
+    <linearGradient id="land" x2=".7" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#e0ebce"/><stop offset="1" stop-color="#b8cfae"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2=".5">
+      <stop stop-color="#224d55"/><stop offset=".6" stop-color="#3a7780"/><stop offset="1" stop-color="#70a8a4"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="1" y2="1">
+      <stop stop-color="#fff9de"/><stop offset="1" stop-color="#e0caaa"/>
+    </linearGradient>
+    <pattern id="survey" width="44" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 0 44 22M0 22 44 0" stroke="#598575" fill="none" stroke-width=".65"/>
+    </pattern>
+    <radialGradient id="fade"><stop offset=".25" stop-color="white"/><stop offset="1" stop-color="black"/></radialGradient>
+    <mask id="grid-fade"><ellipse cx="330" cy="216" rx="330" ry="155" fill="url(#fade)"/></mask>
+    <g id="tree">
+      <ellipse cx="5" cy="2" rx="11" ry="3.5" fill="#557562" opacity=".23"/>
+      <path d="M0 1v-17" stroke="#6a6451" stroke-width="3"/>
+      <path d="M0-44C-5-44-13-27-12-19c1 7 7 10 12 10 9-1 13-6 12-13-1-8-7-22-12-22Z" fill="#548673"/>
+      <path d="M0-44c4 9 5 23 1 35 8-1 12-6 11-13-1-8-7-22-12-22Z" fill="#356754"/>
+    </g>
+    <g id="windows" fill="#588181" stroke="#eadabd" stroke-width="1.2">
+      <path d="M5 4h7v10H5z M19 4h7v10h-7z"/>
+      <path d="M5 9h7m7 0h7" fill="none"/>
+    </g>
+    <g id="house">
+      <path d="m-37 5 46 23 48-24-44-22z" fill="#47715e" opacity=".19"/>
+      <!-- Cream front and shaded return meet at the lower corner. -->
+      <path d="M-43-39 0-18v43L-43 4Z" fill="url(#wall)"/>
+      <path d="m0-18 36-18V7L0 25Z" fill="#b7b598"/>
+      <path d="m0-18 18-31 18 13Z" fill="#dec7a5"/>
+      <path d="m-46-39 21-31 46 22L0-16Z" fill="#ac7159"/>
+      <path d="m-25-70 20 14 45 23-19-15Z" fill="#815c51"/>
+      <path d="M-46-39 0-16l21-32 19 15" stroke="#705b50" stroke-width="2" fill="none" stroke-linejoin="round"/>
+      <!-- Solar cells lie in the same plane as the roof. -->
+      <g transform="matrix(1 .48 -.56 .85 -25 -65)">
+        <rect width="37" height="25" rx=".8" fill="url(#glass)" stroke="#dce9d7" stroke-width="1"/>
+        <path d="M9 0v25m10-25v25m9-25v25M0 12.5h37" fill="none" stroke="#a6c3bb" stroke-width=".7"/>
+        <path class="glint" d="m8 1-7 14v7L13 1Z" fill="white"/>
+      </g>
+      <g transform="matrix(1 .49 0 1 -40 -35)">
+        <use href="#windows"/><path d="M4 21h8v11H4z" fill="#62908c"/>
+        <path d="M23 19h9v19h-9z" fill="#396453"/><circle cx="30" cy="29" r=".8" fill="#eace8d"/>
+      </g>
+      <g transform="matrix(.8 -.4 0 1 4 -17)"><use href="#windows"/></g>
+      <path d="m22 5 8-4v10l-8 4Z" fill="#f3ecd9" stroke="#9eaa97" stroke-width=".8"/>
+    </g>
+  </defs>
+  <style>
+    .glint { opacity:.1 }
+    .flow { stroke-dasharray:4 44 }
+    @media (prefers-reduced-motion: no-preference) {
+      .glint { animation: sunlight 16s ease-in-out infinite }
+      .flow { animation: current 16s linear infinite }
+      @keyframes sunlight { 0%,35%,100% { opacity:.04 } 56% { opacity:.38 } 76% { opacity:.08 } }
+      @keyframes current { to { stroke-dashoffset:-96 } }
+    }
+    #still:target .flow, #still:target .glint { animation: none }
+  </style>
+  <rect width="660" height="360" fill="url(#survey)" mask="url(#grid-fade)" opacity=".46"/>
+  <g stroke-linejoin="round">
+    <path d="m53 213 219 109 332-166-215-109Z" fill="#75a086" opacity=".19" transform="translate(5 8)"/>
+    <path d="m47 204 219 109 337-168v-6L266 306 47 198Z" fill="#8eaf95"/>
+    <path d="m47 198 336-168 220 109-337 167Z" fill="url(#land)"/>
+    <path d="m133 241 337-168 53 26-337 169Z" fill="#f8f4dd"/>
+    <path d="m141 245 337-168 37 18-337 169Z" fill="#89a59a"/>
+    <path d="m160 254 337-168" stroke="#deebcf" stroke-width="1.7" stroke-dasharray="9 8"/>
+    <path d="m160 254 337-168" class="flow" stroke="#fff1a5" stroke-width="3" stroke-linecap="round"/>
+    <use href="#tree" x="390" y="64"/><use href="#tree" x="415" y="78"/>
+    <use href="#house" x="351" y="74"/><use href="#house" x="283" y="108"/>
+    <use href="#tree" x="239" y="136"/><use href="#house" x="202" y="149"/>
+    <use href="#house" x="132" y="184"/><use href="#tree" x="81" y="200"/>
+    <use href="#tree" x="552" y="128"/><use href="#tree" x="574" y="144"/>
+    <use href="#house" x="494" y="158"/><use href="#house" x="421" y="194"/>
+    <use href="#tree" x="374" y="224"/><use href="#house" x="339" y="236"/>
+    <use href="#house" x="269" y="271"/><use href="#tree" x="219" y="278"/>
+  </g>
+</svg>

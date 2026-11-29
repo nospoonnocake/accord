@@ -14,13 +14,33 @@ h2 { margin: 0; font-size: 1.4rem }
 #agent-app { --ns-primary: #205647; --ns-accent: #205647 }
 
 header, main { width: min(100% - 2rem, 64rem) }
-.solar-hero { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-items: center; gap: clamp(1rem, 3vw, 3rem) }
+.solar-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(18rem, 30vw, 22rem);
+  padding: 1rem 0;
+}
+.solar-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -1rem 0 40%;
+  background: url("./solar-district.svg") center / contain no-repeat;
+  pointer-events: none;
+}
+.solar-hero > div { width: 43% }
 .solar-hero h1 { line-height: .99; letter-spacing: -.035em; text-wrap: balance }
 .solar-hero .intro { max-width: 34ch }
-.solar-hero img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; border-radius: 1.2rem }
 .solar-hero a:not(.primary-link) { color: #205647; text-underline-offset: .25em }
 @media (max-width: 40rem) {
-  .solar-hero { grid-template-columns: 1fr }
-  .solar-hero img { width: min(100%, 24rem); justify-self: center }
   main { padding-top: 1.6rem }
+  .solar-hero { min-height: 0; padding: 0 0 clamp(10rem, 50vw, 16rem) }
+  .solar-hero > div { width: 100% }
+  .solar-hero::before { inset: auto -.5rem 0; height: clamp(10rem, 50vw, 16rem) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solar-hero::before { background-image: url("./solar-district.svg#still") }
 }
