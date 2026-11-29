@@ -50,6 +50,19 @@ export async function checkStreet({call, evaluate, until, publicSite}) {
   await click('close');
   await visible('receipt');
   assert.match(await text('result'), /20 households settled at £8,500 each. Your household is included/);
+  await click('verify');
+  await until(async () => (await text('verification')).includes('same 20 households qualify at £8,500'), 'local recomputation');
+  // Remove one approval from the test browser's copy. The real public log stays intact.
+  await evaluate(`const normalFetch = window.fetch; window.fetch = async (...args) => {
+    const response = await normalFetch(...args);
+    if (!String(args[0]).endsWith('/log')) return response;
+    const log = await response.json();
+    log.entries.splice(log.entries.findIndex(e => e.record.type === 'accord.approval'), 1);
+    return Response.json(log);
+  }`);
+  await click('verify');
+  await until(async () => (await text('verification')).includes('different settlement'), 'mismatching inputs');
   assert.doesNotMatch(await evaluate('JSON.stringify(window.bodies)'),/9137|913742|8301/);
-  console.log('PASS: private ceiling, declined pledge and approval, lost acknowledgement, idempotent retry, projection and signed settlement receipt.');
+  console.log('PASS: lost acknowledgement; identical signed pledge retried. Count stayed at 20.');
+  console.log('PASS: browser reproduced the signed settlement and detected a mismatch in a modified local copy of the log.');
 }

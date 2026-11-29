@@ -1,11 +1,11 @@
-import {canonicalize, generateIdentity, sha256, signRecord, validateOffer, verifyRecord} from './vendor/accord-core/index.js';
+import {canonicalize, generateIdentity, sha256, signRecord, validateOffer, verifyAndSettle, verifyRecord} from './vendor/accord-core/index.js';
 
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
 const supplierSigner = 'MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4';
 const el = id => document.getElementById(id);
 const currency = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP', minimumFractionDigits: 0});
 const pounds = minor => currency.format(minor / 100);
-let identity, coalition, offer, route, pending, retry;
+let identity, coalition, offer, route, pending, retry, settlement;
 let phase = 'pledge';
 let busy = false;
 
@@ -125,6 +125,7 @@ async function settle() {
   if (result.type !== 'accord.settlement' || result.signer !== coalition.relay_signer ||
       result.offer_id !== offer.offer_id || result.coalition_id !== coalition.coalition_id || !await verifyRecord(result))
     throw new Error('The signed settlement could not be verified.');
+  settlement = result;
   const included = result.included.includes(identity.id);
   el('result').textContent = result.outcome === 'SETTLED'
     ? result.size + ' households settled at ' + pounds(result.price_minor) + ' each. ' +
@@ -136,10 +137,48 @@ async function settle() {
   el('message').textContent = 'Relay signature checked in this browser.';
 }
 
+async function verifySettlement() {
+  const status = el('verification');
+  status.textContent = 'Reading the published records and recalculating…';
+  try {
+    const log = await request(route + '/log');
+    if (log.coalition?.coalition_id !== coalition.coalition_id ||
+        !log.settlements.some(record => canonicalize(record) === canonicalize(settlement)) ||
+        !log.entries.some(entry => entry.record.signature === offer.signature && canonicalize(entry.record) === canonicalize(offer))) {
+      throw new Error('The published log does not contain this offer and receipt.');
+    }
+    const approvals = log.entries.filter(({record}) => record.type === 'accord.approval' &&
+      record.offer_id === offer.offer_id && record.coalition_id === coalition.coalition_id);
+    // Replacement and expiry depend on the relay's acknowledged order and arrival time.
+    let previous = 0;
+    for (const {ack, record, received_at, seq} of approvals) {
+      if (!Number.isSafeInteger(seq) || seq <= previous || ack?.type !== 'accord.ack' ||
+          ack.signer !== coalition.relay_signer || ack.coalition_id !== coalition.coalition_id ||
+          ack.seq !== seq || ack.received_at !== received_at ||
+          ack.record_hash !== await sha256(canonicalize(record)) || !await verifyRecord(ack)) {
+        throw new Error('An approval does not match its signed acknowledgement.');
+      }
+      previous = seq;
+    }
+    const computed = await verifyAndSettle(offer, approvals);
+    if (computed.outcome !== settlement.outcome || computed.inputs_hash !== settlement.inputs_hash ||
+        computed.size !== settlement.size || computed.price_minor !== settlement.price_minor ||
+        canonicalize(computed.included) !== canonicalize(settlement.included)) {
+      throw new Error('The published approvals produce a different settlement.');
+    }
+    status.textContent = computed.outcome === 'SETTLED'
+      ? 'Verified from the published records. The same ' + computed.size + ' households qualify at ' + pounds(computed.price_minor) + ' each.'
+      : 'Verified from the published records. No group qualifies.';
+  } catch (error) {
+    status.textContent = 'Could not verify this settlement. ' + error.message;
+  }
+}
+
 el('review').onclick = () => run(review);
 el('confirm').onclick = () => run(submit);
 el('retry').onclick = () => run(retry);
 el('close').onclick = () => run(settle);
+el('verify').onclick = () => run(verifySettlement);
 el('cancel').onclick = () => {
   pending = null;
   el('record').textContent = '';

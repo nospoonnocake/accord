@@ -36,7 +36,12 @@
     <button id="confirm">Confirm and send</button> <button id="cancel">Decline</button>
   </section>
   <section id="finish" hidden><h2>Finish this demo</h2><p>Close the approval window now to calculate the group’s final price.</p><button id="close">Close window and show receipt</button></section>
-  <section id="receipt" hidden><h2>Your settlement receipt</h2><p id="result"></p><a id="log">View this street’s signed log</a></section>
+  <section id="receipt" hidden>
+    <h2>Your settlement receipt</h2><p id="result"></p>
+    <button id="verify">Verify settlement</button>
+    <p id="verification" role="status"></p>
+    <a id="log">View this street’s signed log</a>
+  </section>
   <p role="status" id="message">Opening a fresh demo street…</p>
   <button id="retry" hidden>Retry</button>
 </main>
