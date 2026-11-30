@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://accord-relay.accord-relay.workers.dev; form-action 'none'; base-uri 'none'">
-  <title>Your demo street · Accord</title>
+  <title>Your demo street · Accord Coalition Protocol</title>
   <link rel="stylesheet" href="./site.css">
   <script type="module" src="./street.js"></script>
 </head>
@@ -18,7 +18,17 @@
   <section aria-labelledby="group-heading">
     <h2 id="group-heading">Group offer</h2>
     <p id="package"></p>
-    <div class="numbers"><div><strong id="count">—</strong> households pledged</div><div><strong id="price">—</strong> projected per household</div></div>
+    <div class="coalition-grid">
+      <div>
+        <div class="numbers"><div><strong id="count">—</strong> households pledged</div><div><strong id="price">—</strong> projected per household</div></div>
+        <p id="previous" hidden></p>
+      </div>
+      <svg id="connections" viewBox="0 0 440 118" aria-hidden="true" hidden>
+        <defs><g id="house-node"><path d="m-13 0 13-11 13 11M-10-2v14h20V-2M-3 12V4h6v8"/></g></defs>
+        <path class="network-bus" d="M24 59H414"/>
+        <g id="members"></g>
+      </svg>
+    </div>
     <p id="simulation"></p><ul id="tiers"></ul>
   </section>
   <section id="choices" hidden>
@@ -33,7 +43,9 @@
     <button id="skip" hidden>Finish without approving</button>
   </section>
   <section id="preview" hidden>
-    <h2 tabindex="-1" id="review-heading">Review your record</h2><p id="terms"></p>
+    <h2 tabindex="-1" id="review-heading">Review your record</h2>
+    <dl class="disclosure"><div><dt>Private · only in this browser</dt><dd id="private-limit"></dd></div><div><dt>Published if you confirm</dt><dd id="public-limit"></dd></div></dl>
+    <p id="terms"></p>
     <details><summary>Exact record to be sent to the public Accord relay</summary><pre id="record"></pre></details>
     <button id="confirm">Confirm and send</button> <button id="cancel">Decline</button>
   </section>
@@ -43,6 +55,7 @@
     <button id="verify">Verify settlement</button>
     <p id="verification" role="status"></p>
     <a id="log">View this street’s signed log</a>
+    <p><a id="verify-link">Check this settlement yourself</a></p>
   </section>
   <p role="status" id="message">Opening a fresh demo street…</p>
   <button id="retry" hidden>Retry</button>

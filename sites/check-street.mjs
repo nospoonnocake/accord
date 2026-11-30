@@ -10,6 +10,8 @@ export async function checkStreet({call, evaluate, until, publicSite}) {
   await visible('ceiling');
   assert.equal(await text('count'),'19');
   assert.equal(await text('price'),'£8,900');
+  const joined = () => evaluate('document.querySelectorAll("#members .joined").length');
+  assert.equal(await joined(), 19);
   await evaluate(`window.bodies = []; window.accepted = []; const realFetch = window.fetch;
     window.fetch = async (path, opts) => {
       if (opts?.body) window.bodies.push(opts.body);
@@ -26,6 +28,8 @@ export async function checkStreet({call, evaluate, until, publicSite}) {
   await evaluate('document.querySelector("#ceiling").value = "9137.42"');
   await click('review');
   await visible('cancel');
+  assert.equal(await text('private-limit'),'£9,137.42');
+  assert.equal(await text('public-limit'),'Accepts £8,500 at 20+');
   await click('cancel');
   assert.equal(await text('count'),'19');
   assert.equal(await evaluate('window.bodies.length'),0);
@@ -39,6 +43,8 @@ export async function checkStreet({call, evaluate, until, publicSite}) {
   assert.ok(await evaluate('window.bodies[0] === window.bodies[1]'));
   assert.equal(await text('count'),'20');
   assert.equal(await text('price'),'£8,500');
+  assert.equal(await joined(),20);
+  assert.match(await text('previous'), /19 households at £8,900/);
   await click('review');
   await visible('cancel');
   await click('cancel');
@@ -50,6 +56,11 @@ export async function checkStreet({call, evaluate, until, publicSite}) {
   await click('close');
   await visible('receipt');
   assert.match(await text('result'), /20 households settled at £8,500 each. Your household is included/);
+  const logUrl = new URL(await evaluate('document.getElementById("log").href'));
+  const verifierUrl = new URL(await evaluate('document.getElementById("verify-link").href'));
+  assert.equal(verifierUrl.origin,origin);
+  assert.equal(verifierUrl.pathname,'/verify');
+  assert.equal(verifierUrl.searchParams.get('coalition'),logUrl.pathname.split('/').at(-2));
   await click('verify');
   await until(async () => (await text('verification')).includes('same 20 households qualify at £8,500'), 'local recomputation');
   // Remove one approval from the test browser's copy. The real public log stays intact.

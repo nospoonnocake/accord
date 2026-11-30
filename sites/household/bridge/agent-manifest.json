@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "accord_household"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

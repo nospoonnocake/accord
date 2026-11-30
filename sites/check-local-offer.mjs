@@ -1,5 +1,6 @@
 // Run from the repo root with Node 22 and Chrome. Set CHROME_PATH outside Windows.
 import assert from 'node:assert/strict';
+import {checkStreetStatus} from './check-street-status.mjs';
 import {spawn} from 'node:child_process';
 import {mkdtemp, readFile} from 'node:fs/promises';
 import os from 'node:os';
@@ -86,10 +87,11 @@ try {
       window.__nsweb.engine.byokKey = 'local-test-placeholder';
       LlmClient.prototype.chat = async ({tools, messages}) => {
         if (messages.at(-1).role === 'tool') return {content:'Scripted explanation',toolCalls:[]};
-        const supplier = tools.some(t => t.function.name === 'website_get_group_offer');
+        const names = tools.map(t => t.function.name);
+        const name = names.includes('offer_explainer') ? 'offer_explainer' :
+          names.includes('website_get_group_offer') ? 'website_get_group_offer' : 'harbourlight';
         return {content:'',toolCalls:[{id:crypto.randomUUID(),type:'function',function:{
-          name:supplier ? 'website_get_group_offer' : 'harbourlight',
-          arguments:JSON.stringify(supplier ? {} : {request:requestText})}}]};
+          name, arguments:JSON.stringify(name === 'website_get_group_offer' ? {} : {request:requestText})}}]};
       };
     })()`);
     for (const choice of ['decline','allow']) {
@@ -105,6 +107,7 @@ try {
       }
     }
     console.log('PASS: declined request displays no terms; approved peer read displays the supplier receipt.');
+    if (process.argv.includes('--status')) await checkStreetStatus({call, evaluate, until});
   }
   if (process.argv.includes('--street') || publicStreet) {
     const {checkStreet} = await import('./check-street.mjs');

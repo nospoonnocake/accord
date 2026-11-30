@@ -69,3 +69,23 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible { 
 .street #cancel,.street #skip { color: var(--cyan); background: #112c41; border-color: var(--line) }
 .street input:not([type=checkbox]),.street select { background: #0c2032; color: var(--ink); border: 1px solid #7291a5; border-radius: .3rem }
 @media (max-width: 44rem) { .compact { min-height: 0; padding-bottom: 5rem } }
+
+.coalition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: center }
+#connections { width: 100%; color: #628295; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round }
+#connections .network-bus { stroke: #58859a }
+#members .joined { color: #8beefa }
+#members > g:last-child:not(.joined) { stroke-dasharray: 3 4 }
+#members > g:last-child.joined { color: #ffc885 }
+#previous { color: #ffc885; margin: .5rem 0 }
+.disclosure { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem }
+.disclosure > div { padding: 1rem; background: #122d40; border-left: 3px solid #8beefa }
+.disclosure > div:first-child { border-color: #ffc885 }
+.disclosure dt { color: var(--muted) }
+.disclosure dd { font-weight: 650; font-size: 1.35rem; margin: .25rem 0 0 }
+@keyframes connect-house { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(:has(#pause-scene:checked)) #members > g:last-child.joined > path { stroke-dasharray: 1; animation: connect-house 1.2s ease-out }
+}
+@media (max-width: 44rem) {
+  .coalition-grid,.disclosure { grid-template-columns: 1fr }
+}

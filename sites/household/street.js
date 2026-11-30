@@ -1,5 +1,6 @@
 import {canonicalize, generateIdentity, sha256, signRecord, validateOffer, verifyAndSettle, verifyRecord} from './vendor/accord-core/index.js';
 
+import {rememberStreet} from './site-actions.js';
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
 const supplierSigner = 'MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4';
 const el = id => document.getElementById(id);
@@ -8,6 +9,7 @@ const pounds = minor => currency.format(minor / 100);
 let identity, coalition, offer, route, pending, retry, settlement;
 let phase = 'pledge';
 let busy = false;
+let firstProjection;
 
 async function request(path, method = 'GET', data) {
   const response = await fetch(relay + path, {
@@ -45,15 +47,45 @@ function showProjection(summary) {
   el('count').textContent = summary.pledges.count;
   el('price').textContent = view.projection.price_minor == null ? 'Pending' : pounds(view.projection.price_minor);
   el('simulation').textContent = summary.pledges.simulated + ' of these households are simulated.';
+  const graph = el('connections');
+  const count = summary.pledges.count;
+  const slots = coalition.pledges.simulated + 1;
+  if (count <= slots && slots === 20) {
+    if (!el('members').childElementCount) {
+      const ns = 'http://www.w3.org/2000/svg';
+      for (let i = 0; i < slots; i++) {
+        const x = 24 + (i % 10) * 43;
+        const y = i < 10 ? 22 : 94;
+        const node = document.createElementNS(ns, 'g');
+        const house = document.createElementNS(ns, 'use');
+        house.setAttribute('href', '#house-node');
+        house.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
+        const link = document.createElementNS(ns, 'path');
+        link.setAttribute('d', 'M' + x + ' 59V' + (i < 10 ? y + 13 : y - 11));
+        link.setAttribute('pathLength', '1');
+        node.append(link, house);
+        el('members').append(node);
+      }
+    }
+    [...el('members').children].forEach((node, index) => node.classList.toggle('joined', index < count));
+    graph.removeAttribute('hidden');
+  } else graph.setAttribute('hidden','');
+  firstProjection ??= {count, price: view.projection.price_minor};
+  if (firstProjection.price != null && view.projection.price_minor !== firstProjection.price) {
+    el('previous').textContent = 'Before your pledge · ' + firstProjection.count + ' households at ' + pounds(firstProjection.price) + ' each';
+    el('previous').hidden = false;
+  }
 }
 
 async function openStreet() {
+  rememberStreet(null);
   identity = await generateIdentity();
   coalition = await request('/demo-coalitions', 'POST');
   offer = coalition.offers[0]?.offer;
   if (!validateOffer(offer).ok || offer.signer !== supplierSigner || !await verifyRecord(offer))
     throw new Error('The signed supplier offer could not be verified.');
   route = '/coalitions/' + encodeURIComponent(coalition.coalition_id);
+  rememberStreet({coalition_id: coalition.coalition_id, offer_id: offer.offer_id, signer: identity.id});
   el('package').textContent = offer.supplier.name + ' · ' + offer.package.description;
   for (const tier of offer.tiers) {
     const item = document.createElement('li');
@@ -85,6 +117,8 @@ async function review() {
   // Signing in memory allows the visitor to inspect every outgoing byte before authorising publication.
   pending = await signRecord(record, identity);
   el('review-heading').textContent = 'Review your ' + phase;
+  el('private-limit').textContent = pounds(Math.round(ceiling.valueAsNumber * 100));
+  el('public-limit').textContent = 'Accepts ' + pounds(maxPrice) + ' at ' + record.min_group + '+';
   el('terms').textContent = 'Up to ' + pounds(maxPrice) + ' per household with at least ' + record.min_group +
     ' households. Your public signing ID and these terms will appear in the street’s log.';
   el('record').textContent = JSON.stringify(pending, null, 2);
@@ -132,6 +166,7 @@ async function settle() {
       (included ? 'Your household is included.' : 'Your household is outside the settled group.')
     : 'No deal. No households are committed.';
   el('log').href = relay + route + '/log';
+  el('verify-link').href = './verify?' + new URLSearchParams({coalition: coalition.coalition_id});
   el('finish').hidden = true;
   el('receipt').hidden = false;
   el('message').textContent = 'Relay signature checked in this browser.';
