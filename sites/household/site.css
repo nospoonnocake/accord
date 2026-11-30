@@ -23,45 +23,49 @@ h2 { margin: 0; font-size: 1.4rem }
 .street details { margin: 1rem 0 }
 .street [hidden] { display: none }
 
-header, main { width: min(100% - 2rem, 64rem) }
-.solar-hero {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  align-items: center;
-  min-height: clamp(18rem, 30vw, 22rem);
-  padding: 1rem 0;
+:root { --ink: #eaf8ff; --muted: #c3d5e3; --line: #35576f; --cyan: #8beefa; --scene: url("./solar-district.svg") }
+body { position: relative; isolation: isolate; background: #08192e; color: var(--ink) }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(3,14,29,.92), rgba(3,14,29,.75) 28%, transparent 57%),
+              var(--scene) center top / cover no-repeat, #08192e;
 }
-.solar-hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0 -1rem 0 40%;
-  background: url("./solar-district.svg") center / contain no-repeat;
-  pointer-events: none;
-}
-.solar-hero > div { width: 43% }
-.solar-hero h1 { line-height: .99; letter-spacing: -.035em; text-wrap: balance }
-.solar-hero .intro { max-width: 34ch }
-.solar-hero a:not(.primary-link) { color: #205647; text-underline-offset: .25em }
-@media (max-width: 40rem) {
-  main { padding-top: 1.6rem }
-  .solar-hero { min-height: 0; padding: 0 0 clamp(10rem, 50vw, 16rem) }
+header, main { width: min(calc(100% - 2.5rem), 70rem) }
+header { border-color: #54708b80; display: flex; align-items: baseline; gap: .55rem; color: #f0fbff }
+header span { color: var(--muted) }
+header a, main a { color: var(--cyan) }
+.motion-option { margin-left: auto; cursor: pointer; color: var(--muted); font-size: .85rem; font-weight: 450; white-space: nowrap }
+.motion-option input { accent-color: #8beefa; vertical-align: middle }
+body:has(#pause-scene:checked) { --scene: url("./solar-district-still.svg") }
+.solar-hero { display: grid; align-items: center; min-height: clamp(20rem, 47vh, 32rem); padding: 1.5rem 0 }
+.solar-hero > div { width: min(42%, 29rem) }
+.solar-hero h1 { font-family: "DM Sans",system-ui,sans-serif; font-weight: 620; font-size: clamp(3.25rem,5.7vw,5.2rem); line-height: .99; letter-spacing: -.055em; text-wrap: balance }
+.solar-hero .intro { max-width: 34ch; color: var(--muted) }
+.solar-hero a:not(.primary-link) { text-underline-offset: .3em }
+main > section { background: rgba(8,26,45,.96); border-color: var(--line); box-shadow: 0 14px 50px #01081438 }
+#request,.primary-link,.street button { background: #8beefa; border-color: #8beefa; color: #05202d; font-weight: 650 }
+#agent-app { background: #fff; color: #172c3d; border-radius: .45rem; overflow: hidden }
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible { outline: 3px solid #ffc885; outline-offset: 3px }
+@media (max-width: 44rem) {
+  body::before {
+    background: linear-gradient(180deg,rgba(3,14,29,.94) 0%,rgba(3,14,29,.85) 16%,transparent 39%,rgba(4,16,34,.1) 100%),
+                var(--scene) 77% 5.5rem / auto clamp(32rem,75vh,48rem) no-repeat,
+                linear-gradient(155deg,#06172a 38%,#1b1839 85%,#2b173b);
+  }
+  main { padding-top: .8rem }
+  .solar-hero { min-height: 0; padding: .7rem 0 clamp(9rem,25vh,15rem); align-items: start }
   .solar-hero > div { width: 100% }
-  .solar-hero::before { inset: auto -.5rem 0; height: clamp(10rem, 50vw, 16rem) }
+  .solar-hero h1 { font-size: clamp(2.45rem,9vw,3.8rem) }
+  .solar-hero .intro { font-size: 1rem; margin: .7rem 0 1rem; max-width: 32ch }
 }
-
-.compact { min-height: 11rem }
-.compact > div { width: 65% }
-.compact .intro { max-width: 52ch }
-.compact::before { left: 65% }
-@media (max-width: 40rem) {
-  .compact { padding-bottom: 0; min-height: 0 }
-  .compact > div { width: 100% }
-  .compact h1 { max-width: 68% }
-  .compact::before { inset: -.5rem 0 auto 68%; height: 5rem }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .solar-hero::before { background-image: url("./solar-district.svg#still") }
+  :root { --scene: url("./solar-district-still.svg") }
+  .motion-option { display: none }
 }
+
+.compact { min-height: 16rem }
+.compact .intro { max-width: 45ch }
+.street .numbers strong { color: #9ff0ff; font-family: system-ui,sans-serif; font-variant-numeric: tabular-nums }
+.street #cancel,.street #skip { color: var(--cyan); background: #112c41; border-color: var(--line) }
+.street input:not([type=checkbox]),.street select { background: #0c2032; color: var(--ink); border: 1px solid #7291a5; border-radius: .3rem }
+@media (max-width: 44rem) { .compact { min-height: 0; padding-bottom: 5rem } }
