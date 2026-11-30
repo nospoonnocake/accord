@@ -32,11 +32,13 @@ if (!check) {
   await rm(dest, { recursive: true, force: true });
   await mkdir(dest, { recursive: true });
 }
+// Compare and write with LF line endings, so a Windows checkout (CRLF) isn't reported as stale.
+const lf = (text) => text.replace(/\r\n/g, "\n");
 for (const file of files) {
-  const wanted = BANNER + (await readFile(path.join(SRC, file), "utf8"));
+  const wanted = BANNER + lf(await readFile(path.join(SRC, file), "utf8"));
   const target = path.join(dest, file);
   if (check) {
-    const have = existsSync(target) ? await readFile(target, "utf8") : null;
+    const have = existsSync(target) ? lf(await readFile(target, "utf8")) : null;
     if (have !== wanted) {
       stale = true;
       console.log(`stale: ${path.relative(ROOT, target)}`);
