@@ -9,8 +9,7 @@ import {motionOK} from './viz/motion.js';
 import {createStage} from './viz/stage.js';
 import {captureAct, createTape, logTicks} from './viz/tape.js';
 import {createTimeline} from './viz/timeline.js';
-import {createTransport} from './viz/transport.js';
-import {actBeats, fold, sceneBeats, settleBeats, text, verifyBeats} from './scenes.js';
+import {actBeats, fold, sceneBeats, settleBeats, verifyBeats} from './scenes.js';
 
 import {rememberStreet} from './site-actions.js';
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
@@ -62,33 +61,111 @@ const stage = createStage(el('xray'), {
   ledger: ledgerNow,
   draft: draftRecord,
   sourceUrl: 'https://github.com/nospoonnocake/accord/blob/main/relay/src/coalition.js',
+  // Each beat's note is read in the guide bar under the board, always in the same place.
+  say: (text, truth) => { caption = {text, truth}; updateGuide(); },
 });
 stage.setTape(tape, pounds);
 let beats = [];
-let transport = null;
+let caption = {text: '', truth: ''};
+// What happens behind the scenes is stepped through by the reader, one beat per press.
 const timeline = createTimeline({
   motionOK,
+  auto: () => false,
   render: (k) => stage.apply(fold(beats, k, tape)),
   onState: (state) => {
     document.body.dataset.beat = state.beat?.id || '';
-    transport?.update(state, beats.map((b) => text(b, tape)));
+    updateGuide();
   },
 });
-transport = createTransport(el('transport'), timeline);
 const beatAt = (id) => beats.findIndex((b) => b.id === id);
-const stacked = matchMedia('(max-width: 60rem)');
-let introSeen = false;
 let lastAct = null;      // the last record the relay acknowledged
+let view = 'site';
+let openingSeen = false;
 
-/** Load the X-ray for a scene. While a record is being built or sent, the act owns the stage. */
-function xray(name) {
-  if (['review', 'sending', 'sent', 'approved', 'receipt'].includes(name)) return;
-  const intro = name === 'terms' && !introSeen;
-  if (name === 'terms') introSeen = true;
-  tape.act = lastAct;
-  beats = sceneBeats(ctx, name, {intro, kind: phase});
-  timeline.load(beats);
+// ---- The board: the website a household uses, and what happens behind it ------------------
+
+/** Show one side of the board. The other stays laid out but out of reach. */
+function setView(next) {
+  view = next;
+  document.body.dataset.view = next;
+  el('site-view').inert = next !== 'site';
+  el('back-view').inert = next !== 'back';
+  el('view-site').setAttribute('aria-pressed', String(next === 'site'));
+  el('view-back').setAttribute('aria-pressed', String(next === 'back'));
+  updateGuide();
+}
+
+/**
+ * Open the behind-the-scenes view on what just happened, at its first beat. The website has
+ * already moved on underneath: nothing the visitor does waits on this account of it.
+ */
+function backstage(list, {until} = {}) {
+  if (!list.length) return;
+  beats = list;
+  const limit = until ? beatAt(until) : -1;
+  timeline.load(beats, limit >= 0 ? {limit} : {});
   timeline.play(0);
+  el('view-back').disabled = false;
+  setView('back');
+}
+
+const HINTS = {
+  offer: () => openingSeen ? 'Join the group to carry on.'
+    : 'This is the page a household lands on: the package, its price, and a group on their street. Look it over, then see what the page did when it opened.',
+  ceiling: () => 'Set a private budget: drag the ruler or type a figure. Then continue.',
+  terms: () => phase === 'pledge' ? 'Choose your terms. Try a group of 21 and watch the page’s answer change.'
+    : 'The same terms again, but this time it is the commitment. Review it when you’re ready.',
+  review: () => 'Your call. Confirm or cancel on the page. Nothing is sent unless you confirm.',
+  sending: () => 'Sending your ' + phase + '…',
+  sent: () => 'You’re in the group, and the price moved for everyone. Continue to the approval, or stop here.',
+  approved: () => 'A real group closes when the offer expires. In this demo, close it yourself on the page.',
+  finish: () => 'A real group closes when the offer expires. In this demo, close it yourself on the page.',
+  receipt: () => published ? 'Verified. Break a copy to see which check catches it, or read who knew what.'
+    : 'The relay says the group has settled. Don’t take its word for it: verify.',
+};
+
+/** The website's own way forward, if it has one that is safe to press for the visitor. */
+const siteNext = () => [...document.querySelectorAll('#home [data-next]')].find((b) => b.getClientRects().length && !b.disabled);
+const offerPeek = () => document.body.dataset.scene === 'offer' && !openingSeen && Boolean(tape.offer);
+
+/** The guide bar: where you are, what to read, and one way on. */
+function updateGuide() {
+  const text = el('guide-text'), next = el('guide-next');
+  const back = view === 'back';
+  el('guide-phase').textContent = back ? 'Behind the scenes' : 'On the website';
+  el('guide-back').hidden = el('guide-skip').hidden = !back;
+  if (back) {
+    const {index, limit, count} = timeline;
+    const last = index >= count - 1;
+    const waiting = !last && index >= limit;
+    text.textContent = caption.text;
+    text.dataset.truth = caption.truth;
+    el('guide-count').textContent = count ? (index + 1) + ' of ' + count : '';
+    el('guide-back').disabled = index <= 0;
+    el('guide-skip').hidden = last;
+    el('guide-skip').disabled = waiting;
+    next.textContent = last ? 'Back to the website' : waiting ? 'Waiting for the relay…' : 'Next';
+    next.disabled = waiting;
+    return;
+  }
+  const scene = document.body.dataset.scene;
+  text.dataset.truth = '';
+  text.textContent = scene ? HINTS[scene]?.() || '' : 'Opening the page…';
+  el('guide-count').textContent = '';
+  const cta = siteNext();
+  next.textContent = offerPeek() ? 'See behind the scenes' : cta ? 'Next: ' + cta.textContent.trim() : 'Next';
+  next.disabled = !offerPeek() && !cta;
+}
+
+/** One way on: the next beat, back to the website, a look behind the first page, or the page's own next step. */
+function guideNext() {
+  if (view === 'back') {
+    if (timeline.index < timeline.count - 1) return timeline.next();
+    if (beats[0]?.id === 'map') openingSeen = true;
+    return setView('site');
+  }
+  if (offerPeek()) return backstage(sceneBeats(ctx, 'offer'));
+  siteNext()?.click();
 }
 
 // ---- Walkthrough: one scene at a time, a progress rail and a trail of choices so far ----
@@ -121,13 +198,11 @@ function go(name, {focus = true} = {}) {
   el('ceiling-change').hidden = name !== 'terms';
   setRail(RAIL_STEP[name] ?? (phase === 'pledge' ? 2 : 3));
   document.body.dataset.scene = name;
-  xray(name);
+  updateGuide();
   if (focus && first) {
     first.querySelector('[tabindex="-1"]')?.focus({preventScroll: true});
-    // Side by side, each lane keeps its own scroll and a new step starts at its top.
-    // Stacked, the page scrolls to the step.
-    if (stacked.matches) requestAnimationFrame(() => first.scrollIntoView({block: 'start', behavior: motionOK() ? 'smooth' : 'auto'}));
-    else el('home').scrollTop = 0;
+    // The website scrolls inside its own frame; a new step starts at the top of it.
+    el('home').scrollTop = 0;
   }
 }
 
@@ -183,8 +258,9 @@ async function run(task) {
   if (busy) return;
   busy = true;
   el('retry').hidden = true;
-  // Only the household lane locks while a step runs; the X-ray's transport has its own lock.
+  // The website's buttons lock while a step runs. Stepping behind the scenes stays free.
   for (const button of document.querySelectorAll('#home button')) button.disabled = true;
+  updateGuide();
   try {
     await task();
   } catch (error) {
@@ -194,6 +270,7 @@ async function run(task) {
   } finally {
     busy = false;
     for (const button of document.querySelectorAll('#home button')) button.disabled = false;
+    updateGuide();
   }
 }
 
@@ -259,7 +336,7 @@ function showProjection(summary) {
   const view = summary.offers.find(item => item.offer.offer_id === offer.offer_id);
   el('count').textContent = summary.pledges.count;
   el('price').textContent = view.projection.price_minor == null ? 'Pending' : pounds(view.projection.price_minor);
-  el('simulation').textContent = summary.pledges.simulated + ' of these households are simulated.';
+  el('simulation').textContent = '(' + summary.pledges.simulated + ' simulated)';
   const graph = el('connections');
   const count = summary.pledges.count;
   const slots = coalition.pledges.simulated + 1;
@@ -456,16 +533,33 @@ async function openStreet() {
   Object.assign(tape, {signer: identity.id, keyExtractable: identity.privateKey.extractable, relaySigner: coalition.relay_signer, offer});
   latestSummary = coalition;
   rememberStreet({coalition_id: coalition.coalition_id, offer_id: offer.offer_id, signer: identity.id});
-  el('package').textContent = offer.supplier.name + ' · ' + offer.package.description;
+  // What is being bought stays on screen for the whole flow, straight from the signed offer.
+  el('group-heading').textContent = offer.package.description;
+  el('package').textContent = 'from ' + offer.supplier.name + ' · priced per home, by how many homes buy together';
   for (const tier of offer.tiers) el('band').add(new Option(pounds(tier.price_minor), tier.price_minor));
   showProjection(coalition);
 
   const count = coalition.pledges.count;
   const tiers = tiersByGroup();
   const upcoming = tiers.find((tier) => tier.min_group > count);
-  el('offer-lede').textContent = offer.supplier.name + ' has signed a group offer for this street: the more households buy together, the less each one pays. ' +
-    plural(count, 'neighbour has', 'neighbours have') + ' pledged so far.' +
-    (upcoming ? ' ' + plural(upcoming.min_group - count, 'more household', 'more households') + ' would drop the price for everyone to ' + pounds(upcoming.price_minor) + '. That could be you.' : '');
+  el('offer-heading').textContent = offer.package.description;
+  el('pdp-by').textContent = 'Sold and installed by ' + offer.supplier.name;
+  el('pdp-price').textContent = coalition.offers[0].projection?.price_minor == null ? '' : pounds(coalition.offers[0].projection.price_minor);
+  el('pdp-terms').textContent = 'per home as the group stands' +
+    (upcoming ? ' · ' + pounds(upcoming.price_minor) + ' if ' + plural(upcoming.min_group - count, 'more home joins', 'more homes join') : '');
+  el('offer-lede').textContent = offer.supplier.name + ' sells this package for less the more homes on a street buy it together. ' +
+    'Join the group on your street: if enough neighbours join, every home in it pays the lower price.';
+  // The group this visitor can join. In the demo there is exactly one, opened a moment ago.
+  el('groups-heading').textContent = 'Groups open for this package · 1 found';
+  el('group-badge').textContent = upcoming
+    ? plural(upcoming.min_group - count, 'more home', 'more homes') + ' and everyone pays ' + pounds(upcoming.price_minor)
+    : 'Lowest price reached';
+  const now = coalition.offers[0].projection;
+  el('group-facts').textContent = plural(count, 'household', 'households') + ' pledged so far · ' +
+    (now?.price_minor == null ? 'no price yet' : pounds(now.price_minor) + ' each as it stands');
+  el('price-heading').textContent = 'Price per home · offer open until ' + closes();
+  el('finish-lede').textContent = 'A real group closes when the supplier’s offer expires, on ' + closes() +
+    '. In this demo you can close it now. The relay then finds the largest group whose members all accept its size and price, and signs the result.';
   el('tier-cards').replaceChildren(...tiers.map((tier) => {
     const done = count >= tier.min_group;
     return h('li', {class: done ? 'is-reached' : tier === upcoming ? 'is-next' : ''},
@@ -485,20 +579,23 @@ async function openStreet() {
   }
   el('message').textContent = '';
   go('offer', {focus: false});
+  el('view-back').disabled = false;
 }
+
+/** When the supplier's offer closes, as a household would read it. */
+const closes = () => new Date(offer.expires_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
 
 function setPhaseText() {
   if (phase === 'pledge') {
     el('terms-kicker').textContent = 'Step 3 of 6 · Pledge';
-    el('step').textContent = 'Publish your pledge';
-    el('instructions').textContent = 'A pledge is a public, signed signal: “count me in at up to this tier price, if the group is at least this big.” ' +
-      'It commits you to nothing. It moves the projected price that everyone sees.';
-    el('review').textContent = 'Preview pledge';
+    el('step').textContent = 'Tell the group your terms';
+    el('instructions').textContent = 'A pledge says “count me in at up to this price, if the group is at least this big”. It’s public, and it commits you to nothing.';
+    el('review').textContent = 'Review pledge';
   } else {
     el('terms-kicker').textContent = 'Step 4 of 6 · Approve';
-    el('step').textContent = 'Approve the group offer';
-    el('instructions').textContent = 'Now commit. An approval accepts the supplier’s signed offer at up to your chosen tier price, but only if at least your minimum number of households also approve before it expires.';
-    el('review').textContent = 'Preview approval';
+    el('step').textContent = 'Approve the purchase';
+    el('instructions').textContent = 'This is the commitment. You agree to buy at up to your price, if at least your minimum number of households also approve by ' + closes() + '.';
+    el('review').textContent = 'Review approval';
   }
 }
 
@@ -516,18 +613,22 @@ async function review() {
   else Object.assign(record, {offer_id: offer.offer_id, expires_at: offer.expires_at, max_price_minor: maxPrice});
   // Signing in memory allows the visitor to inspect every outgoing byte before authorising publication.
   pending = await signRecord(record, identity);
-  el('review-kicker').textContent = (phase === 'pledge' ? 'Step 3 of 6' : 'Step 4 of 6') + ' · Check before you send';
-  el('review-heading').textContent = 'Review your ' + phase;
-  el('review-lede').textContent = 'Your browser has signed this record but hasn’t sent it. The X-ray shows how it was built and everything that would leave this page.';
+  el('review-kicker').textContent = (phase === 'pledge' ? 'Step 3 of 6' : 'Step 4 of 6') + ' · Confirm';
+  el('review-heading').textContent = 'Confirm your ' + phase;
+  el('review-lede').textContent = 'Nothing has been sent. Check what you’re agreeing to, then confirm or cancel.';
+  el('order-product').textContent = offer.package.description;
+  el('order-supplier').textContent = offer.supplier.name;
   el('private-limit').textContent = pounds(Math.round(ceiling.valueAsNumber * 100));
   el('public-limit').textContent = 'Accepts ' + pounds(maxPrice) + ' at ' + record.min_group + '+';
-  el('terms').textContent = 'Up to ' + pounds(maxPrice) + ' per household with at least ' + record.min_group +
-    ' households. Your public signing ID and these terms will appear in the street’s log.';
+  // The approval wording is the protocol's own (rule R5), filled in from the record and the offer.
+  el('terms').textContent = phase === 'pledge'
+    ? 'This is a pledge. It tells the street you’d join on these terms, and commits you to nothing.'
+    : 'This is a commitment. You agree to buy at up to ' + pounds(maxPrice) + ' if at least ' + record.min_group + ' households confirm by ' + closes() + '.';
   el('record').textContent = JSON.stringify(pending, null, 2);
-  el('confirm').textContent = phase === 'pledge' ? 'Send my pledge' : 'Send my approval';
+  el('confirm').textContent = phase === 'pledge' ? 'Confirm pledge' : 'Confirm approval';
   el('message').textContent = '';
   go('review');
-  // Build the record on the X-ray, then hold at the consent gate until the visitor decides.
+  // Signed and held. What it took to build is shown behind the scenes once the visitor has decided.
   tape.act = await captureAct(phase, pending);
   tape.previous = lastAct;
   // An approval is shown growing out of the pledge. These notes are checked, not asserted.
@@ -536,9 +637,6 @@ async function review() {
     max_price_minor: 'was band_max_minor',
     expires_at: 'new' + (pending.expires_at === offer.expires_at ? ' · the offer’s own expiry ✓' : ''),
   };
-  beats = actBeats(ctx, phase);
-  timeline.load(beats, {limit: beatAt('gate')});
-  timeline.play(0);
 }
 
 /** What this household's record does to the group, computed here from the published records. */
@@ -565,15 +663,13 @@ async function submit() {
   go('sending', {focus: false});
   el('message').textContent = 'Sending your ' + phase + '…';
   el('review-heading').textContent = 'Sending your ' + phase;
-  el('review-lede').textContent = 'Follow your record on the X-ray: across the browser boundary, through the relay’s checks, into the public log, and back as a signed acknowledgement.';
+  el('review-lede').textContent = 'Your signed ' + phase + ' is on its way to the relay.';
   const act = tape.act;
   act.failed = false;
   act.attempts++;
-  // From here the X-ray follows the real request: the record holds in flight until the relay answers.
-  timeline.lock(true);
-  timeline.setLimit(beatAt('flight'));
-  timeline.play(beatAt('flight'));
-  if (stacked.matches) el('xray').scrollIntoView({block: 'start', behavior: motionOK() ? 'smooth' : 'auto'});
+  // Behind the scenes can be followed straight away, as far as the record in flight.
+  // The rest opens when the relay answers.
+  backstage(actBeats(ctx, phase), {until: 'flight'});
   let ack, duplicate;
   try {
     ({ack, duplicate} = await request(route + '/records', 'POST', {record: pending}));
@@ -582,10 +678,11 @@ async function submit() {
       throw new Error('The relay acknowledgement could not be verified.');
   } catch (error) {
     act.failed = true;
-    timeline.setLimit(beatAt('gate'));
-    timeline.lock(false);
     el('review-heading').textContent = 'Your ' + phase + ' wasn’t acknowledged';
     el('review-lede').textContent = 'Nothing came back from the relay. Retry sends exactly the same signed bytes, so it can’t be counted twice.';
+    // The way to retry is on the website.
+    timeline.seek(beatAt('flight'));
+    setView('site');
     throw error;
   }
   act.ack = ack;
@@ -597,12 +694,10 @@ async function submit() {
   latestSummary = summary;
   await refreshNeighbours();
   act.effect = effectOf(act, summary);
-  // Let the X-ray reach the effect before the street on the left changes, so both move together.
   timeline.setLimit(beats.length - 1);
-  await timeline.reached('effect');
-  timeline.lock(false);
+  // The website moves on as soon as the relay has answered, as a real page would.
   showProjection(summary);
-  const terms = 'up to ' + pounds(pending.band_max_minor ?? pending.max_price_minor) + ' if ' + pending.min_group + '+ · receipt #' + ack.seq;
+  const terms = pounds(pending.band_max_minor ?? pending.max_price_minor) + ' if ' + pending.min_group + '+ · receipt #' + ack.seq;
   pending = null;
   lastAct = act;
   el('record').textContent = '';
@@ -646,10 +741,6 @@ async function settle() {
   const included = result.included.includes(identity.id);
   // On the X-ray the relay is a closed box: approvals in, one signed claim out. Nothing is checked yet.
   tape.settlement = {record: result, sigOk: true, included, approvals: tape.log.filter((tick) => tick.type === 'accord.approval').length};
-  beats = settleBeats(ctx);
-  timeline.load(beats);
-  timeline.play(0);
-  await timeline.reached('sealed');
   el('result').textContent = result.outcome === 'SETTLED'
     ? result.size + ' households settled at ' + pounds(result.price_minor) + ' each. ' +
       (included ? 'Your household is included.' : 'Your household is outside the settled group.')
@@ -658,22 +749,28 @@ async function settle() {
   el('log').href = relay + route + '/log';
   el('verify-link').href = './verify?' + new URLSearchParams({coalition: coalition.coalition_id});
   setTrail('trail-settle', result.outcome === 'SETTLED' ? result.size + ' at ' + pounds(result.price_minor) : 'no deal');
+  const done = result.outcome === 'SETTLED';
+  el('receipt-order').replaceChildren(...[
+    ['You’re buying', done && included ? offer.package.description : 'Nothing: ' + (done ? 'your household isn’t in the settled group' : 'the group didn’t settle')],
+    ['From', offer.supplier.name],
+    done ? ['Price per home', pounds(result.price_minor)] : null,
+    done ? ['Group', result.size + ' households'] : null,
+    ['Signed by', 'the relay · signature checked in this browser'],
+  ].filter(Boolean).map(([term, value]) => h('div', null, h('dt', {text: term}), h('dd', {text: value}))));
   el('message').textContent = 'Relay signature checked in this browser.';
   go('receipt');
+  backstage(settleBeats(ctx));
 }
 
 let checkedLog = null;    // the published log as last verified, for the local "break it" copies
 let published = null;     // the report on the published records
 let reports = 0;
 
-/** Play a report on the X-ray, stage by stage, and wait for its verdict. */
-async function playAudit(report) {
+/** Lay a report out behind the scenes, check by check, for the reader to step through. */
+function playAudit(report) {
   report.id = ++reports;
   tape.audit = report;
-  beats = verifyBeats(ctx);
-  timeline.load(beats);
-  timeline.play(0);
-  await timeline.reached('verdict');
+  backstage(verifyBeats(ctx));
 }
 
 const settled = (r) => r.outcome === 'SETTLED' ? r.size + ' households at ' + pounds(r.price_minor) : 'no deal';
@@ -681,7 +778,7 @@ const settled = (r) => r.outcome === 'SETTLED' ? r.size + ' households at ' + po
 async function verifySettlement() {
   const status = el('verification');
   setRail(5);
-  status.textContent = 'Reading the published records and checking them. Follow the X-ray.';
+  status.textContent = 'Reading the published records and checking them…';
   el('breakit').hidden = true;
   el('closing').hidden = true;
   el('wi-status').textContent = '';
@@ -694,7 +791,7 @@ async function verifySettlement() {
     status.textContent = 'Could not verify this settlement. ' + error.message;
     return;
   }
-  await playAudit(report);
+  playAudit(report);
   if (!report.ok) {
     status.textContent = 'Could not verify this settlement. ' + report.message;
     return;
@@ -733,7 +830,7 @@ async function whatIf(kind) {
   }
   const report = await audit({coalition, offer, log: without(checkedLog, removed), claim, claimSigned, removed, hypothetical,
     receipts: tape.receipts, signer: identity.id, format: pounds});
-  await playAudit(report);
+  playAudit(report);
   const status = el('wi-status');
   if (kind === 'absent') {
     const r = report.computed;
@@ -751,7 +848,7 @@ async function whatIf(kind) {
 
 async function restorePublished() {
   if (!published) return;
-  await playAudit(published);
+  playAudit(published);
   el('wi-status').textContent = 'Back to the published records: every check passes.';
 }
 
@@ -779,8 +876,16 @@ el('ceiling-next').onclick = () => {
   setTrail('trail-ceiling', pounds(ruler.value()));
   go('terms');
   updateWhatif();
+  // Where that budget stays, and what the page has actually sent.
+  backstage(sceneBeats(ctx, 'ceiling'));
 };
 el('ceiling-change').onclick = () => go('ceiling');
+el('ceiling-back').onclick = () => go('offer');
+// Cancelling before anything is signed just steps back out: to the product page, or to the pledge already made.
+el('terms-cancel').onclick = () => {
+  go(phase === 'pledge' ? 'offer' : 'sent');
+  el('message').textContent = 'Cancelled. Nothing was sent.';
+};
 el('approve-next').onclick = () => { go('terms'); updateWhatif(); };
 el('review').onclick = () => run(review);
 for (const id of ['band', 'minimum']) el(id).addEventListener('input', updateWhatif);
@@ -794,7 +899,7 @@ el('cancel').onclick = () => {
   pending = null;
   el('record').textContent = '';
   go('terms');
-  el('message').textContent = 'Declined. No record was sent.';
+  el('message').textContent = 'Cancelled. Nothing was sent.';
   el('review').focus({preventScroll: true});
 };
 el('skip').onclick = () => {
@@ -803,16 +908,25 @@ el('skip').onclick = () => {
   go('finish');
 };
 
-// Presenter control: → presses the visible "next" button (never one that sends a record).
+el('view-site').onclick = () => setView('site');
+el('view-back').onclick = () => beats.length ? setView('back') : backstage(sceneBeats(ctx, 'offer'));
+el('guide-next').onclick = guideNext;
+el('guide-back').onclick = () => timeline.prev();
+el('guide-skip').onclick = () => timeline.finish();
+
+// Presenter control: → moves on (it never sends a record), ← steps back behind the scenes.
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'ArrowRight' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.target.closest?.('input, select, textarea, [contenteditable]')) return;
-  const next = [...document.querySelectorAll('[data-next]')].find((b) => b.getClientRects().length && !b.disabled);
-  if (next) {
+  if (event.key === 'ArrowRight' && !el('guide-next').disabled) {
     event.preventDefault();
-    next.click();
+    guideNext();
+  } else if (event.key === 'ArrowLeft' && view === 'back') {
+    event.preventDefault();
+    timeline.prev();
   }
 });
 
-xray('loading');
+el('site-url').textContent = location.host + location.pathname;
+setView('site');
 run(openStreet);

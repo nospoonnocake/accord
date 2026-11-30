@@ -2,17 +2,19 @@
 //
 // A sequence is a list of beats. render(k) must draw state k from scratch (idempotent), so
 // playing, stepping back, seeking and replaying all go through the same code. The timeline
-// never passes `limit`: a consent gate or a request in flight holds it there until the page
-// raises the limit. With motion off, play() cuts straight to the limit.
+// never passes `limit`: a request in flight holds it there until the page raises the limit.
+// By default the reader sets the pace: play() shows a beat and waits to be stepped. With
+// auto() true it advances by itself, and with motion off as well it cuts straight to the limit.
 
 /**
  * :param options: { render(index, beat), onState?({ index, limit, count, playing, locked, beat }),
- *   motionOK?() => boolean, setTimer?, clearTimer?, now?() => ms }.
+ *   motionOK?() => boolean, auto?() => boolean (advance without being stepped; default true),
+ *   setTimer?, clearTimer?, now?() => ms }.
  * :return: { load, play, replay, next, prev, seek, finish, setLimit, lock, reached, indexOf,
  *   index, limit, count, playing, locked }.
  */
 export function createTimeline({
-  render, onState, motionOK = () => true,
+  render, onState, motionOK = () => true, auto = () => true,
   setTimer = (fn, ms) => setTimeout(fn, ms), clearTimer = (id) => clearTimeout(id), now = () => Date.now(),
 }) {
   let beats = [];
@@ -74,6 +76,7 @@ export function createTimeline({
   function play(from = index + 1) {
     stop();
     if (!beats.length) return;
+    if (!auto()) return show(clamp(from, limit), false);
     if (!motionOK()) return show(limit, false);
     show(clamp(from, limit), true);
     run();
@@ -84,7 +87,7 @@ export function createTimeline({
     if (!beats.length) return;
     limit = clamp(to, beats.length - 1);
     if (index > limit) { stop(); return show(limit, false); }
-    if (index < 0) return emit(false);
+    if (index < 0 || !auto()) return emit(false);
     if (!motionOK()) { stop(); return show(limit, false); }
     if (timer === null && index < limit) { token++; emit(true); run(); } else emit(timer !== null);
   }

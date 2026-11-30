@@ -53,10 +53,11 @@ const gatesFor = (kind) => [
  * :param mount: element to build the stage in.
  * :param options: { scan (compact scan widget), fullScan (stepping scan widget),
  *   ceiling: () => text or null, ledger: () => ledger snapshot or null,
- *   draft: () => { rows: [[key, value, bad]], errors } or null, sourceUrl }.
+ *   draft: () => { rows: [[key, value, bad]], errors } or null, sourceUrl,
+ *   say?: (text, truth) => void (take each beat's note outside the stage, instead of a callout) }.
  * :return: { el, setTape(tape, format), apply(state), refresh(), setRule(phase, step) }.
  */
-export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sourceUrl}) {
+export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sourceUrl, say = null}) {
   let tape = null;
   let format = String;
   let current = null;
@@ -141,7 +142,7 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       h('li', null, h('i', {class: 'xr-tick', 'data-type': 'offer'}), 'offer'),
       h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge'}), 'pledge'),
       h('li', null, h('i', {class: 'xr-tick', 'data-type': 'approval'}), 'approval'),
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1'}), 'signature checked'),
+      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1'}), 'checked here'),
       h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1', 'data-mine': '1'}), 'yours')));
   tickBox.style.left = TICK.left + 'px';
   tickBox.style.top = TICK.top + 'px';
@@ -262,7 +263,7 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     const rect = FRAMES[name] || {x: R[name].x - 10, y: R[name].y - 34, w: R[name].w + 20, h: R[name].h + 44};
     const vw = view.clientWidth, vh = view.clientHeight;
     if (!vw || !vh) return false;
-    const sc = Math.min(vw / rect.w, vh / rect.h, 1.25);
+    const sc = Math.min(vw / rect.w, vh / rect.h, 1.3);
     // Stacked under the household view, a region sits at the top of its window, not floating mid-way.
     const top = narrow() ? 8 : Math.max(0, (vh - rect.h * sc) / 2);
     const next = {s: sc, tx: (vw - rect.w * sc) / 2 - rect.x * sc, ty: top - rect.y * sc};
@@ -279,6 +280,7 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
   }
 
   function setCallout(st, moved) {
+    if (say) return say(st.say || '', st.truth || '');
     const mine = ++calloutRun;
     const text = st.say || '';
     callout.classList.remove('is-on');
@@ -532,8 +534,8 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       rows.push(['Computed here', outcome(street.computed), 'checked'], ['Relay’s summary', outcome(street.relay), 'relay'], agree(street.agrees));
     }
     compare.replaceChildren(...rowsOf(rows));
-    introList.hidden = !('intro' in st) || st.proj !== 'live';
-    [...introList.children].forEach((li, i) => li.classList.toggle('is-on', st.intro === i + 1 || st.intro === 0));
+    introList.hidden = !st.intro;
+    [...introList.children].forEach((li, i) => li.classList.toggle('is-on', st.intro === i + 1 || st.intro === 9));
   }
 
   /** The rule's code with the values of the step the plot is showing. */

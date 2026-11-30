@@ -1,122 +1,5 @@
-/* Walkthrough shell for the street page: two lanes on one clock. Left, the household view
-   (what a person sees and decides). Right, the X-ray (what the browser and relay do).
-   Builds on site.css, viz.css and tour.css. Street page only. */
-
-/* ---- Shell --------------------------------------------------------------------------- */
-
-body.walk { min-height: 100dvh }
-body.walk::before { background: linear-gradient(#04101fe8, #04101fde), var(--scene) center top / cover no-repeat, #08192e }
-.walk header.bar { width: auto; margin: 0; padding: .35rem 1rem; display: flex; align-items: center; gap: .6rem 1rem; border-bottom: 1px solid #54708b55; background: #061526e0 }
-.walk header.bar h1 { margin: 0; font: 500 1rem/1.2 "DM Sans", system-ui, sans-serif; letter-spacing: 0; color: var(--muted); white-space: nowrap }
-.walk header.bar h1::before { content: "/ " }
-.walk .rail { flex: 1; max-width: 42rem; margin: 0 auto; padding: .15rem 0 0; background: none; border: 0; backdrop-filter: none }
-.walk .rail li { gap: .15rem; font-size: .72rem }
-.walk .rail .n { width: 1.45rem; height: 1.45rem; font-size: .74rem }
-.walk .rail li + li::before, .walk .rail li + li::after { top: .68rem; width: calc(100% - 1.7rem); margin-right: .85rem }
-.walk main { width: auto; margin: 0; padding: .7rem 1rem .8rem; min-height: 0 }
-
-.lanes { display: grid; grid-template-columns: minmax(21rem, 2fr) minmax(0, 3fr); gap: .8rem; height: 100%; min-height: 0 }
-.lane { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; background: #071829f7; border: 1px solid var(--line); border-radius: .65rem; box-shadow: 0 14px 50px #01081450 }
-.lane-tag { margin: 0; padding: .4rem .9rem; display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .6rem; border-bottom: 1px solid #24445a; background: #0a2034; font-size: .8rem; color: var(--muted) }
-.lane-tag b { font-size: .74rem; letter-spacing: .1em; text-transform: uppercase }
-.lane-home .lane-tag b { color: var(--cyan) }
-.lane-xray .lane-tag b { color: var(--violet) }
-.truth-key { margin-left: auto; display: flex; flex-wrap: wrap; gap: .4rem }
-.lane-body { flex: 1; min-height: 0; overflow: auto; padding: .85rem 1.1rem 1.1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; align-content: start }
-.lane-body > * { margin: 0 }
-#xray { flex: 1; min-height: 0; display: flex }
-
-@media (min-width: 60.01rem) {
-  body.walk { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden }
-}
-@media (max-width: 60rem) {
-  .walk header.bar { flex-wrap: wrap }
-  .walk .rail { order: 3; flex-basis: 100%; max-width: none }
-  .lanes { grid-template-columns: minmax(0, 1fr); height: auto }
-  .lane { overflow: visible }
-  .lane-body { overflow: visible }
-  #xray { flex: none; height: min(36rem, 78vh) }
-  .strip-main { grid-template-columns: minmax(0, 1fr) }
-  .walk .stage #connections { max-height: 6rem }
-  .transport { position: sticky; bottom: 0; z-index: 4; border-radius: 0 0 .65rem .65rem }
-}
-
-/* ---- Household lane: street strip and chapters ------------------------------------------ */
-
-.walk .stage.strip { position: static; padding: 0 0 .75rem; background: none; border: 0; border-bottom: 1px solid #24445a; border-radius: 0; box-shadow: none }
-.strip-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem }
-.walk .strip-head h2 { margin: 0; font-size: .95rem }
-.walk .strip-head #package { flex: 1; min-width: 0; margin: 0; font-size: .8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-.strip-main { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .3rem 1.2rem; margin-top: .35rem }
-.walk .stage .numbers { flex-wrap: nowrap; gap: .2rem 1.1rem; margin: 0 }
-.walk .stage .numbers > div { font-size: .76rem; line-height: 1.25 }
-.walk .stage .numbers strong { font-size: 1.9rem }
-.walk .stage #connections { margin: 0; max-height: 5rem }
-.walk .stage .delta, .walk .stage #previous { margin: .15rem 0 0; font-size: .82rem }
-.walk .tier-meter { margin-top: .45rem }
-.walk .stage #simulation { margin: .25rem 0 0; font-size: .74rem }
-
-.walk .chapter { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none }
-.walk .chapter h2 { font-size: clamp(1.2rem, 1.8vw, 1.5rem) }
-.walk .ch-head { margin-bottom: .8rem }
-.walk .lede { font-size: 1rem }
-.walk .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem 1rem }
-.walk .fields select, .walk .fields input { width: 100% }
-.walk .whatif { margin: .8rem 0 0 }
-.walk #whatif { min-height: 0 }
-.walk .says { min-height: 2.6em; margin: .2rem 0 .7rem }
-.walk .ruler { margin: .8rem 0 .2rem }
-.walk .disclosure dd { font-size: 1.15rem }
-.walk .disclosure > div { padding: .7rem .9rem }
-
-/* Short screens (a 720p recording, a small laptop): tighten the household lane so a step fits. */
-@media (min-width: 60.01rem) and (max-height: 50rem) {
-  .walk main { padding: .5rem .8rem .6rem }
-  .lane-body { gap: .55rem; padding: .6rem .9rem .8rem }
-  .walk .stage.strip { padding-bottom: .5rem }
-  .walk .stage #simulation, .walk .tm-next { display: none }
-  .walk .stage .numbers strong { font-size: 1.6rem }
-  .walk .chapter h2 { font-size: 1.15rem }
-  .walk .ch-head { margin-bottom: .5rem }
-  .walk .kicker { margin-bottom: .2rem; font-size: .72rem }
-  .walk .lede { margin-top: .3rem; font-size: .93rem }
-  .walk .chapter p { margin-block: .5rem }
-  .walk .disclosure { gap: .6rem }
-  .walk .disclosure > div { padding: .45rem .7rem }
-  .walk .disclosure dt { font-size: .8rem }
-  .walk .disclosure dd { font-size: 1.05rem }
-  .walk .street details { margin: .5rem 0 }
-  .walk .actions { margin-top: .7rem }
-  .walk .whatif { margin-top: .5rem; padding: .55rem .8rem }
-  .walk .whatif .note, .walk .whatif .viz-label, .walk .fields .hint, .walk .pvp, .walk #ch-ceiling > .note, .walk .ceiling-field .hint { display: none }
-  .walk #whatif { margin: 0 }
-  .walk .ruler { margin: .3rem 0 0; padding-bottom: 3.9rem }
-  .walk .street .ceiling-field input { font-size: 1.25rem; padding: .3rem .5rem }
-  .walk .stage #previous { display: none }
-  .walk .trail li { padding: .15rem .6rem; font-size: .8rem }
-  .walk .price-flip { margin-bottom: .5rem }
-  .walk .price-flip .old { font-size: 1.5rem }
-  .walk .price-flip .new { font-size: 2.2rem }
-  .walk .tier-meter { margin-top: .3rem }
-  .walk .tier-cards li { padding: .5rem .8rem }
-  .walk .tc-price { font-size: 1.5rem }
-}
-
-/* ---- Transport --------------------------------------------------------------------------- */
-
-.transport { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; padding: .4rem .8rem; border-top: 1px solid #24445a; background: #0a2034; font-size: .82rem; color: var(--muted) }
-.tp-buttons { display: flex; gap: .3rem }
-.walk .street button.tp-button { padding: .15rem .6rem; background: #112c41; color: var(--cyan); border: 1px solid var(--line); border-radius: .35rem; font: 600 .8rem/1.5 system-ui, sans-serif; cursor: pointer }
-.walk .street button.tp-button:disabled { opacity: .4; cursor: default }
-.tp-dots { list-style: none; display: flex; gap: .3rem; margin: 0; padding: 0 }
-.tp-dots li { width: .5rem; height: .5rem; border-radius: 50%; background: #2b4a61; transition: transform var(--t-base), background var(--t-base) }
-.tp-dots .is-done { background: #4b8fa0 }
-.tp-dots .is-now { background: var(--cyan); transform: scale(1.4) }
-.tp-dots .is-gated { background: transparent; outline: 1px dashed #4b6b82; outline-offset: -1px }
-.tp-status { color: var(--amber); font-weight: 600 }
-.tp-transcript { margin-left: auto }
-.tp-transcript summary { cursor: pointer; color: var(--cyan) }
-.tp-lines { position: absolute; right: .6rem; bottom: calc(100% + .4rem); z-index: 7; width: min(30rem, calc(100% - 1.2rem)); max-height: 11rem; overflow: auto; margin: 0; padding: .7rem .9rem .7rem 2.1rem; display: grid; gap: .35rem; background: #0c2236; border: 1px solid var(--line); border-radius: .5rem; box-shadow: 0 12px 40px #010814cc; color: var(--ink); font-size: .88rem }
+/* The behind-the-scenes stage of the street walkthrough: regions, camera, travelling records
+   and the panels inside them. The board around it is in board.css. Street page only. */
 
 /* ---- X-ray stage --------------------------------------------------------------------------- */
 
@@ -300,7 +183,6 @@ body.walk::before { background: linear-gradient(#04101fe8, #04101fde), var(--sce
 .xr-callout.is-docked { left: 8px; right: 8px; top: auto; bottom: 8px; max-width: none }
 .xr-callout.is-docked::before { display: none }
 
-body:has(#pause-scene:checked) .tp-dots li { transition: none }
 
 /* ---- Panels on the workbench, relay and verify regions ------------------------------------- */
 
@@ -375,24 +257,3 @@ body:has(#pause-scene:checked) .tp-dots li { transition: none }
 .xr-fullscan.is-waiting { visibility: hidden }
 .xr-fullscan details.scan-table { display: none }
 .xr-board[data-lod="overview"] .xr-big b { font-size: 46px }
-
-/* ---- Household lane: agreement chip, break-it, closing --------------------------------------- */
-
-.agree { margin: .2rem 0 0; font-size: .78rem; font-weight: 600 }
-.agree[data-ok="1"] { color: var(--green) }
-.agree[data-ok="0"] { color: var(--red) }
-.breakit { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--line) }
-.walk .street .breakit button { padding: .4rem .8rem; font-size: .9rem }
-#wi-status { min-height: 1.5em; font-weight: 600 }
-.closing { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--line) }
-.closing h3 { margin: 0 0 .5rem; font-size: 1.15rem }
-.who { width: 100%; border-collapse: collapse; margin-bottom: .9rem; font-size: .85rem }
-.who th, .who td { padding: .35rem .3rem; border-bottom: 1px solid #24445a; text-align: center; vertical-align: middle }
-.who thead th { color: var(--muted); font-weight: 600; font-size: .74rem }
-.who tbody th { text-align: left; font-weight: 600 }
-.who tbody th small { display: block; font-weight: 400; color: var(--muted) }
-.who .is-yes { color: var(--green); font-weight: 800 }
-.who .is-no { color: var(--slate) }
-.who tbody tr:nth-child(-n+2) th { color: var(--amber) }
-.limits { margin: .2rem 0 .8rem; padding-left: 1.2rem; display: grid; gap: .3rem; font-size: .9rem; color: var(--muted) }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }

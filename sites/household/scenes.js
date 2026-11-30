@@ -53,49 +53,49 @@ export function actBeats({tape, format}, kind) {
   const B = timed(tape);
   const result = (r) => r.outcome === 'SETTLED' ? r.size + ' at ' + format(r.price_minor) : 'no deal';
   const pledge = kind === 'pledge';
-  const start = {...rest(tape), ...BASE, docked: false, proj: 'without'};
+  const start = {...BASE, docked: false, proj: 'without'};
+  // Stepped by the reader, so each beat is one idea and there are as few as the story allows.
   const build = pledge ? [
     B({id: 'fields', frame: 'home', focus: ['bench'], set: {...start, fields: 'raw'}, at: (A) => A.row('fields'),
-      say: 'Your pledge as the page wrote it, plus your public signer id and key.'}),
-    B({id: 'sorted', set: {fields: 'sorted'}, at: (A) => A.row('fields'), motion: 1100,
-      say: 'The keys are sorted into canonical JSON, so every implementation signs identical bytes.'}),
-    B({id: 'bytes', set: {bytes: true}, at: (A) => A.row('bytes'),
-      say: (t) => `These ${t.act.signedLength} bytes are exactly what gets signed.`}),
+      say: 'Before you confirmed, your browser wrote your pledge as a record: your terms, plus your public signer id and key.'}),
+    B({id: 'sorted', set: {fields: 'sorted', bytes: true}, at: (A) => A.row('bytes'), motion: 1100,
+      say: (t) => `It sorted the keys into canonical JSON, so every implementation signs the same ${t.act.signedLength} bytes.`}),
     B({id: 'seal', focus: ['bench', 'vault'], m: 'bench', set: {seal: true}, fx: 'sealing', at: 'key', motion: 1500,
-      say: 'Your key signs them. It works from inside the vault and can’t be exported.'}),
-    B({id: 'hash', focus: ['bench'], set: {hash: true}, at: (A) => A.row('hash'),
-      say: 'The signed record is hashed. The hash covers the terms and the signature.'}),
+      say: 'Your key signed those bytes. It works from inside the vault and can’t be exported.'}),
   ] : [
     // An approval is shown growing out of the pledge, so the difference is the thing you watch.
     B({id: 'was', frame: 'home', focus: ['bench'], set: {...start, fields: 'was'}, at: (A) => A.row('fields'),
       say: 'Start from your pledge. An approval carries the same terms, tied to one signed offer.'}),
     B({id: 'fields', set: {fields: 'raw'}, at: (A) => A.row('fields'), motion: 1500,
       say: 'Two fields are renamed and one is added: the offer’s id and its expiry. That tie is what makes this a commitment.'}),
-    B({id: 'seal', focus: ['bench', 'vault'], m: 'bench', set: SIGNED, fx: 'sealing', at: 'key', motion: 1800,
-      say: 'Then the same steps as before: sorted, signed by your key, hashed.'}),
+    B({id: 'seal', focus: ['bench', 'vault'], m: 'bench', set: {...SIGNED, hash: false}, fx: 'sealing', at: 'key', motion: 1800,
+      say: 'Then the same steps as before: sorted into canonical JSON and signed by your key.'}),
   ];
   return [
     ...build,
-    B({id: 'gate', focus: ['bench', 'vault'], m: 'bench', set: {token: 'ready'}, at: 'out',
-      say: (t) => t.act.failed ? 'No acknowledgement came back. Retry sends the identical signed bytes.'
-        : 'Signed and ready. Nothing has left this browser. Send or decline on the left.'}),
+    B({id: 'gate', focus: ['bench', 'vault'], m: 'bench', set: {hash: true, token: 'ready'}, at: 'out',
+      say: 'The signed record was hashed and held here. All of this happened before you confirmed, and nothing had left this browser.'}),
     B({id: 'flight', frame: 'send', focus: ['bench', 'intake'], m: 'intake', set: {token: 'flight'}, at: 'flight', motion: 1400,
-      say: (t) => `Only the signed record crosses the boundary: ${t.act.wireLength} bytes. The ceiling stays in the vault.`}),
+      say: (t) => t.act.failed ? 'It was sent, but no acknowledgement came back. Retry on the page sends the identical signed bytes, so it can’t count twice.'
+        : `When you confirmed, only the signed record crossed the boundary: ${t.act.wireLength} bytes. The ceiling stayed in the vault.`}),
     B({id: 'intake', focus: ['intake'], set: {token: 'intake', gates: true}, at: 'intake', truth: 'code', motion: 3400,
-      say: (t) => t.act.duplicate ? 'The relay has seen these exact bytes, so it returns the same acknowledgement. Nothing is counted twice.'
+      say: (t) => t.act.duplicate ? 'The relay had seen these exact bytes, so it returned the same acknowledgement. Nothing is counted twice.'
         : pledge ? 'The relay’s published code checks every record in this order before logging it.'
           : 'The same checks, plus the approval rules: the offer is known, still open, and its expiry matches.'}),
     B({id: 'dock', focus: ['log', 'intake'], m: 'log', set: {token: 'log', docked: true}, at: 'log', motion: 1800,
-      say: (t) => t.act.duplicate ? `Your record is already in the public log, as #${t.act.ack?.seq}.`
+      say: (t) => t.act.duplicate ? `Your record was already in the public log, as #${t.act.ack?.seq}.`
         : `It passed. Your record is now #${t.act.ack?.seq} in the public log.`}),
     B({id: 'ack', focus: ['log', 'bench'], m: 'bench', set: {ack: 'back'}, at: 'ack', motion: 1600,
-      say: 'The relay signs an acknowledgement: this hash, this time, this place in the log.'}),
-    B({id: 'match', focus: ['bench'], set: {ack: 'match'}, at: 'ack', truth: 'checked',
-      say: 'Checked here: the acknowledged hash equals yours, and the relay’s signature verifies.'}),
-    B({id: 'kept', frame: 'home', focus: ['vault', 'bench'], m: 'vault', set: {ack: 'kept'}, at: 'tray', motion: 1600,
-      say: pledge ? 'Your browser keeps the acknowledgement. If your record were ever left out, this is your proof.'
-        : 'This one matters most: it proves the relay had your approval before the group settled.'}),
-    B({id: 'before', frame: 'deal', focus: ['proj'], set: {proj: 'without'}, at: 'compare', motion: 1800,
+      say: 'The relay signed an acknowledgement and sent it back: this hash, this time, this place in the log.'}),
+    B({id: 'match', frame: 'home', focus: ['bench', 'vault'], m: 'bench', set: {ack: 'kept'}, at: 'ack', truth: 'checked', motion: 1600,
+      say: pledge ? 'Checked here: the acknowledged hash equals yours and the relay’s signature verifies. Your browser keeps it as proof the relay had your record.'
+        : 'Checked here, and kept. This one matters most: it proves the relay had your approval before the group settled.'}),
+    // The first time the plot appears, say how to read it before using it.
+    ...(pledge ? [
+      B({id: 'plot', frame: 'deal', focus: ['proj'], set: {proj: 'without', intro: 9}, at: 'proj',
+        say: 'What did your pledge change? This plot shows it: a dot for each household at the terms it signed, the supplier’s price steps, and a shaded corner for everyone who accepts a given price and size.'}),
+    ] : []),
+    B({id: 'before', frame: 'deal', focus: ['proj'], set: {proj: 'without', intro: 0}, at: 'compare', motion: 1800,
       say: (t) => {
         const lead = pledge ? 'The projection is the settlement rule run over everyone’s pledges.' : 'When the group settles, only approvals count.';
         return t.act.effect ? `${lead} Before yours: ${result(t.act.effect.before)}.` : lead;
@@ -103,8 +103,8 @@ export function actBeats({tape, format}, kind) {
     B({id: 'effect', set: {proj: 'with'}, at: 'compare', truth: 'checked', motion: 1800,
       say: (t) => {
         const e = t.act.effect;
-        if (!e) return 'The street on the left now shows the relay’s updated summary.';
-        if (!pledge) return `With yours, computed here: ${result(e.after)}, if the window closed now.`;
+        if (!e) return 'The website now shows the relay’s updated summary.';
+        if (!pledge) return `With yours, computed here: ${result(e.after)}, if the group closed now.`;
         return `With yours, computed here: ${result(e.after)}.` + (e.relay ? (e.agrees ? ' The relay’s summary says the same.' : ' The relay’s summary says otherwise.') : '');
       }}),
   ];
@@ -179,18 +179,12 @@ export function verifyBeats({tape, format}) {
 
 /**
  * :param ctx: { tape, format, ceilingHits: () => { hits, isPublic } }.
- * :param name: scene name from street.js.
- * :param options: { intro: show how to read the plot, kind: 'pledge' | 'approval' }.
+ * :param name: 'offer' (what the page did when it opened) or 'ceiling' (where the budget stays).
  */
-export function sceneBeats({tape, format, ceilingHits}, name, {intro = false, kind = 'pledge'} = {}) {
+export function sceneBeats({tape, format, ceilingHits}, name) {
   const B = timed(tape);
   const still = rest(tape);
   const result = (r) => r.outcome === 'SETTLED' ? r.size + ' at ' + format(r.price_minor) : 'no deal';
-  const records = (t) => t.log.length ? plural(t.log.length, 'record', 'records') : 'every record';
-
-  if (name === 'loading') return [
-    B({id: 'loading', frame: 'map', focus: CORE, m: 'log', set: still, at: 'map', say: 'Opening a fresh street on the relay.'}),
-  ];
 
   if (name === 'offer') {
     const S = tape.street;
@@ -240,21 +234,5 @@ export function sceneBeats({tape, format, ceilingHits}, name, {intro = false, ki
       say: 'This is what this page sent in this session, not a proof about all code. Your browser’s network tools show the same list.'}),
   ];
 
-  if (name === 'terms') {
-    const base = {frame: 'deal', focus: ['proj'], at: 'proj'};
-    const live = kind === 'approval' ? 'The same plot, now over approvals: the records that count when the group settles.'
-      : 'Change your terms on the left and watch your dot move.';
-    if (!intro) return [B({id: 'live', ...base, set: {...still, intro: 0}, say: live})];
-    return [
-      B({id: 'dots', ...base, set: {...still, intro: 1}, say: 'Each dot is a household, placed at the terms it signed.'}),
-      B({id: 'stairs', set: {intro: 2}, at: 'proj', say: 'The stair line is the supplier’s price for each group size.'}),
-      B({id: 'corner', set: {intro: 3}, at: 'proj', say: 'The shaded corner holds everyone who accepts that price and that size. Enough dots inside, and the group settles.'}),
-      B({id: 'live', set: {intro: 0}, at: 'proj', say: live}),
-    ];
-  }
-
-  return [
-    B({id: 'log', frame: 'send', focus: ['log'], set: still, at: 'log',
-      say: (t) => `The public log holds ${records(t)}. When the window closes, the relay settles from the approvals in it.`}),
-  ];
+  return [];
 }

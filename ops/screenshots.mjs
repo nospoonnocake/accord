@@ -76,7 +76,10 @@ const setValue = (id, value) => evaluate(`(() => { const e = document.getElement
   e.value = ${JSON.stringify(String(value))}; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); })()`);
 /** Scroll an element near the top of the viewport (below the header), then let things settle. */
 const show = async (selector, offset = 12) => {
+  // The street page scrolls inside its website frame; the verifier scrolls the window.
   await evaluate(`(() => { const e = document.querySelector(${JSON.stringify(selector)});
+    const frame = e.closest('#home');
+    if (frame) { frame.scrollTop += e.getBoundingClientRect().top - frame.getBoundingClientRect().top - 60; return; }
     const top = e.getBoundingClientRect().top + scrollY - ${offset}; scrollTo(0, Math.max(0, top)); })()`);
   await pause(1200);
 };
@@ -100,55 +103,62 @@ try {
     await cdp("Emulation.setDeviceMetricsOverride", VIEWPORTS[size]);
 
     // Street: 19 → private ceiling vs published terms → 20 → receipt.
-    // Each record takes the X-ray about half a minute to follow from send to effect.
-    const act = 90000;
+    // The board shows one side at a time: the website, or what happened behind it.
+    const site = () => click("#view-site");
+    /** Step behind the scenes until a given beat is showing. */
+    const stepTo = async (id) => {
+      for (let i = 0; i < 40 && !(await evaluate(beat(id))); i++) { await click("#guide-next"); await pause(250); }
+      await pause(1300);
+    };
     await open(`${base}/street`);
     await until(visible("tour-start"), "street opens with 19 neighbours");
     await pause(1500);
-    await show("main", 0);
-    await shot("01-street-19-households", size);
+    await shot("01-product-page", size);
 
+    await click("#guide-next"); // what the page did when it opened
+    await stepTo("sigs");
+    await shot("02-behind-the-page-load", size);
+
+    await site();
     await click("#tour-start");
-    await until(visible("ceiling"), "ceiling step");
+    await until(visible("ceiling"), "budget step");
     await setValue("ceiling", "9137");
     await click("#ceiling-next");
+    await site();
     await until(visible("choices"), "terms step");
     await setValue("band", "850000");
     await setValue("minimum", "20");
     await click("#review");
-    await until(`${visible("preview")} && ${beat("gate")}`, "pledge signed, waiting for consent");
+    await until(visible("preview"), "pledge ready to confirm");
     await pause(900);
-    await show("#preview");
-    await shot("02-private-vs-published", size);
+    await shot("03-confirm-pledge", size);
 
     await click("#confirm");
-    await until(beat("match"), "acknowledgement checked", act);
-    await pause(900);
-    await show("#xray");
-    await shot("03-xray-acknowledgement", size);
-    await until(`document.getElementById('count').textContent.trim() === '20' && ${idle}`, "count reaches 20", act);
-    await pause(1800); // let the last link animate in
-    await show("#group-heading");
-    await shot("04-street-20-households", size);
+    await until(`document.getElementById('count').textContent.trim() === '20' && ${idle}`, "count reaches 20");
+    await stepTo("match");
+    await shot("04-behind-the-acknowledgement", size);
+    await site();
+    await pause(1800); // let the price change settle
+    await shot("05-in-the-group", size);
 
     await click("#approve-next");
     await until(visible("choices"), "approval terms");
     await setValue("band", "850000");
     await setValue("minimum", "20");
     await click("#review");
-    await until(visible("preview"), "approval preview");
+    await until(visible("preview"), "approval ready to confirm");
     await click("#confirm");
-    await until(visible("close"), "approval acknowledged", act);
+    await until(visible("close"), "approval acknowledged");
     await click("#close");
-    await until(visible("receipt"), "signed receipt", act);
+    await until(visible("receipt"), "signed receipt");
     await click("#verify");
-    await until(beat("rule"), "settlement rule recomputed", act);
+    await until(`/Verified/.test(document.getElementById('verification').textContent)`, "street verification");
+    await stepTo("rule");
     await pause(4500); // let the search finish stepping
-    await show("#xray");
-    await shot("05-xray-settlement-rule", size);
-    await until(`/Verified/.test(document.getElementById('verification').textContent)`, "street verification", act);
+    await shot("06-behind-the-settlement-rule", size);
+    await site();
     await show("#receipt");
-    await shot("06-signed-receipt", size);
+    await shot("07-signed-receipt", size);
 
     // Verifier: all green, a tamper failing, and the deal-changes example.
     await open(`${base}/verify`);
@@ -156,17 +166,17 @@ try {
     await click("#create");
     await until(`document.querySelector('#report .verdict.pass') && ${idle}`, "verified street");
     await show("#report-section");
-    await shot("07-verify-all-checks-pass", size);
+    await shot("08-verify-all-checks-pass", size);
 
     await click('[data-tamper="price"]');
     await until(`document.querySelector('#report .verdict.fail') && ${idle}`, "tamper fails");
     await show("#report-section");
-    await shot("08-verify-tamper-fails", size);
+    await shot("09-verify-tamper-fails", size);
 
     await click("#sc-withdraw");
     await until(`document.querySelector('#sc-report .verdict') && ${idle}`, "withdrawal example");
     await show("#sc-heading");
-    await shot("09-deal-changes-withdrawal", size);
+    await shot("10-deal-changes-withdrawal", size);
   }
 } finally {
   ws.close();

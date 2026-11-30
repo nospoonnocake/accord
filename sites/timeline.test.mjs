@@ -11,7 +11,7 @@ const source = await readFile(new URL('./household/viz/timeline.js', import.meta
 const {beatMs, createTimeline} = await import('data:text/javascript;base64,' + source.toString('base64'));
 
 /** A hand-cranked clock, so no test waits on real time. */
-function harness({motion = true} = {}) {
+function harness({motion = true, auto = true} = {}) {
   let t = 0;
   let seq = 0;
   const timers = new Map();
@@ -22,6 +22,7 @@ function harness({motion = true} = {}) {
     render: (k) => shown.push(k),
     onState: (s) => states.push(s),
     motionOK: () => flags.motion,
+    auto: () => auto,
     setTimer: (fn, ms) => { timers.set(++seq, {fn, at: t + ms}); return seq; },
     clearTimer: (id) => timers.delete(id),
     now: () => t,
@@ -159,6 +160,26 @@ test('state reports the gate, the lock and whether it is playing', () => {
   assert.equal(states.at(-1).locked, true);
   advance(1000);
   assert.deepEqual({index: states.at(-1).index, limit: states.at(-1).limit, playing: states.at(-1).playing}, {index: 1, limit: 1, playing: false});
+});
+
+test('stepped by the reader: play shows one beat and waits, with or without motion', () => {
+  for (const motion of [true, false]) {
+    const {tl, shown, advance, pending} = harness({auto: false, motion});
+    tl.load(beats(5), {limit: 2});
+    tl.play(0);
+    advance(60000);
+    assert.deepEqual(shown, [0]);
+    assert.equal(pending(), 0);
+    tl.next();
+    tl.next();
+    tl.next();
+    assert.equal(tl.index, 2, 'stepping stops at the limit');
+    tl.setLimit(4);
+    advance(60000);
+    assert.equal(tl.index, 2, 'raising the limit does not move a stepped timeline');
+    tl.next();
+    assert.equal(tl.index, 3);
+  }
 });
 
 test('a beat lasts long enough to read its caption', () => {
