@@ -5,6 +5,7 @@
 //     verification, and "Restore" verifies again;
 //   - a shared ?coalition=<id> link re-verifies the same street on a fresh load;
 //   - the broadband example gives no deal for 38 homes and 40 homes at £28 for 40;
+//   - the animated settlement scan, evidence chain and what-if lab end in the same results;
 //   - no CSP violations or page errors.
 //
 // Usage (repo root, Node 22, Chrome; set CHROME_PATH outside Windows):
@@ -87,6 +88,16 @@ async function clickAndRead(selector, target) {
   return until(`(() => { const s = ${STATE(target)}; return s && !s.stale ? s : null; })()`);
 }
 
+/** Wait for a report's settlement scan to finish playing, then read its final state. */
+const SCAN = (target) => until(`(() => {
+  const scan = document.querySelector('#${target} .scan');
+  if (!scan || scan.dataset.playing !== '0' || scan.dataset.phase !== 'verdict') return null;
+  const dots = (cls) => scan.querySelectorAll('.scan-dots .scan-dot' + cls).length;
+  return { outcome: scan.dataset.outcome, size: scan.dataset.size, locked: dots('.is-locked'),
+    missing: dots('.is-missing'), rejected: dots('.is-rejected'),
+    links: [...document.querySelectorAll('#${target} .ev-link')].map((l) => l.dataset.ok).join('') };
+})()`, 15000);
+
 let failed = false;
 const check = (ok, msg, detail) => {
   console.log(`${ok ? "ok" : "not ok"} - ${msg}`);
@@ -116,6 +127,9 @@ try {
     "fresh demo street: all 9 checks pass", fresh);
   check(/Verified\. Recomputed SETTLED · 19 households · £8,900/.test(fresh?.verdict || ""),
     "recomputed result matches the relay: 19 households at £8,900", fresh?.verdict);
+  const freshScan = await SCAN("report");
+  check(freshScan?.outcome === "SETTLED" && freshScan.size === "19" && freshScan.locked === 19 && freshScan.links === "11",
+    "scan locks the same 19 households, and every evidence link holds", freshScan);
   const url = await evaluate("location.href");
   check(/[?&]coalition=demo-[A-Za-z0-9-]+/.test(url), "the page URL names the coalition, so it can be shared", url);
 
@@ -126,6 +140,9 @@ try {
     price.failed.some((t) => /acknowledgement/.test(t)) &&
     price.failed.some((t) => /differs from the published settlement/.test(t)),
     "tamper: a lowered approval price breaks its signature and ack, and the result changes", price);
+  const priceScan = await SCAN("report");
+  check(priceScan?.locked === 18 && priceScan.rejected === 1 && priceScan.links === "00",
+    "tamper view: the altered approval can't count, 18 lock, both evidence links break", priceScan);
 
   const inflated = await clickAndRead('[data-tamper="settlement"]', "report");
   check(inflated?.pass === false &&
@@ -136,6 +153,9 @@ try {
   const omitted = await clickAndRead('[data-tamper="omit"]', "report");
   check(omitted?.pass === false && omitted.failed.length === 1 && /differs/.test(omitted.failed[0]),
     "tamper: a hidden approval leaves every signature valid but the result no longer matches", omitted);
+  const omitScan = await SCAN("report");
+  check(omitScan?.missing === 1 && omitScan.locked === 18 && omitScan.links === "10",
+    "tamper view: the hidden approval shows as missing; only the inputs link breaks", omitScan);
 
   const restored = await clickAndRead("#restore", "report");
   check(restored?.pass === true && restored.failed.length === 0, "restore: the published records verify again", restored);
@@ -151,6 +171,13 @@ try {
   const bb40 = await clickAndRead("#bb-40", "bb-report");
   check(/SETTLED · 40 households · £28\/month/.test(bb40?.verdict || "") && bb40.failed.length === 0,
     "broadband: 40 homes settle at £28/month", bb40);
+  const bbScan = await SCAN("bb-report");
+  check(bbScan?.outcome === "SETTLED" && bbScan.locked === 40, "broadband scan: all 40 lock at £28", bbScan);
+
+  // 5. What-if lab: the frozen worked example (5 of 19 only accept £8,500) is no deal.
+  await evaluate(`[...document.querySelectorAll('#lab-presets button')].find((b) => b.textContent.startsWith('Five')).click()`);
+  const lab = await until(`/NO DEAL/.test(document.getElementById('lab-result').textContent) && document.getElementById('lab-result').textContent`);
+  check(Boolean(lab), "what-if lab: five households holding out for £8,500 means no deal", lab);
 
   // 5. What happens when the deal changes: the same 20 neighbours, three situations.
   const all20 = await clickAndRead("#sc-all", "sc-report");

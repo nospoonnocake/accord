@@ -69,7 +69,8 @@ async function until(expression, label, ms = 30000) {
   throw new Error(`timed out waiting for: ${label}`);
 }
 const visible = (id) => `(() => { const e = document.getElementById(${JSON.stringify(id)}); return e && !e.hidden && e.offsetParent !== null; })()`;
-const idle = `!document.querySelector('main button:disabled')`;
+const idle = `!document.querySelector('#home button:disabled, .verify button:disabled')`;
+const beat = (id) => `document.body.dataset.beat === ${JSON.stringify(id)}`;
 const click = (selector) => evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
 const setValue = (id, value) => evaluate(`(() => { const e = document.getElementById(${JSON.stringify(id)});
   e.value = ${JSON.stringify(String(value))}; e.dispatchEvent(new Event('input', {bubbles: true})); e.dispatchEvent(new Event('change', {bubbles: true})); })()`);
@@ -99,38 +100,55 @@ try {
     await cdp("Emulation.setDeviceMetricsOverride", VIEWPORTS[size]);
 
     // Street: 19 → private ceiling vs published terms → 20 → receipt.
+    // Each record takes the X-ray about half a minute to follow from send to effect.
+    const act = 90000;
     await open(`${base}/street`);
-    await until(visible("choices"), "street opens with 19 neighbours");
+    await until(visible("tour-start"), "street opens with 19 neighbours");
     await pause(1500);
     await show("main", 0);
     await shot("01-street-19-households", size);
 
+    await click("#tour-start");
+    await until(visible("ceiling"), "ceiling step");
     await setValue("ceiling", "9137");
+    await click("#ceiling-next");
+    await until(visible("choices"), "terms step");
     await setValue("band", "850000");
     await setValue("minimum", "20");
     await click("#review");
-    await until(visible("preview"), "pledge preview");
+    await until(`${visible("preview")} && ${beat("gate")}`, "pledge signed, waiting for consent");
+    await pause(900);
     await show("#preview");
     await shot("02-private-vs-published", size);
 
     await click("#confirm");
-    await until(`document.getElementById('count').textContent.trim() === '20' && ${idle}`, "count reaches 20");
+    await until(beat("match"), "acknowledgement checked", act);
+    await pause(900);
+    await show("#xray");
+    await shot("03-xray-acknowledgement", size);
+    await until(`document.getElementById('count').textContent.trim() === '20' && ${idle}`, "count reaches 20", act);
     await pause(1800); // let the last link animate in
     await show("#group-heading");
-    await shot("03-street-20-households", size);
+    await shot("04-street-20-households", size);
 
+    await click("#approve-next");
+    await until(visible("choices"), "approval terms");
     await setValue("band", "850000");
     await setValue("minimum", "20");
     await click("#review");
     await until(visible("preview"), "approval preview");
     await click("#confirm");
-    await until(visible("finish"), "approval acknowledged");
+    await until(visible("close"), "approval acknowledged", act);
     await click("#close");
-    await until(visible("receipt"), "signed receipt");
+    await until(visible("receipt"), "signed receipt", act);
     await click("#verify");
-    await until(`/Verified/.test(document.getElementById('verification').textContent)`, "street verification");
+    await until(beat("rule"), "settlement rule recomputed", act);
+    await pause(4500); // let the search finish stepping
+    await show("#xray");
+    await shot("05-xray-settlement-rule", size);
+    await until(`/Verified/.test(document.getElementById('verification').textContent)`, "street verification", act);
     await show("#receipt");
-    await shot("04-signed-receipt", size);
+    await shot("06-signed-receipt", size);
 
     // Verifier: all green, a tamper failing, and the deal-changes example.
     await open(`${base}/verify`);
@@ -138,17 +156,17 @@ try {
     await click("#create");
     await until(`document.querySelector('#report .verdict.pass') && ${idle}`, "verified street");
     await show("#report-section");
-    await shot("05-verify-all-checks-pass", size);
+    await shot("07-verify-all-checks-pass", size);
 
     await click('[data-tamper="price"]');
     await until(`document.querySelector('#report .verdict.fail') && ${idle}`, "tamper fails");
     await show("#report-section");
-    await shot("06-verify-tamper-fails", size);
+    await shot("08-verify-tamper-fails", size);
 
     await click("#sc-withdraw");
     await until(`document.querySelector('#sc-report .verdict') && ${idle}`, "withdrawal example");
     await show("#sc-heading");
-    await shot("07-deal-changes-withdrawal", size);
+    await shot("09-deal-changes-withdrawal", size);
   }
 } finally {
   ws.close();

@@ -3,9 +3,14 @@
 // signature, acknowledgement and the settlement itself are re-checked locally.
 
 import {
-  canonicalize, generateIdentity, selectApprovals, sha256, signRecord, tierPrice,
+  canonicalize, generateIdentity, settleTrace, sha256, signRecord,
   validateOffer, validateRecord, verifyAndSettle, verifyRecord,
 } from './vendor/accord-core/index.js';
+import {countingApprovals, scanModel} from './viz/model.js';
+import {createScan} from './viz/scan.js';
+import {createEvidence} from './viz/evidence.js';
+import {createLab} from './viz/lab.js';
+import {createPartNav} from './viz/partnav.js';
 
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
 const supplierSigner = 'MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4';
@@ -17,6 +22,11 @@ const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 let published = null;   // records exactly as the relay published them
 let working = null;     // the copy being checked (possibly tampered with, locally)
 let busy = false;
+// One scan per report, kept across renders so changes animate from the previous state.
+const scans = {report: createScan({idPrefix: 'scan-report'}), 'sc-report': createScan({idPrefix: 'scan-sc'}),
+  'bb-report': createScan({idPrefix: 'scan-bb'})};
+const evidence = createEvidence();
+let mode = 'published';  // which tamper, if any, the working copy carries
 
 // ---- Relay -----------------------------------------------------------------------
 
@@ -81,9 +91,8 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
     plural(signers.size, 'signing key', 'different signing keys') +
     (replaced ? ' (' + plural(replaced, 'household changed its approval', 'households changed their approval') + '; only the latest counts)' : '') +
     (simulated ? ' (' + simulated + ' marked simulated inside the signed record)' : ''));
-  const valid = [];
-  for (const entry of entries) if (await verifyRecord(entry.record)) valid.push(entry);
-  const badSignatures = entries.length - valid.length;
+  const {approvals, rejected} = await countingApprovals(offer, entries);
+  const badSignatures = rejected.filter(r => r.reason === 'bad_signature').length;
   add(badSignatures === 0, badSignatures === 0
     ? 'All ' + plural(entries.length, 'approval signature', 'approval signatures') + ' valid'
     : plural(badSignatures, 'approval has', 'approvals have') + ' an invalid signature, so ' + (badSignatures === 1 ? 'it' : 'they') + ' cannot count');
@@ -115,17 +124,9 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
 
   // 4. Recompute: the same function the relay ran, then show its search step by step.
   const computed = await verifyAndSettle(offer, entries.map(({record, received_at}) => ({record, received_at})));
-  const {approvals} = selectApprovals(offer, valid.map(({record, received_at}) => ({record, received_at})));
-  const search = [];
-  for (let size = approvals.length; size >= offer.min_group; size--) {
-    const p = tierPrice(offer, size);
-    if (p === null) continue;
-    const acceptPrice = approvals.filter(a => a.max_price_minor >= p).length;
-    const acceptSize = approvals.filter(a => a.min_group <= size).length;
-    const both = approvals.filter(a => a.max_price_minor >= p && a.min_group <= size).length;
-    search.push({size, price: price(p), acceptPrice, acceptSize, both, ok: both >= size});
-    if (both >= size) break;
-  }
+  const trace = settleTrace(offer, approvals);
+  const search = trace.steps.map(step => ({size: step.size, price: price(step.price_minor),
+    acceptPrice: step.accept_price.length, acceptSize: step.accept_size.length, both: step.qualifying.length, ok: step.settles}));
   const outcome = computed.outcome === 'SETTLED'
     ? 'SETTLED · ' + plural(computed.size, 'household', 'households') + ' · ' + price(computed.price_minor)
     : computed.outcome === 'NO_DEAL' ? 'NO DEAL · nobody is committed' : computed.outcome;
@@ -147,12 +148,15 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
     // correct result, not a success or a failure), unless a check failed.
     verdict = {ok: checks.every(c => c.ok) ? null : false, text: 'Settled in this browser: ' + outcome + '.'};
   }
-  return {checks, search, computed, verdict, outcome};
+  // The picture must never contradict the checked result.
+  const agrees = trace.result.outcome === computed.outcome && trace.result.size === computed.size &&
+    trace.result.price_minor === computed.price_minor;
+  return {checks, search, computed, verdict, outcome, offer, trace: agrees ? trace : null, approvals, rejected, format: price};
 }
 
 // ---- Rendering -------------------------------------------------------------------
 
-function render(target, report) {
+function render(target, report, extras = {}) {
   const root = el(target);
   root.replaceChildren();
   const verdict = document.createElement('p');
@@ -203,7 +207,19 @@ function render(target, report) {
   const wrap = document.createElement('div');
   wrap.className = 'table-wrap';
   wrap.append(table);
-  root.append(verdict, list, heading, explain, wrap);
+  const details = document.createElement('details');
+  details.className = 'scan-table';
+  details.open = true;
+  const summary = document.createElement('summary');
+  summary.textContent = 'The same search as a table';
+  details.append(summary, wrap);
+  const scan = scans[target];
+  if (extras.evidence) evidence.update(extras.evidence);
+  root.append(verdict, list, ...(extras.evidence ? [evidence.el] : []), heading, explain, ...(report.trace ? [scan.el] : []), details);
+  if (report.trace) {
+    scan.update(scanModel({offer: report.offer, approvals: report.approvals, rejected: report.rejected,
+      missing: extras.missing || [], claimed: extras.claimed || null, trace: report.trace, format: report.format}));
+  }
 }
 
 // ---- Published street ------------------------------------------------------------
@@ -240,13 +256,35 @@ async function load(id) {
 async function check() {
   el('status').textContent = 'Checking every signature and recomputing in this browser…';
   const report = await audit({...working, supplierSigner});
-  render('report', report);
+  const kept = new Set(working.entries.map(e => e.record.signer));
+  render('report', report, {
+    missing: published.entries.filter(e => !kept.has(e.record.signer)).map(e => e.record),
+    claimed: working.settlement,
+    evidence: await evidenceFor(report),
+  });
   el('report-section').hidden = false;
   el('tamper-section').hidden = false;
   el('status').textContent = '';
 }
 
+/** The evidence chain inputs: approval 1 against its ack, and the recomputed result against the signed one. */
+async function evidenceFor(report) {
+  const entry = working.entries[0];
+  if (!working.settlement || !entry) return null;
+  return {
+    mode, entry, index: 0,
+    recordHash: await sha256(canonicalize(entry.record)),
+    recordSigOk: await verifyRecord(entry.record),
+    ackSigOk: Boolean(entry.ack) && entry.ack.signer === working.relaySigner && await verifyRecord(entry.ack),
+    before: mode === 'price' ? published.entries[0].record.max_price_minor : null,
+    settlement: working.settlement,
+    settlementSigOk: working.settlement.signer === working.relaySigner && await verifyRecord(working.settlement),
+    computed: report.computed, approvals: report.approvals.length, format: report.format,
+  };
+}
+
 function restore() {
+  mode = 'published';
   working = structuredClone({offer: published.offer, entries: published.entries,
     settlement: published.settlement, relaySigner: published.relaySigner});
   el('tamper-note').textContent = 'Showing the records exactly as the relay published them.';
@@ -282,6 +320,7 @@ const TAMPER = {
 async function tamper(kind) {
   working = structuredClone({offer: published.offer, entries: published.entries,
     settlement: published.settlement, relaySigner: published.relaySigner});
+  mode = kind;
   el('tamper-note').textContent = TAMPER[kind]();
   await check();
 }
@@ -390,6 +429,25 @@ for (const button of document.querySelectorAll('[data-tamper]')) {
 for (const id of Object.keys(EXAMPLES)) {
   el(id).onclick = () => run(() => example(id), EXAMPLES[id].target + '-status');
 }
+
+// ---- What-if lab: the solar offer's terms, unsigned groups, the same settlement rule ----
+
+const solar = {offer_id: 'what-if', min_group: 15, tiers: [{min_group: 15, price_minor: 890000}, {min_group: 20, price_minor: 850000}]};
+createLab({presets: el('lab-presets'), groups: el('lab-groups'), result: el('lab-result'), scan: el('lab-scan')}, {
+  offer: solar,
+  prices: [850000, 890000, 900000],
+  format: minor => money.format(minor / 100),
+  presets: [
+    {label: 'Published street (19)', groups: [{count: 19, max_price_minor: 890000, min_group: 15}]},
+    {label: 'A 20th joins at £8,500', groups: [{count: 19, max_price_minor: 890000, min_group: 15}, {count: 1, max_price_minor: 850000, min_group: 20}]},
+    {label: 'Five hold out for £8,500', groups: [{count: 14, max_price_minor: 890000, min_group: 15}, {count: 5, max_price_minor: 850000, min_group: 15}]},
+    {label: 'Everyone waits for 20', groups: [{count: 19, max_price_minor: 890000, min_group: 20}]},
+    {label: '18 + 2 bargain hunters', groups: [{count: 18, max_price_minor: 890000, min_group: 15}, {count: 2, max_price_minor: 850000, min_group: 15}]},
+    {label: 'Four want a big group', groups: [{count: 16, max_price_minor: 890000, min_group: 15}, {count: 4, max_price_minor: 890000, min_group: 21}]},
+  ],
+});
+
+createPartNav(document.querySelector('.part-nav'));
 
 const requested = new URLSearchParams(location.search).get('coalition');
 if (requested && ID_PATTERN.test(requested)) {

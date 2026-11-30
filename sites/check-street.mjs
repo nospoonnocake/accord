@@ -12,6 +12,8 @@ export async function checkStreet({call, evaluate, until, publicSite}) {
     document.addEventListener('accord:projection', event => window.projections.push(event.detail));
   `});
   await call('Page.navigate', {url:origin + '/street.html'});
+  await visible('tour-start');
+  await click('tour-start');
   await visible('ceiling');
   assert.equal(await text('count'),'19');
   assert.equal(await text('price'),'£8,900');

@@ -16,7 +16,7 @@ function start(command, args) {
   return child;
 }
 async function until(check, label) {
-  for (let i = 0; i < 120; i++) {
+  for (let i = 0; i < 400; i++) {
     const value = await check();
     if (value) return value;
     await pause(150);

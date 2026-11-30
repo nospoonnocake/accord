@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `settleTrace(offer, approvals)`: the settlement search with every step recorded, for explaining or animating a result. `settle` is unchanged, and `settleTrace(...).result` always equals it.
+
 ## 0.1.0 (2026-11-30)
 
 First tagged release. Record format version `"0.1"`.

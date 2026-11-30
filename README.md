@@ -14,9 +14,17 @@ Most procurement tools find the best deal for **one** buyer. Accord coordinates 
 
 ## Try the public demo
 
-**Become the twentieth household.** Open [the demo street](https://accord-household.pages.dev/street). The relay creates a fresh group with 19 labelled simulated neighbours. Enter a private ceiling, review your public pledge, and watch the projected price change. Approval is a separate choice. Close the demo window using the on-page button to see the signed settlement and whether your household was included. This flow requires no AI provider key.
+**Become the twentieth household.** Open [the demo street](https://accord-household.pages.dev/street). The relay creates a fresh group with 19 labelled simulated neighbours, and the page walks you through six steps in two lanes (press → to advance when presenting): on the left what a household sees and decides, on the right an X-ray of what the browser and the relay are doing at that moment. Every scene can be stepped and replayed from the recorded values without touching the network, and the X-ray marks each value as checked in this browser, reported by the relay, or the relay’s published code.
 
-**Check the result yourself.** The [verifier](https://accord-household.pages.dev/verify) recomputes a settled street in your browser: every signature, the relay’s acknowledgements and the settlement rule. Then try to cheat: lower one approval’s price, inflate the published result or hide an approval, and watch verification fail. See **what happens when the deal changes**: one neighbour withdrawing can collapse a deal that a simple counter would still show as “19 in”. The same page settles a second, unrelated deal (community broadband) with exactly the same code.
+- **Opening.** Your browser makes a signing key, downloads the street’s log and checks all 39 signatures in it, checks the supplier’s offer against a pinned key, and recomputes the projection itself beside the relay’s summary.
+- **Private ceiling.** Set your real budget on a price ruler. A network ledger lists every request the page has made, searches what was sent for your ceiling, and shows the one host the page’s policy allows. A draft record with an extra field is refused by the same schema check the relay runs.
+- **Pledge and approval.** The X-ray builds the record in front of you (sorted into canonical JSON, signed by a key that stays in the vault, hashed), holds it at the browser boundary until you choose to send, then follows it through the order of checks in the relay’s published code and into the public log. The relay’s signed acknowledgement is checked against your hash and kept. The approval is shown growing out of the pledge, so the tie to the signed offer is the thing you watch.
+- **Settle.** Close the demo window with the on-page button. The relay is drawn as a closed box: approvals in, one signed claim out.
+- **Verify.** Your browser downloads the log again and runs five checks: the records, every signature, the acknowledgements, the settlement rule beside its own code, and whether the record you hold an acknowledgement for is really there. Then break a local copy three ways and watch which check catches it, including the one only you can prove: a relay that dropped your approval before settling.
+
+Approval is a separate choice from pledging, and you can finish without it. This flow requires no AI provider key.
+
+**Check the result yourself.** The [verifier](https://accord-household.pages.dev/verify) recomputes a settled street in your browser: every signature, the relay’s acknowledgements and the settlement rule. Then try to cheat: lower one approval’s price, inflate the published result or hide an approval, and watch verification fail: an evidence chain shows which hash link breaks, and an animated settlement search shows the group the records really support. See **what happens when the deal changes**: one neighbour withdrawing can collapse a deal that a simple counter would still show as “19 in”. The same page settles a second, unrelated deal (community broadband) with exactly the same code, and a what-if lab lets you set up conflicting households yourself.
 
 **Ask the supplier through the agent.** To see the cross-site agent exchange:
 
@@ -66,7 +74,7 @@ A signature attributes a record to a signing key and makes changes to its conten
 | [Protocol core](packages/accord-core/README.md) | Dependency-free JavaScript for P-256 signing, offer validation and deterministic settlement. Reusable on its own: quickstart, API and examples. |
 | [Protocol rules](protocol/semantics.md) | Defines the public records, consent conditions and settlement examples. |
 | [Relay](relay/API.md) | A Cloudflare Durable Object stores each street’s signed records and settles its group offer. HTTP and read-only MCP interface in [API.md](relay/API.md), internals in [DESIGN.md](relay/DESIGN.md). |
-| [Verifier](sites/household/verify.html) | Recomputes any settlement in the browser and demonstrates tampering. |
+| [Verifier](sites/household/verify.html) | Recomputes any settlement in the browser, animates the settlement search from `settleTrace`, and demonstrates tampering. |
 
 ## What we test
 
@@ -82,7 +90,8 @@ Every push runs these in [CI](.github/workflows/ci.yml); the live checks also ru
 | Record format | Closed schemas: a signed record carrying an extra field (an address, a ceiling) is rejected · canonical JSON | [`schemas.test.js`](packages/accord-core/test/schemas.test.js), [`canonical.test.js`](packages/accord-core/test/canonical.test.js) |
 | Relay | Tampered pledge rejected · replay keeps the count · extra field rejected · settlement recomputed independently · MCP exposes only read tools | [`smoke.mjs`](relay/test/smoke.mjs), against the live relay |
 | Browser security | Page CSP blocks other origins · no framing · key never reaches the supplier · private context stays home · invalid, cyclic, over-budget and unapproved peers stopped with visible errors | [`check-headers.mjs`](ops/check-headers.mjs), [`check-interop.mjs`](ops/check-interop.mjs) |
-| Verifier page | A fresh street passes all 9 checks · each tamper fails for the right reason · a shared link re-verifies · what happens when the deal changes (20 → £8,500; one withdraws → no deal; five re-approve → 19 at £8,900) · broadband 38 → no deal, 40 → £28 | [`check-verify.mjs`](ops/check-verify.mjs), on every push and daily against the live site |
+| Walkthrough timeline | Plays to a consent gate and never past it · resumes when the gate lifts, after the held beat’s minimum time · with motion off, cuts to the same end state · replay and stepping never run ahead of what has happened | [`timeline.test.mjs`](sites/timeline.test.mjs) |
+| Verifier page | A fresh street passes all 9 checks · each tamper fails for the right reason · a shared link re-verifies · what happens when the deal changes (20 → £8,500; one withdraws → no deal; five re-approve → 19 at £8,900) · broadband 38 → no deal, 40 → £28 · the animated scan, evidence chain and what-if lab end in the same results | [`check-verify.mjs`](ops/check-verify.mjs), on every push and daily against the live site |
 | Cross-site agent and street flow | Consent card, supplier network loaded from its own origin, offer read from the supplier’s action receipt · household delegates to `street_status`, which reads the live relay over MCP · a lost acknowledgement is retried without double counting · the street page reproduces the signed settlement and catches a modified log | [`check-local-offer.mjs`](sites/check-local-offer.mjs); the reference `check_partner.mjs`, daily against both live sites |
 
 ## Run the checks
