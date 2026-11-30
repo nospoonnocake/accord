@@ -82,10 +82,10 @@ jobs:
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
           node ops/check-verify.mjs --local
 
-      - name: Two-origin browser test (scripted model, no API key)
+      - name: Two-origin browser test, street flow and street status over MCP (scripted model, live relay)
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
-          node sites/check-local-offer.mjs
+          node sites/check-local-offer.mjs --street --status
 
   live:
     needs: code
