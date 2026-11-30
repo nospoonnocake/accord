@@ -145,6 +145,33 @@ try {
   check(/SETTLED · 40 households · £28\/month/.test(bb40?.verdict || "") && bb40.failed.length === 0,
     "broadband: 40 homes settle at £28/month", bb40);
 
+  // 5. What happens when the deal changes: the same 20 neighbours, three situations.
+  const all20 = await clickAndRead("#sc-all", "sc-report");
+  check(/SETTLED · 20 households · £8,500/.test(all20?.verdict || "") && all20.failed.length === 0,
+    "deal changes: all 20 approve, 20 settle at £8,500", all20);
+  const withdrawn = await clickAndRead("#sc-withdraw", "sc-report");
+  check(/NO DEAL/.test(withdrawn?.verdict || "") && withdrawn.failed.length === 0,
+    "deal changes: one flexible neighbour withdraws, no deal", withdrawn);
+  const revised = await clickAndRead("#sc-revise", "sc-report");
+  check(/SETTLED · 19 households · £8,900/.test(revised?.verdict || "") && revised.failed.length === 0,
+    "deal changes: five re-approve at £8,900, 19 settle at £8,900 (latest approval counts)", revised);
+
+  // 6. The fixed signed vectors, run by the browser copy of accord-core in this page.
+  const vectors = JSON.parse(await readFile(path.join(ROOT, "packages/accord-core/test/vectors/settlement.json"), "utf8")).cases;
+  const browser = await evaluate(`import('./vendor/accord-core/index.js').then(async (core) => {
+    const cases = ${JSON.stringify(vectors)};
+    const out = [];
+    for (const c of cases) {
+      const r = await core.verifyAndSettle(c.offer, c.entries);
+      const got = { outcome: r.outcome, size: r.size, price_minor: r.price_minor, included: r.included, inputs_hash: r.inputs_hash, rejected: r.rejected };
+      out.push(core.canonicalize(got) === core.canonicalize(c.expected) ? null : c.name);
+    }
+    return out;
+  })`);
+  const mismatches = (browser || ["(evaluation failed)"]).filter(Boolean);
+  check(Array.isArray(browser) && mismatches.length === 0,
+    `browser accord-core reproduces all ${vectors.length} signed settlement vectors exactly`, mismatches);
+
   check(problems.length === 0, "no CSP violations or page errors", problems);
 } finally {
   ws.close();

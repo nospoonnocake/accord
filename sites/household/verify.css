@@ -3,6 +3,7 @@
 .verify button.secondary { background: transparent; color: var(--cyan) }
 .verify .meta { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere }
 .verify .note { color: var(--muted) }
+.verify .why:not(:empty) { border-left: 3px solid var(--cyan); padding: .2rem 0 .2rem .8rem; max-width: 65ch }
 .verify code { font-size: .85em }
 .verify h3 { margin: 1.6rem 0 .3rem; font-size: 1.1rem }
 .verify .explain { color: var(--muted); margin-top: 0; max-width: 60ch }
@@ -10,6 +11,7 @@
 .verdict { margin: 1rem 0; padding: .9rem 1.1rem; border-radius: .45rem; font-weight: 650; font-size: 1.1rem }
 .verdict.pass { background: #0f3b2e; border: 1px solid #5fd69b; color: #d9ffe9 }
 .verdict.fail { background: #45141c; border: 1px solid #ff8a8a; color: #ffe3e3 }
+.verdict.info { background: #0d2a3d; border: 1px solid var(--cyan); color: var(--ink) }
 
 .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem }
 .checks li { display: flex; gap: .6rem; align-items: baseline }

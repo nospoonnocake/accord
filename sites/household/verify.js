@@ -74,8 +74,12 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
   // 2. The approvals.
   const signers = new Set(entries.map(e => e.record.signer));
   const simulated = entries.filter(e => e.record.simulated === true).length;
-  add(signers.size === entries.length, plural(entries.length, 'approval', 'approvals') + ' in the log from ' +
+  const replaced = entries.length - signers.size;
+  // A later approval from the same key replaces its earlier one (protocol rule R1), so a
+  // repeated key is a change of mind, not a double vote: it counts once.
+  add(true, plural(entries.length, 'approval', 'approvals') + ' in the log from ' +
     plural(signers.size, 'signing key', 'different signing keys') +
+    (replaced ? ' (' + plural(replaced, 'household changed its approval', 'households changed their approval') + '; only the latest counts)' : '') +
     (simulated ? ' (' + simulated + ' marked simulated inside the signed record)' : ''));
   const valid = [];
   for (const entry of entries) if (await verifyRecord(entry.record)) valid.push(entry);
@@ -139,7 +143,9 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
       ? {ok: true, text: 'Verified. Recomputed ' + outcome + ', which matches the published settlement.'}
       : {ok: false, text: 'Verification failed. The relay published “' + claimed + '”; the records as checked give ' + outcome + '.'};
   } else {
-    verdict = {ok: checks.every(c => c.ok), text: 'Settled in this browser: ' + outcome + '.'};
+    // No published settlement to compare with: show the outcome neutrally (a "no deal" is a
+    // correct result, not a success or a failure), unless a check failed.
+    verdict = {ok: checks.every(c => c.ok) ? null : false, text: 'Settled in this browser: ' + outcome + '.'};
   }
   return {checks, search, computed, verdict, outcome};
 }
@@ -150,7 +156,7 @@ function render(target, report) {
   const root = el(target);
   root.replaceChildren();
   const verdict = document.createElement('p');
-  verdict.className = 'verdict ' + (report.verdict.ok ? 'pass' : 'fail');
+  verdict.className = 'verdict ' + (report.verdict.ok === true ? 'pass' : report.verdict.ok === false ? 'fail' : 'info');
   verdict.textContent = report.verdict.text;
   const list = document.createElement('ol');
   list.className = 'checks';
@@ -296,41 +302,81 @@ async function closeWindow() {
   await load(id);
 }
 
-// ---- Second domain: community broadband, signed and settled in this browser --------
+// ---- Examples signed and settled entirely in this browser --------------------------
+//
+// Each example generates throwaway keys, signs a simulated supplier offer and every
+// household's approval, then runs the same audit as a published street. Nothing is sent.
 
-const BROADBAND = {
-  base: [
-    {count: 20, max: 3300, min: 25, who: 'accept up to £33 in any group of 25+'},
-    {count: 10, max: 2800, min: 25, who: 'join only at £28'},
-    {count: 8, max: 3300, min: 40, who: 'accept £33, but only if at least 40 join'},
-  ],
-  extra: {count: 2, max: 2800, min: 25, who: 'join only at £28', label: '2 newcomers'},
-};
-
-async function broadband(withExtra) {
-  el('bb-status').textContent = 'Generating keys and signing records in this browser…';
-  const supplier = await generateIdentity();
-  const expires = new Date(Date.now() + 14 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
-  const offer = await signRecord({
-    type: 'accord.offer', version: '0.1', offer_id: 'fibre-street-demo',
+const OFFERS = {
+  solar: {
+    offer_id: 'solar-what-if', unit: '',
+    supplier: {name: 'Simulated solar installer', origin: 'https://installer.example'},
+    package: {id: 'solar-4kw-battery-5kwh', description: '4 kWp solar panels and a 5 kWh battery, installed'},
+    tiers: [{min_group: 15, price_minor: 890000}, {min_group: 20, price_minor: 850000}], min_group: 15,
+  },
+  fibre: {
+    offer_id: 'fibre-street-demo', unit: '/month',
     supplier: {name: 'Example Fibre (simulated)', origin: 'https://fibre.example'},
     package: {id: 'fttp-900', description: 'Full-fibre 900 Mbps, 24-month contract'},
-    currency: 'GBP', tiers: [{min_group: 25, price_minor: 3300}, {min_group: 40, price_minor: 2800}],
-    min_group: 25, expires_at: expires,
-  }, supplier);
-  const groups = withExtra ? [...BROADBAND.base, BROADBAND.extra] : BROADBAND.base;
+    tiers: [{min_group: 25, price_minor: 3300}, {min_group: 40, price_minor: 2800}], min_group: 25,
+  },
+};
+
+const FLEXIBLE = {count: 15, max: 890000, min: 15, who: 'accept up to £8,900 in any group of 15+'};
+const ONLY_AT_20 = {count: 5, max: 850000, min: 20, who: 'joined for £8,500 and only if all 20 do'};
+const BROADBAND_BASE = [
+  {count: 20, max: 3300, min: 25, who: 'accept up to £33 in any group of 25+'},
+  {count: 10, max: 2800, min: 25, who: 'join only at £28'},
+  {count: 8, max: 3300, min: 40, who: 'accept £33, but only if at least 40 join'},
+];
+
+const EXAMPLES = {
+  'sc-all': {
+    offer: 'solar', target: 'sc',
+    groups: [FLEXIBLE, ONLY_AT_20],
+    why: 'At 20 households the tier price is £8,500. Everyone accepts £8,500, and all 20 accept a group of 20, so all 20 settle.',
+  },
+  'sc-withdraw': {
+    offer: 'solar', target: 'sc',
+    groups: [{...FLEXIBLE, count: 14}, ONLY_AT_20],
+    why: 'One flexible neighbour withdraws. At 19 the price would be £8,900, but the five only accept £8,500 in a group of 20, so only 14 qualify, one short of the supplier’s minimum of 15. Nobody is committed. A simple group-buying counter would still show “19 in”.',
+  },
+  'sc-revise': {
+    offer: 'solar', target: 'sc',
+    groups: [{...FLEXIBLE, count: 14}, {...ONLY_AT_20, revise: {max: 890000, min: 15},
+      who: 'first approved £8,500 at 20+, then each signed a new approval accepting £8,900 at 15+'}],
+    why: 'After the withdrawal, the five each sign a new approval. A household’s latest approval replaces its earlier one, so all 19 now accept £8,900 in a group of 19, and the deal holds.',
+  },
+  'bb-38': {offer: 'fibre', target: 'bb', groups: BROADBAND_BASE,
+    why: 'At £33 only the 20 flexible homes qualify, short of 25. At £28 a group of 40 is needed, and there are only 38. No deal.'},
+  'bb-40': {offer: 'fibre', target: 'bb', groups: [...BROADBAND_BASE, {count: 2, max: 2800, min: 25, who: 'join only at £28', label: '2 newcomers'}],
+    why: 'Two more homes make 40. At 40 the price is £28, which every home accepts, so all 40 settle.'},
+};
+
+async function example(id) {
+  const {offer: kind, target, groups, why} = EXAMPLES[id];
+  const spec = OFFERS[kind];
+  el(target + '-status').textContent = 'Generating keys and signing records in this browser…';
+  const expires = new Date(Date.now() + 14 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
+  const {unit, ...fields} = spec;
+  const offer = await signRecord({type: 'accord.offer', version: '0.1', currency: 'GBP', ...fields, expires_at: expires},
+    await generateIdentity());
   const entries = [];
-  const received_at = new Date().toISOString();
-  for (const {count, max, min} of groups) {
+  const first = new Date().toISOString();
+  const later = new Date(Date.now() + 60000).toISOString();
+  for (const {count, max, min, revise} of groups) {
     for (let i = 0; i < count; i++) {
-      const record = await signRecord({type: 'accord.approval', version: '0.1', coalition_id: 'fibre-street-demo',
-        offer_id: offer.offer_id, expires_at: offer.expires_at, max_price_minor: max, min_group: min}, await generateIdentity());
-      entries.push({record, received_at});
+      const household = await generateIdentity();
+      const approve = (max_price_minor, min_group) => signRecord({type: 'accord.approval', version: '0.1',
+        coalition_id: offer.offer_id, offer_id: offer.offer_id, expires_at: offer.expires_at, max_price_minor, min_group}, household);
+      entries.push({record: await approve(max, min), received_at: first});
+      if (revise) entries.push({record: await approve(revise.max, revise.min), received_at: later});
     }
   }
-  el('bb-groups').textContent = groups.map(g => (g.label || g.count + ' homes') + ' ' + g.who).join(' · ');
-  render('bb-report', await audit({offer, entries, unit: '/month'}));
-  el('bb-status').textContent = '';
+  el(target + '-groups').textContent = groups.map(g => (g.label || g.count + ' ' + (kind === 'fibre' ? 'homes' : 'households')) + ' ' + g.who).join(' · ');
+  el(target + '-why').textContent = why;
+  render(target + '-report', await audit({offer, entries, unit}));
+  el(target + '-status').textContent = '';
 }
 
 // ---- Wiring ----------------------------------------------------------------------
@@ -341,8 +387,9 @@ el('restore').onclick = () => run(restore, 'status');
 for (const button of document.querySelectorAll('[data-tamper]')) {
   button.onclick = () => run(() => tamper(button.dataset.tamper), 'status');
 }
-el('bb-38').onclick = () => run(() => broadband(false), 'bb-status');
-el('bb-40').onclick = () => run(() => broadband(true), 'bb-status');
+for (const id of Object.keys(EXAMPLES)) {
+  el(id).onclick = () => run(() => example(id), EXAMPLES[id].target + '-status');
+}
 
 const requested = new URLSearchParams(location.search).get('coalition');
 if (requested && ID_PATTERN.test(requested)) {

@@ -121,4 +121,9 @@ The reference relay (Cloudflare Workers) stores records, signs acknowledgements 
 npm --prefix packages/accord-core test
 ```
 
-This covers the acceptance cases, attacks (replay, forgery, swapped signer, late, wrong offer, rising tiers, tampered offer), schemas, canonical JSON, the broadband example and the quickstart.
+This covers:
+- the acceptance cases and attacks (replay, forgery, swapped signer, late, wrong offer, rising tiers, tampered offer);
+- schemas and canonical JSON;
+- the broadband example and the quickstart;
+- **property tests** over thousands of seeded random coalitions, checked against a brute-force reference;
+- **fixed signed vectors** in `test/vectors/settlement.json`, which the browser copy must also reproduce exactly. `scripts/make-vectors.mjs` regenerates them; only do that deliberately, and review the `expected` diff.
