@@ -1,0 +1,124 @@
+# accord-core
+
+The deterministic core of the [Accord Coalition Protocol](../../README.md): canonical signed records, offer validation and group settlement. Use it to let many participants make **conditional** commitments to one deal ("I'll pay up to £X if at least N join"), and to let anyone check the outcome from the signed records alone.
+
+- **No dependencies.** Plain ES modules on WebCrypto. They run unchanged in browsers, Node 22+ and Cloudflare Workers.
+- **Deterministic.** Same records in any order → same result and the same input hash. No clock, no randomness in settlement.
+- **Verifiable.** Every record is ECDSA P-256 signed over RFC 8785 canonical JSON; a signer ID is the key's RFC 7638 thumbprint.
+
+Version 0.1.0. Record format `"version": "0.1"`. Licence Apache-2.0.
+
+## Quickstart
+
+```js
+import { generateIdentity, signRecord, verifyAndSettle } from "./accord-core/src/index.js";
+
+// A supplier signs tiered prices: £100 each for 3+ buyers, £80 each for 5+.
+const offer = await signRecord({
+  type: "accord.offer", version: "0.1", offer_id: "bulk-order-001",
+  supplier: { name: "Example Supplier", origin: "https://supplier.example" },
+  package: { id: "standing-desk" }, currency: "GBP",
+  tiers: [{ min_group: 3, price_minor: 10000 }, { min_group: 5, price_minor: 8000 }],
+  min_group: 3, expires_at: "2030-01-01T00:00:00Z",
+}, await generateIdentity());
+
+// Each buyer signs only the highest tier price it accepts and the smallest group it joins.
+const approve = async (max_price_minor, min_group) => ({
+  received_at: "2029-12-01T12:00:00Z",
+  record: await signRecord({
+    type: "accord.approval", version: "0.1", coalition_id: "office-park-desks",
+    offer_id: offer.offer_id, expires_at: offer.expires_at, max_price_minor, min_group,
+  }, await generateIdentity()),
+});
+
+const entries = [await approve(10000, 3), await approve(10000, 3), await approve(8000, 3), await approve(10000, 5)];
+(await verifyAndSettle(offer, entries)).outcome;        // "NO_DEAL": at £100 only two qualify
+
+entries.push(await approve(8000, 3));
+const result = await verifyAndSettle(offer, entries);   // SETTLED, size 5, price_minor 8000
+```
+
+The runnable version, which also verifies and tampers with a record, is [`examples/quickstart.mjs`](examples/quickstart.mjs). A test runs it on every push:
+
+```sh
+node packages/accord-core/examples/quickstart.mjs
+```
+
+```text
+4 buyers: NO_DEAL
+5 buyers: SETTLED, 5 at £80 each
+records valid: true
+signatures valid: true
+inputs hash: …
+after tampering: NO_DEAL, 0 at -; rejected: bad_signature
+```
+
+To verify a real coalition on a relay from the command line:
+
+```sh
+node packages/accord-core/examples/verify-coalition.mjs <coalition id>
+```
+
+## Installing
+
+The package isn't on npm yet. Either:
+
+- **Vendor it** (recommended for sites with a strict CSP). Copy `src/` into your site, or from this repository run `node ops/sync-core.mjs <your site folder>`, which writes `vendor/accord-core/` and can check it stays in sync (`--check`).
+- **Import it from a pinned tag** in the browser or Deno:
+  `import { verifyAndSettle } from "https://cdn.jsdelivr.net/gh/nospoonnocake/accord@v0.1.0/packages/accord-core/src/index.js";`
+  Pin the tag, and add the CDN to your page's `script-src`.
+
+## The settlement rule
+
+An offer has price tiers that never rise as the group grows. Each approval says *"I accept up to `max_price_minor`, in a group of at least `min_group`."* At settlement:
+
+1. Keep approvals that are well formed, validly signed, for this offer and on time. A later approval from the same key replaces its earlier one.
+2. For each group size `s` from the number of approvals down to the offer's minimum: take the tier price `p` for `s`. The approvals that qualify are those with `max_price_minor ≥ p` and `min_group ≤ s`. If at least `s` qualify, **settle**: all of them are included at `p`.
+3. If no size works: **no deal**, and nobody is committed.
+
+That finds the largest group whose members all accept its size and price. The full rules, including pledges, projections and edge cases, are in [`protocol/semantics.md`](../../protocol/semantics.md). JSON Schemas for every record are in [`protocol/schemas/`](../../protocol/schemas/).
+
+## API
+
+All functions are named exports of `src/index.js`. Amounts are integers in minor units (pence). Async functions are marked.
+
+| Function | Returns | Purpose |
+| --- | --- | --- |
+| **Identity and signing** | | |
+| `generateIdentity(extractable = false)` async | `{ privateKey, publicJwk, id }` | New P-256 key. Non-extractable by default, so browser code can sign but not export it. `id` is the signer ID |
+| `importIdentity(privateJwk)` async | `{ privateKey, publicJwk, id }` | Load a key kept as a deployment secret (suppliers, relays) |
+| `generatePrivateJwk()` async | private JWK | Make a key for ops scripts to store |
+| `signRecord(record, identity)` async | signed record | Adds `signer`, `signer_key` and `signature` |
+| `verifyRecord(record)` async | `boolean` | Checks the signature, and that `signer` is the thumbprint of `signer_key`. Never throws |
+| **Records** | | |
+| `validateRecord(record)` | `{ ok, errors }` | Checks against the closed schema for its `type`. Extra fields are rejected, so nothing rides inside a signature |
+| `SCHEMAS` | object | The JSON Schemas, keyed by record type |
+| `canonicalize(value)` | `string` | RFC 8785 canonical JSON (integers only) |
+| `unsignedPart(record)` | object | The record without `signature`, which is what gets signed |
+| `sha256(text)` async, `thumbprint(jwk)` async, `toBase64Url(bytes)`, `fromBase64Url(text)` | | Helpers |
+| **Offers and settlement** | | |
+| `validateOffer(offer)` | `{ ok, errors }` | Structure plus the tier rule: prices never rise with group size, and the smallest tier starts at `min_group` |
+| `tierPrice(offer, size)` | `price_minor` or `null` | The tier price for a group of `size` |
+| `approvalProblem(approval, offer)` | reason or `null` | Why an approval can't count (structure only) |
+| `selectApprovals(offer, entries)` | `{ approvals, rejected }` | Rule 1 above, on `[{ record, received_at }]` in log order. Signatures must already be checked |
+| `settle(offer, approvals)` | `{ outcome, size, price_minor, included }` | Rule 2 above. Pure |
+| `projectFromPledges(offer, pledges)` | as `settle` | The provisional price if pledges became approvals. Commits nobody |
+| `verifyAndSettle(offer, entries, { requireOfferSignature = true })` async | settle result + `offer_id`, `inputs_hash`, `rejected` | Everything at once: validates the offer, checks every signature, selects, settles, and hashes the inputs used |
+
+`outcome` is `"SETTLED"`, `"NO_DEAL"` or, from `verifyAndSettle`, `"INVALID_OFFER"` (with `errors`).
+
+## What it does and doesn't prove
+
+A valid signature shows which key signed a record and that it hasn't changed. Recomputing shows a published result follows from the published records. It does **not** show that each key is a distinct real person, or that a relay published every record it received. A participant can keep the relay's signed acknowledgement as proof of submission. See the [threat model](../../protocol/THREAT-MODEL.md).
+
+## Using it with a relay
+
+The reference relay (Cloudflare Workers) stores records, signs acknowledgements and settlements, and serves a read-only MCP endpoint for agents. Its HTTP and MCP interface is in [`relay/API.md`](../../relay/API.md).
+
+## Tests
+
+```sh
+npm --prefix packages/accord-core test
+```
+
+This covers the acceptance cases, attacks (replay, forgery, swapped signer, late, wrong offer, rising tiers, tampered offer), schemas, canonical JSON, the broadband example and the quickstart.

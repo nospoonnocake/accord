@@ -63,9 +63,9 @@ A signature attributes a record to a signing key and makes changes to its conten
 | --- | --- |
 | [Household site](sites/household/) | Requests supplier terms through the browser agent runtime and displays the receipt after consent. |
 | [Supplier site](sites/suppliers/supplier-a/) | Publishes Harbourlight’s price tiers through a read-only site action. |
-| [Protocol core](packages/accord-core/) | Dependency-free JavaScript for P-256 signing, offer validation and deterministic settlement. |
+| [Protocol core](packages/accord-core/README.md) | Dependency-free JavaScript for P-256 signing, offer validation and deterministic settlement. Reusable on its own: quickstart, API and examples. |
 | [Protocol rules](protocol/semantics.md) | Defines the public records, consent conditions and settlement examples. |
-| [Relay design](relay/DESIGN.md) | A Cloudflare Durable Object stores each street’s signed records and settles its group offer. |
+| [Relay](relay/API.md) | A Cloudflare Durable Object stores each street’s signed records and settles its group offer. HTTP and read-only MCP interface in [API.md](relay/API.md), internals in [DESIGN.md](relay/DESIGN.md). |
 | [Verifier](sites/household/verify.html) | Recomputes any settlement in the browser and demonstrates tampering. |
 
 ## What we test
@@ -80,6 +80,7 @@ Every push runs these in [CI](.github/workflows/ci.yml); the live checks also ru
 | Record format | Closed schemas: a signed record carrying an extra field (an address, a ceiling) is rejected · canonical JSON | [`schemas.test.js`](packages/accord-core/test/schemas.test.js), [`canonical.test.js`](packages/accord-core/test/canonical.test.js) |
 | Relay | Tampered pledge rejected · replay keeps the count · extra field rejected · settlement recomputed independently · MCP exposes only read tools | [`smoke.mjs`](relay/test/smoke.mjs), against the live relay |
 | Browser security | Page CSP blocks other origins · no framing · key never reaches the supplier · private context stays home · invalid, cyclic, over-budget and unapproved peers stopped with visible errors | [`check-headers.mjs`](ops/check-headers.mjs), [`check-interop.mjs`](ops/check-interop.mjs) |
+| Verifier page | A fresh street passes all 9 checks · each tamper fails for the right reason · a shared link re-verifies · broadband 38 → no deal, 40 → £28 | [`check-verify.mjs`](ops/check-verify.mjs), on every push and daily against the live site |
 | Cross-site agent | Consent card, supplier network loaded from its own origin, offer read from the supplier’s action receipt | [`check-local-offer.mjs`](sites/check-local-offer.mjs); the reference `check_partner.mjs`, daily against both live sites |
 
 ## Run the checks

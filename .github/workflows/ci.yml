@@ -77,6 +77,11 @@ jobs:
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
           node ops/check-interop.mjs
 
+      - name: Settlement verifier page (this checkout, live relay, one demo street)
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          node ops/check-verify.mjs --local
+
       - name: Two-origin browser test (scripted model, no API key)
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
@@ -111,5 +116,10 @@ jobs:
           node .upstream/skills/agentify-website/scripts/check_partner.mjs
           https://accord-household.pages.dev/accord_household
 
-      - name: Relay smoke test (11 checks, creates one demo coalition)
+      - name: Relay smoke test (12 checks, creates one demo coalition)
         run: node relay/test/smoke.mjs https://accord-relay.accord-relay.workers.dev
+
+      - name: Deployed verifier page (creates one demo coalition)
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          node ops/check-verify.mjs

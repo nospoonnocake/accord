@@ -1,10 +1,19 @@
 {
-  "name": "@accord/core",
+  "name": "accord-coalition-core",
   "version": "0.1.0",
-  "description": "Deterministic Accord protocol logic: canonical records, signatures, offer validation and settlement. No dependencies; runs in browsers, Node 22+ and Cloudflare Workers.",
+  "description": "Accord Coalition Protocol core: signed conditional commitments and deterministic, verifiable group settlement. No dependencies; runs in browsers, Node 22+ and Cloudflare Workers.",
+  "keywords": ["accord", "coalition", "group-buying", "conditional-commitment", "settlement", "webcrypto", "agentic-web", "mcp"],
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nospoonnocake/accord.git",
+    "directory": "packages/accord-core"
+  },
+  "homepage": "https://github.com/nospoonnocake/accord/tree/main/packages/accord-core#readme",
   "type": "module",
   "exports": "./src/index.js",
+  "sideEffects": false,
+  "files": ["src", "examples", "README.md", "CHANGELOG.md"],
   "scripts": {
     "test": "node --test \"test/*.test.js\""
   },

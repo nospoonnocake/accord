@@ -1,0 +1,159 @@
+// Check the settlement verifier page end to end in headless Chrome, against the live relay:
+//   - "Create and settle a demo street" produces a street whose 9 checks all pass and whose
+//     recomputed result matches the relay's signed settlement;
+//   - each local tamper (lower a price, inflate the result, hide an approval) fails
+//     verification, and "Restore" verifies again;
+//   - a shared ?coalition=<id> link re-verifies the same street on a fresh load;
+//   - the broadband example gives no deal for 38 homes and 40 homes at £28 for 40;
+//   - no CSP violations or page errors.
+//
+// Usage (repo root, Node 22, Chrome; set CHROME_PATH outside Windows):
+//   node ops/check-verify.mjs                 the deployed site (https://accord-household.pages.dev)
+//   node ops/check-verify.mjs --local         this checkout, staged with production headers on
+//                                             http://127.0.0.1:8081 (an origin the relay allows)
+// Creates one demo street on the relay per run.
+
+import assert from "node:assert/strict";
+import { spawn, spawnSync } from "node:child_process";
+import { mkdtemp, readFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { setTimeout as pause } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
+import { serveStaged } from "./serve-staged.mjs";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const local = process.argv.includes("--local");
+let server;
+let base = "https://accord-household.pages.dev";
+if (local) {
+  const r = spawnSync(process.execPath, [path.join(ROOT, "ops", "deploy.mjs"), "sites/household", "accord-household", "--dry-run", "--allow-dirty"], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  server = await serveStaged(path.join(ROOT, "ops", ".dist", "accord-household"), 8081, "127.0.0.1");
+  base = "http://127.0.0.1:8081";
+}
+
+// ---- Headless Chrome over the DevTools protocol -----------------------------------
+
+const profile = await mkdtemp(path.join(os.tmpdir(), "accord-verify-"));
+const chrome = spawn(process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  ["--headless", "--no-first-run", "--disable-extensions", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"],
+  { stdio: "ignore", windowsHide: true });
+
+let devPort;
+for (let i = 0; i < 100 && !devPort; i++) {
+  try { devPort = (await readFile(path.join(profile, "DevToolsActivePort"), "utf8")).split(/\r?\n/)[0]; } catch { await pause(150); }
+}
+const tab = (await (await fetch(`http://127.0.0.1:${devPort}/json/list`)).json()).find((t) => t.type === "page");
+const ws = new WebSocket(tab.webSocketDebuggerUrl);
+await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
+let seq = 0;
+const waiting = new Map();
+const problems = [];
+ws.onmessage = ({ data }) => {
+  const m = JSON.parse(data);
+  if (waiting.has(m.id)) { waiting.get(m.id)(m); waiting.delete(m.id); }
+  const entry = m.method === "Log.entryAdded" ? m.params.entry : null;
+  // Chrome requests /favicon.ico on its own; the local static server 404s it, Pages doesn't.
+  if (entry && (entry.level === "error" || /Content Security Policy/i.test(entry.text)) && !/\/favicon\.ico$/.test(entry.url || "")) {
+    problems.push(entry.text + (entry.url ? ` (${entry.url})` : ""));
+  }
+  if (m.method === "Runtime.exceptionThrown") problems.push(m.params.exceptionDetails.text);
+};
+const cdp = (method, params = {}) => new Promise((resolve) => { const id = ++seq; waiting.set(id, resolve); ws.send(JSON.stringify({ id, method, params })); });
+const evaluate = async (expression) => (await cdp("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result.result?.value;
+
+/** Poll a page expression until it returns a truthy value (or time out with null). */
+async function until(expression, ms = 30000) {
+  for (const end = Date.now() + ms; Date.now() < end; await pause(250)) {
+    const value = await evaluate(expression);
+    if (value) return value;
+  }
+  return null;
+}
+
+const STATE = (target) => `(() => {
+  const root = document.getElementById(${JSON.stringify(target)});
+  const v = root.querySelector('.verdict');
+  if (!v || document.querySelector('button:disabled')) return null;
+  return { verdict: v.textContent, pass: v.classList.contains('pass'),
+    checks: root.querySelectorAll('.checks li').length,
+    failed: [...root.querySelectorAll('.checks li.fail')].map(li => li.textContent),
+    stale: v.dataset.stale === '1' };
+})()`;
+
+/** Click a button and wait for the report in `target` to be re-rendered (a new verdict element). */
+async function clickAndRead(selector, target) {
+  await evaluate(`document.querySelector('#${target} .verdict')?.setAttribute('data-stale', '1')`);
+  await evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  return until(`(() => { const s = ${STATE(target)}; return s && !s.stale ? s : null; })()`);
+}
+
+let failed = false;
+const check = (ok, msg, detail) => {
+  console.log(`${ok ? "ok" : "not ok"} - ${msg}`);
+  if (!ok) { failed = true; if (detail) console.log("    " + JSON.stringify(detail)); }
+};
+
+try {
+  await cdp("Log.enable");
+  await cdp("Runtime.enable");
+  await cdp("Page.enable");
+
+  await cdp("Page.navigate", { url: `${base}/verify` });
+  check(Boolean(await until(`document.getElementById('create') && document.readyState === 'complete'`)), `verify page loads from ${base}`);
+
+  // 1. A fresh demo street, settled by the relay, verifies.
+  const fresh = await clickAndRead("#create", "report");
+  check(fresh?.pass === true && fresh.checks === 9 && fresh.failed.length === 0,
+    "fresh demo street: all 9 checks pass", fresh);
+  check(/Verified\. Recomputed SETTLED · 19 households · £8,900/.test(fresh?.verdict || ""),
+    "recomputed result matches the relay: 19 households at £8,900", fresh?.verdict);
+  const url = await evaluate("location.href");
+  check(/[?&]coalition=demo-[A-Za-z0-9-]+/.test(url), "the page URL names the coalition, so it can be shared", url);
+
+  // 2. Each tamper fails, for the right reason.
+  const price = await clickAndRead('[data-tamper="price"]', "report");
+  check(price?.pass === false &&
+    price.failed.some((t) => /invalid signature/.test(t)) &&
+    price.failed.some((t) => /acknowledgement/.test(t)) &&
+    price.failed.some((t) => /differs from the published settlement/.test(t)),
+    "tamper: a lowered approval price breaks its signature and ack, and the result changes", price);
+
+  const inflated = await clickAndRead('[data-tamper="settlement"]', "report");
+  check(inflated?.pass === false &&
+    inflated.failed.some((t) => /Settlement signature does not verify/.test(t)) &&
+    inflated.failed.some((t) => /differs/.test(t)),
+    "tamper: an inflated published result fails the relay's signature", inflated);
+
+  const omitted = await clickAndRead('[data-tamper="omit"]', "report");
+  check(omitted?.pass === false && omitted.failed.length === 1 && /differs/.test(omitted.failed[0]),
+    "tamper: a hidden approval leaves every signature valid but the result no longer matches", omitted);
+
+  const restored = await clickAndRead("#restore", "report");
+  check(restored?.pass === true && restored.failed.length === 0, "restore: the published records verify again", restored);
+
+  // 3. The shared link re-verifies the same street on a fresh load.
+  await cdp("Page.navigate", { url });
+  const shared = await until(STATE("report"));
+  check(shared?.pass === true && shared.checks === 9, "shared ?coalition= link verifies the same street on a fresh load", shared);
+
+  // 4. Second domain: broadband, signed and settled in the browser.
+  const bb38 = await clickAndRead("#bb-38", "bb-report");
+  check(/NO DEAL/.test(bb38?.verdict || "") && bb38.failed.length === 0, "broadband: 38 homes with conflicting conditions, no deal", bb38);
+  const bb40 = await clickAndRead("#bb-40", "bb-report");
+  check(/SETTLED · 40 households · £28\/month/.test(bb40?.verdict || "") && bb40.failed.length === 0,
+    "broadband: 40 homes settle at £28/month", bb40);
+
+  check(problems.length === 0, "no CSP violations or page errors", problems);
+} finally {
+  ws.close();
+  chrome.kill();
+  server?.close();
+}
+
+if (failed) {
+  console.log("\nFAILED");
+  process.exit(1);
+}
+console.log("\nAll verifier checks passed");
