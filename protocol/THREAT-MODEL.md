@@ -38,7 +38,7 @@ Accord lets households that don't trust each other, or the suppliers, form a buy
 | Model submits on the user's behalf | The relay's MCP endpoint has no write tool; page code submits only after the user confirms the exact record | Smoke: MCP lists 3 read-only tools |
 | Key exfiltration by an injected script | CSP: `script-src 'self'`; `connect-src` limited to the site, its peers, the relay and the listed LLM routers | `ops/check-headers.mjs`: `example.com` blocked |
 | Clickjacking the household page | `frame-ancestors 'none'` (except `bridge/`) | `ops/check-headers.mjs` |
-| Peer receives the key or private context | The runtime sends the key only to the selected router (spec §4); no `sly_data` is passed to peers | 🟡 To be automated (`protocol/CONFORMANCE.md`, checks 5 and 6) |
+| Peer receives the key or private context, or swaps the router | The runtime sends the key only to the selected router (spec §4); no `sly_data` is passed to peers; a peer's declared router is ignored | `ops/check-interop.mjs` (checks 5 and 6) |
 
 ### Detected, not prevented
 

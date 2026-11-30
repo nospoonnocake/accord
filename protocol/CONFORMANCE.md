@@ -24,9 +24,11 @@ Legend: ✅ shown and automated · 🟡 true but not yet shown · ❌ gap
 | 2 | Run with the site's default router and model; also BYOK | 🟡 | The default router is OpenAI `gpt-4.1-mini`, but it needs a key, so the "default" path is BYOK in practice. The spec allows a default that needs a key, but the demo only shows BYOK. **Show:** the settings panel with the default model preselected, then a changed model |
 | 3 | Call an **internal agent** and at least one **grounded capability** (MCP or local site action) | ❌ household / 🟡 supplier | The household has no internal agent, no MCP and no site action (the UI shows "No website actions connected"). The supplier has one site action but no internal agent. **Fix:** below |
 | 4 | After approval, load an exact named network from a second origin and run it locally | ✅ | Consent card → Harbourlight (live, 29 Nov); CI browser test (decline shows nothing, allow shows the receipt) |
-| 5 | With a user key active, the second site never receives it and can't change the router | 🟡 | True by runtime design (spec §4) and by our CSP. **Automate:** capture all requests to the supplier origin during the peer call and assert that none carries `Authorization` or the key; the scripted model replies plus a fake key make this testable without a real key |
-| 6 | Private context absent at the peer unless a named field is allowed | 🟡 | Our networks pass no `sly_data` at all. **Automate:** set a private-context field on the household, call the peer with scripted replies, assert it's absent from the peer's invocation (runtime trace) |
-| 7 | Stop an invalid network, a composition cycle, an over-budget request and a denied origin with visible errors | 🟡 | Runtime features. **Automate** with tiny test networks: (a) a malformed network URL, (b) two test networks calling each other, (c) `max_steps` 1, (d) a peer not in `allowed_peers`. Assert a visible error for each |
+| 5 | With a user key active, the second site never receives it and can't change the router | ✅ | `ops/check-interop.mjs`, in CI. With a sentinel key active, every request from every frame, including the supplier's out-of-process bridge, is captured, along with every message posted to the bridge. The key appears in none of them, and no request to the peer has an `Authorization` header. The supplier's manifest is changed to name a different router; every model call, household's and peer's, still uses the household's router |
+| 6 | Private context absent at the peer unless a named field is allowed | ✅ | `ops/check-interop.mjs`. The household turn gets private context (`ceiling_minor`, `home_address`). The peer invocation's `sly_data` has no keys, and the values never appear in the peer's model input |
+| 7 | Stop an invalid network, a composition cycle, an over-budget request and a denied origin with visible errors | ✅ | `ops/check-interop.mjs`, with fixture peers. Invalid network: chat shows "failed validation… missing tool". Cycle (household → peer → household): the runtime doesn't offer the household back to the peer, and the trace records `composition_skip` "already visited in this request" (visible in the developer trace, not the chat). Over budget: chat shows "already consulted for this query". Denied origin: chat shows "not in accord_household's allowed_peers; refusing to contact it", and the origin is never contacted |
+
+How the interop test works: it stages both sites with the production headers, replaces **only** the model call with scripted replies (consent, policy, peer loading, the bridge and the supplier action all run for real), and for check 7 adds fixture peers to the agent's tools in the browser, because the household page otherwise allows only the supplier.
 
 ## Proposed fix for checks 1 and 3 (request to Astra)
 
@@ -42,6 +44,6 @@ After the change: `build_network.mjs --check` and `check_partner.mjs` still pass
 ## Order of work
 
 1. Astra: the two-agent networks plus MCP and site action (closes ❌ 1 and 3).
-2. Claude: automate checks 5, 6 and 7 in a browser test (`ops/check-interop.mjs`), using scripted model replies like `sites/check-local-offer.mjs`.
+2. ~~Claude: automate checks 5, 6 and 7~~. Done (`ops/check-interop.mjs`, 15 checks, in CI).
 3. Jack: one live BYOK recording that shows check 2.
 4. Official validator: add it to CI the day the organisers publish it.

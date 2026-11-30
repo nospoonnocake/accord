@@ -72,6 +72,11 @@ jobs:
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
           node ops/check-headers.mjs
 
+      - name: Spec §6 interop checks 5-7 (key and private context stay off peers; visible errors)
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          node ops/check-interop.mjs
+
       - name: Two-origin browser test (scripted model, no API key)
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
