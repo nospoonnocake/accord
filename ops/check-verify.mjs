@@ -21,6 +21,7 @@ import path from "node:path";
 import { setTimeout as pause } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { serveStaged } from "./serve-staged.mjs";
+import { waitForDevToolsPort } from "./chrome-port.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const local = process.argv.includes("--local");
@@ -40,10 +41,7 @@ const chrome = spawn(process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/
   ["--headless", "--no-first-run", "--disable-extensions", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"],
   { stdio: "ignore", windowsHide: true });
 
-let devPort;
-for (let i = 0; i < 100 && !devPort; i++) {
-  try { devPort = (await readFile(path.join(profile, "DevToolsActivePort"), "utf8")).split(/\r?\n/)[0]; } catch { await pause(150); }
-}
+const devPort = await waitForDevToolsPort(profile, chrome);
 const tab = (await (await fetch(`http://127.0.0.1:${devPort}/json/list`)).json()).find((t) => t.type === "page");
 const ws = new WebSocket(tab.webSocketDebuggerUrl);
 await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
@@ -92,7 +90,16 @@ async function clickAndRead(selector, target) {
 let failed = false;
 const check = (ok, msg, detail) => {
   console.log(`${ok ? "ok" : "not ok"} - ${msg}`);
-  if (!ok) { failed = true; if (detail) console.log("    " + JSON.stringify(detail)); }
+  if (!ok) {
+    failed = true;
+    if (detail) console.log("    " + JSON.stringify(detail));
+    // In GitHub Actions, also raise an annotation: annotations are readable through the public
+    // API without signing in, unlike job logs.
+    if (process.env.GITHUB_ACTIONS) {
+      const text = `${msg}${detail ? ` :: ${JSON.stringify(detail)}` : ""}`.slice(0, 900).replace(/%/g, "%25").replace(/\r?\n/g, "%0A");
+      console.log(`::error title=check-verify (${base})::${text}`);
+    }
+  }
 };
 
 try {

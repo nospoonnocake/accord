@@ -24,6 +24,7 @@ import { setTimeout as pause } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { headersFile } from "./deploy.mjs";
 import { serveStaged } from "./serve-staged.mjs";
+import { waitForDevToolsPort } from "./chrome-port.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = path.join(ROOT, "ops", ".dist");
@@ -110,10 +111,7 @@ class Chrome {
     this.proc = spawn(process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/Application/chrome.exe",
       ["--headless", "--no-first-run", "--disable-extensions", "--site-per-process", "--remote-debugging-port=0", `--user-data-dir=${this.profile}`, "about:blank"],
       { stdio: "ignore", windowsHide: true });
-    let port;
-    for (let i = 0; i < 100 && !port; i++) {
-      try { port = (await readFile(path.join(this.profile, "DevToolsActivePort"), "utf8")).split(/\r?\n/)[0]; } catch { await pause(150); }
-    }
+    const port = await waitForDevToolsPort(this.profile, this.proc);
     const { webSocketDebuggerUrl } = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json();
     this.ws = new WebSocket(webSocketDebuggerUrl);
     await new Promise((resolve, reject) => { this.ws.onopen = resolve; this.ws.onerror = reject; });

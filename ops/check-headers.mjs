@@ -16,6 +16,7 @@ import path from "node:path";
 import { setTimeout as pause } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { serveStaged } from "./serve-staged.mjs";
+import { waitForDevToolsPort } from "./chrome-port.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITES = [
@@ -39,10 +40,7 @@ const chrome = spawn(process.env.CHROME_PATH || "C:/Program Files/Google/Chrome/
   ["--headless", "--no-first-run", "--disable-extensions", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank"],
   { stdio: "ignore", windowsHide: true });
 
-let devPort;
-for (let i = 0; i < 100 && !devPort; i++) {
-  try { devPort = (await readFile(path.join(profile, "DevToolsActivePort"), "utf8")).split(/\r?\n/)[0]; } catch { await pause(150); }
-}
+const devPort = await waitForDevToolsPort(profile, chrome);
 const tab = (await (await fetch(`http://127.0.0.1:${devPort}/json/list`)).json()).find((t) => t.type === "page");
 const ws = new WebSocket(tab.webSocketDebuggerUrl);
 await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
