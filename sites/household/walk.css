@@ -37,6 +37,8 @@
 .xr-glyph[data-glyph="log"] { border-radius: 12px; height: 46px; width: 96px }
 .xr-board[data-lod="overview"] :is(.xr-body, .xr-region > header > *) { opacity: 0 }
 .xr-board[data-lod="overview"] .xr-big { opacity: 1 }
+/* The overview is a map of the places its note names. The rest waits until a step is about it. */
+.xr-board[data-lod="overview"] :is(.xr-region.is-dim, .xr-col-check, .xr-col-offer) { visibility: hidden }
 .xr-board[data-lod="overview"] .rc-token { visibility: hidden }
 .xr-board[data-lod="overview"] .xr-col { font-size: 26px; top: 4px }
 
@@ -64,6 +66,7 @@
 .xr-block { display: grid; gap: 4px; padding: 8px 10px; margin: 0 -10px; border-radius: 8px; transition: background 300ms }
 .xr-k { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
 .xr-ceiling { font-size: 34px; line-height: 1.1; color: var(--amber); font-variant-numeric: tabular-nums }
+.xr-ceiling.is-unset { font-size: 20px; line-height: 1.6; color: #e9c79b; font-weight: 600 }
 .xr-fine { margin: 0; font-size: 13px; line-height: 1.35; color: var(--muted) }
 .xr-keywrap { display: block; width: 48px; height: 24px }
 .xr-key { display: block; fill: none; stroke: var(--amber); stroke-width: 2.5; stroke-linecap: round }
@@ -172,15 +175,35 @@
 .xr-read b { color: var(--cyan) }
 
 /* The note that narrates a beat, placed beside what it is about */
-.xr-callout { position: absolute; left: 0; top: 0; z-index: 6; box-sizing: border-box; max-width: 17.5rem; padding: .6rem .8rem; border-radius: .55rem; background: #f3fbff; color: #0b2233; font-size: .92rem; font-weight: 550; line-height: 1.4; box-shadow: 0 10px 30px #010814b0; opacity: 0; pointer-events: none; transition: opacity 240ms }
-.xr-callout.is-on { opacity: 1 }
+.xr-callout { position: absolute; left: 0; top: 0; z-index: 6; box-sizing: border-box; width: max-content; max-width: min(21rem, calc(100% - 16px)); padding: .7rem .85rem .6rem; border-radius: .65rem; background: #f3fbff; color: #0b2233; font-size: .98rem; font-weight: 550; line-height: 1.4; box-shadow: 0 12px 34px #010814c0; opacity: 0; pointer-events: none; transition: opacity 240ms }
+.xr-callout.is-on { opacity: 1; pointer-events: auto; animation: xr-bubble 320ms var(--ease-snap) }
+@keyframes xr-bubble { from { opacity: 0; scale: .92 } }
+/* The stage is one big "continue": a click anywhere moves on. */
+.xr-view.can-continue, .xr-view.can-continue .xr-callout { cursor: pointer }
+.xr-view.can-continue :is(a, input, select, summary, .scan-replay) { cursor: revert }
+.xr-callout-foot { display: flex; align-items: center; gap: .5rem; margin-top: .55rem }
+.xr-callout-count { font-size: .76rem; font-weight: 600; color: #5d7482; white-space: nowrap; font-variant-numeric: tabular-nums }
+.xr-callout .xr-truth[data-truth="checked"] { background: #d9f3e4; color: #11663f; border-color: #7cc9a0 }
+.xr-callout .xr-truth[data-truth="relay"] { color: #5a45c8; border-color: #8f7fe0 }
+.xr-callout .xr-truth[data-truth="code"] { color: #5a45c8; border-color: #8f7fe0 }
+.walk .street .xr-continue { position: relative; margin-left: auto; display: inline-flex; align-items: center; gap: .4rem; padding: .28rem .8rem; border: 0; border-radius: 2rem; background: #0b2233; color: #fff; font: 700 .84rem/1.5 system-ui, sans-serif; white-space: nowrap; cursor: pointer; box-shadow: none }
+/* The arrow nudges forward and the button breathes, so it reads as "you can go on". */
+.xr-continue b { display: inline-block; animation: go-nudge 1.1s ease-in-out infinite }
+.xr-continue::after { content: ""; position: absolute; inset: -3px; border-radius: inherit; border: 2px solid #0b2233; opacity: 0; animation: go-ring 1.7s ease-out infinite }
+@keyframes go-nudge { 50% { transform: translateX(4px) } }
+@keyframes go-ring { 0% { opacity: .55; transform: scale(.94) } 70%, 100% { opacity: 0; transform: scale(1.16) } }
+.walk .street .xr-continue.is-waiting { background: #5d7482; cursor: default }
+.xr-continue.is-waiting b { display: none }
+.xr-continue.is-waiting::after { animation: none }
+.xr-continue.is-waiting span::after { content: "…"; animation: go-wait 1.2s steps(4, end) infinite; display: inline-block; overflow: hidden; vertical-align: bottom; width: 1.1em; text-align: left }
+@keyframes go-wait { from { width: 0 } }
 .xr-callout p { margin: 0 }
 .xr-callout::before { content: ""; position: absolute; width: 12px; height: 12px; background: inherit; transform: rotate(45deg) }
 .xr-callout[data-side="l"]::before { right: -6px; top: calc(var(--ay) - 6px) }
 .xr-callout[data-side="r"]::before { left: -6px; top: calc(var(--ay) - 6px) }
 .xr-callout[data-side="t"]::before { bottom: -6px; left: calc(var(--ax) - 6px) }
 .xr-callout[data-side="b"]::before { top: -6px; left: calc(var(--ax) - 6px) }
-.xr-callout.is-docked { left: 8px; right: 8px; top: auto; bottom: 8px; max-width: none }
+.xr-callout.is-docked { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-width: none }
 .xr-callout.is-docked::before { display: none }
 
 
@@ -226,7 +249,7 @@
 
 /* Verify */
 .xr-banner { margin: 0; padding: 5px 9px; border: 1px dashed var(--amber); border-radius: 6px; font-size: 13px; font-weight: 600; color: var(--amber) }
-.xr-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px }
+.xr-stages { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px }
 .xr-stages > li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 9px; opacity: .3; transition: opacity 400ms }
 .xr-stages > li.is-on { opacity: 1 }
 .xr-stages > li b { font-size: 15px }
@@ -234,16 +257,17 @@
 .xr-stages > li[data-ok="1"] .xr-stage-mark { background: var(--green); border-color: var(--green); color: #05202d }
 .xr-stages > li[data-ok="0"] .xr-stage-mark { background: var(--red); border-color: var(--red); color: #2a0808 }
 .xr-stages > li[data-ok="0"] b { color: var(--red) }
-.xr-stage-detail { margin: 1px 0 0; font-size: 13.5px; line-height: 1.35; color: var(--muted) }
+.xr-stage-detail { margin: 0; font-size: 13px; line-height: 1.3; color: var(--muted) }
 .xr-stages > li:not(.is-on) .xr-stage-detail { visibility: hidden }
-.xr-rule { margin: 6px 0; padding: 7px 9px; border: 1px solid #24445a; border-radius: 6px; background: #071829; display: grid; gap: 1px }
+.xr-rule { margin: 4px 0; padding: 5px 9px; border: 1px solid #24445a; border-radius: 6px; background: #071829; display: grid; gap: 1px }
 .xr-rule > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: baseline }
 .xr-rule code { font: 12.5px/1.55 var(--mono); color: #cfeaf7; white-space: pre }
 .xr-rule em { font: 600 12.5px/1.55 var(--mono); font-style: normal; color: var(--cyan); white-space: nowrap }
 .xr-rule [data-ok="1"] em { color: var(--green) }
 .xr-rule [data-ok="0"] em { color: #ffb48a }
 .xr-region[data-region="audit"] .xr-compare { font-size: 14px }
-.xr-region[data-region="audit"] .xr-compare > div { grid-template-columns: 128px minmax(0, 1fr); padding: 3px 9px }
+.xr-region[data-region="audit"] .xr-compare { gap: 3px }
+.xr-region[data-region="audit"] .xr-compare > div { grid-template-columns: 128px minmax(0, 1fr); padding: 2px 9px }
 
 /* The supplier's offer */
 .xr-check { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 9px; align-items: start; padding: 8px 10px; border: 1px solid #24445a; border-radius: 8px; font-size: 14px; line-height: 1.4; opacity: .25; transition: opacity 400ms, border-color 400ms }

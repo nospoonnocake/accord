@@ -163,9 +163,12 @@ export function verifyBeats({tape, format}) {
     B({id: 'receipt', frame: 'check', focus: ['audit', 'log'], m: 'audit', set: {audit: 6}, fx: 'receipt', at: 'receipt', truth: 'checked', motion: 1800,
       say: () => {
         const c = R().receipt;
-        if (c.status === 'ok') return `Last, your own record. You hold ack #${c.seq}; entry #${c.seq} is in the log with the same hash.`;
-        if (c.status === 'missing') return `You hold ack #${c.seq}, signed by the relay, and the log has no #${c.seq}. Only you can show this, and the ack is the proof.`;
-        if (c.status === 'pledge') return 'You hold the ack for your pledge only. Pledges don’t count at settlement, so you’re outside this group by choice.';
+        const many = c.held.length > 1;
+        const acks = (many ? 'acks ' : 'ack ') + c.held.map((r) => '#' + r.seq).join(' and ');
+        const found = `You hold ${acks}, and ${many ? 'those entries are' : 'that entry is'} in the log with the same ${many ? 'hashes' : 'hash'}.`;
+        if (c.status === 'ok') return `Last, your own records. ${found}`;
+        if (c.status === 'missing') return `You hold ack #${c.seq} for your ${c.kind}, signed by the relay, and the log has no #${c.seq}. Only you can show this, and the ack is the proof.`;
+        if (c.status === 'pledge') return `Last, your own record. ${found} A pledge doesn’t count at settlement, so you’re outside this group by choice.`;
         return 'This browser holds no acknowledgement to check.';
       }}),
     B({id: 'verdict', focus: ['audit'], set: {audit: 7}, at: 'receipt',

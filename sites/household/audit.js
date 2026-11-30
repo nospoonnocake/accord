@@ -70,17 +70,26 @@ export async function audit({coalition, offer, log, claim, claimSigned = true, r
     missing: removed.filter((e) => e.record.type === 'accord.approval').map((e) => e.record),
   });
 
-  // 5. What this browser holds acknowledgements for. A relay that left a record out could
-  // publish a log and a settlement that agree with each other; only the ack shows it.
-  const mine = receipts.find((r) => r.kind === 'approval') || null;
-  if (!receipts.length) report.receipt = {status: 'none'};
-  else if (!mine) report.receipt = {status: 'pledge', seq: receipts[0].ack.seq};
-  else {
-    const entry = entries.find((e) => e.seq === mine.ack.seq);
-    const there = Boolean(entry) && mine.ack.record_hash === await sha256(canonicalize(entry.record));
-    report.receipt = {status: there ? 'ok' : 'missing', seq: mine.ack.seq, included: computed.included?.includes(signer) || false};
-    if (!there) fail(5, 'The relay acknowledged your approval as #' + mine.ack.seq + ', but the published log does not contain it.');
+  // 5. Every record this browser holds an acknowledgement for, pledge and approval alike.
+  // A relay that left a record out could publish a log and a settlement that agree with each
+  // other; only the ack shows it.
+  const held = [];
+  for (const {kind, ack} of receipts) {
+    const entry = entries.find((e) => e.seq === ack.seq);
+    const there = Boolean(entry) && ack.record_hash === await sha256(canonicalize(entry.record));
+    held.push({kind, seq: ack.seq, there});
+    if (!there) fail(5, 'The relay acknowledged your ' + kind + ' as #' + ack.seq + ', but the published log does not contain it.');
   }
+  const lost = held.find((r) => !r.there);
+  report.receipt = {
+    held,
+    // none: nothing was sent · missing: an acknowledged record isn't in the log ·
+    // pledge: only a pledge was sent, and it is there · ok: an approval was sent, and all are there
+    status: !held.length ? 'none' : lost ? 'missing' : held.some((r) => r.kind === 'approval') ? 'ok' : 'pledge',
+    seq: (lost || held.at(-1))?.seq,
+    kind: (lost || held.at(-1))?.kind,
+    included: computed.included?.includes(signer) || false,
+  };
 
   const gone = new Set(removed.map((e) => e.seq));
   report.ticks = [...entries.map((e) => ({seq: e.seq, type: e.record.type, mine: e.record.signer === signer, ok: good.has(e.seq)})),

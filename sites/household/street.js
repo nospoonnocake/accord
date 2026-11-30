@@ -1,4 +1,5 @@
 import {canonicalize, generateIdentity, settleTrace, sha256, signRecord, validateOffer, validateRecord, verifyAndSettle, verifyRecord} from './vendor/accord-core/index.js';
+import {createAssistant} from './assistant.js';
 import {audit, without} from './audit.js';
 import {createCeilingRuler} from './viz/ceiling.js';
 import {clip, h} from './viz/dom.js';
@@ -35,6 +36,7 @@ const receiptScan = createScan({idPrefix: 'scan-receipt', onStep: (step, detail)
 
 const tape = createTape();
 const ceilingMinor = () => Math.round(el('ceiling').valueAsNumber * 100);
+let ceilingSet = false;    // true once the visitor has continued past the budget step, or signed against it
 // Everything this page sends is logged here as it is sent. The ceiling is only ever compared, never stored.
 const ledger = createLedger(new URL(relay).origin);
 const ledgerNow = () => ledger.snapshot(ceilingMinor(), offer ? offer.tiers.map((tier) => tier.price_minor) : []);
@@ -57,16 +59,16 @@ function draftRecord() {
 const stage = createStage(el('xray'), {
   scan: whatifScan,
   fullScan: receiptScan,
-  ceiling: () => Number.isFinite(ceilingMinor()) && ceilingMinor() > 0 ? pounds(ceilingMinor()) : null,
+  // The input starts on a placeholder figure. Behind the scenes it isn't a ceiling until the visitor has set it.
+  ceiling: () => ceilingSet && Number.isFinite(ceilingMinor()) && ceilingMinor() > 0 ? pounds(ceilingMinor()) : null,
   ledger: ledgerNow,
   draft: draftRecord,
   sourceUrl: 'https://github.com/nospoonnocake/accord/blob/main/relay/src/coalition.js',
-  // Each beat's note is read in the guide bar under the board, always in the same place.
-  say: (text, truth) => { caption = {text, truth}; updateGuide(); },
+  // A click anywhere behind the scenes moves on, the same as the arrow in the note.
+  onContinue: () => { if (view === 'back') guideNext(); },
 });
 stage.setTape(tape, pounds);
 let beats = [];
-let caption = {text: '', truth: ''};
 // What happens behind the scenes is stepped through by the reader, one beat per press.
 const timeline = createTimeline({
   motionOK,
@@ -74,6 +76,7 @@ const timeline = createTimeline({
   render: (k) => stage.apply(fold(beats, k, tape)),
   onState: (state) => {
     document.body.dataset.beat = state.beat?.id || '';
+    stage.progress(state);
     updateGuide();
   },
 });
@@ -81,6 +84,31 @@ const beatAt = (id) => beats.findIndex((b) => b.id === id);
 let lastAct = null;      // the last record the relay acknowledged
 let view = 'site';
 let openingSeen = false;
+
+// ---- Questions about the purchase, answered on the website from what this page knows -----
+
+/** What is true about the offer and this session right now. Never the budget figure itself. */
+function purchaseFacts() {
+  const tiers = tiersByGroup();
+  const count = shownSummary?.pledges.count ?? 0;
+  const upcoming = tiers.find((tier) => tier.min_group > count);
+  const held = (kind) => {
+    const receipt = [...tape.receipts].reverse().find((r) => r.kind === kind);
+    return receipt ? {...receipt.terms, seq: receipt.ack.seq} : null;
+  };
+  return {
+    format: pounds, product: offer.package.description, supplier: offer.supplier.name, closes: closes(),
+    tiers: tiers.map((tier) => ({group: tier.min_group, price: tier.price_minor})), minGroup: offer.min_group,
+    count, simulated: shownSummary?.pledges.simulated ?? 0,
+    price: shownSummary?.offers.find((item) => item.offer.offer_id === offer.offer_id)?.projection.price_minor ?? null,
+    next: upcoming ? {need: upcoming.min_group - count, price: upcoming.price_minor} : null,
+    budgetSet: ceilingSet, pledge: held('pledge'), approval: held('approval'),
+    settlement: settlement ? {settled: settlement.outcome === 'SETTLED', size: settlement.size, price: settlement.price_minor,
+      included: settlement.included.includes(identity.id)} : null,
+    verified: Boolean(published),
+  };
+}
+const assistant = createAssistant(document.querySelector('.site'), {facts: purchaseFacts});
 
 // ---- The board: the website a household uses, and what happens behind it ------------------
 
@@ -92,6 +120,7 @@ function setView(next) {
   el('back-view').inert = next !== 'back';
   el('view-site').setAttribute('aria-pressed', String(next === 'site'));
   el('view-back').setAttribute('aria-pressed', String(next === 'back'));
+  if (next === 'back') stage.refit();
   updateGuide();
 }
 
@@ -112,7 +141,8 @@ function backstage(list, {until} = {}) {
 const HINTS = {
   offer: () => openingSeen ? 'Join the group to carry on.'
     : 'This is the page a household lands on: the package, its price, and a group on their street. Look it over, then see what the page did when it opened.',
-  ceiling: () => 'Set a private budget: drag the ruler or type a figure. Then continue.',
+  ceiling: () => Number.isFinite(ceilingMinor()) && ceilingMinor() > 0 ? 'That budget stays in this browser. Continue when you’re happy with it.'
+    : 'Set a private budget: type a figure, drag the ruler, or use the example. Nothing is filled in for you.',
   terms: () => phase === 'pledge' ? 'Choose your terms. Try a group of 21 and watch the page’s answer change.'
     : 'The same terms again, but this time it is the commitment. Review it when you’re ready.',
   review: () => 'Your call. Confirm or cancel on the page. Nothing is sent unless you confirm.',
@@ -138,22 +168,25 @@ function updateGuide() {
     const {index, limit, count} = timeline;
     const last = index >= count - 1;
     const waiting = !last && index >= limit;
-    text.textContent = caption.text;
-    text.dataset.truth = caption.truth;
-    el('guide-count').textContent = count ? (index + 1) + ' of ' + count : '';
+    // The note itself is on the stage, beside what it describes. The bar says how to move.
+    text.textContent = waiting ? 'Waiting for the relay to answer…'
+      : last ? 'That’s all of it. Click anywhere to go back to the website.' : 'Click anywhere to continue, or press →.';
+    el('guide-count').textContent = count > 1 ? 'Step ' + (index + 1) + ' of ' + count : '';
     el('guide-back').disabled = index <= 0;
     el('guide-skip').hidden = last;
     el('guide-skip').disabled = waiting;
-    next.textContent = last ? 'Back to the website' : waiting ? 'Waiting for the relay…' : 'Next';
-    next.disabled = waiting;
+    next.hidden = true;
     return;
   }
   const scene = document.body.dataset.scene;
-  text.dataset.truth = '';
   text.textContent = scene ? HINTS[scene]?.() || '' : 'Opening the page…';
   el('guide-count').textContent = '';
-  const cta = siteNext();
-  next.textContent = offerPeek() ? 'See behind the scenes' : cta ? 'Next: ' + cta.textContent.trim() : 'Next';
+  // The budget step has no way on until the visitor has set a figure themselves.
+  const unset = scene === 'ceiling' && !(Number.isFinite(ceilingMinor()) && ceilingMinor() > 0);
+  const cta = unset ? null : siteNext();
+  next.hidden = false;
+  next.replaceChildren(offerPeek() ? 'See behind the scenes' : cta ? 'Next: ' + cta.textContent.trim() : 'Next',
+    h('b', {class: 'go', 'aria-hidden': 'true', text: '→'}));
   next.disabled = !offerPeek() && !cta;
 }
 
@@ -503,7 +536,7 @@ function onCeiling(minor) {
   const over = tiers.filter((t) => t.price_minor > minor);
   const list = (ts) => ts.map((t) => pounds(t.price_minor)).join(' and ');
   let says;
-  if (!Number.isFinite(minor)) says = 'Enter a figure to continue.';
+  if (!Number.isFinite(minor)) says = 'No budget set yet. Type a figure, drag the ruler, or use the example.';
   else if (!within.length) says = 'That’s below every tier price, so the page won’t let you join at any price. That’s the safety catch working. Try a figure above ' + pounds(tiers[0].price_minor) + '.';
   else if (!over.length) says = 'Every tier price is within your budget. You could publish up to ' + pounds(tiers.at(-1).price_minor) + ', and nobody would learn you’d go as high as ' + pounds(minor) + '.';
   else says = list(within) + (within.length > 1 ? ' are' : ' is') + ' within your budget. ' + list(over) + (over.length > 1 ? ' are' : ' is') + ' not, so the page won’t let you publish ' + (over.length > 1 ? 'them.' : 'it.');
@@ -517,6 +550,7 @@ function onCeiling(minor) {
   }
   if (Number.isFinite(minor) && !el('trail-ceiling').hidden) setTrail('trail-ceiling', pounds(minor));
   stage.refresh();
+  updateGuide();
   updateWhatif();
 }
 
@@ -580,6 +614,7 @@ async function openStreet() {
   el('message').textContent = '';
   go('offer', {focus: false});
   el('view-back').disabled = false;
+  assistant.enable();
 }
 
 /** When the supplier's offer closes, as a household would read it. */
@@ -613,6 +648,7 @@ async function review() {
   else Object.assign(record, {offer_id: offer.offer_id, expires_at: offer.expires_at, max_price_minor: maxPrice});
   // Signing in memory allows the visitor to inspect every outgoing byte before authorising publication.
   pending = await signRecord(record, identity);
+  ceilingSet = true;
   el('review-kicker').textContent = (phase === 'pledge' ? 'Step 3 of 6' : 'Step 4 of 6') + ' · Confirm';
   el('review-heading').textContent = 'Confirm your ' + phase;
   el('review-lede').textContent = 'Nothing has been sent. Check what you’re agreeing to, then confirm or cancel.';
@@ -688,7 +724,7 @@ async function submit() {
   act.ack = ack;
   act.duplicate = Boolean(duplicate);
   // Keep the acknowledgement: it is this household's proof that the relay had the record.
-  tape.receipts.push({kind: phase, ack});
+  tape.receipts.push({kind: phase, ack, terms: {max: pending.band_max_minor ?? pending.max_price_minor, min: pending.min_group}});
   const before = {count: Number(el('count').textContent), price: shownPrice};
   const summary = await request(route);
   latestSummary = summary;
@@ -871,8 +907,20 @@ function showClosing(report) {
 // ---- Wiring -----------------------------------------------------------------------------
 
 el('tour-start').onclick = () => go('ceiling');
+el('ceiling-example').onclick = () => {
+  // An example a little above the dearest tier, so every tier is within it.
+  el('ceiling').value = String((Math.max(...offer.tiers.map((tier) => tier.price_minor)) + 30000) / 100);
+  ruler.update();
+  updateGuide();
+};
 el('ceiling-next').onclick = () => {
-  if (!el('ceiling').reportValidity()) return;
+  if (!el('ceiling').checkValidity()) {
+    // Nothing is assumed: the visitor sets the figure, or takes the example on purpose.
+    el('ceiling-says').textContent = 'Set a budget first: type a figure, drag the ruler, or use the example.';
+    el('ceiling').focus({preventScroll: true});
+    return;
+  }
+  ceilingSet = true;
   setTrail('trail-ceiling', pounds(ruler.value()));
   go('terms');
   updateWhatif();
@@ -918,7 +966,7 @@ el('guide-skip').onclick = () => timeline.finish();
 document.addEventListener('keydown', (event) => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   if (event.target.closest?.('input, select, textarea, [contenteditable]')) return;
-  if (event.key === 'ArrowRight' && !el('guide-next').disabled) {
+  if (event.key === 'ArrowRight' && (view === 'back' || !el('guide-next').disabled)) {
     event.preventDefault();
     guideNext();
   } else if (event.key === 'ArrowLeft' && view === 'back') {

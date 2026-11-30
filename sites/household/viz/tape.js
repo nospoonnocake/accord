@@ -16,7 +16,7 @@ export function createTape() {
     street: null,          // this browser's own projection from the pledges, beside the relay's summary
     act: null,             // the record being signed or sent right now
     previous: null,        // the record before it, which an approval is shown growing out of
-    receipts: [],          // [{ kind, ack }] relay acknowledgements this browser holds
+    receipts: [],          // [{ kind, ack, terms }] relay acknowledgements this browser holds, with what was signed
     settlement: null,      // { record, sigOk, included, approvals } once the relay has settled
     audit: null,           // the latest report from audit.js, on the published records or a local copy
   };

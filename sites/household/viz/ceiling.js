@@ -29,10 +29,11 @@ export function createCeilingRuler(mount, input, {tiers, format, onChange}) {
   });
   const range = h('input', {type: 'range', class: 'ruler-range', min: lo / 100, max: hi / 100, step: step / 100,
     'aria-label': 'Private ceiling in pounds'});
-  mount.replaceChildren(h('div', {class: 'ruler fx'},
+  const root = h('div', {class: 'ruler fx'},
     h('div', {class: 'ruler-track'}, afford, ...ticks.map((t) => t.node), mark),
     range,
-    h('div', {class: 'ruler-ends', 'aria-hidden': 'true'}, h('span', {text: format(lo)}), h('span', {text: format(hi)}))));
+    h('div', {class: 'ruler-ends', 'aria-hidden': 'true'}, h('span', {text: format(lo)}), h('span', {text: format(hi)})));
+  mount.replaceChildren(root);
 
   const value = () => Math.round(input.valueAsNumber * 100);
 
@@ -40,6 +41,8 @@ export function createCeilingRuler(mount, input, {tiers, format, onChange}) {
     const minor = value();
     const ok = Number.isFinite(minor) && minor > 0;
     const at = ok ? pct(minor) : 0;
+    // Until a figure is set there is no ceiling to mark, and no tier is allowed or blocked yet.
+    root.classList.toggle('is-unset', !ok);
     mark.style.left = at + '%';
     afford.style.width = at + '%';
     mark.classList.toggle('is-off-scale', ok && (minor < lo || minor > hi));
@@ -49,8 +52,8 @@ export function createCeilingRuler(mount, input, {tiers, format, onChange}) {
     for (const {tier, node} of ticks) {
       const within = ok && tier.price_minor <= minor;
       node.classList.toggle('is-ok', within);
-      node.classList.toggle('is-over', !within);
-      node.querySelector('.state').replaceChildren(within ? '✓' : '✕', h('span', {class: 'word', text: within ? ' allowed' : ' blocked'}));
+      node.classList.toggle('is-over', ok && !within);
+      node.querySelector('.state').replaceChildren(...(ok ? [within ? '✓' : '✕', h('span', {class: 'word', text: within ? ' allowed' : ' blocked'})] : []));
     }
     onChange?.(ok ? minor : NaN);
   }

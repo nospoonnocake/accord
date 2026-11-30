@@ -54,10 +54,11 @@ const gatesFor = (kind) => [
  * :param options: { scan (compact scan widget), fullScan (stepping scan widget),
  *   ceiling: () => text or null, ledger: () => ledger snapshot or null,
  *   draft: () => { rows: [[key, value, bad]], errors } or null, sourceUrl,
- *   say?: (text, truth) => void (take each beat's note outside the stage, instead of a callout) }.
- * :return: { el, setTape(tape, format), apply(state), refresh(), setRule(phase, step) }.
+ *   onContinue?: () => void (called when the reader clicks the stage or the arrow in the note) }.
+ * :return: { el, setTape(tape, format), apply(state), refresh(), setRule(phase, step),
+ *   progress({ index, count, limit }) }.
  */
-export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sourceUrl, say = null}) {
+export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sourceUrl, onContinue = null}) {
   let tape = null;
   let format = String;
   let current = null;
@@ -210,9 +211,21 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     h('p', {class: 'xr-col xr-col-offer', text: 'Supplier'}),
     h('span', {class: 'xr-boundary-label', text: 'browser boundary'}),
     vault, bench, intake, log, audit, proj, offer, over, record.el, ackToken.el, settleToken.el), {x: 0, y: 0, w: BOARD.w, h: BOARD.h});
+  // The note for each beat: what happened, how far it can be trusted, and the way on.
   const note = h('p');
-  const callout = h('div', {class: 'xr-callout', role: 'status', 'aria-live': 'polite'}, note);
+  const chip = h('span', {class: 'xr-truth', hidden: true});
+  const counter = h('span', {class: 'xr-callout-count'});
+  const goLabel = h('span', {text: 'Continue'});
+  const go = h('button', {type: 'button', class: 'xr-continue'}, goLabel, h('b', {'aria-hidden': 'true', text: '→'}));
+  const callout = h('div', {class: 'xr-callout', role: 'status', 'aria-live': 'polite'}, note,
+    h('div', {class: 'xr-callout-foot'}, chip, counter, go));
   const view = h('div', {class: 'xr-view'}, board, callout);
+  // A click anywhere on the stage moves on, except on something that does a job of its own.
+  view.addEventListener('click', (event) => {
+    if (go.disabled) return;
+    if (!event.target.closest('.xr-continue') && event.target.closest('a, button, input, select, summary, label')) return;
+    onContinue?.();
+  });
   const el = h('div', {class: 'xr fx'}, view);
   mount.replaceChildren(el);
   const regions = {vault, bench, intake, log, audit, proj, offer};
@@ -280,7 +293,6 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
   }
 
   function setCallout(st, moved) {
-    if (say) return say(st.say || '', st.truth || '');
     const mine = ++calloutRun;
     const text = st.say || '';
     callout.classList.remove('is-on');
@@ -288,7 +300,9 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     const show = () => {
       if (mine !== calloutRun) return;
       note.textContent = text;
-      callout.dataset.truth = st.truth || '';
+      chip.hidden = !st.truth;
+      chip.dataset.truth = st.truth || '';
+      chip.textContent = {checked: 'checked here', relay: 'relay says', code: 'published code'}[st.truth] || '';
       if (narrow()) {
         callout.classList.add('is-docked');
         callout.style.transform = '';
@@ -318,7 +332,9 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
   const outcome = (r) => r?.outcome === 'SETTLED' ? r.size + ' at ' + format(r.price_minor) : 'no deal';
 
   function drawVault(st, act) {
-    ceilingValue.textContent = ceiling() || '—';
+    const set = ceiling();
+    ceilingValue.textContent = set || 'Not set yet';
+    ceilingValue.classList.toggle('is-unset', !set);
     const facts = ['ECDSA P-256'];
     if (tape?.keyExtractable != null) facts.push('extractable: ' + tape.keyExtractable);
     if (tape?.signer) facts.push('signer id ' + clip(tape.signer, 8, 4));
@@ -438,14 +454,14 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     const mine = act?.ack?.seq;
     const shown = list.filter((t) => audited || !(t.seq === mine && !st.docked)).sort((a, b) => a.seq - b.seq);
     const checked = st.sigs !== false;
-    const hot = st.fx === 'receipt' ? tape?.audit?.receipt?.seq : null;
-    const key = shown.map((t) => t.seq + (t.gone ? 'x' : '') + (checked && t.ok ? 'k' : '') + (t.seq === hot ? 'h' : '')).join(',');
+    const hot = new Set(st.fx === 'receipt' ? (tape?.audit?.receipt?.held || []).map((r) => r.seq) : []);
+    const key = shown.map((t) => t.seq + (t.gone ? 'x' : '') + (checked && t.ok ? 'k' : '') + (hot.has(t.seq) ? 'h' : '')).join(',');
     if (key !== tickKey) {
       const grew = tickKey !== '' && shown.length > tickKey.split(',').length;
       tickKey = key;
       tickBox.replaceChildren(...shown.map((t, i) => {
         const tick = h('i', {
-          class: 'xr-tick' + (grew && t.seq === mine ? ' is-new' : '') + (t.seq === hot ? ' is-hot' : ''),
+          class: 'xr-tick' + (grew && t.seq === mine ? ' is-new' : '') + (hot.has(t.seq) ? ' is-hot' : ''),
           'data-type': t.type.replace('accord.', ''), 'data-mine': t.mine ? '1' : null,
           'data-ok': checked && t.ok ? '1' : null, 'data-gone': t.gone ? '1' : null, text: t.seq,
         });
@@ -554,6 +570,17 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     rule.none.el.dataset.ok = none ? '0' : '';
   }
 
+  /** What check 5 found: every record this browser holds an acknowledgement for, against the log. */
+  function receiptLine(c) {
+    const seqs = c.held.map((r) => '#' + r.seq).join(' and ');
+    const many = c.held.length > 1;
+    if (c.status === 'none') return 'This browser sent nothing, so it holds no acknowledgement.';
+    if (c.status === 'missing') return 'You hold ack #' + c.seq + ' for your ' + c.kind + ', signed by the relay. This log has no #' + c.seq + '.';
+    const found = 'Your ' + (many ? 'acks ' : 'ack ') + seqs + ' → the same ' + (many ? 'entries' : 'entry') + ' in the log, same ' + (many ? 'hashes' : 'hash');
+    if (c.status === 'pledge') return found + '. A pledge doesn’t count at settlement, so you’re outside this group by choice.';
+    return found + (c.included ? ' · your key is in the settled group' : ' · your terms weren’t met, so you’re outside the group');
+  }
+
   function drawAudit(st) {
     const report = tape?.audit || null;
     const at = st.audit || 0;
@@ -567,11 +594,7 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       report.ackBad ? report.ackBad + ' of ' + report.approvals + ' approvals don’t match their acknowledgement'
         : report.approvals + ' approvals match the relay’s acknowledgements',
       'The same function the relay runs, over ' + report.counted + ' approvals.',
-      report.receipt.status === 'ok' ? 'Your ack #' + report.receipt.seq + ' → entry #' + report.receipt.seq + ', same hash' +
-          (report.receipt.included ? ' · your key is in the settled group' : ' · your terms weren’t met, so you’re outside the group')
-        : report.receipt.status === 'missing' ? 'You hold ack #' + report.receipt.seq + ', signed by the relay. This log has no #' + report.receipt.seq + '.'
-        : report.receipt.status === 'pledge' ? 'You hold the ack for your pledge. Pledges don’t count at settlement, so you’re outside this group by choice.'
-        : 'This browser sent nothing, so it holds no acknowledgement.',
+      receiptLine(report.receipt),
     ] : Array(5).fill('Nothing to check yet.');
     stages.forEach(({li, detail}, i) => {
       const n = i + 1;
@@ -621,7 +644,18 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     setCallout(st, moved);
   }
 
-  new ResizeObserver(() => { if (current) { setCamera(shownFrame); setCallout(current, false); } }).observe(view);
+  /** Frame the current beat again for the size the stage has now. */
+  function refit() {
+    if (!current || !shownFrame) return;
+    // A stage that crosses the narrow threshold frames one region instead of a pair, and back.
+    const focus = current.focus || Object.keys(regions);
+    shownFrame = narrow() ? (current.m || focus[0] || 'bench') : (current.frame || 'map');
+    setCamera(shownFrame);
+    setCallout(current, false);
+  }
+  new ResizeObserver(refit).observe(view);
+  // Some embedders deliver window resizes without a resize observation; listen for both.
+  addEventListener('resize', refit);
 
   return {
     el,
@@ -635,6 +669,17 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       if (current.bench === 'ledger') drawLedger();
       if (current.bench === 'draft') drawDraft();
       drawLog(current, act);
+    },
+    refit,
+    /** Where the reader is in the sequence: sets the count and what the arrow in the note does. */
+    progress({index, count, limit}) {
+      const last = index >= count - 1;
+      const waiting = !last && index >= limit;
+      counter.textContent = count > 1 ? (index + 1) + ' of ' + count : '';
+      go.disabled = waiting;
+      go.classList.toggle('is-waiting', waiting);
+      goLabel.textContent = waiting ? 'Waiting for the relay' : last ? 'Back to the website' : 'Continue';
+      view.classList.toggle('can-continue', !waiting);
     },
     /** Follow the settlement search as the plot steps through it. */
     setRule(phase, step) {

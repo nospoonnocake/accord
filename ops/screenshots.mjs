@@ -107,7 +107,7 @@ try {
     const site = () => click("#view-site");
     /** Step behind the scenes until a given beat is showing. */
     const stepTo = async (id) => {
-      for (let i = 0; i < 40 && !(await evaluate(beat(id))); i++) { await click("#guide-next"); await pause(250); }
+      for (let i = 0; i < 40 && !(await evaluate(beat(id))); i++) { await click(".xr-continue"); await pause(250); }
       await pause(1300);
     };
     await open(`${base}/street`);

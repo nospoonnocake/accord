@@ -162,7 +162,7 @@ details.scan-table summary { cursor: pointer; color: var(--muted); margin: .6rem
 
 #connections .network-charge { stroke: var(--cyan); stroke-width: 2.6; stroke-dasharray: 0 20; filter: drop-shadow(0 0 3px #8beefa88); transition: stroke-dasharray var(--t-slow) var(--ease-out) }
 #members .joined use { animation: house-on var(--t-slow) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 55ms) }
-@keyframes house-on { from { opacity: .15; transform: translateY(4px) } }
+@keyframes house-on { from { opacity: .15 } }
 #members .joined { filter: drop-shadow(0 0 2px #8beefa66) }
 #members > g:last-child.joined { filter: drop-shadow(0 0 4px #ffc885aa) }
 body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;

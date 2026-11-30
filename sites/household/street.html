@@ -46,8 +46,8 @@
           <div class="product">
             <svg class="product-art" viewBox="0 0 96 72" aria-hidden="true">
               <path class="pa-sun" d="M78 14m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M78 2v3M78 23v3M66 14h3M87 14h3M69.500 5.500l2 2M84.500 20.500l2 2M86.500 5.500l-2 2M71.500 20.500l-2 2"/>
-              <path class="pa-house" d="M8 36 34 14l26 22M14 32v30h40V32M28 62V46h12v16"/>
-              <path class="pa-panel" d="M22 30l12-10 12 10zM28 25h12M34 20v10"/>
+              <path class="pa-house" d="M8 36 18 16H50L60 36ZM14 36v26h40V36M28 62V46h12v16"/>
+              <path class="pa-panel" d="M25 20H43L45 32H23ZM34 20V32M24 26H44"/>
               <path class="pa-battery" d="M64 44h16v18H64zM69 44v-3h6v3M68 50h8M68 55h8"/>
             </svg>
             <div class="product-what">
@@ -88,8 +88,8 @@
                 <circle class="pd-sun" cx="196" cy="40" r="17"/>
                 <path class="pd-ground" d="M0 150h240v20a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z"/>
                 <path class="pd-wall" d="M52 92h120v58H52z"/>
-                <path class="pd-roof" d="M40 94 112 40l72 54z"/>
-                <path class="pd-panel" d="M74 86l38-29 38 29zM93 71.500h38M83 79h58M112 57v29M97 68.500l-8 17.500M127 68.500l8 17.500"/>
+                <path class="pd-roof" d="M38 94 60 46H164L186 94Z"/>
+                <path class="pd-panel" d="M82 54H142L148 86H76ZM79 70H145M97 54 94 86M112 54V86M127 54 130 86"/>
                 <path class="pd-door" d="M102 150v-30h20v30"/>
                 <path class="pd-window" d="M66 106h22v20H66zM136 106h22v20h-22z"/>
                 <path class="pd-battery" d="M184 118h22v32h-22zM190 118v-5h10v5M189 128h12M189 136h12M189 144h12"/>
@@ -124,8 +124,8 @@
           </div>
           <div class="ceiling-field">
             <label for="ceiling">Your private ceiling (£)</label>
-            <input id="ceiling" type="number" min="0.01" step="0.01" inputmode="decimal" autocomplete="off" value="9200" required>
-            <span class="hint">A made-up figure for the demo. Drag the ruler or type a number.</span>
+            <input id="ceiling" type="number" min="0.01" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Not set" required>
+            <span class="hint">Any made-up figure will do for the demo. Type one, drag the ruler, or <button id="ceiling-example" type="button" class="linkish">use an example</button>.</span>
           </div>
           <div id="ceiling-ruler"></div>
           <p id="ceiling-says" class="says"></p>
@@ -247,12 +247,12 @@
       <div id="xray"></div>
     </section>
     </div>
-    <footer class="guide" id="guide">
+    <footer class="guide fx" id="guide">
       <span class="guide-phase" id="guide-phase"></span>
       <p class="guide-text" id="guide-text" role="status" aria-live="polite"></p>
       <span class="guide-count" id="guide-count"></span>
       <div class="guide-buttons">
-        <button id="guide-back" type="button" class="tab">Back</button>
+        <button id="guide-back" type="button" class="tab">← Back</button>
         <button id="guide-skip" type="button" class="tab">Skip</button>
         <button id="guide-next" type="button">Next</button>
       </div>
