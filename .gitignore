@@ -9,6 +9,13 @@
 # Upstream organisers' repo, cloned for reference and tooling
 .upstream/
 
+# Internal working notes: planning, coordination, research and marketing.
+# Kept locally, never published with the product.
+PLAN.md
+coordination/
+research/
+marketing/
+
 # Tooling
 node_modules/
 .wrangler/

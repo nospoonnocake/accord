@@ -52,4 +52,11 @@ git -C .upstream checkout 90d561d6185d3b5625f9d8055da4d259074af745
 node sites/check-local-offer.mjs
 ```
 
-Keep ports `8081` and `8082` free. Set `CHROME_PATH` to your Chrome executable on macOS, Linux, or a Windows installation outside the default path. For an interactive local session, see the [two-site launch commands](coordination/HANDOFF-C0.md).
+Keep ports `8081` and `8082` free. Set `CHROME_PATH` to your Chrome executable on macOS, Linux, or a Windows installation outside the default path.
+
+For an interactive local session, serve the two sites on different origins with the reference server, which sends the CORS headers a cross-site call needs:
+
+```sh
+node .upstream/skills/agentify-website/scripts/serve_site.mjs sites/household --port 8081 --open-as 127.0.0.1
+node .upstream/skills/agentify-website/scripts/serve_site.mjs sites/suppliers/supplier-a --port 8082 --open-as localhost
+```

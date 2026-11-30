@@ -1,6 +1,6 @@
 # Accord threat model (v0.1)
 
-Owner: Claude · 2026-11-29 · Rules: `protocol/semantics.md` · Code: `packages/accord-core`, `relay/`
+Rules: `protocol/semantics.md` · Code: `packages/accord-core`, `relay/`
 
 Accord lets households that don't trust each other, or the suppliers, form a buying group without handing their budget or address to a broker. This page says what it protects, against whom, and **what it doesn't**. Every "stopped" claim links to a test that runs in CI.
 
@@ -33,7 +33,7 @@ Accord lets households that don't trust each other, or the suppliers, form a buy
 | Supplier changes its offer after approvals | Offers are signed; approvals bind to `offer_id` and `expires_at` | `settle.test.js`: tampered offer |
 | Supplier offer whose price rises with group size (makes settlement ambiguous) | `validateOffer` rule R3; relay rejects | `settle.test.js`: rising tiers |
 | Late approvals counted | Approvals after `expires_at` are rejected by the relay and ignored by settlement | `settle.test.js`: late approval |
-| Relay announces a false result | Settlement is deterministic (R6); anyone re-runs it from the public log, and `inputs_hash` pins the inputs | Smoke: independent recompute matches; Astra's street page verifies in the browser and catches a modified log |
+| Relay announces a false result | Settlement is deterministic (R6); anyone re-runs it from the public log, and `inputs_hash` pins the inputs | Smoke: independent recompute matches; the street page verifies in the browser and catches a modified log |
 | Model invents a price or offer | Prices shown come from the signed offer and tool receipts, never from model text | CI browser test: the offer card reads the action receipt |
 | Model submits on the user's behalf | The relay's MCP endpoint has no write tool; page code submits only after the user confirms the exact record | Smoke: MCP lists 3 read-only tools |
 | Key exfiltration by an injected script | CSP: `script-src 'self'`; `connect-src` limited to the site, its peers, the relay and the listed LLM routers | `ops/check-headers.mjs`: `example.com` blocked |
@@ -51,7 +51,7 @@ Accord lets households that don't trust each other, or the suppliers, form a buy
 
 | Limit | Why | What we do instead |
 |---|---|---|
-| **One person controlling many keys** (fake households) | A signature proves which key signed, not that a home exists. There's no identity layer | Say so. Real deployments would add identity or proof of residence (e.g. via a registry such as NANDA's), which is out of scope for six weeks |
+| **One person controlling many keys** (fake households) | A signature proves which key signed, not that a home exists. There's no identity layer | Say so. Real deployments would add identity or proof of residence (e.g. via a registry such as NANDA's), which is outside this version |
 | **Information each round reveals** | Publishing a band, a projection or an outcome leaks something; even one rejected offer does | Bands are coarse; the exact ceiling never leaves the device. We claim *controlled disclosure*, not zero leakage |
 | **Truthful reporting** | The tier rule isn't designed to make suppliers or households reveal true values | Like the commerce arbiter demo, we claim a deterministic, verifiable rule, not an incentive-compatible mechanism |
 | **What the LLM provider sees** | Anything typed in the chat goes to the visitor's chosen provider | The page says so next to the chat box; the ceiling is a form field, not chat text |

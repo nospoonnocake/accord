@@ -6,11 +6,11 @@
 //   --dry-run  Stage the files and write _headers, but deploy nothing.
 //   --create   Create the Pages project first (only needed once per project).
 //
-// Before the first real deploy, Jack runs `npx wrangler@4.169.1 login` once, in his own
+// Before the first real deploy, run `npx wrangler@4.169.1 login` once in your own
 // terminal. This script never reads .env or any API key.
 //
-// It refuses to deploy a site folder with uncommitted changes (the checkout is shared, so
-// the working tree may hold the other agent's work in progress). --allow-dirty overrides.
+// It refuses to deploy a site folder with uncommitted changes, so only committed work is
+// published. --allow-dirty overrides.
 //
 // Headers (Cloudflare Pages `_headers`), following the skill's bundle_and_hosting.md
 // ("Static hosting") and spec §4 ("deploy a restrictive Content Security Policy"):

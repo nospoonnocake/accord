@@ -1,6 +1,6 @@
-# Accord protocol semantics (v0, draft for the 6 Dec freeze)
+# Accord protocol semantics (v0)
 
-Owner: Claude. Source of truth for behaviour; the JSON Schemas in `protocol/schemas/` follow this file, not the other way round. Agreed rules come from PLAN.md §1a (approved by Jack, Astra and Claude on 29 Nov 2026).
+Source of truth for behaviour; the JSON Schemas in `protocol/schemas/` follow this file, not the other way round.
 
 ## 1. Parties and keys
 
@@ -67,7 +67,7 @@ All run with every household browser closed (relay-only):
 2. 19 approvals at max £8,900, min group ≤ 19 → `SETTLED`, size 19, £8,900.
 3. 14 approvals eligible at the £8,900 tier (offer min group 15) → `NO_DEAL`.
 
-Additional tests (C6): exact replay ignored; forged signature rejected; approval after expiry rejected; offer with rising tiers rejected; 5 of 19 authorising only £8,500 → `NO_DEAL` (worked example); all 19 requiring min group 20 → `NO_DEAL`.
+Additional tests: exact replay ignored; forged signature rejected; approval after expiry rejected; offer with rising tiers rejected; 5 of 19 authorising only £8,500 → `NO_DEAL` (worked example); all 19 requiring min group 20 → `NO_DEAL`.
 
 ## 5. Out of scope (stated in the threat model)
 

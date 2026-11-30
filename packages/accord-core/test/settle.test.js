@@ -1,4 +1,4 @@
-// Frozen acceptance tests (PLAN.md §1a, protocol/semantics.md §4) and attack tests (C6).
+// Acceptance tests (protocol/semantics.md §4) and attack tests.
 // Nothing here opens a browser: settlement runs from signed records alone, which is the
 // "every household browser closed" condition.
 
@@ -109,7 +109,7 @@ test("everyone who qualifies at the winning size is included", async () => {
   assert.equal(r.price_minor, 850000);
 });
 
-// ---- Attack tests (C6) -----------------------------------------------------------
+// ---- Attack tests ----------------------------------------------------------------
 
 test("replayed approval leaves the count unchanged (19 stays 19)", async () => {
   const { offer, entries } = await setup(Array(19).fill([850000, 20]));

@@ -1,6 +1,6 @@
-# Accord relay: design sketch (v0)
+# Accord relay: design (v0)
 
-Owner: Claude · Follows `protocol/semantics.md` · Approved approach: MCP server on Cloudflare Workers (DECISIONS.md, 29 Nov).
+Follows `protocol/semantics.md`. An MCP server on Cloudflare Workers.
 
 ## Shape
 
@@ -20,7 +20,7 @@ The runtime's client (`runtime/mcp.js`) speaks Streamable HTTP, protocol `2025-0
 | `get_settlement` | `coalition_id`, `offer_id` | Signed settlement, or "pending until <time>" |
 | `get_receipt` | `coalition_id`, `offer_id`, `signer` | Included or not, size, price |
 
-**Implemented (v0.1, 29 Nov).** Code: `relay/src/`. End-to-end check: `node relay/test/smoke.mjs [base URL]` (11 checks, all passing against `wrangler dev`).
+Code: `relay/src/`. End-to-end check: `node relay/test/smoke.mjs [base URL]`, against `wrangler dev` or the deployed relay.
 
 ### HTTP routes (as built)
 
@@ -36,9 +36,9 @@ The runtime's client (`runtime/mcp.js`) speaks Streamable HTTP, protocol `2025-0
 | `POST /mcp` | agents | Read-only MCP (3 tools above) |
 
 Supplier offers aren't bound to a coalition: one signed offer can be used by many coalitions. Approvals are bound to both the coalition and the offer. The relay accepts offers only from supplier keys listed in `SUPPLIER_IDS`.
-**The MCP endpoint is read-only. There is no write tool on it at all** (agreed with Astra, 29 Nov). That's stronger than filtering tool names in the household's MCP descriptor, because a misconfigured descriptor still can't expose a write. The household page submits pledges and approvals from **site code** to the plain HTTP endpoint below, after the signing site action and user confirmation. This mirrors the commerce demo's rule that agents have no authorisation or settlement power. If another agentic site later needs to write, it gets a separate `/mcp-write` endpoint that accepts only signed records. It's out of scope for now.
+**The MCP endpoint is read-only. There is no write tool on it at all.** That's stronger than filtering tool names in the household's MCP descriptor, because a misconfigured descriptor still can't expose a write. The household page submits pledges and approvals from **site code** to the plain HTTP endpoint below, after the signing site action and user confirmation. This mirrors the commerce demo's rule that agents have no authorisation or settlement power. If another agentic site later needs to write, it gets a separate `/mcp-write` endpoint that accepts only signed records. It's out of scope for now.
 
-**19 simulated households** (agreed with Astra): each has its own throwaway key, and `"simulated": true` is inside the signed record. All 19 run through the same verifier as the visitor's pledge. **Each demo run gets its own coalition**, seeded with the 19, so one visitor's pledge never changes the next visitor's starting count.
+**19 simulated households:** each has its own throwaway key, and `"simulated": true` is inside the signed record. All 19 run through the same verifier as the visitor's pledge. **Each demo run gets its own coalition**, seeded with the 19, so one visitor's pledge never changes the next visitor's starting count.
 
 ### 2. Plain HTTP (for site code and verifiers)
 
@@ -57,11 +57,4 @@ Supplier offers aren't bound to a coalition: one signed offer can be used by man
 - Per-coalition and per-IP rate limits on writes (Durable Object counters).
 - A maximum record size (4 KB) and a maximum number of approvals per offer.
 - Signatures are verified before anything is stored, so invalid records never enter the log.
-
-## Build order
-
-1. `accord-core`: canonicalise, sign/verify (WebCrypto), validate, the R6 settle function, and the frozen tests passing in Node.
-2. Worker + Durable Object with the plain HTTP endpoints, run locally with `wrangler dev`.
-3. The MCP endpoint wrapping the same handlers. Check it with the runtime's MCP client against a test network.
-4. Deploy as `accord-relay` (workers.dev). The household's `allowed_peers` / MCP descriptor gets the relay origin (request to Astra).
 
