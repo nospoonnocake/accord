@@ -51,7 +51,7 @@ Accord lets households that don't trust each other, or the suppliers, form a buy
 
 | Limit | Why | What we do instead |
 |---|---|---|
-| **One person controlling many keys** (fake households) | A signature proves which key signed, not that a home exists. There's no identity layer | Say so. Real deployments would add identity or proof of residence (e.g. via a registry such as NANDA's), which is outside this version |
+| **One person controlling many keys** (fake households) | A signature proves which key signed, not that a home exists. There's no identity layer | Say so. Real deployments would need two separate things: agent identity, for example through a registry such as NANDA's, and an independent proof-of-residence check for the household itself. Both are outside this version |
 | **Information each round reveals** | Publishing a band, a projection or an outcome leaks something; even one rejected offer does | Bands are coarse; the exact ceiling never leaves the device. We claim *controlled disclosure*, not zero leakage |
 | **Truthful reporting** | The tier rule isn't designed to make suppliers or households reveal true values | Like the commerce arbiter demo, we claim a deterministic, verifiable rule, not an incentive-compatible mechanism |
 | **What the LLM provider sees** | Anything typed in the chat goes to the visitor's chosen provider | The page says so next to the chat box; the ceiling is a form field, not chat text |
