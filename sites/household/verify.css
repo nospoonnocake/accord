@@ -1,0 +1,27 @@
+/* Verifier page only. Builds on site.css. */
+.verify .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0 }
+.verify button.secondary { background: transparent; color: var(--cyan) }
+.verify .meta { color: var(--muted); font-size: .9rem; overflow-wrap: anywhere }
+.verify .note { color: var(--muted) }
+.verify code { font-size: .85em }
+.verify h3 { margin: 1.6rem 0 .3rem; font-size: 1.1rem }
+.verify .explain { color: var(--muted); margin-top: 0; max-width: 60ch }
+
+.verdict { margin: 1rem 0; padding: .9rem 1.1rem; border-radius: .45rem; font-weight: 650; font-size: 1.1rem }
+.verdict.pass { background: #0f3b2e; border: 1px solid #5fd69b; color: #d9ffe9 }
+.verdict.fail { background: #45141c; border: 1px solid #ff8a8a; color: #ffe3e3 }
+
+.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem }
+.checks li { display: flex; gap: .6rem; align-items: baseline }
+.checks .mark { flex: none; width: 1.2rem; font-weight: 800 }
+.checks .pass .mark { color: #5fd69b }
+.checks .fail { color: #ffc2c2 }
+.checks .fail .mark { color: #ff8a8a }
+
+.table-wrap { overflow-x: auto }
+.verify table { border-collapse: collapse; width: 100%; min-width: 34rem; font-variant-numeric: tabular-nums }
+.verify th, .verify td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid var(--line) }
+.verify th { color: var(--muted); font-weight: 600; font-size: .9rem }
+.verify tr.settles td { color: #d9ffe9; font-weight: 650 }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }

@@ -1,0 +1,353 @@
+// Accord settlement verifier. Everything here runs in the visitor's browser with the same
+// accord-core the relay uses. The relay is only a source of published records: every
+// signature, acknowledgement and the settlement itself are re-checked locally.
+
+import {
+  canonicalize, generateIdentity, selectApprovals, sha256, signRecord, tierPrice,
+  validateOffer, validateRecord, verifyAndSettle, verifyRecord,
+} from './vendor/accord-core/index.js';
+
+const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
+const supplierSigner = 'MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4';
+const ID_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
+const el = id => document.getElementById(id);
+const money = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP', minimumFractionDigits: 0, maximumFractionDigits: 2});
+const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+
+let published = null;   // records exactly as the relay published them
+let working = null;     // the copy being checked (possibly tampered with, locally)
+let busy = false;
+
+// ---- Relay -----------------------------------------------------------------------
+
+async function request(path, method = 'GET') {
+  const response = await fetch(relay + path, {
+    method, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
+    signal: AbortSignal.timeout(30000),
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error === 'rate_limited'
+    ? 'The demo relay is busy. Please try again in a few minutes.'
+    : (body.error || 'Relay returned HTTP ' + response.status));
+  return body;
+}
+
+async function run(task, status) {
+  if (busy) return;
+  busy = true;
+  for (const button of document.querySelectorAll('button')) button.disabled = true;
+  try {
+    await task();
+  } catch (error) {
+    el(status).textContent = 'Could not complete this step. ' + error.message;
+  } finally {
+    busy = false;
+    for (const button of document.querySelectorAll('button')) button.disabled = false;
+  }
+}
+
+// ---- Audit (pure apart from signature checks) --------------------------------------
+
+/**
+ * Re-check a settlement from its published records.
+ *
+ * :param input: { offer, entries: [{ record, received_at, seq?, ack? }], settlement?,
+ *   relaySigner?, supplierSigner?, unit? }. Entries are the approval entries for the offer.
+ * :return: { checks: [{ ok, text }], search: rows, computed, verdict: { ok, text } }.
+ */
+async function audit({offer, entries, settlement, relaySigner, supplierSigner: expectedSupplier, unit = ''}) {
+  const price = minor => minor == null ? '—' : money.format(minor / 100) + unit;
+  const checks = [];
+  const add = (ok, text) => checks.push({ok, text});
+
+  // 1. The supplier's offer.
+  const offerSigned = await verifyRecord(offer);
+  const offerKey = !expectedSupplier || offer.signer === expectedSupplier;
+  add(offerSigned && offerKey, offerSigned && offerKey
+    ? 'Supplier offer signature valid' + (expectedSupplier ? ' (the key ' + offer.supplier.name + ' publishes)' : '')
+    : !offerSigned ? 'Supplier offer signature does not verify' : 'Supplier offer is signed by an unexpected key');
+  const tiers = [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
+  const rule = validateOffer(offer);
+  add(rule.ok, (rule.ok ? 'Price tiers never rise as the group grows: ' : 'Invalid tiers: ') +
+    tiers.map(t => price(t.price_minor) + ' at ' + t.min_group + '+').join(', '));
+
+  // 2. The approvals.
+  const signers = new Set(entries.map(e => e.record.signer));
+  const simulated = entries.filter(e => e.record.simulated === true).length;
+  add(signers.size === entries.length, plural(entries.length, 'approval', 'approvals') + ' in the log from ' +
+    plural(signers.size, 'signing key', 'different signing keys') +
+    (simulated ? ' (' + simulated + ' marked simulated inside the signed record)' : ''));
+  const valid = [];
+  for (const entry of entries) if (await verifyRecord(entry.record)) valid.push(entry);
+  const badSignatures = entries.length - valid.length;
+  add(badSignatures === 0, badSignatures === 0
+    ? 'All ' + plural(entries.length, 'approval signature', 'approval signatures') + ' valid'
+    : plural(badSignatures, 'approval has', 'approvals have') + ' an invalid signature, so ' + (badSignatures === 1 ? 'it' : 'they') + ' cannot count');
+  const unschematic = [offer, ...entries.map(e => e.record)].filter(r => !validateRecord(r).ok).length;
+  add(unschematic === 0, unschematic === 0
+    ? 'Every record matches its closed schema, so no extra data rides inside a signature'
+    : plural(unschematic, 'record does', 'records do') + ' not match the schema');
+  const late = entries.filter(e => !(Date.parse(e.received_at) <= Date.parse(offer.expires_at))).length;
+  add(late === 0, late === 0 ? 'Every approval arrived before the offer expired' : plural(late, 'approval', 'approvals') + ' arrived late and cannot count');
+
+  // 3. The relay's acknowledgements and signed settlement.
+  if (relaySigner) {
+    let ackProblems = 0, previous = 0;
+    for (const {ack, record, received_at, seq} of entries) {
+      const ok = Number.isSafeInteger(seq) && seq > previous && ack?.type === 'accord.ack' &&
+        ack.signer === relaySigner && ack.seq === seq && ack.received_at === received_at &&
+        ack.record_hash === await sha256(canonicalize(record)) && await verifyRecord(ack);
+      if (!ok) ackProblems++;
+      previous = Number.isSafeInteger(seq) ? seq : previous;
+    }
+    add(ackProblems === 0, ackProblems === 0
+      ? 'Each approval matches the relay’s signed acknowledgement (content hash, order and arrival time)'
+      : plural(ackProblems, 'approval does', 'approvals do') + ' not match the relay’s signed acknowledgement');
+  }
+  if (settlement) {
+    const ok = settlement.signer === relaySigner && await verifyRecord(settlement);
+    add(ok, ok ? 'Settlement signature valid (the relay’s key)' : 'Settlement signature does not verify');
+  }
+
+  // 4. Recompute: the same function the relay ran, then show its search step by step.
+  const computed = await verifyAndSettle(offer, entries.map(({record, received_at}) => ({record, received_at})));
+  const {approvals} = selectApprovals(offer, valid.map(({record, received_at}) => ({record, received_at})));
+  const search = [];
+  for (let size = approvals.length; size >= offer.min_group; size--) {
+    const p = tierPrice(offer, size);
+    if (p === null) continue;
+    const acceptPrice = approvals.filter(a => a.max_price_minor >= p).length;
+    const acceptSize = approvals.filter(a => a.min_group <= size).length;
+    const both = approvals.filter(a => a.max_price_minor >= p && a.min_group <= size).length;
+    search.push({size, price: price(p), acceptPrice, acceptSize, both, ok: both >= size});
+    if (both >= size) break;
+  }
+  const outcome = computed.outcome === 'SETTLED'
+    ? 'SETTLED · ' + plural(computed.size, 'household', 'households') + ' · ' + price(computed.price_minor)
+    : computed.outcome === 'NO_DEAL' ? 'NO DEAL · nobody is committed' : computed.outcome;
+
+  let verdict;
+  if (settlement) {
+    const same = computed.outcome === settlement.outcome && computed.size === settlement.size &&
+      computed.price_minor === settlement.price_minor && computed.inputs_hash === settlement.inputs_hash &&
+      canonicalize(computed.included) === canonicalize(settlement.included);
+    add(same, same ? 'Recomputed result matches the published settlement, including the hash of its inputs'
+      : 'Recomputed result differs from the published settlement');
+    const claimed = settlement.outcome === 'SETTLED'
+      ? settlement.size + ' households at ' + price(settlement.price_minor) : 'no deal';
+    verdict = checks.every(c => c.ok)
+      ? {ok: true, text: 'Verified. Recomputed ' + outcome + ', which matches the published settlement.'}
+      : {ok: false, text: 'Verification failed. The relay published “' + claimed + '”; the records as checked give ' + outcome + '.'};
+  } else {
+    verdict = {ok: checks.every(c => c.ok), text: 'Settled in this browser: ' + outcome + '.'};
+  }
+  return {checks, search, computed, verdict, outcome};
+}
+
+// ---- Rendering -------------------------------------------------------------------
+
+function render(target, report) {
+  const root = el(target);
+  root.replaceChildren();
+  const verdict = document.createElement('p');
+  verdict.className = 'verdict ' + (report.verdict.ok ? 'pass' : 'fail');
+  verdict.textContent = report.verdict.text;
+  const list = document.createElement('ol');
+  list.className = 'checks';
+  for (const check of report.checks) {
+    const item = document.createElement('li');
+    item.className = check.ok ? 'pass' : 'fail';
+    const mark = document.createElement('span');
+    mark.className = 'mark';
+    mark.textContent = check.ok ? '✓' : '✗';
+    mark.setAttribute('aria-hidden', 'true');
+    const hidden = document.createElement('span');
+    hidden.className = 'sr-only';
+    hidden.textContent = check.ok ? 'Pass: ' : 'Fail: ';
+    item.append(mark, hidden, check.text);
+    list.append(item);
+  }
+  const heading = document.createElement('h3');
+  heading.textContent = 'How the group was found';
+  const explain = document.createElement('p');
+  explain.className = 'explain';
+  explain.textContent = 'Starting from everyone who approved, try each group size downwards. A size settles when at least that many approvals accept both the tier price for that size and the size itself.';
+  const table = document.createElement('table');
+  table.innerHTML = '<thead><tr><th scope="col">Group size</th><th scope="col">Tier price</th><th scope="col">Accept the price</th><th scope="col">Accept the size</th><th scope="col">Accept both</th><th scope="col">Result</th></tr></thead>';
+  const body = document.createElement('tbody');
+  for (const row of report.search) {
+    const tr = document.createElement('tr');
+    for (const value of [row.size, row.price, row.acceptPrice, row.acceptSize, row.both, row.ok ? 'Settles' : 'Too few']) {
+      const td = document.createElement('td');
+      td.textContent = value;
+      tr.append(td);
+    }
+    if (row.ok) tr.className = 'settles';
+    body.append(tr);
+  }
+  if (!report.search.length) {
+    const tr = document.createElement('tr');
+    const td = document.createElement('td');
+    td.colSpan = 6;
+    td.textContent = 'Fewer approvals than the offer’s minimum group, so no size can settle.';
+    tr.append(td);
+    body.append(tr);
+  }
+  table.append(body);
+  const wrap = document.createElement('div');
+  wrap.className = 'table-wrap';
+  wrap.append(table);
+  root.append(verdict, list, heading, explain, wrap);
+}
+
+// ---- Published street ------------------------------------------------------------
+
+async function load(id) {
+  const route = '/coalitions/' + encodeURIComponent(id);
+  const [summary, log] = await Promise.all([request(route), request(route + '/log')]);
+  const view = summary.offers?.[0];
+  if (!view) throw new Error('This coalition has no offer.');
+  const offer = view.offer;
+  const settlement = log.settlements.find(s => s.offer_id === offer.offer_id) || null;
+  const entries = log.entries.filter(({record}) => record.type === 'accord.approval' &&
+    record.offer_id === offer.offer_id && record.coalition_id === summary.coalition_id);
+  published = {id, summary, offer, settlement, entries, relaySigner: summary.relay_signer, logUrl: relay + route + '/log'};
+  el('source').hidden = false;
+  el('coalition').textContent = id;
+  el('raw-log').href = published.logUrl;
+  el('relay-key').textContent = published.relaySigner;
+  if (!settlement) {
+    el('pending').hidden = false;
+    el('pending-text').textContent = summary.demo
+      ? 'This demo street has not settled yet. Close its approval window to settle it now.'
+      : 'This coalition settles automatically when its offer expires at ' + offer.expires_at + '.';
+    el('close').hidden = !summary.demo;
+    el('report-section').hidden = true;
+    el('tamper-section').hidden = true;
+    el('status').textContent = '';
+    return;
+  }
+  el('pending').hidden = true;
+  restore();
+}
+
+async function check() {
+  el('status').textContent = 'Checking every signature and recomputing in this browser…';
+  const report = await audit({...working, supplierSigner});
+  render('report', report);
+  el('report-section').hidden = false;
+  el('tamper-section').hidden = false;
+  el('status').textContent = '';
+}
+
+function restore() {
+  working = structuredClone({offer: published.offer, entries: published.entries,
+    settlement: published.settlement, relaySigner: published.relaySigner});
+  el('tamper-note').textContent = 'Showing the records exactly as the relay published them.';
+  return check();
+}
+
+const TAMPER = {
+  price() {
+    const target = working.entries[0];
+    if (!target) throw new Error('There is no approval to change.');
+    const lowest = Math.min(...working.offer.tiers.map(t => t.price_minor));
+    const before = target.record.max_price_minor;
+    target.record.max_price_minor = Math.max(1, lowest - 10000);
+    return 'Changed approval 1’s highest accepted price from ' + money.format(before / 100) + ' to ' +
+      money.format(target.record.max_price_minor / 100) + ', in this browser only. Its signature and the relay’s acknowledgement no longer match.';
+  },
+  omit() {
+    if (!working.entries.length) throw new Error('There is no approval to remove.');
+    working.entries.pop();
+    return 'Removed the last approval, as a relay hiding one would. Every remaining signature still verifies, but the result no longer matches. ' +
+      'If a relay dropped an approval before settling, the result would be consistent, and only the omitted household’s signed acknowledgement would prove it.';
+  },
+  settlement() {
+    if (!working.settlement) throw new Error('There is no settlement to change.');
+    const top = [...working.offer.tiers].sort((a, b) => b.min_group - a.min_group)[0];
+    working.settlement.size = top.min_group;
+    working.settlement.price_minor = top.price_minor;
+    return 'Changed the published settlement to claim ' + top.min_group + ' households at ' +
+      money.format(top.price_minor / 100) + ', in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.';
+  },
+};
+
+async function tamper(kind) {
+  working = structuredClone({offer: published.offer, entries: published.entries,
+    settlement: published.settlement, relaySigner: published.relaySigner});
+  el('tamper-note').textContent = TAMPER[kind]();
+  await check();
+}
+
+async function createDemo() {
+  el('status').textContent = 'Creating a fresh demo street with 19 simulated households…';
+  const coalition = await request('/demo-coalitions', 'POST');
+  const offerId = coalition.offers[0].offer.offer_id;
+  el('status').textContent = 'Closing its approval window so the relay settles it…';
+  await request('/coalitions/' + encodeURIComponent(coalition.coalition_id) + '/demo-close/' + encodeURIComponent(offerId), 'POST');
+  history.replaceState(null, '', '?coalition=' + encodeURIComponent(coalition.coalition_id));
+  await load(coalition.coalition_id);
+}
+
+async function closeWindow() {
+  const id = published.id;
+  await request('/coalitions/' + encodeURIComponent(id) + '/demo-close/' + encodeURIComponent(published.offer.offer_id), 'POST');
+  await load(id);
+}
+
+// ---- Second domain: community broadband, signed and settled in this browser --------
+
+const BROADBAND = {
+  base: [
+    {count: 20, max: 3300, min: 25, who: 'accept up to £33 in any group of 25+'},
+    {count: 10, max: 2800, min: 25, who: 'join only at £28'},
+    {count: 8, max: 3300, min: 40, who: 'accept £33, but only if at least 40 join'},
+  ],
+  extra: {count: 2, max: 2800, min: 25, who: 'join only at £28', label: '2 newcomers'},
+};
+
+async function broadband(withExtra) {
+  el('bb-status').textContent = 'Generating keys and signing records in this browser…';
+  const supplier = await generateIdentity();
+  const expires = new Date(Date.now() + 14 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
+  const offer = await signRecord({
+    type: 'accord.offer', version: '0.1', offer_id: 'fibre-street-demo',
+    supplier: {name: 'Example Fibre (simulated)', origin: 'https://fibre.example'},
+    package: {id: 'fttp-900', description: 'Full-fibre 900 Mbps, 24-month contract'},
+    currency: 'GBP', tiers: [{min_group: 25, price_minor: 3300}, {min_group: 40, price_minor: 2800}],
+    min_group: 25, expires_at: expires,
+  }, supplier);
+  const groups = withExtra ? [...BROADBAND.base, BROADBAND.extra] : BROADBAND.base;
+  const entries = [];
+  const received_at = new Date().toISOString();
+  for (const {count, max, min} of groups) {
+    for (let i = 0; i < count; i++) {
+      const record = await signRecord({type: 'accord.approval', version: '0.1', coalition_id: 'fibre-street-demo',
+        offer_id: offer.offer_id, expires_at: offer.expires_at, max_price_minor: max, min_group: min}, await generateIdentity());
+      entries.push({record, received_at});
+    }
+  }
+  el('bb-groups').textContent = groups.map(g => (g.label || g.count + ' homes') + ' ' + g.who).join(' · ');
+  render('bb-report', await audit({offer, entries, unit: '/month'}));
+  el('bb-status').textContent = '';
+}
+
+// ---- Wiring ----------------------------------------------------------------------
+
+el('create').onclick = () => run(createDemo, 'status');
+el('close').onclick = () => run(closeWindow, 'status');
+el('restore').onclick = () => run(restore, 'status');
+for (const button of document.querySelectorAll('[data-tamper]')) {
+  button.onclick = () => run(() => tamper(button.dataset.tamper), 'status');
+}
+el('bb-38').onclick = () => run(() => broadband(false), 'bb-status');
+el('bb-40').onclick = () => run(() => broadband(true), 'bb-status');
+
+const requested = new URLSearchParams(location.search).get('coalition');
+if (requested && ID_PATTERN.test(requested)) {
+  el('status').textContent = 'Reading the published records…';
+  run(() => load(requested), 'status');
+} else if (requested) {
+  el('status').textContent = 'That coalition ID is not valid.';
+}

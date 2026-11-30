@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://accord-relay.accord-relay.workers.dev; form-action 'none'; base-uri 'none'">
+  <meta name="description" content="Re-check an Accord group settlement in your browser: every signature, the relay's acknowledgements, and the settlement rule itself.">
+  <title>Verify a settlement · Accord Coalition Protocol</title>
+  <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./verify.css">
+  <script type="module" src="./verify.js"></script>
+</head>
+<body>
+<header><a href="./">Accord</a> <span>/ Verifier</span><label class="motion-option"><input id="pause-scene" type="checkbox"> Pause motion</label></header>
+<main class="street verify">
+  <div class="solar-hero compact">
+    <div><h1>Don’t trust the relay. Check it.</h1>
+    <p class="intro">Recompute a group settlement in this browser from its signed records, then tamper with one record and watch verification fail.</p></div>
+  </div>
+
+  <section aria-labelledby="start-heading">
+    <h2 id="start-heading">Choose a settlement</h2>
+    <p>Use a fresh demo street: the relay seeds 19 simulated households and settles it. Or open this page from a street’s receipt to check that street.</p>
+    <button id="create">Create and settle a demo street</button>
+    <div id="source" hidden>
+      <p class="meta">Coalition <code id="coalition"></code> · relay key <code id="relay-key"></code> · <a id="raw-log" rel="noopener">raw signed log</a></p>
+    </div>
+    <div id="pending" hidden>
+      <p id="pending-text"></p>
+      <button id="close" hidden>Close the approval window now</button>
+    </div>
+  </section>
+
+  <p role="status" id="status"></p>
+
+  <section id="report-section" aria-labelledby="report-heading" hidden>
+    <h2 id="report-heading">Verification</h2>
+    <p id="tamper-note" class="note"></p>
+    <div id="report" aria-live="polite"></div>
+  </section>
+
+  <section id="tamper-section" aria-labelledby="tamper-heading" hidden>
+    <h2 id="tamper-heading">Try to cheat</h2>
+    <p>Each change is made to a copy in this browser. Nothing is sent to the relay.</p>
+    <div class="actions">
+      <button data-tamper="price">Lower one approval’s price</button>
+      <button data-tamper="settlement">Inflate the published result</button>
+      <button data-tamper="omit">Hide one approval</button>
+      <button id="restore" class="secondary">Restore published records</button>
+    </div>
+  </section>
+
+  <section aria-labelledby="bb-heading">
+    <h2 id="bb-heading">Same rule, different deal: community broadband</h2>
+    <p>A fibre provider offers £33 a month per home if 25 join, and £28 if 40 join. The homes’ conditions conflict. This example signs every record in your browser and settles it with exactly the same code as the solar street.</p>
+    <div class="actions">
+      <button id="bb-38">38 homes sign up</button>
+      <button id="bb-40">40 homes sign up</button>
+    </div>
+    <p id="bb-groups" class="note"></p>
+    <p role="status" id="bb-status"></p>
+    <div id="bb-report" aria-live="polite"></div>
+  </section>
+
+  <section aria-labelledby="limits-heading">
+    <h2 id="limits-heading">What this proves, and what it doesn’t</h2>
+    <p>A valid signature shows which key signed a record and that it hasn’t changed since. Recomputing shows the published result follows from the published approvals. It can’t show that each key is a real, distinct household, or that the relay published every approval it received. A household whose approval was left out holds the relay’s signed acknowledgement as proof.</p>
+  </section>
+</main>
+</body>
+</html>

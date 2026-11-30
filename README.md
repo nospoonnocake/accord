@@ -1,4 +1,6 @@
-# Accord
+# Accord Coalition Protocol
+
+[![CI](https://github.com/nospoonnocake/accord/actions/workflows/ci.yml/badge.svg)](https://github.com/nospoonnocake/accord/actions/workflows/ci.yml)
 
 **Accord is an open protocol for AI agents on independent websites to coordinate conditional group agreements.** Participants sign the terms they’re willing to accept, and anyone can independently verify the settlement against the published records.
 
@@ -6,9 +8,15 @@
 
 Neighbourhood solar purchasing is the first working demonstration. With 19 simulated households, the projected price is £8,900 per installation. Join as the twentieth and it drops to £8,500. Your exact budget stays in the private field in your browser. You decide whether to approve the advertised price and group size.
 
+## Why Accord is different
+
+Most procurement tools find the best deal for **one** buyer. Accord coordinates **many** buyers whose conditions may conflict: one will pay £8,900, another only £8,500, a third joins only if 20 homes do. A deal settles only if a single outcome satisfies every included participant’s signed conditions, and anyone can recompute that outcome from the public records.
+
 ## Try the public demo
 
 **Become the twentieth household.** Open [the demo street](https://accord-household.pages.dev/street). The relay creates a fresh group with 19 labelled simulated neighbours. Enter a private ceiling, review your public pledge, and watch the projected price change. Approval is a separate choice. Close the demo window using the on-page button to see the signed settlement and whether your household was included. This flow requires no AI provider key.
+
+**Check the result yourself.** The [verifier](https://accord-household.pages.dev/verify) recomputes a settled street in your browser: every signature, the relay’s acknowledgements and the settlement rule. Then try to cheat: lower one approval’s price, inflate the published result or hide an approval, and watch verification fail. The same page settles a second, unrelated deal (community broadband) with exactly the same code.
 
 **Ask the supplier through the agent.** To see the cross-site agent exchange:
 
@@ -22,7 +30,30 @@ Harbourlight is a simulated supplier. The agent exchange displays an unsigned ex
 
 The protocol extends the offer demo with conditional pledges and signed approvals. Each household screens an offer against its exact ceiling locally. Its approval names the offer, the highest **advertised tier price** it accepts, and the smallest group it will join.
 
-At expiry, the settlement algorithm finds the largest group whose members all accept its size and price. If only 19 of 20 pledging households approve, the remaining 19 can settle at £8,900 only if all 19 accepted that price and group size. If just 14 qualify at that tier, nobody is committed. The same conditions could apply to a neighbourhood broadband installation or a group equipment order.
+At expiry, the settlement algorithm finds the largest group whose members all accept its size and price. If only 19 of 20 pledging households approve, the remaining 19 can settle at £8,900 only if all 19 accepted that price and group size. If just 14 qualify at that tier, nobody is committed.
+
+The rule isn’t specific to solar. In the broadband example, a provider offers £33 a month if 25 homes join and £28 if 40 do. Of 38 homes, 10 will only pay £28 and 8 join only if 40 do, so no group of 25 or more agrees at either price: no deal. Two more homes that accept £28 make 40, and then all 40 settle at £28. The same `accord-core` settles both, unchanged ([tests](packages/accord-core/test/broadband.test.js)).
+
+### Where data goes
+
+```mermaid
+flowchart LR
+  subgraph B["Household browser"]
+    C["Exact ceiling<br/>(never leaves the page)"]
+    K["Signing key<br/>(non-extractable)"]
+    A["Household agent"]
+  end
+  S["Supplier site<br/>signed offer, read-only action"]
+  R["Accord relay<br/>signed records, acks, settlement"]
+  V["Verifier<br/>any browser, same accord-core"]
+  L["Visitor's chosen LLM provider"]
+  A -- "after consent: supplier's agent runs locally" --> S
+  A -- "chat only" --> L
+  K -- "signed pledge and approval, after the user confirms" --> R
+  R -- "public signed log" --> V
+```
+
+The supplier’s agent never receives the visitor’s key or private context, and can’t change which model provider is used ([conformance evidence](protocol/CONFORMANCE.md)). The relay never sees the ceiling, only the advertised tier and minimum group size each household signs. The [threat model](protocol/THREAT-MODEL.md) lists what is stopped, what is only detected, and what is out of scope.
 
 ### What verification establishes
 
@@ -35,6 +66,21 @@ A signature attributes a record to a signing key and makes changes to its conten
 | [Protocol core](packages/accord-core/) | Dependency-free JavaScript for P-256 signing, offer validation and deterministic settlement. |
 | [Protocol rules](protocol/semantics.md) | Defines the public records, consent conditions and settlement examples. |
 | [Relay design](relay/DESIGN.md) | A Cloudflare Durable Object stores each street’s signed records and settles its group offer. |
+| [Verifier](sites/household/verify.html) | Recomputes any settlement in the browser and demonstrates tampering. |
+
+## What we test
+
+Every push runs these in [CI](.github/workflows/ci.yml); the live checks also run daily against the deployed sites and relay.
+
+| Area | What is checked | Where |
+| --- | --- | --- |
+| Settlement rule | 20 approve at £8,500 → 20 settle at £8,500 · 19 authorise £8,900 → 19 settle at £8,900 · only 14 qualify → no deal · everyone requiring 20 → no deal · input order doesn’t change the result | [`settle.test.js`](packages/accord-core/test/settle.test.js) |
+| Attacks | Replayed approval doesn’t inflate the count · forged or altered approval rejected · signer swapped · late approval · approval for another offer · tampered offer · offer whose price rises with group size | [`settle.test.js`](packages/accord-core/test/settle.test.js) |
+| Second domain | Broadband: 38 homes → no deal, 40 → all at £28, using the same code | [`broadband.test.js`](packages/accord-core/test/broadband.test.js) |
+| Record format | Closed schemas: a signed record carrying an extra field (an address, a ceiling) is rejected · canonical JSON | [`schemas.test.js`](packages/accord-core/test/schemas.test.js), [`canonical.test.js`](packages/accord-core/test/canonical.test.js) |
+| Relay | Tampered pledge rejected · replay keeps the count · extra field rejected · settlement recomputed independently · MCP exposes only read tools | [`smoke.mjs`](relay/test/smoke.mjs), against the live relay |
+| Browser security | Page CSP blocks other origins · no framing · key never reaches the supplier · private context stays home · invalid, cyclic, over-budget and unapproved peers stopped with visible errors | [`check-headers.mjs`](ops/check-headers.mjs), [`check-interop.mjs`](ops/check-interop.mjs) |
+| Cross-site agent | Consent card, supplier network loaded from its own origin, offer read from the supplier’s action receipt | [`check-local-offer.mjs`](sites/check-local-offer.mjs); the reference `check_partner.mjs`, daily against both live sites |
 
 ## Run the checks
 
@@ -44,7 +90,7 @@ From the repository root, use Node.js 22 or newer to run the protocol tests. No 
 npm --prefix packages/accord-core test
 ```
 
-The cross-site browser test uses Chrome, two local origins, and scripted model replies. It exercises the consent card and the supplier’s actual read action. For a fresh checkout, fetch the organisers’ test tools at the revision used by this project.
+The cross-site browser test uses Chrome, two local origins, and scripted model replies. It exercises the consent card and the supplier’s actual read action. For a fresh checkout, fetch the Open Agentic Web reference tools at the revision used by this project.
 
 ```sh
 git clone https://github.com/cognizant-ai-labs/agentic-web.git .upstream
