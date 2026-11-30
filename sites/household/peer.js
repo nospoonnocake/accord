@@ -20,9 +20,13 @@ export function connectSupplier(engine, householdOrigin, showOffer) {
 
   // Check every request, even when the visitor has remembered consent for this host.
   const requestConsent = engine.requestConsent.bind(engine);
-  engine.requestConsent = info => {
-    if (info.kind === 'mcp' && info.peerOrigin === new URL(relayUrl).host && getStreetState().active)
-      return requestConsent(info);
+  engine.requestConsent = async info => {
+    if (info.kind === 'mcp' && info.peerOrigin === new URL(relayUrl).host && getStreetState().active) {
+      // End this tool invocation with an explicit reason the front agent can report.
+      if (await requestConsent(info) === 'decline')
+        throw new Error('You declined relay access. Street status and price are unavailable.');
+      return 'allow';
+    }
     if (info.kind !== 'network' || info.peerOrigin !== new URL(supplier).host ||
         info.requestText !== requestText) return Promise.resolve('decline');
     return requestConsent(info);

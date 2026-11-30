@@ -6,6 +6,11 @@ export async function checkStreet({call, evaluate, until, publicSite}) {
   const text = id => evaluate('document.getElementById(' + JSON.stringify(id) + ').textContent');
   const visible = id => until(() => evaluate('Boolean(document.getElementById(' + JSON.stringify(id) + ')?.getClientRects().length)'), id);
   const origin = publicSite ? 'https://accord-household.pages.dev' : 'http://127.0.0.1:8081';
+  await call('Page.enable', {});
+  await call('Page.addScriptToEvaluateOnNewDocument', {source: `
+    window.projections = [];
+    document.addEventListener('accord:projection', event => window.projections.push(event.detail));
+  `});
   await call('Page.navigate', {url:origin + '/street.html'});
   await visible('ceiling');
   assert.equal(await text('count'),'19');
@@ -55,6 +60,10 @@ export async function checkStreet({call, evaluate, until, publicSite}) {
   await visible('close');
   await click('close');
   await visible('receipt');
+  assert.deepEqual(await evaluate('window.projections'), [
+    {previous:null, current:{count:19, priceMinor:890000}},
+    {previous:{count:19, priceMinor:890000}, current:{count:20, priceMinor:850000}}
+  ]);
   assert.match(await text('result'), /20 households settled at £8,500 each. Your household is included/);
   const logUrl = new URL(await evaluate('document.getElementById("log").href'));
   const verifierUrl = new URL(await evaluate('document.getElementById("verify-link").href'));

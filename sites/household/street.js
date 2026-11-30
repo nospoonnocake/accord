@@ -9,7 +9,7 @@ const pounds = minor => currency.format(minor / 100);
 let identity, coalition, offer, route, pending, retry, settlement;
 let phase = 'pledge';
 let busy = false;
-let firstProjection;
+let firstProjection, lastProjection;
 
 async function request(path, method = 'GET', data) {
   const response = await fetch(relay + path, {
@@ -74,6 +74,12 @@ function showProjection(summary) {
   if (firstProjection.price != null && view.projection.price_minor !== firstProjection.price) {
     el('previous').textContent = 'Before your pledge · ' + firstProjection.count + ' households at ' + pounds(firstProjection.price) + ' each';
     el('previous').hidden = false;
+  }
+  const current = Object.freeze({count, priceMinor: view.projection.price_minor});
+  if (lastProjection?.count !== count || lastProjection?.priceMinor !== current.priceMinor) {
+    const previous = lastProjection ?? null;
+    lastProjection = current;
+    document.dispatchEvent(new CustomEvent('accord:projection', {detail: {previous, current}}));
   }
 }
 

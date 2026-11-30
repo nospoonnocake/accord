@@ -42,5 +42,13 @@ export async function checkStreetStatus({call, evaluate, until}) {
   assert.ok(answer.includes(state.coalition_id), answer);
   assert.match(answer,/households_pledged.{1,8}19/);
   assert.match(answer,/projected_price_minor.{1,8}890000/);
+  for (const choices of [['decline'], ['allow', 'decline']]) {
+    await evaluate("window.statusTools = []; window.statusAnswer = window.__nsweb.engine.run('Read my street.'); true");
+    for (const choice of choices) {
+      await until(() => evaluate('Boolean(document.querySelector(".ns-consent-actions"))'), 'relay consent');
+      await evaluate('document.querySelector("[data-d=' + choice + ']").click()');
+    }
+    assert.match(await evaluate('window.statusAnswer'), /declined relay access/i);
+  }
   console.log('PASS: household delegated to street_status and read the active coalition from the relay over MCP.');
 }
