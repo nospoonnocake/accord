@@ -31,10 +31,13 @@ Accord lets households that don't trust each other, or the suppliers, form a buy
 | Replay to inflate the count ("19 becomes 20") | One record per key; the relay matches the hash of the whole record | `settle.test.js`: replayed approval; smoke: replay keeps the count at 20 |
 | Extra data riding inside a signed record (an address, the ceiling) | Closed JSON Schemas, checked before the signature | `schemas.test.js`; smoke: signed pledge with `address` rejected |
 | Supplier changes its offer after approvals | Offers are signed; approvals bind to `offer_id` and `expires_at` | `settle.test.js`: tampered offer |
+| **Offer swap:** the street, relay or a receipt uses a different offer from the one the household was shown, including a different offer validly signed under the same `offer_id` | An offer is identified by the hash of the complete signed record, signature included (R10). The household verifies the discovered offer, the street refuses a relay offer whose full hash differs, and the approval preview, receipt and `/verify` all show the same hash. Changing or re-signing an offer means a new `offer_id` | `offer.test.js`: same-ID substitution, re-signing; `sites/check-rejected-offers.mjs` (browser): altered supplier record and same-ID substitution refused before joining; `ops/check-offer-chain.mjs`: supplier offer → street → receipt → recomputed log, one hash; `ops/check-verify.mjs`: a shortened hash isn't accepted |
+| Offer from an unknown supplier key, or a supplier origin rewritten in transit | Households pin the supplier signer ID (the relay's `SUPPLIER_IDS`); `supplier.origin` is part of the signed body | `offer.test.js`: untrusted key, rewritten origin. The relay also refuses offers from keys outside `SUPPLIER_IDS` (`unknown_supplier`; enforced, not yet covered by the smoke test) |
+| Supplier site and relay drift apart | The supplier site publishes the relay's signed offer byte for byte | CI: `ops/sync-offer.mjs --check`; live: `ops/check-offer-chain.mjs` against the deployed supplier |
 | Supplier offer whose price rises with group size (makes settlement ambiguous) | `validateOffer` rule R3; relay rejects | `settle.test.js`: rising tiers |
 | Late approvals counted | Approvals after `expires_at` are rejected by the relay and ignored by settlement | `settle.test.js`: late approval |
 | Relay announces a false result | Settlement is deterministic (R6); anyone re-runs it from the public log, and `inputs_hash` pins the inputs | Smoke: independent recompute matches; the street page verifies in the browser and catches a modified log |
-| Model invents a price or offer | Prices shown come from the signed offer and tool receipts, never from model text | CI browser test: the offer card reads the action receipt |
+| Model invents a price or offer | Prices shown come from the verified signed offer in the action receipt, never from model text | CI browser test: the offer card reads the action receipt and shows it only after `verifyOffer` passes |
 | Model submits on the user's behalf | The relay's MCP endpoint has no write tool; page code submits only after the user confirms the exact record | Smoke: MCP lists 3 read-only tools |
 | Key exfiltration by an injected script | CSP: `script-src 'self'`; `connect-src` limited to the site, its peers, the relay and the listed LLM routers | `ops/check-headers.mjs`: `example.com` blocked |
 | Clickjacking the household page | `frame-ancestors 'none'` (except `bridge/`) | `ops/check-headers.mjs` |
@@ -67,6 +70,7 @@ Household browser (ceiling, key, signing key)  ──signed records only──�
         │ consent card, then the peer network runs locally                   │ signed offers
         ▼                                                                    │
 Supplier network (untrusted instructions)  ◀── shared read action (offer.json) ── Supplier site
+        │   the household verifies the signed offer (pinned key) and compares its full hash with the relay's
         │
         └── model calls go only to the visitor's chosen LLM router (CSP-enforced)
 ```
