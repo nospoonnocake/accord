@@ -11,13 +11,13 @@ import {createScan} from './viz/scan.js';
 import {createEvidence} from './viz/evidence.js';
 import {createLab} from './viz/lab.js';
 import {createPartNav} from './viz/partnav.js';
+import {t} from './l10n.js';
 
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
 const supplierSigner = 'MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4';
 const ID_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
 const el = id => document.getElementById(id);
 const money = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP', minimumFractionDigits: 0, maximumFractionDigits: 2});
-const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 
 let published = null;   // records exactly as the relay published them
 let working = null;     // the copy being checked (possibly tampered with, locally)
@@ -37,8 +37,8 @@ async function request(path, method = 'GET') {
   });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(body.error === 'rate_limited'
-    ? 'The demo relay is busy. Please try again in a few minutes.'
-    : (body.error || 'Relay returned HTTP ' + response.status));
+    ? t('The demo relay is busy. Please try again in a few minutes.')
+    : (body.error || t('Relay returned HTTP {status}', {status: response.status})));
   return body;
 }
 
@@ -49,7 +49,7 @@ async function run(task, status) {
   try {
     await task();
   } catch (error) {
-    el(status).textContent = 'Could not complete this step. ' + error.message;
+    el(status).textContent = t('Could not complete this step. {reason}', {reason: error.message});
   } finally {
     busy = false;
     for (const button of document.querySelectorAll('button')) button.disabled = false;
@@ -66,7 +66,8 @@ async function run(task, status) {
  * :return: { checks: [{ ok, text }], search: rows, computed, verdict: { ok, text } }.
  */
 async function audit({offer, entries, settlement, relaySigner, supplierSigner: expectedSupplier, unit = ''}) {
-  const price = minor => minor == null ? '—' : money.format(minor / 100) + unit;
+  // `unit`, when given, puts a formatted price into its per-period wording ("£28/month").
+  const price = minor => minor == null ? '—' : unit ? unit(money.format(minor / 100)) : money.format(minor / 100);
   const checks = [];
   const add = (ok, text) => checks.push({ok, text});
 
@@ -74,12 +75,12 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
   const offerSigned = await verifyRecord(offer);
   const offerKey = !expectedSupplier || offer.signer === expectedSupplier;
   add(offerSigned && offerKey, offerSigned && offerKey
-    ? 'Supplier offer signature valid' + (expectedSupplier ? ' (the key ' + offer.supplier.name + ' publishes)' : '')
-    : !offerSigned ? 'Supplier offer signature does not verify' : 'Supplier offer is signed by an unexpected key');
+    ? (expectedSupplier ? t('Supplier offer signature valid (the key {supplier} publishes)', {supplier: offer.supplier.name}) : t('Supplier offer signature valid'))
+    : !offerSigned ? t('Supplier offer signature does not verify') : t('Supplier offer is signed by an unexpected key'));
   const tiers = [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
   const rule = validateOffer(offer);
-  add(rule.ok, (rule.ok ? 'Price tiers never rise as the group grows: ' : 'Invalid tiers: ') +
-    tiers.map(t => price(t.price_minor) + ' at ' + t.min_group + '+').join(', '));
+  const tierList = tiers.map(tier => t('{price} at {size}+', {price: price(tier.price_minor), size: tier.min_group})).join(', ');
+  add(rule.ok, rule.ok ? t('Price tiers never rise as the group grows: {tiers}', {tiers: tierList}) : t('Invalid tiers: {tiers}', {tiers: tierList}));
 
   // 2. The approvals.
   const signers = new Set(entries.map(e => e.record.signer));
@@ -87,21 +88,29 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
   const replaced = entries.length - signers.size;
   // A later approval from the same key replaces its earlier one (protocol rule R1), so a
   // repeated key is a change of mind, not a double vote: it counts once.
-  add(true, plural(entries.length, 'approval', 'approvals') + ' in the log from ' +
-    plural(signers.size, 'signing key', 'different signing keys') +
-    (replaced ? ' (' + plural(replaced, 'household changed its approval', 'households changed their approval') + '; only the latest counts)' : '') +
-    (simulated ? ' (' + simulated + ' marked simulated inside the signed record)' : ''));
+  // One approval has one key, so three wordings cover every count; the notes in brackets
+  // are whole remarks that follow the sentence.
+  const inLog = entries.length === 1 ? t('{n} approval in the log from 1 signing key', {n: entries.length})
+    : signers.size === 1 ? t('{n} approvals in the log from 1 signing key', {n: entries.length})
+    : t('{n} approvals in the log from {keys} different signing keys', {n: entries.length, keys: signers.size});
+  const replacedNote = !replaced ? ''
+    : replaced === 1 ? t('({n} household changed its approval; only the latest counts)', {n: replaced})
+    : t('({n} households changed their approval; only the latest counts)', {n: replaced});
+  const simulatedNote = simulated ? t('({n} marked simulated inside the signed record)', {n: simulated}) : '';
+  add(true, [inLog, replacedNote, simulatedNote].filter(Boolean).join(' '));
   const {approvals, rejected} = await countingApprovals(offer, entries);
   const badSignatures = rejected.filter(r => r.reason === 'bad_signature').length;
   add(badSignatures === 0, badSignatures === 0
-    ? 'All ' + plural(entries.length, 'approval signature', 'approval signatures') + ' valid'
-    : plural(badSignatures, 'approval has', 'approvals have') + ' an invalid signature, so ' + (badSignatures === 1 ? 'it' : 'they') + ' cannot count');
+    ? (entries.length === 1 ? t('All {n} approval signature valid', {n: entries.length}) : t('All {n} approval signatures valid', {n: entries.length}))
+    : badSignatures === 1 ? t('{n} approval has an invalid signature, so it cannot count', {n: badSignatures})
+    : t('{n} approvals have an invalid signature, so they cannot count', {n: badSignatures}));
   const unschematic = [offer, ...entries.map(e => e.record)].filter(r => !validateRecord(r).ok).length;
   add(unschematic === 0, unschematic === 0
-    ? 'Every record matches its closed schema, so no extra data rides inside a signature'
-    : plural(unschematic, 'record does', 'records do') + ' not match the schema');
+    ? t('Every record matches its closed schema, so no extra data rides inside a signature')
+    : unschematic === 1 ? t('{n} record does not match the schema', {n: unschematic}) : t('{n} records do not match the schema', {n: unschematic}));
   const late = entries.filter(e => !(Date.parse(e.received_at) <= Date.parse(offer.expires_at))).length;
-  add(late === 0, late === 0 ? 'Every approval arrived before the offer expired' : plural(late, 'approval', 'approvals') + ' arrived late and cannot count');
+  add(late === 0, late === 0 ? t('Every approval arrived before the offer expired')
+    : late === 1 ? t('{n} approval arrived late and cannot count', {n: late}) : t('{n} approvals arrived late and cannot count', {n: late}));
 
   // 3. The relay's acknowledgements and signed settlement.
   if (relaySigner) {
@@ -114,12 +123,13 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
       previous = Number.isSafeInteger(seq) ? seq : previous;
     }
     add(ackProblems === 0, ackProblems === 0
-      ? 'Each approval matches the relay’s signed acknowledgement (content hash, order and arrival time)'
-      : plural(ackProblems, 'approval does', 'approvals do') + ' not match the relay’s signed acknowledgement');
+      ? t('Each approval matches the relay’s signed acknowledgement (content hash, order and arrival time)')
+      : ackProblems === 1 ? t('{n} approval does not match the relay’s signed acknowledgement', {n: ackProblems})
+      : t('{n} approvals do not match the relay’s signed acknowledgement', {n: ackProblems}));
   }
   if (settlement) {
     const ok = settlement.signer === relaySigner && await verifyRecord(settlement);
-    add(ok, ok ? 'Settlement signature valid (the relay’s key)' : 'Settlement signature does not verify');
+    add(ok, ok ? t('Settlement signature valid (the relay’s key)') : t('Settlement signature does not verify'));
   }
 
   // 4. Recompute: the same function the relay ran, then show its search step by step.
@@ -128,25 +138,26 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
   const search = trace.steps.map(step => ({size: step.size, price: price(step.price_minor),
     acceptPrice: step.accept_price.length, acceptSize: step.accept_size.length, both: step.qualifying.length, ok: step.settles}));
   const outcome = computed.outcome === 'SETTLED'
-    ? 'SETTLED · ' + plural(computed.size, 'household', 'households') + ' · ' + price(computed.price_minor)
-    : computed.outcome === 'NO_DEAL' ? 'NO DEAL · nobody is committed' : computed.outcome;
+    ? (computed.size === 1 ? t('SETTLED · {n} household · {price}', {n: computed.size, price: price(computed.price_minor)})
+      : t('SETTLED · {n} households · {price}', {n: computed.size, price: price(computed.price_minor)}))
+    : computed.outcome === 'NO_DEAL' ? t('NO DEAL · nobody is committed') : computed.outcome;
 
   let verdict;
   if (settlement) {
     const same = computed.outcome === settlement.outcome && computed.size === settlement.size &&
       computed.price_minor === settlement.price_minor && computed.inputs_hash === settlement.inputs_hash &&
       canonicalize(computed.included) === canonicalize(settlement.included);
-    add(same, same ? 'Recomputed result matches the published settlement, including the hash of its inputs'
-      : 'Recomputed result differs from the published settlement');
+    add(same, same ? t('Recomputed result matches the published settlement, including the hash of its inputs')
+      : t('Recomputed result differs from the published settlement'));
     const claimed = settlement.outcome === 'SETTLED'
-      ? settlement.size + ' households at ' + price(settlement.price_minor) : 'no deal';
+      ? t('{n} households at {price}', {n: settlement.size, price: price(settlement.price_minor)}) : t('no deal');
     verdict = checks.every(c => c.ok)
-      ? {ok: true, text: 'Verified. Recomputed ' + outcome + ', which matches the published settlement.'}
-      : {ok: false, text: 'Verification failed. The relay published “' + claimed + '”; the records as checked give ' + outcome + '.'};
+      ? {ok: true, text: t('Verified. Recomputed {result}, which matches the published settlement.', {result: outcome})}
+      : {ok: false, text: t('Verification failed. The relay published “{claim}”; the records as checked give {result}.', {claim: claimed, result: outcome})};
   } else {
     // No published settlement to compare with: show the outcome neutrally (a "no deal" is a
     // correct result, not a success or a failure), unless a check failed.
-    verdict = {ok: checks.every(c => c.ok) ? null : false, text: 'Settled in this browser: ' + outcome + '.'};
+    verdict = {ok: checks.every(c => c.ok) ? null : false, text: t('Settled in this browser: {result}.', {result: outcome})};
   }
   // The picture must never contradict the checked result.
   const agrees = trace.result.outcome === computed.outcome && trace.result.size === computed.size &&
@@ -173,21 +184,28 @@ function render(target, report, extras = {}) {
     mark.setAttribute('aria-hidden', 'true');
     const hidden = document.createElement('span');
     hidden.className = 'sr-only';
-    hidden.textContent = check.ok ? 'Pass: ' : 'Fail: ';
+    hidden.textContent = (check.ok ? t('Pass:') : t('Fail:')) + ' ';
     item.append(mark, hidden, check.text);
     list.append(item);
   }
   const heading = document.createElement('h3');
-  heading.textContent = 'How the group was found';
+  heading.textContent = t('How the group was found');
   const explain = document.createElement('p');
   explain.className = 'explain';
-  explain.textContent = 'Starting from everyone who approved, try each group size downwards. A size settles when at least that many approvals accept both the tier price for that size and the size itself.';
+  explain.textContent = t('Starting from everyone who approved, try each group size downwards. A size settles when at least that many approvals accept both the tier price for that size and the size itself.');
   const table = document.createElement('table');
-  table.innerHTML = '<thead><tr><th scope="col">Group size</th><th scope="col">Tier price</th><th scope="col">Accept the price</th><th scope="col">Accept the size</th><th scope="col">Accept both</th><th scope="col">Result</th></tr></thead>';
+  // Built as elements, not markup, so a translation can only ever be text.
+  const head = table.createTHead().insertRow();
+  for (const title of [t('Group size'), t('Tier price'), t('Accept the price'), t('Accept the size'), t('Accept both'), t('Result')]) {
+    const th = document.createElement('th');
+    th.scope = 'col';
+    th.textContent = title;
+    head.append(th);
+  }
   const body = document.createElement('tbody');
   for (const row of report.search) {
     const tr = document.createElement('tr');
-    for (const value of [row.size, row.price, row.acceptPrice, row.acceptSize, row.both, row.ok ? 'Settles' : 'Too few']) {
+    for (const value of [row.size, row.price, row.acceptPrice, row.acceptSize, row.both, row.ok ? t('Settles') : t('Too few')]) {
       const td = document.createElement('td');
       td.textContent = value;
       tr.append(td);
@@ -199,7 +217,7 @@ function render(target, report, extras = {}) {
     const tr = document.createElement('tr');
     const td = document.createElement('td');
     td.colSpan = 6;
-    td.textContent = 'Fewer approvals than the offer’s minimum group, so no size can settle.';
+    td.textContent = t('Fewer approvals than the offer’s minimum group, so no size can settle.');
     tr.append(td);
     body.append(tr);
   }
@@ -211,7 +229,7 @@ function render(target, report, extras = {}) {
   details.className = 'scan-table';
   details.open = true;
   const summary = document.createElement('summary');
-  summary.textContent = 'The same search as a table';
+  summary.textContent = t('The same search as a table');
   details.append(summary, wrap);
   const scan = scans[target];
   if (extras.evidence) evidence.update(extras.evidence);
@@ -228,7 +246,7 @@ async function load(id) {
   const route = '/coalitions/' + encodeURIComponent(id);
   const [summary, log] = await Promise.all([request(route), request(route + '/log')]);
   const view = summary.offers?.[0];
-  if (!view) throw new Error('This coalition has no offer.');
+  if (!view) throw new Error(t('This coalition has no offer.'));
   const offer = view.offer;
   const settlement = log.settlements.find(s => s.offer_id === offer.offer_id) || null;
   const entries = log.entries.filter(({record}) => record.type === 'accord.approval' &&
@@ -249,14 +267,14 @@ async function load(id) {
   if (approved !== null) {
     match.dataset.match = String(approved === hash);
     match.textContent = approved === hash
-      ? '✓ This is the same signed offer your household approved.'
-      : '✗ This is not the offer your household approved: the hashes differ.';
+      ? t('✓ This is the same signed offer your household approved.')
+      : t('✗ This is not the offer your household approved: the hashes differ.');
   }
   if (!settlement) {
     el('pending').hidden = false;
     el('pending-text').textContent = summary.demo
-      ? 'This demo street has not settled yet. Close its approval window to settle it now.'
-      : 'This coalition settles automatically when its offer expires at ' + offer.expires_at + '.';
+      ? t('This demo street has not settled yet. Close its approval window to settle it now.')
+      : t('This coalition settles automatically when its offer expires at {time}.', {time: offer.expires_at});
     el('close').hidden = !summary.demo;
     el('report-section').hidden = true;
     el('tamper-section').hidden = true;
@@ -268,7 +286,7 @@ async function load(id) {
 }
 
 async function check() {
-  el('status').textContent = 'Checking every signature and recomputing in this browser…';
+  el('status').textContent = t('Checking every signature and recomputing in this browser…');
   const report = await audit({...working, supplierSigner});
   const kept = new Set(working.entries.map(e => e.record.signer));
   render('report', report, {
@@ -301,33 +319,32 @@ function restore() {
   mode = 'published';
   working = structuredClone({offer: published.offer, entries: published.entries,
     settlement: published.settlement, relaySigner: published.relaySigner});
-  el('tamper-note').textContent = 'Showing the records exactly as the relay published them.';
+  el('tamper-note').textContent = t('Showing the records exactly as the relay published them.');
   return check();
 }
 
 const TAMPER = {
   price() {
     const target = working.entries[0];
-    if (!target) throw new Error('There is no approval to change.');
-    const lowest = Math.min(...working.offer.tiers.map(t => t.price_minor));
+    if (!target) throw new Error(t('There is no approval to change.'));
+    const lowest = Math.min(...working.offer.tiers.map(tier => tier.price_minor));
     const before = target.record.max_price_minor;
     target.record.max_price_minor = Math.max(1, lowest - 10000);
-    return 'Changed approval 1’s highest accepted price from ' + money.format(before / 100) + ' to ' +
-      money.format(target.record.max_price_minor / 100) + ', in this browser only. Its signature and the relay’s acknowledgement no longer match.';
+    return t('Changed approval 1’s highest accepted price from {before} to {after}, in this browser only. Its signature and the relay’s acknowledgement no longer match.',
+      {before: money.format(before / 100), after: money.format(target.record.max_price_minor / 100)});
   },
   omit() {
-    if (!working.entries.length) throw new Error('There is no approval to remove.');
+    if (!working.entries.length) throw new Error(t('There is no approval to remove.'));
     working.entries.pop();
-    return 'Removed the last approval, as a relay hiding one would. Every remaining signature still verifies, but the result no longer matches. ' +
-      'If a relay dropped an approval before settling, the result would be consistent, and only the omitted household’s signed acknowledgement would prove it.';
+    return t('Removed the last approval, as a relay hiding one would. Every remaining signature still verifies, but the result no longer matches. If a relay dropped an approval before settling, the result would be consistent, and only the omitted household’s signed acknowledgement would prove it.');
   },
   settlement() {
-    if (!working.settlement) throw new Error('There is no settlement to change.');
+    if (!working.settlement) throw new Error(t('There is no settlement to change.'));
     const top = [...working.offer.tiers].sort((a, b) => b.min_group - a.min_group)[0];
     working.settlement.size = top.min_group;
     working.settlement.price_minor = top.price_minor;
-    return 'Changed the published settlement to claim ' + top.min_group + ' households at ' +
-      money.format(top.price_minor / 100) + ', in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.';
+    return t('Changed the published settlement to claim {n} households at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.',
+      {n: top.min_group, price: money.format(top.price_minor / 100)});
   },
 };
 
@@ -340,10 +357,10 @@ async function tamper(kind) {
 }
 
 async function createDemo() {
-  el('status').textContent = 'Creating a fresh demo street with 19 simulated households…';
+  el('status').textContent = t('Creating a fresh demo street with 19 simulated households…');
   const coalition = await request('/demo-coalitions', 'POST');
   const offerId = coalition.offers[0].offer.offer_id;
-  el('status').textContent = 'Closing its approval window so the relay settles it…';
+  el('status').textContent = t('Closing its approval window so the relay settles it…');
   await request('/coalitions/' + encodeURIComponent(coalition.coalition_id) + '/demo-close/' + encodeURIComponent(offerId), 'POST');
   history.replaceState(null, '', '?coalition=' + encodeURIComponent(coalition.coalition_id));
   await load(coalition.coalition_id);
@@ -368,48 +385,49 @@ const OFFERS = {
     tiers: [{min_group: 15, price_minor: 890000}, {min_group: 20, price_minor: 850000}], min_group: 15,
   },
   fibre: {
-    offer_id: 'fibre-street-demo', unit: '/month',
+    offer_id: 'fibre-street-demo', unit: price => t('{price}/month', {price}),
     supplier: {name: 'Example Fibre (simulated)', origin: 'https://fibre.example'},
     package: {id: 'fttp-900', description: 'Full-fibre 900 Mbps, 24-month contract'},
     tiers: [{min_group: 25, price_minor: 3300}, {min_group: 40, price_minor: 2800}], min_group: 25,
   },
 };
 
-const FLEXIBLE = {count: 15, max: 890000, min: 15, who: 'accept up to £8,900 in any group of 15+'};
-const ONLY_AT_20 = {count: 5, max: 850000, min: 20, who: 'joined for £8,500 and only if all 20 do'};
+// `who` words a whole group, count included, so each language can order the sentence its own way.
+const FLEXIBLE = {count: 15, max: 890000, min: 15, who: n => t('{n} households accept up to £8,900 in any group of 15+', {n})};
+const ONLY_AT_20 = {count: 5, max: 850000, min: 20, who: n => t('{n} households joined for £8,500 and only if all 20 do', {n})};
 const BROADBAND_BASE = [
-  {count: 20, max: 3300, min: 25, who: 'accept up to £33 in any group of 25+'},
-  {count: 10, max: 2800, min: 25, who: 'join only at £28'},
-  {count: 8, max: 3300, min: 40, who: 'accept £33, but only if at least 40 join'},
+  {count: 20, max: 3300, min: 25, who: n => t('{n} homes accept up to £33 in any group of 25+', {n})},
+  {count: 10, max: 2800, min: 25, who: n => t('{n} homes join only at £28', {n})},
+  {count: 8, max: 3300, min: 40, who: n => t('{n} homes accept £33, but only if at least 40 join', {n})},
 ];
 
 const EXAMPLES = {
   'sc-all': {
     offer: 'solar', target: 'sc',
     groups: [FLEXIBLE, ONLY_AT_20],
-    why: 'At 20 households the tier price is £8,500. Everyone accepts £8,500, and all 20 accept a group of 20, so all 20 settle.',
+    why: t('At 20 households the tier price is £8,500. Everyone accepts £8,500, and all 20 accept a group of 20, so all 20 settle.'),
   },
   'sc-withdraw': {
     offer: 'solar', target: 'sc',
     groups: [{...FLEXIBLE, count: 14}, ONLY_AT_20],
-    why: 'One flexible neighbour withdraws. At 19 the price would be £8,900, but the five only accept £8,500 in a group of 20, so only 14 qualify, one short of the supplier’s minimum of 15. Nobody is committed. A simple group-buying counter would still show “19 in”.',
+    why: t('One flexible neighbour withdraws. At 19 the price would be £8,900, but the five only accept £8,500 in a group of 20, so only 14 qualify, one short of the supplier’s minimum of 15. Nobody is committed. A simple group-buying counter would still show “19 in”.'),
   },
   'sc-revise': {
     offer: 'solar', target: 'sc',
     groups: [{...FLEXIBLE, count: 14}, {...ONLY_AT_20, revise: {max: 890000, min: 15},
-      who: 'first approved £8,500 at 20+, then each signed a new approval accepting £8,900 at 15+'}],
-    why: 'After the withdrawal, the five each sign a new approval. A household’s latest approval replaces its earlier one, so all 19 now accept £8,900 in a group of 19, and the deal holds.',
+      who: n => t('{n} households first approved £8,500 at 20+, then each signed a new approval accepting £8,900 at 15+', {n})}],
+    why: t('After the withdrawal, the five each sign a new approval. A household’s latest approval replaces its earlier one, so all 19 now accept £8,900 in a group of 19, and the deal holds.'),
   },
   'bb-38': {offer: 'fibre', target: 'bb', groups: BROADBAND_BASE,
-    why: 'At £33 only the 20 flexible homes qualify, short of 25. At £28 a group of 40 is needed, and there are only 38. No deal.'},
-  'bb-40': {offer: 'fibre', target: 'bb', groups: [...BROADBAND_BASE, {count: 2, max: 2800, min: 25, who: 'join only at £28', label: '2 newcomers'}],
-    why: 'Two more homes make 40. At 40 the price is £28, which every home accepts, so all 40 settle.'},
+    why: t('At £33 only the 20 flexible homes qualify, short of 25. At £28 a group of 40 is needed, and there are only 38. No deal.')},
+  'bb-40': {offer: 'fibre', target: 'bb', groups: [...BROADBAND_BASE, {count: 2, max: 2800, min: 25, who: n => t('{n} newcomers join only at £28', {n})}],
+    why: t('Two more homes make 40. At 40 the price is £28, which every home accepts, so all 40 settle.')},
 };
 
 async function example(id) {
   const {offer: kind, target, groups, why} = EXAMPLES[id];
   const spec = OFFERS[kind];
-  el(target + '-status').textContent = 'Generating keys and signing records in this browser…';
+  el(target + '-status').textContent = t('Generating keys and signing records in this browser…');
   const expires = new Date(Date.now() + 14 * 864e5).toISOString().replace(/\.\d+Z$/, 'Z');
   const {unit, ...fields} = spec;
   const offer = await signRecord({type: 'accord.offer', version: '0.1', currency: 'GBP', ...fields, expires_at: expires},
@@ -426,7 +444,7 @@ async function example(id) {
       if (revise) entries.push({record: await approve(revise.max, revise.min), received_at: later});
     }
   }
-  el(target + '-groups').textContent = groups.map(g => (g.label || g.count + ' ' + (kind === 'fibre' ? 'homes' : 'households')) + ' ' + g.who).join(' · ');
+  el(target + '-groups').textContent = groups.map(g => g.who(g.count)).join(' · ');
   el(target + '-why').textContent = why;
   render(target + '-report', await audit({offer, entries, unit}));
   el(target + '-status').textContent = '';
@@ -452,12 +470,12 @@ createLab({presets: el('lab-presets'), groups: el('lab-groups'), result: el('lab
   prices: [850000, 890000, 900000],
   format: minor => money.format(minor / 100),
   presets: [
-    {label: 'Published street (19)', groups: [{count: 19, max_price_minor: 890000, min_group: 15}]},
-    {label: 'A 20th joins at £8,500', groups: [{count: 19, max_price_minor: 890000, min_group: 15}, {count: 1, max_price_minor: 850000, min_group: 20}]},
-    {label: 'Five hold out for £8,500', groups: [{count: 14, max_price_minor: 890000, min_group: 15}, {count: 5, max_price_minor: 850000, min_group: 15}]},
-    {label: 'Everyone waits for 20', groups: [{count: 19, max_price_minor: 890000, min_group: 20}]},
-    {label: '18 + 2 bargain hunters', groups: [{count: 18, max_price_minor: 890000, min_group: 15}, {count: 2, max_price_minor: 850000, min_group: 15}]},
-    {label: 'Four want a big group', groups: [{count: 16, max_price_minor: 890000, min_group: 15}, {count: 4, max_price_minor: 890000, min_group: 21}]},
+    {label: t('Published street (19)'), groups: [{count: 19, max_price_minor: 890000, min_group: 15}]},
+    {label: t('A 20th joins at £8,500'), groups: [{count: 19, max_price_minor: 890000, min_group: 15}, {count: 1, max_price_minor: 850000, min_group: 20}]},
+    {label: t('Five hold out for £8,500'), groups: [{count: 14, max_price_minor: 890000, min_group: 15}, {count: 5, max_price_minor: 850000, min_group: 15}]},
+    {label: t('Everyone waits for 20'), groups: [{count: 19, max_price_minor: 890000, min_group: 20}]},
+    {label: t('18 + 2 bargain hunters'), groups: [{count: 18, max_price_minor: 890000, min_group: 15}, {count: 2, max_price_minor: 850000, min_group: 15}]},
+    {label: t('Four want a big group'), groups: [{count: 16, max_price_minor: 890000, min_group: 15}, {count: 4, max_price_minor: 890000, min_group: 21}]},
   ],
 });
 
@@ -465,8 +483,8 @@ createPartNav(document.querySelector('.part-nav'));
 
 const requested = new URLSearchParams(location.search).get('coalition');
 if (requested && ID_PATTERN.test(requested)) {
-  el('status').textContent = 'Reading the published records…';
+  el('status').textContent = t('Reading the published records…');
   run(() => load(requested), 'status');
 } else if (requested) {
-  el('status').textContent = 'That coalition ID is not valid.';
+  el('status').textContent = t('That coalition ID is not valid.');
 }

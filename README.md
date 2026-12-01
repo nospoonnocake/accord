@@ -28,11 +28,12 @@ Approval is a separate choice from pledging, and you can finish without it. This
 
 **Ask the supplier through the agent.** To see the cross-site agent exchange:
 
-1. Open the [household site](https://accord-household.pages.dev/) and enter your provider key under **AI model settings**. The demo defaults to OpenAI with `gpt-4.1-mini`. Your chat messages go to your selected provider, so keep addresses and personal budgets out of chat.
-2. Select **Request group offer**. The consent card shows the supplier and the exact request for a 4 kWp solar installation with a 5 kWh battery.
-3. Select **Allow** to see Lumenfold Solar’s terms. The household page reads the prices directly from the supplier’s action receipt. The example quotes **£8,900 per household for 15 or more homes** and **£8,500 for 20 or more**.
+1. Open the [household site](https://accord-household.pages.dev/) and scroll to **Ask the supplier through an AI assistant**. In step 1, connect a provider or enter your key under **AI model settings**. The demo defaults to OpenAI with `gpt-4.1-mini`. Your chat messages go to your selected provider, so keep addresses and personal budgets out of chat.
+2. In step 2, select **Request group offer**. The page scrolls to the permission card in step 3, which shows the supplier and the exact request for a 4 kWp solar installation with a 5 kWh battery.
+3. Select **Allow**. The household page checks the offer’s signature against the supplier key it pins, then shows Lumenfold Solar’s terms in step 4: **£8,900 per household for 15 or more homes** and **£8,500 for 20 or more**. If the check fails, no terms are shown.
+4. **Join a group for this offer** opens the demo street with the offer’s ID and hash. The street page refuses to start if its offer has a different hash.
 
-Lumenfold is a simulated supplier. The agent exchange displays an unsigned example quote. The demo street uses a signed supplier offer and simulated buying commitments. You can also inspect the terms directly on the [supplier site](https://accord-supplier-a.pages.dev/).
+Lumenfold is a simulated supplier. Its offer is signed, and the demo street’s buying commitments are simulated. You can also inspect the terms directly on the [supplier site](https://accord-supplier-a.pages.dev/).
 
 ## How group approval works
 

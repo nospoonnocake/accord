@@ -4,6 +4,7 @@
 
 import {clip, h} from './dom.js';
 import {animate} from './motion.js';
+import {t} from '../l10n.js';
 
 /**
  * A small travelling record.
@@ -30,7 +31,7 @@ const WAS = {offer_id: 'package_id', max_price_minor: 'band_max_minor'};
 
 /** A field's value as shown on a record: long ids clipped, money given in pounds too. */
 export function describe(key, value, format) {
-  if (key === 'signer_key') return 'public key (EC P-256)';
+  if (key === 'signer_key') return t('public key (EC P-256)');
   if (key === 'signer') return clip(value, 10, 4);
   if (key === 'max_price_minor' || key === 'band_max_minor' || key === 'price_minor') return value + '  (' + format(value) + ')';
   if (key === 'coalition_id') return clip(value, 13, 4);
@@ -53,15 +54,15 @@ export function createRecordSheet() {
   const ackHash = h('code');
   const step = (name, n, label, ...body) => h('div', {class: 'rs-row', 'data-step': name},
     h('p', {class: 'rs-k'}, h('b', {text: n}), label), ...body);
-  const sortedTag = h('span', {class: 'rs-tag', text: 'sorted · canonical JSON'});
+  const sortedTag = h('span', {class: 'rs-tag', text: t('sorted · canonical JSON')});
   const rows = {
-    fields: step('fields', '1', h('span', null, 'Fields ', sortedTag), list),
-    bytes: step('bytes', '2', 'Bytes that get signed', bytes, bytesMeta),
-    seal: step('seal', '3', 'Signature · ECDSA P-256', h('div', {class: 'rs-line'}, h('i', {class: 'rs-seal'}), sig)),
-    hash: step('hash', '4', 'Record hash · SHA-256 of terms + signature', h('div', {class: 'rs-line'}, h('i', {class: 'rs-hashmark', text: '#'}), hash)),
-    ack: step('ack', '5', 'The relay’s signed acknowledgement', ackLine, h('div', {class: 'rs-line'}, h('i', {class: 'rs-hashmark', text: '#'}), ackHash)),
+    fields: step('fields', '1', h('span', null, t('Fields') + ' ', sortedTag), list),
+    bytes: step('bytes', '2', t('Bytes that get signed'), bytes, bytesMeta),
+    seal: step('seal', '3', t('Signature · ECDSA P-256'), h('div', {class: 'rs-line'}, h('i', {class: 'rs-seal'}), sig)),
+    hash: step('hash', '4', t('Record hash · SHA-256 of terms + signature'), h('div', {class: 'rs-line'}, h('i', {class: 'rs-hashmark', text: '#'}), hash)),
+    ack: step('ack', '5', t('The relay’s signed acknowledgement'), ackLine, h('div', {class: 'rs-line'}, h('i', {class: 'rs-hashmark', text: '#'}), ackHash)),
   };
-  const eq = h('div', {class: 'rs-eq', 'aria-hidden': 'true'}, h('b', {text: '='}), h('span', {text: 'same hash · checked here'}));
+  const eq = h('div', {class: 'rs-eq', 'aria-hidden': 'true'}, h('b', {text: '='}), h('span', {text: t('same hash · checked here')}));
   const el = h('div', {class: 'rs'}, rows.fields, rows.bytes, rows.seal, rows.hash, eq, rows.ack);
   let format = String;
   let shown = null;   // { key, source, nodes }
@@ -70,7 +71,7 @@ export function createRecordSheet() {
   function fill(act, fmt) {
     format = fmt;
     bytes.textContent = act ? clip(act.signedBytes, 96, 0) : '';
-    bytesMeta.textContent = act ? act.signedLength + ' bytes' : '';
+    bytesMeta.textContent = act ? t('{n} bytes', {n: act.signedLength}) : '';
     sig.textContent = act ? clip(act.record.signature, 20, 6) : '';
     hash.textContent = act ? clip(act.hash, 16, 6) : '';
   }
@@ -94,7 +95,7 @@ export function createRecordSheet() {
     const source = mode === 'was' ? previous || act : act;
     if (!source) {
       shown = null;
-      list.replaceChildren(h('div', {class: 'rs-field'}, h('dt', {text: 'No record yet'}), h('dd', {text: 'you’ll build one at step 3'})));
+      list.replaceChildren(h('div', {class: 'rs-field'}, h('dt', {text: t('No record yet')}), h('dd', {text: t('you’ll build one at step 3')})));
       return;
     }
     const key = (mode === 'sorted' ? 'sorted' : 'raw') + '|' + source.hash;
@@ -116,8 +117,8 @@ export function createRecordSheet() {
 
   function ack(value) {
     ackLine.textContent = value
-      ? '#' + value.seq + ' in the log · received ' + value.received_at.replace('T', ' ').replace(/\.\d+Z|Z$/, ' UTC')
-      : 'Nothing has come back yet.';
+      ? t('#{seq} in the log · received {time}', {seq: value.seq, time: value.received_at.replace('T', ' ').replace(/\.\d+Z|Z$/, ' UTC')})
+      : t('Nothing has come back yet.');
     ackHash.textContent = value ? clip(value.record_hash, 16, 6) : '—';
   }
 

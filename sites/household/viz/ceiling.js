@@ -3,6 +3,7 @@
 // tiers above it are blocked by the page. Nothing here is sent anywhere.
 
 import {h} from './dom.js';
+import {t} from '../l10n.js';
 
 /**
  * :param mount: element to build the ruler in.
@@ -23,12 +24,12 @@ export function createCeilingRuler(mount, input, {tiers, format, onChange}) {
   const ticks = [...tiers].sort((a, b) => a.price_minor - b.price_minor).map((tier) => {
     const node = h('div', {class: 'ruler-tier'},
       h('i', {class: 'tick'}), h('span', {class: 'price', text: format(tier.price_minor)}),
-      h('span', {class: 'sub', text: tier.min_group + '+ homes'}), h('span', {class: 'state'}));
+      h('span', {class: 'sub', text: t('{n}+ homes', {n: tier.min_group})}), h('span', {class: 'state'}));
     node.style.left = pct(tier.price_minor) + '%';
     return {tier, node};
   });
   const range = h('input', {type: 'range', class: 'ruler-range', min: lo / 100, max: hi / 100, step: step / 100,
-    'aria-label': 'Private ceiling in pounds'});
+    'aria-label': t('Private ceiling in pounds')});
   const root = h('div', {class: 'ruler fx'},
     h('div', {class: 'ruler-track'}, afford, ...ticks.map((t) => t.node), mark),
     range,
@@ -47,13 +48,13 @@ export function createCeilingRuler(mount, input, {tiers, format, onChange}) {
     afford.style.width = at + '%';
     mark.classList.toggle('is-off-scale', ok && (minor < lo || minor > hi));
     badgeValue.textContent = ok ? format(minor) : '—';
-    range.setAttribute('aria-valuetext', ok ? format(minor) : 'not set');
+    range.setAttribute('aria-valuetext', ok ? format(minor) : t('not set'));
     if (ok && document.activeElement !== range) range.value = String(Math.min(hi, Math.max(lo, minor)) / 100);
     for (const {tier, node} of ticks) {
       const within = ok && tier.price_minor <= minor;
       node.classList.toggle('is-ok', within);
       node.classList.toggle('is-over', ok && !within);
-      node.querySelector('.state').replaceChildren(...(ok ? [within ? '✓' : '✕', h('span', {class: 'word', text: within ? ' allowed' : ' blocked'})] : []));
+      node.querySelector('.state').replaceChildren(...(ok ? [within ? '✓' : '✕', h('span', {class: 'word', text: ' ' + (within ? t('allowed') : t('blocked'))})] : []));
     }
     onChange?.(ok ? minor : NaN);
   }

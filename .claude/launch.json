@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "household-staged",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["ops/serve-staged.mjs", "ops/.dist/accord-household", "8081", "127.0.0.1"],
+      "port": 8081,
+      "url": "http://127.0.0.1:8081"
+    }
+  ]
+}

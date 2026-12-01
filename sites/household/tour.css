@@ -15,15 +15,15 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 
 .tour-layout { display: grid; grid-template-columns: minmax(17rem, 22rem) minmax(0, 1fr); gap: 1.4rem; align-items: start }
 .tour .stage, .tour .chapter {
-  background: rgba(8,26,45,.96); border: 1px solid var(--line); border-radius: .6rem;
-  box-shadow: 0 14px 50px #01081438; padding: clamp(1rem, 3vw, 1.6rem) }
+  background: var(--card); border: 1px solid var(--line); border-radius: .6rem;
+  box-shadow: 0 14px 50px var(--shadow); padding: clamp(1rem, 3vw, 1.6rem) }
 .tour .stage { position: sticky; top: 1rem; padding: 1.1rem 1.2rem }
 .stage .viz-label { margin: 0 }
 .stage h2 { font-size: 1.05rem; margin: .1rem 0 0 }
 .stage #package { margin: .2rem 0 0; color: var(--muted); font-size: .9rem }
 .stage .numbers { gap: .6rem 1.4rem; margin: .9rem 0 .3rem }
 .stage .numbers > div { position: relative; font-size: .88rem; color: var(--muted) }
-.stage .numbers strong { font-size: 2.3rem; color: #9ff0ff }
+.stage .numbers strong { font-size: 2.3rem; color: var(--bright) }
 .stage #previous { font-size: .85rem; margin: .2rem 0 }
 .stage .delta { font-size: .9rem }
 .stage #connections { margin: .5rem 0 .2rem }
@@ -61,7 +61,7 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 /* ---- Progress rail ------------------------------------------------------------------- */
 
 .rail { list-style: none; padding: .7rem .4rem .6rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-  background: rgba(8,26,45,.9); border: 1px solid var(--line); border-radius: .6rem; backdrop-filter: blur(6px) }
+  background: var(--card-2); border: 1px solid var(--line); border-radius: .6rem; backdrop-filter: blur(6px) }
 .rail li { position: relative; display: grid; justify-items: center; gap: .35rem; text-align: center; font-size: .78rem; color: var(--muted); line-height: 1.2 }
 .rail li + li::before, .rail li + li::after { content: ""; position: absolute; top: .82rem; right: 50%; width: 100%; height: 2px; margin-right: .95rem; width: calc(100% - 1.9rem) }
 .rail li + li::before { background: var(--line) }
@@ -72,18 +72,18 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
   transition: background var(--t-base), border-color var(--t-base), color var(--t-base) }
 .rail [data-state="current"] { color: var(--ink); font-weight: 650 }
 .rail [data-state="current"] .n { border-color: var(--cyan); color: var(--cyan); animation: rail-pulse 2.2s ease-out infinite }
-.rail [data-state="done"] .n { background: var(--cyan); border-color: var(--cyan); color: #05202d }
-@keyframes rail-pulse { 0% { box-shadow: 0 0 0 0 #8beefa66 } 70%, 100% { box-shadow: 0 0 0 9px #8beefa00 } }
+.rail [data-state="done"] .n { background: var(--cyan); border-color: var(--cyan); color: var(--on-accent) }
+@keyframes rail-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--cyan) 40%, transparent) } 70%, 100% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--cyan) 0%, transparent) } }
 @media (max-width: 30rem) { .rail .l { font-size: .68rem } }
 
 /* ---- Trail of choices ---------------------------------------------------------------- */
 
 .trail { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem }
 .trail li { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 2rem;
-  background: #0b1d2e; font-size: .85rem; color: var(--muted) }
+  background: var(--well); font-size: .85rem; color: var(--muted) }
 .trail li strong { color: var(--ink) }
 .trail .tick { color: var(--green); font-weight: 800 }
-#trail-ceiling { border-color: #ffc88566 }
+#trail-ceiling { border-color: color-mix(in srgb, var(--amber) 40%, transparent) }
 #trail-ceiling strong { color: var(--amber) }
 .trail li.is-new { animation: chip-in 480ms var(--ease-snap) backwards }
 @keyframes chip-in { from { opacity: 0; transform: scale(.85) } }
@@ -91,15 +91,15 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 /* ---- Stage: tier meter ---------------------------------------------------------------- */
 
 .tier-meter { margin: .8rem 0 0 }
-.tm-bar { position: relative; height: 10px; border-radius: 5px; background: #1a3447; overflow: visible }
-.tm-fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: linear-gradient(90deg, #4bb8c9, var(--cyan));
-  box-shadow: 0 0 10px #8beefa55; transition: width var(--t-slow) var(--ease-out) }
+.tm-bar { position: relative; height: 10px; border-radius: 5px; background: var(--track); overflow: visible }
+.tm-fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: linear-gradient(90deg, var(--cyan-deep), var(--cyan));
+  box-shadow: 0 0 10px color-mix(in srgb, var(--cyan) 33.3%, transparent); transition: width var(--t-slow) var(--ease-out) }
 .tm-cut { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--muted); border-radius: 1px }
 .tm-cut.is-reached { background: var(--amber) }
 .tm-cut.is-unlocking { animation: cut-flash 1.2s ease-out }
-@keyframes cut-flash { 0%, 40% { box-shadow: 0 0 0 6px #ffc88566; background: #fff } }
+@keyframes cut-flash { 0%, 40% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--amber) 40%, transparent); background: #fff } }
 .tm-labels { position: relative; font-size: .74rem; color: var(--muted) }
-.tm-label { position: absolute; padding-right: .4rem; border-right: 1px solid #4b6b82; line-height: 1.1; white-space: nowrap; transform-origin: right center }
+.tm-label { position: absolute; padding-right: .4rem; border-right: 1px solid var(--axis); line-height: 1.1; white-space: nowrap; transform-origin: right center }
 .tm-label.is-reached { border-color: var(--amber) }
 .tm-label b { color: var(--ink) }
 .tm-label.is-reached b { color: var(--amber) }
@@ -115,7 +115,7 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 .tc-when { color: var(--muted) }
 .tc-state { margin-top: .4rem; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
 .tier-cards .is-reached .tc-state { color: var(--cyan) }
-.tier-cards .is-next { border-color: var(--amber); box-shadow: 0 0 0 1px #ffc88544, 0 0 26px #ffc88518 }
+.tier-cards .is-next { border-color: var(--amber); box-shadow: 0 0 0 1px color-mix(in srgb, var(--amber) 26.7%, transparent), 0 0 26px color-mix(in srgb, var(--amber) 9.4%, transparent) }
 .tier-cards .is-next .tc-state { color: var(--amber) }
 
 /* ---- Step 2: private ceiling ----------------------------------------------------------- */
@@ -125,8 +125,8 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 .street .ceiling-field input { width: 11rem; padding: .45rem .6rem; font: 650 1.5rem/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; border-color: var(--amber) }
 
 .ruler { position: relative; margin: 1.2rem 0 .4rem; padding: 2.6rem .2rem 4.2rem; user-select: none; touch-action: none }
-.ruler-track { position: relative; height: 8px; border-radius: 4px; background: #1a3447 }
-.ruler-afford { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: linear-gradient(90deg, #ffc8851a, #ffc885b0); transition: width 110ms linear }
+.ruler-track { position: relative; height: 8px; border-radius: 4px; background: var(--track) }
+.ruler-afford { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--amber) 10.2%, transparent), color-mix(in srgb, var(--amber) 69%, transparent)); transition: width 110ms linear }
 .ruler-tier { position: absolute; top: -6px; transform: translateX(-50%); display: grid; justify-items: center; color: var(--slate); transition: color var(--t-base) }
 .ruler-tier .tick { width: 2px; height: 20px; background: currentColor; border-radius: 1px }
 .ruler-tier .price { margin-top: .25rem; font-weight: 700; font-size: .95rem; white-space: nowrap; font-variant-numeric: tabular-nums }
@@ -136,12 +136,12 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 .ruler-tier.is-ok .state { color: var(--cyan) }
 .ruler-tier.is-over .price { text-decoration: line-through; text-decoration-thickness: 2px }
 .ruler-mark { position: absolute; top: -2.35rem; transform: translateX(-50%); display: grid; justify-items: center; pointer-events: none; transition: left 110ms linear }
-.ruler-mark::after { content: ""; width: 2px; height: 1.65rem; background: var(--amber); box-shadow: 0 0 8px #ffc885aa }
-.ruler-badge { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .55rem; border-radius: 1rem; background: var(--amber); color: #2a1a05; font-size: .85rem; white-space: nowrap; box-shadow: 0 4px 16px #ffc88533 }
-.ruler-badge .lock, .ruler-badge .lock::before { border-color: #2a1a05 }
-.ruler-mark.is-off-scale .ruler-badge { background: #e9c79b }
+.ruler-mark::after { content: ""; width: 2px; height: 1.65rem; background: var(--amber); box-shadow: 0 0 8px color-mix(in srgb, var(--amber) 66.7%, transparent) }
+.ruler-badge { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .55rem; border-radius: 1rem; background: var(--amber); color: var(--on-amber); font-size: .85rem; white-space: nowrap; box-shadow: 0 4px 16px color-mix(in srgb, var(--amber) 20%, transparent) }
+.ruler-badge .lock, .ruler-badge .lock::before { border-color: var(--on-amber) }
+.ruler-mark.is-off-scale .ruler-badge { background: var(--amber-soft) }
 .ruler-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize }
-.ruler:has(.ruler-range:focus-visible) .ruler-badge { outline: 3px solid #ffc885; outline-offset: 3px }
+.ruler:has(.ruler-range:focus-visible) .ruler-badge { outline: 3px solid var(--amber); outline-offset: 3px }
 .ruler-ends { position: absolute; left: .2rem; right: .2rem; bottom: 0; display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); pointer-events: none }
 .says { min-height: 3em; margin: .4rem 0 1rem; font-weight: 600 }
 @media (max-width: 30rem) { .ruler-tier .word { display: none } .ruler-tier .state { font-size: .9rem } }
@@ -169,7 +169,7 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 .price-flip { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin: 0 0 1rem; font-variant-numeric: tabular-nums }
 .price-flip .old { font: 600 1.9rem/1 system-ui, sans-serif; color: var(--muted); text-decoration: line-through; text-decoration-color: var(--amber) }
 .price-flip .arrow { font-size: 1.6rem; color: var(--amber) }
-.price-flip .new { font: 700 3rem/1 system-ui, sans-serif; color: var(--green); text-shadow: 0 0 22px #5fd69b44 }
+.price-flip .new { font: 700 3rem/1 system-ui, sans-serif; color: var(--green); text-shadow: 0 0 22px color-mix(in srgb, var(--green) 26.7%, transparent) }
 .price-flip .for { flex-basis: 100%; font-weight: 600 }
 .chapter:not([hidden]) .price-flip .old { animation: flip-old 700ms var(--ease-out) 250ms backwards }
 .chapter:not([hidden]) .price-flip .arrow { animation: ch-rise 400ms var(--ease-out) 650ms backwards }
@@ -181,10 +181,10 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 /* ---- Receipt ------------------------------------------------------------------------------ */
 
 .receipt-result { margin: 0; padding: 1rem 1.1rem; border-radius: .5rem; border: 1px solid var(--line); background: var(--panel); font-size: 1.15rem; font-weight: 650 }
-.receipt-result[data-outcome="in"] { border-color: var(--green); background: #0f3b2e; color: #d9ffe9 }
+.receipt-result[data-outcome="in"] { border-color: var(--green); background: var(--good-bg); color: var(--good-ink) }
 .receipt-result[data-outcome="out"], .receipt-result[data-outcome="none"] { border-color: var(--slate) }
 .chapter:not([hidden]) .receipt-result[data-outcome="in"] { animation: stamp-in 700ms var(--ease-snap) 200ms backwards }
-@keyframes stamp-in { from { opacity: 0; transform: scale(1.06); box-shadow: 0 0 0 8px #5fd69b33 } }
+@keyframes stamp-in { from { opacity: 0; transform: scale(1.06); box-shadow: 0 0 0 8px color-mix(in srgb, var(--green) 20%, transparent) } }
 .verify-step { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line) }
 .verify-step h3 { margin: 0 0 .4rem; font-size: 1.3rem }
 .verify-step p { max-width: 62ch }
@@ -198,16 +198,16 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 
 /* ---- Verifier: part navigation --------------------------------------------------------------- */
 
-.part-nav { position: sticky; top: 0; z-index: 5; margin: 0 0 1rem; padding: .55rem 0; background: linear-gradient(#08192ef2 70%, #08192e00) }
+.part-nav { position: sticky; top: 0; z-index: 5; margin: 0 0 1rem; padding: .55rem 0; background: linear-gradient(rgba(var(--page-rgb),.95) 70%, rgba(var(--page-rgb),0)) }
 .part-nav ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem }
 .part-nav a { display: flex; align-items: center; gap: .45rem; padding: .35rem .5rem; border-radius: .4rem; border: 1px solid var(--line);
-  background: #0b1d2e; color: var(--muted); font-size: .82rem; text-decoration: none; transition: border-color var(--t-base), color var(--t-base), background var(--t-base) }
+  background: var(--well); color: var(--muted); font-size: .82rem; text-decoration: none; transition: border-color var(--t-base), color var(--t-base), background var(--t-base) }
 .part-nav .n { flex: none; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 1.5px solid var(--line); font-size: .72rem; font-weight: 700 }
-.part-nav a[aria-current="true"] { border-color: var(--cyan); color: var(--ink); background: #10293d }
-.part-nav a[aria-current="true"] .n { border-color: var(--cyan); background: var(--cyan); color: #05202d }
+.part-nav a[aria-current="true"] { border-color: var(--cyan); color: var(--ink); background: var(--well-2) }
+.part-nav a[aria-current="true"] .n { border-color: var(--cyan); background: var(--cyan); color: var(--on-accent) }
 .part-nav a.is-locked { opacity: .55 }
 .verify section { scroll-margin-top: 4rem }
-.watch { margin: .8rem 0 1rem; padding: .55rem .8rem; border-left: 3px solid var(--amber); background: #ffc8850d; border-radius: 0 .35rem .35rem 0; color: var(--ink); max-width: 70ch }
+.watch { margin: .8rem 0 1rem; padding: .55rem .8rem; border-left: 3px solid var(--amber); background: color-mix(in srgb, var(--amber) 5.1%, transparent); border-radius: 0 .35rem .35rem 0; color: var(--ink); max-width: 70ch }
 .watch b { color: var(--amber); margin-right: .35rem }
 @media (max-width: 44rem) {
   .part-nav .l { display: none }
