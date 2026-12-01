@@ -3,7 +3,8 @@
 //     recomputed result matches the relay's signed settlement;
 //   - each local tamper (lower a price, inflate the result, hide an approval) fails
 //     verification, and "Restore" verifies again;
-//   - a shared ?coalition=<id> link re-verifies the same street on a fresh load;
+//   - a shared ?coalition=<id> link re-verifies the same street on a fresh load, shows the
+//     full offer hash computed in the page, and compares a receipt's ?h= in full;
 //   - the broadband example gives no deal for 38 homes and 40 homes at £28 for 40;
 //   - the animated settlement scan, evidence chain and what-if lab end in the same results;
 //   - no CSP violations or page errors.
@@ -23,6 +24,7 @@ import { setTimeout as pause } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 import { serveStaged } from "./serve-staged.mjs";
 import { waitForDevToolsPort } from "./chrome-port.mjs";
+import { offerHash } from "../packages/accord-core/src/index.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const local = process.argv.includes("--local");
@@ -164,6 +166,20 @@ try {
   await cdp("Page.navigate", { url });
   const shared = await until(STATE("report"));
   check(shared?.pass === true && shared.checks === 9, "shared ?coalition= link verifies the same street on a fresh load", shared);
+
+  // 3a. Offer identity (R10): the page computes the full offer hash itself, and a receipt
+  // link carrying the approved hash (?h=) is compared in full.
+  const signedOffer = JSON.parse(await readFile(path.join(ROOT, "protocol", "examples", "offer-supplier-a.signed.json"), "utf8"));
+  const expectedHash = await offerHash(signedOffer);
+  const shownHash = await evaluate(`document.getElementById('offer-hash').textContent`);
+  check(shownHash === expectedHash, "the verifier computes the same full offer hash as the signed offer file", { shownHash, expectedHash });
+  const matchFor = async (h) => {
+    await cdp("Page.navigate", { url: `${url}&h=${encodeURIComponent(h)}` });
+    await until(STATE("report"));
+    return until(`(() => { const m = document.getElementById('offer-match'); return m && !m.hidden && m.dataset.match ? m.dataset.match : null; })()`);
+  };
+  check(await matchFor(expectedHash) === "true", "a fresh tab with the approved hash confirms it's the same offer");
+  check(await matchFor(expectedHash.slice(0, 12)) === "false", "a shortened hash is not accepted as a match");
 
   // 4. Second domain: broadband, signed and settled in the browser.
   const bb38 = await clickAndRead("#bb-38", "bb-report");

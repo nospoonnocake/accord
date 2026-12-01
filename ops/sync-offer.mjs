@@ -8,7 +8,7 @@
 // bundles. The site copy is generated: never edit it by hand. Changing or re-signing the offer
 // means a new offer_id (R10). Bytes are compared with LF line endings, so a Windows
 // checkout (CRLF) isn't reported as different; the deployed copy is compared by canonical
-// hash in ops/check-live-offer.mjs.
+// hash in ops/check-offer-chain.mjs.
 
 import { readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";

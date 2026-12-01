@@ -88,6 +88,9 @@ jobs:
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
           node ops/check-verify.mjs --local
 
+      - name: Signed-offer chain, this checkout's supplier offer to receipt (live relay, one demo street)
+        run: node ops/check-offer-chain.mjs --local
+
       - name: Two-origin browser test, street flow and street status over MCP (scripted model, live relay)
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
@@ -122,8 +125,8 @@ jobs:
           node .upstream/skills/agentify-website/scripts/check_partner.mjs
           https://accord-household.pages.dev/accord_household
 
-      - name: Deployed supplier and relay hold the same signed offer (creates one demo coalition)
-        run: node ops/check-live-offer.mjs
+      - name: Signed-offer chain, deployed supplier to receipt (live relay, creates one demo coalition)
+        run: node ops/check-offer-chain.mjs
 
       - name: Relay smoke test (12 checks, creates one demo coalition)
         run: node relay/test/smoke.mjs https://accord-relay.accord-relay.workers.dev

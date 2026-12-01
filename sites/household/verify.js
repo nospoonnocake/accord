@@ -3,7 +3,7 @@
 // signature, acknowledgement and the settlement itself are re-checked locally.
 
 import {
-  canonicalize, generateIdentity, settleTrace, sha256, signRecord,
+  canonicalize, generateIdentity, offerHash, settleTrace, sha256, signRecord,
   validateOffer, validateRecord, verifyAndSettle, verifyRecord,
 } from './vendor/accord-core/index.js';
 import {countingApprovals, scanModel} from './viz/model.js';
@@ -238,6 +238,20 @@ async function load(id) {
   el('coalition').textContent = id;
   el('raw-log').href = published.logUrl;
   el('relay-key').textContent = published.relaySigner;
+  // The offer hash (protocol rule R10), computed in this browser from the published signed
+  // offer. A receipt link can carry the hash the household approved (?h=); compare in full.
+  const hash = await offerHash(offer);
+  el('offer-ref').textContent = offer.offer_id;
+  el('offer-hash').textContent = hash;
+  const approved = new URLSearchParams(location.search).get('h');
+  const match = el('offer-match');
+  match.hidden = approved === null;
+  if (approved !== null) {
+    match.dataset.match = String(approved === hash);
+    match.textContent = approved === hash
+      ? '✓ This is the same signed offer your household approved.'
+      : '✗ This is not the offer your household approved: the hashes differ.';
+  }
   if (!settlement) {
     el('pending').hidden = false;
     el('pending-text').textContent = summary.demo
