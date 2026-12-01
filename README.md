@@ -2,15 +2,17 @@
 
 [![CI](https://github.com/nospoonnocake/accord/actions/workflows/ci.yml/badge.svg)](https://github.com/nospoonnocake/accord/actions/workflows/ci.yml)
 
-**Accord is an open protocol for AI agents on independent websites to coordinate conditional group agreements.** Participants sign the terms they’re willing to accept, and anyone can independently verify the settlement against the published records.
+> **When AI agents act for different people, those people should be able to agree on something together without handing a platform, a broker or a model more than the terms they chose to sign.**
+
+**Accord is an open protocol for that: a commitment layer for agents on independent websites.** Each person signs a conditional commitment (“I’m in at up to £8,500 if at least 20 join”), a neutral relay only keeps the signed records, and a fixed rule that anyone can rerun decides who is in.
 
 **Agents discover opportunities. People authorise commitments. Accord verifies agreements.**
 
-Neighbourhood solar purchasing is the first working demonstration. With 19 simulated households, the projected price is £8,900 per installation. Join as the twentieth and it drops to £8,500. Your exact budget stays in the private field in your browser. You decide whether to approve the advertised price and group size.
-
 ## Why Accord is different
 
-Most procurement tools find the best deal for **one** buyer. Accord coordinates **many** buyers whose conditions may conflict: one will pay £8,900, another only £8,500, a third joins only if 20 homes do. A deal settles only if a single outcome satisfies every included participant’s signed conditions, and anyone can recompute that outcome from the public records.
+Agents usually act for one person. Agreements between many people usually run through a middleman: a platform or organiser who sees everyone’s limits, decides the outcome and asks to be trusted. Accord removes that middleman. Each person’s limit stays on their own device, only the condition they accept is published, and anyone can recompute the outcome from the signed records. When conditions conflict (one will pay £8,900, another only £8,500, a third joins only if 20 homes do), Accord settles the largest group that satisfies everyone included, or there’s no deal.
+
+**The first demonstration is neighbourhood solar.** With 19 simulated households, the projected price is £8,900 per installation. Join as the twentieth and it drops to £8,500. Your exact budget stays in a private field in your browser, and you decide whether to approve the advertised price and group size. The same code settles a community broadband deal. Version 0.1 covers agreements where each commitment depends on how many others join, on terms you can state as numbers: group orders, community energy tariffs, shared bookings.
 
 ## Try the public demo
 
@@ -32,7 +34,7 @@ Approval is a separate choice from pledging, and you can finish without it. This
 2. Select **Request group offer**. The consent card shows the supplier and the exact request for a 4 kWp solar installation with a 5 kWh battery.
 3. Select **Allow** to see Lumenfold Solar’s terms. The household page reads the prices directly from the supplier’s action receipt. The example quotes **£8,900 per household for 15 or more homes** and **£8,500 for 20 or more**.
 
-Lumenfold is a simulated supplier. The agent exchange displays an unsigned example quote. The demo street uses a signed supplier offer and simulated buying commitments. You can also inspect the terms directly on the [supplier site](https://accord-supplier-a.pages.dev/).
+Lumenfold is a simulated supplier. Its offer is signed: the household page shows it only after checking the signature against Lumenfold’s pinned key, and the same signed offer, identified by its hash, carries through to the street, your receipt and the verifier. The neighbours on the demo street are simulated. You can also inspect the terms directly on the [supplier site](https://accord-supplier-a.pages.dev/).
 
 ## How group approval works
 
