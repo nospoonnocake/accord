@@ -103,6 +103,12 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the live checks run from the commit each site was deployed from
+
+      - name: Deployed versions (reports lag behind main; never fails)
+        id: versions
+        run: node ops/deployed-version.mjs
 
       - name: Check out the organisers' repo
         uses: actions/checkout@v4
@@ -126,12 +132,12 @@ jobs:
           https://accord-household.pages.dev/accord_household
 
       - name: Signed-offer chain, deployed supplier to receipt (live relay, creates one demo coalition)
-        run: node ops/check-offer-chain.mjs
+        run: bash ops/at-deployed.sh "${{ steps.versions.outputs.supplier }}" ops/check-offer-chain.mjs
 
       - name: Relay smoke test (12 checks, creates one demo coalition)
         run: node relay/test/smoke.mjs https://accord-relay.accord-relay.workers.dev
 
-      - name: Deployed verifier page (creates one demo coalition)
+      - name: Deployed verifier page, checks from its deployed commit (creates one demo coalition)
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
-          node ops/check-verify.mjs
+          bash ops/at-deployed.sh "${{ steps.versions.outputs.household }}" ops/check-verify.mjs

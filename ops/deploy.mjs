@@ -174,6 +174,33 @@ function assertClean(siteDir) {
 }
 
 /**
+ * The commit a deploy is built from, and whether the site folder differs from it.
+ *
+ * :param siteDir: The site folder.
+ * :return: { commit, dirty }. commit is null outside a git checkout.
+ */
+function sourceVersion(siteDir) {
+  const head = spawnSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" });
+  if (head.status !== 0) return { commit: null, dirty: true };
+  const status = spawnSync("git", ["status", "--porcelain", "--", siteDir], { encoding: "utf8" });
+  return { commit: head.stdout.trim(), dirty: status.status !== 0 || Boolean(status.stdout.trim()) };
+}
+
+/**
+ * Warn when the commit being deployed isn't on origin/main, so CI can't check out the
+ * deployed version (it then falls back to main's checks and says so).
+ *
+ * :param commit: The commit being deployed.
+ */
+function warnIfUnpushed(commit) {
+  if (!commit) return;
+  const pushed = spawnSync("git", ["merge-base", "--is-ancestor", commit, "origin/main"], { encoding: "utf8" });
+  if (pushed.status !== 0) {
+    console.warn(`WARNING: ${commit.slice(0, 7)} is not on origin/main yet. Push it, so CI can run the checks for the deployed version.`);
+  }
+}
+
+/**
  * Run wrangler through npx and stop on failure.
  *
  * :param args: Arguments after the wrangler package name.
@@ -214,7 +241,12 @@ async function main() {
     await writeFile(path.join(stage, "agent-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
   }
   await writeFile(path.join(stage, "_headers"), headersFile(manifest));
-  console.log(`Staged ${siteDir} -> ${stage}`);
+  // version.json names the commit this build came from. CI's live job reads it, runs the
+  // checks from that commit, and reports separately how far the site lags main.
+  const version = sourceVersion(siteArg);
+  await writeFile(path.join(stage, "version.json"),
+    JSON.stringify({ site: project, commit: version.commit, dirty: version.dirty, staged_at: new Date().toISOString() }, null, 2) + "\n");
+  console.log(`Staged ${siteDir} -> ${stage} (commit ${version.commit ? version.commit.slice(0, 7) : "unknown"}${version.dirty ? ", with uncommitted changes" : ""})`);
   console.log(`CORS on: ${publicPaths(manifest).join(", ")}`);
   console.log(`Page CSP: ${pageCsp(manifest, false)}`);
 
@@ -223,12 +255,14 @@ async function main() {
     return;
   }
   if (!flags.has("--allow-dirty")) assertClean(siteArg);
+  warnIfUnpushed(version.commit);
   if (flags.has("--create")) {
     // --force keeps classic Pages (a <project>.pages.dev origin). Without it, wrangler 4.169
     // delegates to Workers static assets and fails to find the staged folder.
     wrangler(["pages", "project", "create", project, "--production-branch", "main", "--force"]);
   }
-  wrangler(["pages", "deploy", stage, "--project-name", project, "--branch", "main", "--commit-dirty=true"]);
+  const commitArgs = version.commit ? ["--commit-hash", version.commit] : [];
+  wrangler(["pages", "deploy", stage, "--project-name", project, "--branch", "main", ...commitArgs, "--commit-dirty=true"]);
   console.log(`Deployed. Expected URL: https://${project}.pages.dev`);
 }
 
