@@ -51,6 +51,9 @@ jobs:
             fi
           done
 
+      - name: Offer discovery check logic (fixtures, no network)
+        run: node --test ops/check-discovery.test.mjs
+
       - name: Supplier site publishes the signed offer the relay uses
         run: node ops/sync-offer.mjs --check
 
