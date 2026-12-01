@@ -1,14 +1,14 @@
-// Copy the signed supplier offer into the supplier site, so the site publishes exactly the
+// Copy each signed supplier offer into its supplier site, so every site publishes exactly the
 // record the relay seeds demo streets with (protocol/semantics.md, R10: same bytes everywhere).
 //
-// Usage: node ops/sync-offer.mjs           copy it
-//        node ops/sync-offer.mjs --check   exit 1 if the site's copy differs (for CI)
+// Usage: node ops/sync-offer.mjs           copy them
+//        node ops/sync-offer.mjs --check   exit 1 if any site's copy differs (for CI)
 //
-// The source of truth is protocol/examples/offer-supplier-a.signed.json, which the relay
-// bundles. The site copy is generated: never edit it by hand. Changing or re-signing the offer
-// means a new offer_id (R10). Bytes are compared with LF line endings, so a Windows
-// checkout (CRLF) isn't reported as different; the deployed copy is compared by canonical
-// hash in ops/check-offer-chain.mjs.
+// The sources of truth are protocol/examples/offer-supplier-*.signed.json, which the relay
+// bundles. Site copies are generated: never edit them by hand. Changing or re-signing an offer
+// means a new offer_id (R10). A supplier site that doesn't exist yet is skipped with a note.
+// Bytes are compared with LF line endings, so a Windows checkout (CRLF) isn't reported as
+// different; deployed copies are compared by canonical hash in ops/check-offer-chain.mjs.
 
 import { readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -16,21 +16,35 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const SOURCE = path.join(ROOT, "protocol", "examples", "offer-supplier-a.signed.json");
-const TARGET = path.join(ROOT, "sites", "suppliers", "supplier-a", "offer.json");
+const OFFERS = [
+  { source: "protocol/examples/offer-supplier-a.signed.json", site: "sites/suppliers/supplier-a" },
+  { source: "protocol/examples/offer-supplier-b.signed.json", site: "sites/suppliers/supplier-b" },
+];
 
+const check = process.argv.includes("--check");
 const lf = (text) => text.replace(/\r\n/g, "\n");
-const wanted = lf(await readFile(SOURCE, "utf8"));
-const rel = (p) => path.relative(ROOT, p);
+let stale = false;
 
-if (process.argv.includes("--check")) {
-  const have = existsSync(TARGET) ? lf(await readFile(TARGET, "utf8")) : null;
-  if (have !== wanted) {
-    console.log(`ERROR: ${rel(TARGET)} differs from ${rel(SOURCE)}; run node ops/sync-offer.mjs`);
-    process.exit(1);
+for (const { source, site } of OFFERS) {
+  const siteDir = path.join(ROOT, site);
+  const target = path.join(siteDir, "offer.json");
+  const rel = path.relative(ROOT, target);
+  if (!existsSync(siteDir)) {
+    console.log(`skip: ${site} doesn't exist yet`);
+    continue;
   }
-  console.log(`OK: ${rel(TARGET)} is the signed offer, byte for byte`);
-} else {
-  await writeFile(TARGET, wanted);
-  console.log(`Copied ${rel(SOURCE)} -> ${rel(TARGET)}`);
+  const wanted = lf(await readFile(path.join(ROOT, source), "utf8"));
+  if (check) {
+    const have = existsSync(target) ? lf(await readFile(target, "utf8")) : null;
+    if (have !== wanted) {
+      stale = true;
+      console.log(`ERROR: ${rel} differs from ${source}; run node ops/sync-offer.mjs`);
+    } else {
+      console.log(`OK: ${rel} is the signed offer, byte for byte`);
+    }
+  } else {
+    await writeFile(target, wanted);
+    console.log(`Copied ${source} -> ${rel}`);
+  }
 }
+if (stale) process.exit(1);

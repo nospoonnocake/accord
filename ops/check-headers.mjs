@@ -36,6 +36,18 @@ for (const s of SITES) {
     assert.ok(!LOOPBACK_TEXT.test(text), `${s.dir}: production ${file} must not name a loopback origin`);
   }
   console.log(`ok - ${s.dir}: production _headers and manifest name no loopback origin`);
+
+  // connect-src never has a wildcard, and only the household may read the NANDA Index (R11).
+  const headers = await readFile(path.join(stage, "_headers"), "utf8");
+  const connect = [...headers.matchAll(/connect-src ([^;\r\n]*)/g)].map((m) => m[1].trim().split(" "));
+  assert.ok(connect.length > 0, `${s.dir}: a connect-src is set`);
+  for (const sources of connect) {
+    assert.ok(!sources.some((src) => src === "*" || /^https?:$/.test(src) || src.includes("*")), `${s.dir}: connect-src has no wildcard`);
+    // The sandbox worker's own policy is connect-src 'none'; only page policies may list it.
+    const pagePolicy = !sources.includes("'none'");
+    assert.equal(sources.includes("https://api.nandaindex.org"), s.project === "accord-household" && pagePolicy, `${s.dir}: NANDA Index allowed only on the household's pages`);
+  }
+  console.log(`ok - ${s.dir}: connect-src has no wildcard; NANDA Index ${s.project === "accord-household" ? "allowed" : "not allowed"}`);
 }
 
 // ---- Stage both sites with deploy.mjs --dry-run --local ----------------------------

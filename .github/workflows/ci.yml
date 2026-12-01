@@ -134,7 +134,7 @@ jobs:
       - name: Signed-offer chain, deployed supplier to receipt (live relay, creates one demo coalition)
         run: bash ops/at-deployed.sh "${{ steps.versions.outputs.supplier }}" ops/check-offer-chain.mjs
 
-      - name: Relay smoke test (13 checks, creates one demo coalition)
+      - name: Relay smoke test (14 checks, creates two demo coalitions)
         run: node relay/test/smoke.mjs https://accord-relay.accord-relay.workers.dev
 
       - name: Deployed verifier page, checks from its deployed commit (creates one demo coalition)

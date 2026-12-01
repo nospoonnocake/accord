@@ -61,6 +61,12 @@ async function readManifest(siteDir) {
   return JSON.parse(await readFile(manifestFile, "utf8"));
 }
 
+// Fixed, CORS-enabled origins a site may read besides its peers, the relay and the LLM
+// routers. The household reads the NANDA Index to discover offers (protocol rule R11);
+// offers themselves are only fetched from pinned supplier origins, which are already peers.
+// Never a wildcard: widening connect-src would let an injected script send the key anywhere.
+const EXTRA_CONNECT = { "accord-household": ["https://api.nandaindex.org"] };
+
 const LOOPBACK = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
 /**
@@ -81,12 +87,13 @@ export function forProduction(manifest) {
  *
  * :param manifest: The site's manifest (its allowed_peers become connect-src and frame-src).
  * :param framable: Whether other sites may frame this path (bridge/ only).
+ * :param project: The Pages project name, for EXTRA_CONNECT (optional).
  * :return: The policy string.
  */
-export function pageCsp(manifest, framable) {
+export function pageCsp(manifest, framable, project) {
   const peers = (Array.isArray(manifest.allowed_peers) ? manifest.allowed_peers : [])
     .filter((p) => /^https?:\/\/[^/]+$/.test(p));
-  const connect = ["'self'", ...peers, RELAY_ORIGIN, ...LLM_ROUTERS];
+  const connect = ["'self'", ...peers, RELAY_ORIGIN, ...LLM_ROUTERS, ...(EXTRA_CONNECT[project] || [])];
   const directives = [
     "default-src 'self'",
     "script-src 'self'",
@@ -132,20 +139,21 @@ function publicPaths(manifest) {
  * two policies that would both be enforced.
  *
  * :param manifest: The site's manifest.
+ * :param project: The Pages project name, for EXTRA_CONNECT (optional).
  * :return: The file's text.
  */
-export function headersFile(manifest) {
+export function headersFile(manifest, project) {
   const lines = [
     "/*",
     "  X-Content-Type-Options: nosniff",
     "  Referrer-Policy: no-referrer",
     "  Strict-Transport-Security: max-age=31536000",
     "  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()",
-    `  Content-Security-Policy: ${pageCsp(manifest, false)}`,
+    `  Content-Security-Policy: ${pageCsp(manifest, false, project)}`,
     "",
     "/bridge/*",
     "  ! Content-Security-Policy",
-    `  Content-Security-Policy: ${pageCsp(manifest, true)}`,
+    `  Content-Security-Policy: ${pageCsp(manifest, true, project)}`,
     "",
   ];
   for (const p of publicPaths(manifest)) {
@@ -240,7 +248,7 @@ async function main() {
     manifest = forProduction(manifest);
     await writeFile(path.join(stage, "agent-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
   }
-  await writeFile(path.join(stage, "_headers"), headersFile(manifest));
+  await writeFile(path.join(stage, "_headers"), headersFile(manifest, project));
   // version.json names the commit this build came from. CI's live job reads it, runs the
   // checks from that commit, and reports separately how far the site lags main.
   const version = sourceVersion(siteArg);
@@ -248,7 +256,7 @@ async function main() {
     JSON.stringify({ site: project, commit: version.commit, dirty: version.dirty, staged_at: new Date().toISOString() }, null, 2) + "\n");
   console.log(`Staged ${siteDir} -> ${stage} (commit ${version.commit ? version.commit.slice(0, 7) : "unknown"}${version.dirty ? ", with uncommitted changes" : ""})`);
   console.log(`CORS on: ${publicPaths(manifest).join(", ")}`);
-  console.log(`Page CSP: ${pageCsp(manifest, false)}`);
+  console.log(`Page CSP: ${pageCsp(manifest, false, project)}`);
 
   if (flags.has("--dry-run")) {
     console.log("Dry run: nothing deployed.");

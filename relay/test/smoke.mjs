@@ -122,6 +122,17 @@ assert.match(card.data.name, /^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/);
 assert.deepEqual(card.data.remotes, [{ type: "streamable-http", url: `${BASE}/mcp` }]);
 ok("MCP server card points registries at the read-only /mcp endpoint");
 
+const sunmere = await call("POST", "/v0/demo-coalitions", { offer_id: "offer-supplier-b-0001" });
+assert.equal(sunmere.status, 201);
+const sunmereOffer = sunmere.data.offers[0].offer;
+assert.equal(sunmereOffer.offer_id, "offer-supplier-b-0001");
+assert.equal(sunmereOffer.signer, "lvN8QrKbg9uT9R-jk8f0ezhJfZmRJO7g8J6sJMp3Jp0");
+assert.ok(await verifyRecord(sunmereOffer));
+const unknownOffer = await call("POST", "/v0/demo-coalitions", { offer_id: "offer-nobody-0001" });
+assert.equal(unknownOffer.status, 400);
+assert.equal(unknownOffer.data.error, "unknown_offer");
+ok("a demo street can be created for the second supplier's signed offer; an unknown offer is refused");
+
 const stranger = await call("POST", `/v0/coalitions/${id}/records`, { record: pledge }, "https://evil.example");
 assert.equal(stranger.headers.get("access-control-allow-origin"), null);
 ok("POST from an unlisted origin gets no CORS grant");

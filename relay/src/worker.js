@@ -1,7 +1,13 @@
 // Accord relay: HTTP routes, CORS and the read-only MCP endpoint.
 // State lives in one Coalition Durable Object per coalition (coalition.js).
 
-import demoOffer from "../../protocol/examples/offer-supplier-a.signed.json";
+import offerA from "../../protocol/examples/offer-supplier-a.signed.json";
+import offerB from "../../protocol/examples/offer-supplier-b.signed.json";
+
+// Signed offers a demo street can be created for. The first is the default, so a request
+// with no body keeps working as before.
+const DEMO_OFFERS = new Map([offerA, offerB].map((offer) => [offer.offer_id, offer]));
+const DEFAULT_DEMO_OFFER = offerA.offer_id;
 import { sha256 } from "../../packages/accord-core/src/index.js";
 import { handleMcp } from "./mcp.js";
 
@@ -94,8 +100,12 @@ export default {
         if (!(await limiter.hit(Number(env.DEMO_CREATES_PER_HOUR || 30), 3600_000))) {
           return json({ error: "rate_limited" }, 429, cors);
         }
+        const body = await readJson(request);
+        const offerId = body.offer_id ?? DEFAULT_DEMO_OFFER;
+        const offer = typeof offerId === "string" ? DEMO_OFFERS.get(offerId) : undefined;
+        if (!offer) return json({ error: "unknown_offer", details: { offers: [...DEMO_OFFERS.keys()] } }, 400, cors);
         const id = `demo-${crypto.randomUUID()}`;
-        return json(await coalition(id).initDemo(id, demoOffer), 201, cors);
+        return json(await coalition(id).initDemo(id, offer), 201, cors);
       }
 
       // /v0/coalitions/:id[/...]
