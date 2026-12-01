@@ -31,7 +31,7 @@ All bodies are JSON. Coalition IDs match `^[A-Za-z0-9-]{8,64}$`.
 | `GET /v0/coalitions/:id/settlements/:offer_id` | The signed `accord.settlement`, or `{ status: "pending", settles_at }` |
 | `GET /v0/coalitions/:id/receipts/:offer_id/:signer` | The settlement plus `included: true/false` for that signer |
 | `POST /v0/coalitions/:id/records` | `{ "record": <signed record> }` → `201 { ack }`. An identical resubmission → `200 { ack, duplicate: true }`. Otherwise `4xx { error, details? }` |
-| `POST /v0/demo-coalitions` | → `201` summary of a new demo coalition. Rate-limited per IP |
+| `POST /v0/demo-coalitions` | → `201` summary of a new demo coalition. Rate-limited to 300 per IP per hour (`429 { error: "rate_limited" }`) |
 | `POST /v0/coalitions/:id/demo-close/:offer_id` | Demo only: close the approval window now and settle. The settlement says `deadline: "demo_close"` |
 
 **Submitting a record.** The relay checks, in order: the closed schema, the signature, the coalition, then type-specific rules (package, offer exists and isn't settled, on time, supplier allowed, tiers valid). Rejections are `schema`, `bad_signature`, `wrong_coalition`, `wrong_package`, `unknown_offer`, `already_settled`, `late`, `unknown_supplier`, `invalid_offer`, `duplicate_offer`, `coalition_full` and `unsupported_type`.
