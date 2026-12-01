@@ -34,6 +34,17 @@ if (language !== 'en') {
   } catch { /* No dictionary: the page stays in English. */ }
 }
 const plurals = new Intl.PluralRules(locale);
+/**
+ * Text that arrives inside a signed record, in the page's language where the site knows it.
+ *
+ * The demo offer's package description and supplier name are written in English inside the
+ * signed offer. Only what is shown changes; the record, its hash and its signature do not.
+ *
+ * :param text: The text as the record has it.
+ * :return: Its translation, or the text itself.
+ */
+export const data = (text) => typeof dictionary[text] === 'string' ? dictionary[text] : text;
+
 /** English strings asked for that the dictionary did not have. Read by the checks. */
 export const missing = new Set();
 
@@ -140,6 +151,11 @@ function translatePage() {
   }
   for (const [element, name, value] of [...labels(document.body)]) element.setAttribute(name, t(value));
 }
+
+// The record text that data() knows, named here so it is on the list of strings to translate.
+t('4 kWp solar panels and a 5 kWh battery, installed');
+t('Lumenfold Solar (simulated)');
+t('Sunmere Solar (simulated)');
 
 if (root) {
   if (language !== 'en') translatePage();

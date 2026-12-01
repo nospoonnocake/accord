@@ -94,7 +94,14 @@ async function shot(name, size) {
   await writeFile(file, Buffer.from(data, "base64"));
   written.push(path.relative(ROOT, file));
 }
+// English strings a page asked for that its language file did not have (see l10n.js).
+const untranslated = new Set();
+async function noteUntranslated() {
+  const seen = await evaluate(`location.protocol.startsWith('http') ? import('./l10n.js').then((m) => [...m.missing]).catch(() => []) : []`);
+  for (const text of seen || []) untranslated.add(text);
+}
 async function open(url) {
+  await noteUntranslated();
   await cdp("Page.navigate", { url });
   await until(`document.readyState === 'complete'`, `load ${url}`);
   // The theme and the language are saved choices (theme.js, lang.js). Save them, and load the page again if they were not already on.
@@ -187,6 +194,7 @@ try {
     await until(`document.querySelector('#sc-report .verdict') && ${idle}`, "withdrawal example");
     await show("#sc-heading");
     await shot("10-deal-changes-withdrawal", size);
+    await noteUntranslated();
   }
 } finally {
   ws.close();
@@ -196,3 +204,8 @@ try {
 
 console.log(`Wrote ${written.length} screenshots to ${path.relative(ROOT, outDir)}:`);
 for (const f of written) console.log(`  ${f}`);
+if (untranslated.size) {
+  console.log(`
+${untranslated.size} strings were shown in English because lang/${lang}.js has no translation for them:`);
+  for (const text of untranslated) console.log(`  ${JSON.stringify(text)}`);
+}

@@ -15,7 +15,7 @@
 import {clip, h, s} from './dom.js';
 import {motionOK} from './motion.js';
 import {createRecordSheet, createToken} from './record-card.js';
-import {locale, t} from '../l10n.js';
+import {data, locale, t} from '../l10n.js';
 
 const BOARD = {w: 2630, h: 700};
 const R = {
@@ -519,14 +519,14 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     const tiers = [...o.tiers].sort((a, b) => a.min_group - b.min_group);
     const expires = new Date(o.expires_at).toLocaleString(locale, {dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC'}) + ' UTC';
     offerRows.replaceChildren(...rowsOf([
-      [t('From'), o.supplier.name],
-      [t('For'), o.package.description],
+      [t('From'), data(o.supplier.name)],
+      [t('For'), data(o.package.description)],
       ...tiers.map((tier) => [t('At {n}+ homes', {n: tier.min_group}), t('{price} each', {price: format(tier.price_minor)}), null, 'is-tier']),
       [t('Smallest group'), String(o.min_group)],
       [t('Open until'), expires],
       [t('Signer'), clip(o.signer, 8, 4), null, 'is-mono'],
     ]));
-    offerSeal.lastChild.textContent = t('Signature verifies, and the signer is the key this page has pinned for {supplier}.', {supplier: o.supplier.name});
+    offerSeal.lastChild.textContent = t('Signature verifies, and the signer is the key this page has pinned for {supplier}.', {supplier: data(o.supplier.name)});
     offerRule.lastChild.textContent = t('Price never rises as the group grows: {prices}.',
       {prices: tiers.map((tier) => t('{price} at {group}+', {price: format(tier.price_minor), group: tier.min_group})).join(', ')});
     offerSeal.classList.toggle('is-on', (st.offer ?? 2) >= 1);

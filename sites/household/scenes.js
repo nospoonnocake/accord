@@ -6,7 +6,7 @@
 // note points), fx (a one-beat effect), truth, say, motion (ms its movement needs) }.
 
 import {beatMs} from './viz/timeline.js';
-import {t} from './l10n.js';
+import {data, t} from './l10n.js';
 
 const CORE = ['vault', 'bench', 'intake', 'log'];
 const BASE = {
@@ -253,7 +253,7 @@ export function sceneBeats({tape, format, ceilingHits}, name) {
         say: t('The relay made these neighbours’ keys itself, for the demo. A key proves who signed, not that a home exists.')}));
     beats.push(
       B({id: 'offer', frame: 'deal', focus: ['offer'], set: {offer: 1, sigs: true}, at: 'offerSeal', truth: 'checked', motion: 1500,
-        say: (tape) => t('{supplier}’s offer is signed by the key this page has pinned for it.', {supplier: tape.offer.supplier.name})}),
+        say: (tape) => t('{supplier}’s offer is signed by the key this page has pinned for it.', {supplier: data(tape.offer.supplier.name)})}),
       B({id: 'tiers', set: {offer: 2}, at: 'offerRule', truth: 'checked',
         say: t('Its price never rises as the group grows. The relay refuses an offer whose price does.')}));
     if (S) beats.push(

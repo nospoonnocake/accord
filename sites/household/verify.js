@@ -12,7 +12,7 @@ import {createEvidence} from './viz/evidence.js';
 import {createLab} from './viz/lab.js';
 import {createPartNav} from './viz/partnav.js';
 import {trustedSuppliers} from './trusted-offer.js';
-import {t} from './l10n.js';
+import {data, t} from './l10n.js';
 
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
 const ID_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
@@ -75,7 +75,7 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
   const offerSigned = await verifyRecord(offer);
   const offerKey = !expectedSupplier || offer.signer === expectedSupplier;
   add(offerSigned && offerKey, offerSigned && offerKey
-    ? (expectedSupplier ? t('Supplier offer signature valid (the key {supplier} publishes)', {supplier: offer.supplier.name}) : t('Supplier offer signature valid'))
+    ? (expectedSupplier ? t('Supplier offer signature valid (the key {supplier} publishes)', {supplier: data(offer.supplier.name)}) : t('Supplier offer signature valid'))
     : !offerSigned ? t('Supplier offer signature does not verify') : t('Supplier offer is signed by an unexpected key'));
   const tiers = [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
   const rule = validateOffer(offer);

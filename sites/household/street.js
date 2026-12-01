@@ -14,7 +14,7 @@ import {createTimeline} from './viz/timeline.js';
 import {actBeats, fold, sceneBeats, settleBeats, verifyBeats} from './scenes.js';
 
 import {rememberStreet} from './site-actions.js';
-import {locale, t} from './l10n.js';
+import {data, locale, t} from './l10n.js';
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
 const el = id => document.getElementById(id);
 const currency = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP', minimumFractionDigits: 0});
@@ -97,7 +97,7 @@ function purchaseFacts() {
     return receipt ? {...receipt.terms, seq: receipt.ack.seq} : null;
   };
   return {
-    format: pounds, product: offer.package.description, supplier: offer.supplier.name, closes: closes(),
+    format: pounds, product: data(offer.package.description), supplier: data(offer.supplier.name), closes: closes(),
     tiers: tiers.map((tier) => ({group: tier.min_group, price: tier.price_minor})), minGroup: offer.min_group,
     count, simulated: shownSummary?.pledges.simulated ?? 0,
     price: shownSummary?.offers.find((item) => item.offer.offer_id === offer.offer_id)?.projection.price_minor ?? null,
@@ -595,8 +595,8 @@ async function openStreet() {
   latestSummary = coalition;
   rememberStreet({coalition_id: coalition.coalition_id, offer_id: offer.offer_id, signer: identity.id});
   // What is being bought stays on screen for the whole flow, straight from the signed offer.
-  el('group-heading').textContent = offer.package.description;
-  el('package').textContent = t('from {supplier} · priced per home, by how many homes buy together', {supplier: offer.supplier.name});
+  el('group-heading').textContent = data(offer.package.description);
+  el('package').textContent = t('from {supplier} · priced per home, by how many homes buy together', {supplier: data(offer.supplier.name)});
   for (const tier of offer.tiers) el('band').add(new Option(pounds(tier.price_minor), tier.price_minor));
   const joiningPrice = tierPrice(offer, coalition.pledges.count + 1);
   if (joiningPrice !== null) el('band').value = String(joiningPrice);
@@ -606,13 +606,13 @@ async function openStreet() {
   const tiers = tiersByGroup();
   const upcoming = tiers.find((tier) => tier.min_group > count);
   const more = upcoming ? upcoming.min_group - count : 0;
-  el('offer-heading').textContent = offer.package.description;
-  el('pdp-by').textContent = t('Sold and installed by {supplier}', {supplier: offer.supplier.name});
+  el('offer-heading').textContent = data(offer.package.description);
+  el('pdp-by').textContent = t('Sold and installed by {supplier}', {supplier: data(offer.supplier.name)});
   el('pdp-price').textContent = coalition.offers[0].projection?.price_minor == null ? '' : pounds(coalition.offers[0].projection.price_minor);
   el('pdp-terms').textContent = !upcoming ? t('per home as the group stands')
     : more === 1 ? t('per home as the group stands · {price} if {n} more home joins', {price: pounds(upcoming.price_minor), n: more})
       : t('per home as the group stands · {price} if {n} more homes join', {price: pounds(upcoming.price_minor), n: more});
-  el('offer-lede').textContent = t('{supplier} sells this package for less the more homes on a street buy it together. Join the group on your street: if enough neighbours join, every home in it pays the lower price.', {supplier: offer.supplier.name});
+  el('offer-lede').textContent = t('{supplier} sells this package for less the more homes on a street buy it together. Join the group on your street: if enough neighbours join, every home in it pays the lower price.', {supplier: data(offer.supplier.name)});
   // The group this visitor can join. In the demo there is exactly one, opened a moment ago.
   el('groups-heading').textContent = t('Groups open for this package · 1 found');
   el('group-badge').textContent = !upcoming ? t('Lowest price reached')
@@ -688,8 +688,8 @@ async function review() {
   el('review-heading').textContent = phase === 'pledge' ? t('Confirm your pledge') : t('Confirm your approval');
   el('approval-offer-reference').parentElement.hidden = phase !== 'approval';
   el('review-lede').textContent = t('Nothing has been sent. Check what you’re agreeing to, then confirm or cancel.');
-  el('order-product').textContent = offer.package.description;
-  el('order-supplier').textContent = offer.supplier.name;
+  el('order-product').textContent = data(offer.package.description);
+  el('order-supplier').textContent = data(offer.supplier.name);
   el('private-limit').textContent = pounds(Math.round(ceiling.valueAsNumber * 100));
   el('public-limit').textContent = t('Accepts {price} at {group}+', {price: pounds(maxPrice), group: record.min_group});
   // The approval wording is the protocol's own (rule R5), filled in from the record and the offer.
@@ -827,8 +827,8 @@ async function settle() {
   setTrail('trail-settle', result.outcome === 'SETTLED' ? t('{size} at {price}', {size: result.size, price: pounds(result.price_minor)}) : t('no deal'));
   const done = result.outcome === 'SETTLED';
   el('receipt-order').replaceChildren(...[
-    [t('You’re buying'), done && included ? offer.package.description : done ? t('Nothing: your household isn’t in the settled group') : t('Nothing: the group didn’t settle')],
-    [t('From'), offer.supplier.name],
+    [t('You’re buying'), done && included ? data(offer.package.description) : done ? t('Nothing: your household isn’t in the settled group') : t('Nothing: the group didn’t settle')],
+    [t('From'), data(offer.supplier.name)],
     done ? [t('Price per home'), pounds(result.price_minor)] : null,
     done ? [t('Group'), t('{n} households', {n: result.size})] : null,
     [t('Signed by'), t('the relay · signature checked in this browser')],

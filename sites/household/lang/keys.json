@@ -951,6 +951,48 @@
   ]
  },
  {
+  "key": "4 kWp solar panels and a 5 kWh battery, installed",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Dark mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Light mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Lumenfold Solar (simulated)",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Sunmere Solar (simulated)",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Switch to dark mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Switch to light mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
   "key": "{n} households",
   "where": [
    "offer-view.js",

@@ -1,6 +1,6 @@
 import {checkJoinableOffer} from './trusted-offer.js';
 import {tierPrice} from './vendor/accord-core/index.js';
-import {locale, t} from './l10n.js';
+import {data, locale, t} from './l10n.js';
 
 const pounds = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP',
   minimumFractionDigits: 0, maximumFractionDigits: 2});
@@ -30,7 +30,7 @@ export async function displayOffer(offer) {
     throw error;
   }
   panel.replaceChildren(offerCard(offer, hash));
-  status.textContent = t('Offer received. Signed by {supplier}; the signature checked out.', {supplier: offer.supplier.name});
+  status.textContent = t('Offer received. Signed by {supplier}; the signature checked out.', {supplier: data(offer.supplier.name)});
 }
 
 function offerCard(offer, hash, prefix = '') {
@@ -39,10 +39,10 @@ function offerCard(offer, hash, prefix = '') {
 
   const head = node('div', undefined, {className: 'offer-head'}, card);
   node('p', t('Group offer from'), {className: 'offer-kicker'}, head);
-  node('h4', offer.supplier.name, {id: prefix + 'offer-title', tabIndex: -1}, head);
+  node('h4', data(offer.supplier.name), {id: prefix + 'offer-title', tabIndex: -1}, head);
   node('p', offer.supplier.origin, {className: 'offer-origin'}, head);
   node('p', t('✓ Signature checked in your browser'), {className: 'offer-verified'}, head);
-  node('p', offer.package.description, {className: 'offer-product'}, card);
+  node('p', data(offer.package.description), {className: 'offer-product'}, card);
 
   // Smallest group first, so the price reads downwards as the group grows.
   const tiers = [...offer.tiers].sort((a, b) => a.min_group - b.min_group);

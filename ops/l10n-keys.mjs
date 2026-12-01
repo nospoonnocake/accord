@@ -59,14 +59,15 @@ const where = new Map(); // key -> Set of files
 const note = (key, file) => where.set(key, (where.get(key) || new Set()).add(file));
 for (const file of await scripts()) {
   const name = path.relative(SITE, file).replace(/\\/g, "/");
-  if (name === "l10n.js") continue;
-  const source = await readFile(file, "utf8");
+  // Comments are left out, so an example of t() in a comment is not taken for a string of the site.
+  const source = (await readFile(file, "utf8")).replace(/\/\*[\s\S]*?\*\//g, (block) => block.replace(/[^\n]/g, " ")).replace(/^\s*\/\/.*$/gm, "");
   for (const match of source.matchAll(/(?<![\w$.])t\(\s*/g)) {
     const read = literal(source, match.index + match[0].length);
     const line = source.slice(0, match.index).split("\n").length;
     const after = read && source.slice(read[1]).match(/^\s*([,)])/);
-    if (!read || !after) problems.push(`${name}:${line}: t() must be given one plain string literal`);
-    else note(read[0], name);
+    // l10n.js itself also passes on text it has read from the page, which is listed below.
+    if (read && after) note(read[0], name);
+    else if (name !== "l10n.js") problems.push(`${name}:${line}: t() must be given one plain string literal`);
   }
 }
 

@@ -41,6 +41,8 @@ Approval is a separate choice from pledging, and you can finish without it. This
 
 Lumenfold is a simulated supplier, and the neighbours on the demo street are simulated. You can also inspect the terms directly on the [supplier site](https://accord-supplier-a.pages.dev/).
 
+**Languages and themes.** The household site is in English, French, German, Polish and Spanish, and in a light and a dark theme. It starts in the browser’s language and the system’s theme; the header menu and button change them, and the choice is kept in that browser. English is the source text. The four translations are in `sites/household/lang/` and were machine-made, so a native reader’s corrections are welcome. The assistant panel on the main page (the agent runtime’s own interface), the AI model’s replies and the supplier site are not translated. After changing any text, run `node ops/l10n-keys.mjs` to list what needs translating; CI fails while a string has no translation.
+
 ## How group approval works
 
 The protocol extends the offer demo with conditional pledges and signed approvals. Each household screens an offer against its exact ceiling locally. Its approval names the offer, the highest **advertised tier price** it accepts, and the smallest group it will join.
