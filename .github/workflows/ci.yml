@@ -63,7 +63,7 @@ jobs:
       - name: Organisers' build check, supplier A
         run: >
           node .upstream/skills/agentify-website/scripts/build_network.mjs
-          sites/suppliers/supplier-a/harbourlight.hocon
+          sites/suppliers/supplier-a/lumenfold.hocon
           --manifest sites/suppliers/supplier-a/agent-manifest.json --check
 
       - name: Relay bundles
@@ -123,7 +123,7 @@ jobs:
       - name: Partner check, supplier as seen from the household origin
         run: >
           node .upstream/skills/agentify-website/scripts/check_partner.mjs
-          https://accord-supplier-a.pages.dev/harbourlight
+          https://accord-supplier-a.pages.dev/lumenfold
           --origin https://accord-household.pages.dev
 
       - name: Partner check, household
@@ -134,7 +134,7 @@ jobs:
       - name: Signed-offer chain, deployed supplier to receipt (live relay, creates one demo coalition)
         run: bash ops/at-deployed.sh "${{ steps.versions.outputs.supplier }}" ops/check-offer-chain.mjs
 
-      - name: Relay smoke test (12 checks, creates one demo coalition)
+      - name: Relay smoke test (13 checks, creates one demo coalition)
         run: node relay/test/smoke.mjs https://accord-relay.accord-relay.workers.dev
 
       - name: Deployed verifier page, checks from its deployed commit (creates one demo coalition)

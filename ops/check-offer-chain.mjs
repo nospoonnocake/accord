@@ -20,7 +20,7 @@ const SUPPLIER = "https://accord-supplier-a.pages.dev";
 const RELAY = "https://accord-relay.accord-relay.workers.dev/v0";
 // The household pins the same key (sites/household/trusted-offer.js), as does the relay's
 // SUPPLIER_IDS.
-const HARBOURLIGHT = "MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4";
+const LUMENFOLD = "MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4";
 
 let failed = false;
 const check = (ok, msg, detail) => {
@@ -56,7 +56,7 @@ try {
   const published = LOCAL
     ? JSON.parse(await readFile(path.join(ROOT, "sites", "suppliers", "supplier-a", "offer.json"), "utf8"))
     : await (await fetch(`${SUPPLIER}/offer.json`, { cache: "no-store" })).json();
-  const discovered = await verifyOffer(published, { trustedSigners: [HARBOURLIGHT], purpose: "approve" });
+  const discovered = await verifyOffer(published, { trustedSigners: [LUMENFOLD], purpose: "approve" });
   check(discovered.ok, `discovered offer (${source}) is valid, unexpired and signed by the pinned key`, discovered.problems);
   const hash = discovered.hash;
 
@@ -96,7 +96,7 @@ try {
     recomputed.price_minor === settlement?.price_minor,
     "recomputing the public log with the discovered offer reproduces the settlement and its inputs_hash",
     { recomputed: recomputed.inputs_hash, published: settlement?.inputs_hash });
-  const historical = await verifyOffer(published, { trustedSigners: [HARBOURLIGHT], purpose: "verify" });
+  const historical = await verifyOffer(published, { trustedSigners: [LUMENFOLD], purpose: "verify" });
   check(historical.ok && historical.hash === hash, "the offer still verifies for checking this settlement later");
   console.log(`offer ${published.offer_id} · ${hash} · street ${street.coalition_id}`);
 } catch (error) {

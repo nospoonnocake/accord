@@ -13,7 +13,7 @@ The relay is a convenience, not a trust anchor. Anything it publishes can be che
 | An **agent or agentic site** | Read a coalition's state, settlement or one household's receipt | Read-only MCP, below |
 | A **verifier** (anyone) | Re-check any coalition | `GET …/log`, then `verifyAndSettle`; or `examples/verify-coalition.mjs` |
 | A **participant page** | Submit a signed pledge or approval that the user confirmed | `POST …/records` |
-| **Trying it out** | Create a demo coalition: the signed Harbourlight offer plus 19 simulated households | `POST /v0/demo-coalitions` |
+| **Trying it out** | Create a demo coalition: the signed Lumenfold offer plus 19 simulated households | `POST /v0/demo-coalitions` |
 
 **Limits of v0.1:**
 - The public relay creates **demo coalitions only**. It accepts offers only from supplier keys it lists (`SUPPLIER_IDS`).

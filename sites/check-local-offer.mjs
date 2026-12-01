@@ -45,7 +45,7 @@ try {
     }
     await serve(household,'8081','127.0.0.1');
     await serve(supplier,'8082','localhost');
-    for (const args of [['http://localhost:8082/harbourlight','--origin','http://127.0.0.1:8081'],
+    for (const args of [['http://localhost:8082/lumenfold','--origin','http://127.0.0.1:8081'],
                         ['http://127.0.0.1:8081/accord_household']]) {
       const child = start(process.execPath, [scripts + 'check_partner.mjs', ...args]);
       child.stdout.pipe(process.stdout);
@@ -98,7 +98,7 @@ try {
           if (messages.at(-1).role === 'tool') return {content:'Scripted explanation',toolCalls:[]};
           const names = tools.map(t => t.function.name);
           const name = names.includes('offer_explainer') ? 'offer_explainer' :
-            names.includes('website_get_group_offer') ? 'website_get_group_offer' : 'harbourlight';
+            names.includes('website_get_group_offer') ? 'website_get_group_offer' : 'lumenfold';
           return {content:'',toolCalls:[{id:crypto.randomUUID(),type:'function',function:{
             name, arguments:JSON.stringify(name === 'website_get_group_offer' ? {} : {request:requestText})}}]};
         };
@@ -119,7 +119,7 @@ try {
         discoveredStreet = await evaluate('document.getElementById("join-offer").href');
         assert.equal(new URL(discoveredStreet).searchParams.get('h'),
           await evaluate('document.getElementById("discovered-offer-reference").title'));
-        for (const term of ['Harbourlight Solar (simulated)','https://accord-supplier-a.pages.dev','£8,500','20 households','£8,900','15 households','31 Jan 2027, 23:59 UTC'])
+        for (const term of ['Lumenfold Solar (simulated)','https://accord-supplier-a.pages.dev','£8,500','20 households','£8,900','15 households','31 Jan 2027, 23:59 UTC'])
           assert.ok(card.includes(term), 'Missing term: ' + term + ' in ' + card);
       }
     }

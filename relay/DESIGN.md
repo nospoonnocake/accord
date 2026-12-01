@@ -26,7 +26,7 @@ Code: `relay/src/`. End-to-end check: `node relay/test/smoke.mjs [base URL]`, ag
 
 | Route | Who calls it | Notes |
 |---|---|---|
-| `POST /v0/demo-coalitions` | household page | New coalition seeded with Harbourlight's signed offer and 19 simulated households (signed pledge + approval each). Rate-limited per IP. |
+| `POST /v0/demo-coalitions` | household page | New coalition seeded with Lumenfold's signed offer and 19 simulated households (signed pledge + approval each). Rate-limited per IP. |
 | `GET /v0/coalitions/:id` | anyone | Summary, including `offers[].projection` (the price before/after your pledge) |
 | `POST /v0/coalitions/:id/records` | page code only | Body `{ "record": <signed record> }` → `{ ack }` (201), `{ ack, duplicate: true }` (200) or `{ error }` |
 | `GET /v0/coalitions/:id/log` | anyone | Every record with `received_at` and the relay's signed ack, plus settlements |

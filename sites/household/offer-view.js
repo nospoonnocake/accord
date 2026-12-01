@@ -45,5 +45,5 @@ export async function displayOffer(offer) {
   action.append(link);
   fragment.append(reference, action);
   panel.replaceChildren(fragment);
-  status.textContent = 'Signed by Harbourlight Solar (simulated) · verified';
+  status.textContent = 'Signed by Lumenfold Solar (simulated) · verified';
 }

@@ -1,10 +1,10 @@
 {
-  "brand": "Harbourlight Solar (simulated)",
+  "brand": "Lumenfold Solar (simulated)",
   "networks": [
     {
-      "name": "harbourlight",
+      "name": "lumenfold",
       "front_man": "supplier_agent",
-      "hocon": "./harbourlight.network.json",
+      "hocon": "./lumenfold.network.json",
       "description": "Read the public group offer for a solar installation with battery storage.",
       "tags": [
         "group-buying"
@@ -28,7 +28,7 @@
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",
-    "network": "harbourlight",
+    "network": "lumenfold",
     "front_man": "supplier_agent",
     "available": false,
     "reason": "This is a static bundle; a public MCP facade requires an application host."
@@ -40,13 +40,13 @@
     "protocol": "nsdeploy-link/v1",
     "exports": [
       {
-        "network": "harbourlight",
+        "network": "lumenfold",
         "front_man": "supplier_agent",
         "aliases": [
-          "harbourlight",
+          "lumenfold",
           "supplier_agent"
         ],
-        "url": "harbourlight"
+        "url": "lumenfold"
       }
     ],
     "imports": [],

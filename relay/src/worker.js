@@ -62,6 +62,19 @@ export default {
         }, 200, cors);
       }
 
+      // GET /.well-known/mcp/server-card.json: how agent registries (e.g. the NANDA Index)
+      // find the read-only MCP endpoint. Built from the request's own origin, so a
+      // self-hosted relay describes itself.
+      if (url.pathname === "/.well-known/mcp/server-card.json" && request.method === "GET") {
+        return json({
+          $schema: "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+          name: "io.github.nospoonnocake/accord-relay",
+          description: "Read-only MCP service for Accord coalitions: group status, settlements and receipts. Signed records only; no write tools.",
+          version: "0.1.0",
+          remotes: [{ type: "streamable-http", url: `${url.origin}/mcp` }],
+        }, 200, cors);
+      }
+
       // POST /mcp (read-only tools)
       if (parts[0] === "mcp" && parts.length === 1) {
         if (request.method !== "POST") return json({ error: "use POST" }, 405, cors);

@@ -197,7 +197,7 @@ const SCRIPT = `(async () => {
   const { LlmClient } = await import('./runtime/llm.js');
   window.__nsweb.engine.byokKey = ${JSON.stringify(SENTINEL)};
   window.__chats = [];
-  window.__plan = 'harbourlight';
+  window.__plan = 'lumenfold';
   setInterval(() => document.querySelectorAll('[data-d=allow]').forEach((b) => b.click()), 100);
   LlmClient.prototype.chat = async function ({ tools = [], messages }) {
     const names = tools.map((t) => t.function.name);
@@ -208,7 +208,7 @@ const SCRIPT = `(async () => {
     if (names.includes('website_get_group_offer')) {
       return last.role === 'tool' ? { content: 'Offer read.', toolCalls: [] } : call('website_get_group_offer', {});
     }
-    const isHousehold = names.some((n) => n.includes('harbourlight'));
+    const isHousehold = names.some((n) => n.includes('lumenfold'));
     if (!isHousehold) {
       // A fixture peer: call its first tool once (cycle peer calls the household back).
       return last.role === 'tool' || !names.length ? { content: 'TOOL RESULT: ' + String(last.content).slice(0, 400), toolCalls: [] } : call(names[0], { request: 'loop back' });
@@ -216,7 +216,7 @@ const SCRIPT = `(async () => {
     if (last.role === 'tool' && !(window.__plan === 'twice' && toolTurns < 2)) {
       return { content: 'TOOL RESULT: ' + String(last.content).slice(0, 400), toolCalls: [] };
     }
-    const want = window.__plan === 'twice' ? 'harbourlight' : window.__plan;
+    const want = window.__plan === 'twice' ? 'lumenfold' : window.__plan;
     const pick = names.find((n) => n.includes(want));
     if (!pick) return { content: 'NO TOOL ' + want + ' IN ' + names.join(','), toolCalls: [] };
     return call(pick, { request: 'Request the group offer for solar-4kw-battery-5kwh.' });
@@ -271,7 +271,7 @@ try {
   // ---- Checks 5 and 6: one peer call with a key and private context active ----
   chrome.requests.length = 0;
   chrome.frameMessages.length = 0;
-  await chrome.evaluate(`window.__plan = 'harbourlight'`);
+  await chrome.evaluate(`window.__plan = 'lumenfold'`);
   const turn = await chrome.evaluate(`window.__nsweb.engine.runTurn('Request the group offer.', { slyData: ${JSON.stringify(PRIVATE)} }).then((r) => r.text)`);
   check(/offer/i.test(turn), "peer call completed with the key and private context active", turn);
 

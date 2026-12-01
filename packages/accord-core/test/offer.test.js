@@ -15,7 +15,7 @@ import {
 } from "../src/index.js";
 
 const PUBLISHED = JSON.parse(await readFile(new URL("../../../protocol/examples/offer-supplier-a.signed.json", import.meta.url), "utf8"));
-const HARBOURLIGHT = PUBLISHED.signer;
+const LUMENFOLD = PUBLISHED.signer;
 const BEFORE_EXPIRY = "2026-12-01T12:00:00Z";
 const AFTER_EXPIRY = "2027-02-01T00:00:00Z";
 const codes = (result) => result.problems.map((p) => p.code).sort();
@@ -35,12 +35,12 @@ const terms = {
 };
 const approveNow = { trustedSigners: [supplier.id], purpose: "approve", now: BEFORE_EXPIRY };
 
-test("the published Harbourlight offer verifies against its pinned signer", async () => {
-  const result = await verifyOffer(PUBLISHED, { trustedSigners: [HARBOURLIGHT], purpose: "approve", now: BEFORE_EXPIRY });
+test("the published Lumenfold offer verifies against its pinned signer", async () => {
+  const result = await verifyOffer(PUBLISHED, { trustedSigners: [LUMENFOLD], purpose: "approve", now: BEFORE_EXPIRY });
   assert.deepEqual(result.problems, []);
   assert.equal(result.ok, true);
-  assert.equal(result.offer_id, "offer-supplier-a-0002");
-  assert.equal(result.signer, HARBOURLIGHT);
+  assert.equal(result.offer_id, "offer-supplier-a-0003");
+  assert.equal(result.signer, LUMENFOLD);
 });
 
 test("the offer hash covers the complete signed record, signature included", async () => {
@@ -51,13 +51,13 @@ test("the offer hash covers the complete signed record, signature included", asy
   // Key order and formatting don't change it: it's the canonical form that's hashed.
   const reordered = JSON.parse(JSON.stringify(Object.fromEntries(Object.entries(PUBLISHED).reverse())));
   assert.equal(await offerHash(reordered), hash);
-  assert.equal((await verifyOffer(PUBLISHED, { trustedSigners: [HARBOURLIGHT], purpose: "verify" })).hash, hash);
+  assert.equal((await verifyOffer(PUBLISHED, { trustedSigners: [LUMENFOLD], purpose: "verify" })).hash, hash);
 });
 
 test("an altered offer fails its signature and gets a different hash", async () => {
   const altered = structuredClone(PUBLISHED);
   altered.tiers[0].price_minor = 800000;
-  const result = await verifyOffer(altered, { trustedSigners: [HARBOURLIGHT], purpose: "approve", now: BEFORE_EXPIRY });
+  const result = await verifyOffer(altered, { trustedSigners: [LUMENFOLD], purpose: "approve", now: BEFORE_EXPIRY });
   assert.equal(result.ok, false);
   assert.deepEqual(codes(result), ["bad_signature"]);
   assert.notEqual(result.hash, await offerHash(PUBLISHED));
@@ -66,7 +66,7 @@ test("an altered offer fails its signature and gets a different hash", async () 
 test("an offer whose supplier origin was rewritten no longer verifies", async () => {
   const moved = structuredClone(PUBLISHED);
   moved.supplier.origin = "http://localhost:8082";
-  assert.deepEqual(codes(await verifyOffer(moved, { trustedSigners: [HARBOURLIGHT], purpose: "verify" })), ["bad_signature"]);
+  assert.deepEqual(codes(await verifyOffer(moved, { trustedSigners: [LUMENFOLD], purpose: "verify" })), ["bad_signature"]);
 });
 
 test("a validly signed offer from an untrusted key is refused", async () => {
@@ -78,7 +78,7 @@ test("a validly signed offer from an untrusted key is refused", async () => {
 
 test("an unsigned offer is refused", async () => {
   const unsigned = { ...unsignedPart(PUBLISHED), signature: null };
-  const result = await verifyOffer(unsigned, { trustedSigners: [HARBOURLIGHT], purpose: "verify" });
+  const result = await verifyOffer(unsigned, { trustedSigners: [LUMENFOLD], purpose: "verify" });
   assert.equal(result.ok, false);
   assert.ok(codes(result).includes("unsigned"));
   assert.ok(result.hash, "an unsigned record still gets a hash, so a page can show the mismatch");
@@ -136,16 +136,16 @@ test("structural and canonical problems are reported, never thrown", async () =>
   assert.ok(codes(await verifyOffer(rising, approveNow)).includes("invalid_offer"));
 
   const extra = { ...structuredClone(PUBLISHED), address: "1 High Street" };
-  assert.ok(codes(await verifyOffer(extra, { trustedSigners: [HARBOURLIGHT], purpose: "verify" })).includes("schema"));
+  assert.ok(codes(await verifyOffer(extra, { trustedSigners: [LUMENFOLD], purpose: "verify" })).includes("schema"));
 
   const float = structuredClone(PUBLISHED);
   float.tiers[0].price_minor = 8500.5;
-  const result = await verifyOffer(float, { trustedSigners: [HARBOURLIGHT], purpose: "verify" });
+  const result = await verifyOffer(float, { trustedSigners: [LUMENFOLD], purpose: "verify" });
   assert.equal(result.hash, null);
   assert.ok(codes(result).includes("not_canonical"));
 
   for (const junk of [null, "offer", [], 42]) {
-    const r = await verifyOffer(junk, { trustedSigners: [HARBOURLIGHT], purpose: "approve" });
+    const r = await verifyOffer(junk, { trustedSigners: [LUMENFOLD], purpose: "approve" });
     assert.equal(r.ok, false);
   }
 });
@@ -153,6 +153,6 @@ test("structural and canonical problems are reported, never thrown", async () =>
 test("caller errors throw: no trusted signers, or an unknown purpose", async () => {
   await assert.rejects(verifyOffer(PUBLISHED, { purpose: "verify" }), TypeError);
   await assert.rejects(verifyOffer(PUBLISHED, { trustedSigners: [], purpose: "verify" }), TypeError);
-  await assert.rejects(verifyOffer(PUBLISHED, { trustedSigners: [HARBOURLIGHT] }), TypeError);
-  await assert.rejects(verifyOffer(PUBLISHED, { trustedSigners: [HARBOURLIGHT], purpose: "show" }), TypeError);
+  await assert.rejects(verifyOffer(PUBLISHED, { trustedSigners: [LUMENFOLD] }), TypeError);
+  await assert.rejects(verifyOffer(PUBLISHED, { trustedSigners: [LUMENFOLD], purpose: "show" }), TypeError);
 });

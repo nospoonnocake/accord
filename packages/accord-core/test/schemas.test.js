@@ -9,7 +9,7 @@ const pledge = await signRecord({
   package_id: "solar-4kw-battery-5kwh", band_max_minor: 860000, min_group: 20,
 }, id);
 const approval = await signRecord({
-  type: "accord.approval", version: "0.1", coalition_id: "demo-1234abcd", offer_id: "offer-supplier-a-0002",
+  type: "accord.approval", version: "0.1", coalition_id: "demo-1234abcd", offer_id: "offer-supplier-a-0003",
   expires_at: "2027-01-31T23:59:00Z", max_price_minor: 850000, min_group: 20, simulated: true, label: "Simulated household 1",
 }, id);
 const signedOffer = JSON.parse(await readFile(new URL("../../../protocol/examples/offer-supplier-a.signed.json", import.meta.url), "utf8"));

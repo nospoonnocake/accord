@@ -115,6 +115,13 @@ assert.equal(late.status, 400);
 assert.equal(late.data.error, "already_settled");
 ok("approval after settlement rejected");
 
+const card = await call("GET", "/.well-known/mcp/server-card.json");
+assert.equal(card.status, 200);
+assert.equal(card.data.$schema, "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json");
+assert.match(card.data.name, /^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/);
+assert.deepEqual(card.data.remotes, [{ type: "streamable-http", url: `${BASE}/mcp` }]);
+ok("MCP server card points registries at the read-only /mcp endpoint");
+
 const stranger = await call("POST", `/v0/coalitions/${id}/records`, { record: pledge }, "https://evil.example");
 assert.equal(stranger.headers.get("access-control-allow-origin"), null);
 ok("POST from an unlisted origin gets no CORS grant");

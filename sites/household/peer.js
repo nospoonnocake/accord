@@ -14,8 +14,8 @@ export function connectSupplier(engine, householdOrigin, showOffer) {
   const network = engine.top.network;
   if (supplier === localPeer) {
     const agent = network.getAgentSpec(network.findFrontMan());
-    agent.tools = agent.tools.map(ref => ref === publicPeer + '/harbourlight' ? localPeer + '/harbourlight' : ref);
-    network.linkLabels[localPeer + '/harbourlight'] = network.linkLabels[publicPeer + '/harbourlight'];
+    agent.tools = agent.tools.map(ref => ref === publicPeer + '/lumenfold' ? localPeer + '/lumenfold' : ref);
+    network.linkLabels[localPeer + '/lumenfold'] = network.linkLabels[publicPeer + '/lumenfold'];
   }
 
   // Check every request, even when the visitor has remembered consent for this host.
@@ -56,7 +56,7 @@ export function connectSupplier(engine, householdOrigin, showOffer) {
   engine.actions.execute = async (...args) => {
     const receipts = await execute(...args);
     for (const receipt of receipts || []) {
-      if (receipt.action === supplier + '/harbourlight#get_group_offer' && receipt.status === 'succeeded') {
+      if (receipt.action === supplier + '/lumenfold#get_group_offer' && receipt.status === 'succeeded') {
         await showOffer(receipt.result);
       }
     }
