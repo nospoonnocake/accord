@@ -3,6 +3,11 @@ main = "src/worker.js"
 compatibility_date = "2026-11-01"
 
 # Origins allowed to POST (browsers). Reads of public coalition data allow any origin.
+# The two loopback origins are deliberate: CI's code job serves this checkout on
+# http://127.0.0.1:8081 (household) and http://localhost:8082 (supplier) and runs the
+# street flow and verifier against this live relay. The allowlist only limits which web
+# pages a browser lets POST; it is not what protects writes. Every record is signed and
+# checked, and demo creation is rate-limited (DEMO_CREATES_PER_HOUR).
 [vars]
 ALLOWED_ORIGINS = "https://accord-household.pages.dev,https://accord-supplier-a.pages.dev,http://127.0.0.1:8081,http://localhost:8082"
 # Supplier signer IDs whose offers the relay accepts (comma-separated JWK thumbprints).

@@ -17,7 +17,7 @@ The relay is a convenience, not a trust anchor. Anything it publishes can be che
 
 **Limits of v0.1:**
 - The public relay creates **demo coalitions only**. It accepts offers only from supplier keys it lists (`SUPPLIER_IDS`).
-- Browsers can POST only from listed origins (`ALLOWED_ORIGINS`). Reads are open to any origin.
+- Browsers can POST only from listed origins (`ALLOWED_ORIGINS`). Reads are open to any origin. The list includes `http://127.0.0.1:8081` and `http://localhost:8082` so CI can run this repo's pages against the live relay. The list is a browser rule, not access control: clients outside a browser ignore it, so writes are protected by signature checks, not by origin.
 - For your own deals, run your own instance (below).
 
 ## HTTP
