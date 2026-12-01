@@ -17,6 +17,7 @@ export {
   projectFromPledges,
   selectApprovals,
   settle,
+  settleTrace,
   tierPrice,
   validateOffer,
   verifyAndSettle,

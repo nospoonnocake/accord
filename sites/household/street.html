@@ -6,59 +6,258 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://accord-relay.accord-relay.workers.dev; form-action 'none'; base-uri 'none'">
   <title>Your demo street · Accord Coalition Protocol</title>
   <link rel="stylesheet" href="./site.css">
+  <link rel="stylesheet" href="./viz.css">
+  <link rel="stylesheet" href="./tour.css">
+  <link rel="stylesheet" href="./walk.css">
+  <link rel="stylesheet" href="./board.css">
   <script type="module" src="./street.js"></script>
 </head>
-<body>
-<header><a href="./">Accord</a> <span>/ Household demo</span><label class="motion-option"><input id="pause-scene" type="checkbox"> Pause motion</label></header>
-<main class="street">
-  <div class="solar-hero compact">
-    <div><h1>Your demo street</h1>
-    <p class="intro">Join 19 simulated neighbours buying the same solar installation. This demo uses signed records and makes no purchase. Reloading starts a new street.</p></div>
-  </div>
-  <section aria-labelledby="group-heading">
-    <h2 id="group-heading">Group offer</h2>
-    <p id="package"></p>
-    <div class="coalition-grid">
-      <div>
-        <div class="numbers"><div><strong id="count">—</strong> households pledged</div><div><strong id="price">—</strong> projected per household</div></div>
-        <p id="previous" hidden></p>
+<body class="walk">
+<header class="bar">
+  <a href="./">Accord</a> <h1>Your demo street</h1>
+  <ol id="rail" class="rail fx" aria-label="Walkthrough progress">
+    <li data-state="todo"><span class="n">1</span><span class="l">Find a group</span></li>
+    <li data-state="todo"><span class="n">2</span><span class="l">Your budget</span></li>
+    <li data-state="todo"><span class="n">3</span><span class="l">Pledge</span></li>
+    <li data-state="todo"><span class="n">4</span><span class="l">Approve</span></li>
+    <li data-state="todo"><span class="n">5</span><span class="l">Settle</span></li>
+    <li data-state="todo"><span class="n">6</span><span class="l">Verify</span></li>
+  </ol>
+  <label class="motion-option"><input id="pause-scene" type="checkbox"> Pause motion</label>
+</header>
+<main class="street tour">
+  <div class="board">
+    <div class="board-tabs">
+      <button id="view-site" type="button" class="tab" aria-pressed="true"><b>1</b> On the website</button>
+      <button id="view-back" type="button" class="tab" aria-pressed="false" disabled><b>2</b> Behind the scenes</button>
+      <span class="truth-key" aria-label="How to read what happens behind the scenes">
+        <span class="xr-truth" data-truth="checked">checked here</span>
+        <span class="xr-truth" data-truth="relay">relay says</span>
+        <span class="xr-truth" data-truth="code">published code</span>
+      </span>
+    </div>
+    <div class="board-body">
+    <section class="view view-site" id="site-view" aria-label="On the website: what a household sees and does">
+      <div class="site">
+        <div class="site-chrome" aria-hidden="true"><i></i><i></i><i></i><span class="site-url" id="site-url"></span></div>
+        <div class="site-page" id="home">
+        <div class="site-head"><b>Solar for your street</b><span>Buy home solar together</span><em>Demo</em></div>
+        <aside class="stage strip fx" aria-labelledby="group-heading">
+          <div class="product">
+            <svg class="product-art" viewBox="0 0 96 72" aria-hidden="true">
+              <path class="pa-sun" d="M78 14m-7 0a7 7 0 1 0 14 0a7 7 0 1 0-14 0M78 2v3M78 23v3M66 14h3M87 14h3M69.500 5.500l2 2M84.500 20.500l2 2M86.500 5.500l-2 2M71.500 20.500l-2 2"/>
+              <path class="pa-house" d="M8 36 18 16H50L60 36ZM14 36v26h40V36M28 62V46h12v16"/>
+              <path class="pa-panel" d="M25 20H43L45 32H23ZM34 20V32M24 26H44"/>
+              <path class="pa-battery" d="M64 44h16v18H64zM69 44v-3h6v3M68 50h8M68 55h8"/>
+            </svg>
+            <div class="product-what">
+              <p class="product-label">You’re buying</p>
+              <h2 id="group-heading">Solar for your home</h2>
+              <p id="package"></p>
+            </div>
+          </div>
+          <div class="strip-main">
+            <div class="numbers">
+              <div><strong id="count">—</strong> households pledged <span id="simulation" class="sim"></span></div>
+              <div class="price-cell"><strong id="price">—</strong> projected per home</div>
+            </div>
+            <svg id="connections" viewBox="0 0 440 118" aria-hidden="true" hidden>
+              <defs><g id="house-node"><path d="m-13 0 13-11 13 11M-10-2v14h20V-2M-3 12V4h6v8"/></g></defs>
+              <path class="network-bus" d="M24 59H414"/>
+              <g id="members"></g>
+            </svg>
+          </div>
+          <p id="agree" class="agree" hidden></p>
+          <p id="price-delta" class="delta" hidden></p>
+          <p id="previous" hidden></p>
+          <div id="tiers" class="tier-meter"></div>
+        </aside>
+
+        <ul id="trail" class="trail fx" aria-label="Your choices so far" hidden>
+          <li id="trail-ceiling" hidden><span class="lock" aria-hidden="true"></span><span>Budget <strong></strong> · private</span><button id="ceiling-change" type="button" class="linkish" hidden>Change</button></li>
+          <li id="trail-pledge" hidden><span class="tick" aria-hidden="true">✓</span><span>Pledge <strong></strong></span></li>
+          <li id="trail-approval" hidden><span class="tick" aria-hidden="true">✓</span><span>Approval <strong></strong></span></li>
+          <li id="trail-settle" hidden><span class="tick" aria-hidden="true">✓</span><span>Settled <strong></strong></span></li>
+        </ul>
+
+        <section id="ch-offer" class="chapter fx" aria-labelledby="offer-heading" hidden>
+          <div class="pdp">
+            <div class="pdp-art" aria-hidden="true">
+              <svg viewBox="0 0 240 180">
+                <rect class="pd-sky" x="0" y="0" width="240" height="180" rx="10"/>
+                <circle class="pd-sun" cx="196" cy="40" r="17"/>
+                <path class="pd-ground" d="M0 150h240v20a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z"/>
+                <path class="pd-wall" d="M52 92h120v58H52z"/>
+                <path class="pd-roof" d="M38 94 60 46H164L186 94Z"/>
+                <path class="pd-panel" d="M82 54H142L148 86H76ZM79 70H145M97 54 94 86M112 54V86M127 54 130 86"/>
+                <path class="pd-door" d="M102 150v-30h20v30"/>
+                <path class="pd-window" d="M66 106h22v20H66zM136 106h22v20h-22z"/>
+                <path class="pd-battery" d="M184 118h22v32h-22zM190 118v-5h10v5M189 128h12M189 136h12M189 144h12"/>
+              </svg>
+            </div>
+            <div class="pdp-info">
+              <p class="crumbs">Home solar · Group offers</p>
+              <h2 id="offer-heading" tabindex="-1">Solar for your home</h2>
+              <p class="pdp-by" id="pdp-by"></p>
+              <p class="pdp-price"><strong id="pdp-price"></strong> <span id="pdp-terms"></span></p>
+              <p class="lede" id="offer-lede"></p>
+              <h3 class="sub" id="price-heading">Price per home</h3>
+              <ol class="tier-cards" id="tier-cards"></ol>
+            </div>
+          </div>
+          <h3 class="sub" id="groups-heading">Groups open for this package</h3>
+          <div class="group-card" id="group-card">
+            <div class="group-what">
+              <div class="group-top"><b id="group-name">Your street</b><span class="group-badge" id="group-badge"></span></div>
+              <p id="group-facts"></p>
+              <p class="group-demo">A demo street: the neighbours are simulated and nothing is bought.</p>
+            </div>
+            <button id="tour-start" data-next>Join this group</button>
+          </div>
+        </section>
+
+        <section id="ch-ceiling" class="chapter fx" aria-labelledby="ceiling-heading" hidden>
+          <div class="ch-head">
+            <p class="kicker">Step 2 of 6 · Your budget</p>
+            <h2 id="ceiling-heading" tabindex="-1">Set the most you’d really pay</h2>
+            <p class="lede">This is your private ceiling. It stays in this browser and only acts as a safety catch: the page won’t let you sign a price above it.</p>
+          </div>
+          <div class="ceiling-field">
+            <label for="ceiling">Your private ceiling (£)</label>
+            <input id="ceiling" type="number" min="0.01" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Not set" required>
+            <span class="hint">Any made-up figure will do for the demo. Type one, drag the ruler, or <button id="ceiling-example" type="button" class="linkish">use an example</button>.</span>
+          </div>
+          <div id="ceiling-ruler"></div>
+          <p id="ceiling-says" class="says"></p>
+          <div class="pvp">
+            <div class="pvp-private"><p class="viz-label"><span class="lock" aria-hidden="true"></span> Stays in this browser</p><p><strong id="pvp-ceiling"></strong> your ceiling</p></div>
+            <div class="pvp-public"><p class="viz-label">Published, if you confirm</p><p><strong id="pvp-public"></strong> <span id="pvp-public-note"></span></p></div>
+          </div>
+          <p class="note">Why keep it private? If your real budget were public, a supplier could price up to it.</p>
+          <div class="actions bar">
+            <button id="ceiling-next" data-next>Continue</button>
+            <button id="ceiling-back" type="button" class="quiet">Back</button>
+          </div>
+        </section>
+
+        <section id="choices" class="chapter fx" aria-labelledby="step" hidden>
+          <div class="ch-head">
+            <p class="kicker" id="terms-kicker">Step 3 of 6 · Pledge</p>
+            <h2 id="step" tabindex="-1">Tell the group your terms</h2>
+            <p class="lede" id="instructions"></p>
+          </div>
+          <div class="fields">
+            <label>Most you’ll pay per home<select id="band"></select><span class="hint">Public. It can’t be above your ceiling.</span></label>
+            <label>Smallest group you’ll join<input id="minimum" type="number" min="1" step="1" value="20" required><span class="hint">Public. Try 21 and watch the plot.</span></label>
+          </div>
+          <div id="whatif-wrap" class="whatif fx" hidden>
+            <p class="viz-label">What your terms would do · worked out here, plotted on the right</p>
+            <p id="whatif" role="status"></p>
+          </div>
+          <div class="actions bar">
+            <button id="review" data-next>Review pledge</button>
+            <button id="terms-cancel" type="button" class="quiet">Cancel</button>
+          </div>
+        </section>
+
+        <section id="preview" class="chapter fx" aria-labelledby="review-heading" hidden>
+          <div class="ch-head">
+            <p class="kicker" id="review-kicker">Step 3 of 6 · Confirm</p>
+            <h2 tabindex="-1" id="review-heading">Confirm your pledge</h2>
+            <p class="lede" id="review-lede"></p>
+          </div>
+          <p id="terms" class="order-kind"></p>
+          <dl class="order">
+            <div><dt>You’re buying</dt><dd id="order-product"></dd></div>
+            <div><dt>From</dt><dd id="order-supplier"></dd></div>
+            <div class="is-public"><dt>Made public</dt><dd id="public-limit"></dd></div>
+            <div class="is-private"><dt><span class="lock" aria-hidden="true"></span> Kept private</dt><dd><span id="private-limit"></span> <small>your ceiling</small></dd></div>
+          </dl>
+          <details><summary>The exact signed record that would be sent</summary><pre id="record"></pre></details>
+          <div id="review-actions" class="actions bar" hidden><button id="confirm">Confirm pledge</button> <button id="cancel" class="quiet">Cancel</button></div>
+        </section>
+
+        <section id="sent" class="chapter fx" aria-labelledby="sent-heading" hidden>
+          <div class="ch-head">
+            <p class="kicker">Step 3 of 6 · You’re in the group</p>
+            <h2 id="sent-heading" tabindex="-1">Your pledge is counted</h2>
+            <p class="lede" id="sent-lede"></p>
+          </div>
+          <p id="price-flip" class="price-flip" aria-hidden="true" hidden><span class="old"></span><span class="arrow">→</span><span class="new"></span><span class="for"></span></p>
+          <p>A pledge commits you to nothing. To buy, each household <strong>approves</strong> the supplier’s signed offer, and only approvals count when the group settles.</p>
+          <div class="actions bar"><button id="approve-next" data-next>Continue to approval</button> <button id="skip" class="quiet">Stop here, don’t approve</button></div>
+        </section>
+
+        <section id="finish" class="chapter fx" aria-labelledby="finish-heading" hidden>
+          <div class="ch-head">
+            <p class="kicker">Step 5 of 6 · Settle</p>
+            <h2 id="finish-heading" tabindex="-1">Wait for the group to close</h2>
+            <p class="lede" id="finish-lede">A real group closes when the supplier’s offer expires. In this demo you can close it now. The relay then finds the largest group whose members all accept its size and price, and signs the result.</p>
+          </div>
+          <div class="actions bar"><button id="close">Close the group now</button></div>
+        </section>
+
+        <section id="receipt" class="chapter fx" aria-labelledby="receipt-heading" hidden>
+          <div class="ch-head">
+            <p class="kicker">Step 5 of 6 · Settled</p>
+            <h2 id="receipt-heading" tabindex="-1">Your receipt</h2>
+          </div>
+          <p id="result" class="receipt-result"></p>
+          <dl class="order" id="receipt-order"></dl>
+          <div class="verify-step">
+            <p class="kicker">Step 6 of 6 · Verify</p>
+            <h3>Don’t trust the relay. Check it.</h3>
+            <p>The relay signed this receipt, but you don’t have to take its word for it. Your browser can download every signed record, check each signature and run the settlement rule again.</p>
+            <div class="actions"><button id="verify" data-next>Verify settlement</button></div>
+            <p id="verification" role="status"></p>
+            <div id="breakit" class="breakit" hidden>
+              <p class="kicker">Then break it</p>
+              <p>Each of these changes a copy in this browser and runs the same five checks on it. Nothing is sent.</p>
+              <div class="actions">
+                <button id="wi-hide" class="quiet">Hide a neighbour’s approval</button>
+                <button id="wi-dropped" class="quiet">What if the relay had dropped you?</button>
+                <button id="wi-absent" class="quiet">What if a neighbour hadn’t approved?</button>
+                <button id="wi-restore" class="quiet">Back to the published records</button>
+              </div>
+              <p id="wi-status" role="status"></p>
+            </div>
+            <section id="closing" class="closing" aria-labelledby="closing-heading" hidden>
+              <h3 id="closing-heading">Who knew what</h3>
+              <table class="who">
+                <thead><tr><td></td><th scope="col">You</th><th scope="col">Neigh­bours</th><th scope="col">Supplier</th><th scope="col">Relay</th><th scope="col">Anyone</th></tr></thead>
+                <tbody id="who-rows"></tbody>
+              </table>
+              <p class="kicker">What this doesn’t prove</p>
+              <ul class="limits">
+                <li>A key proves who signed, not that a home exists. One person can hold many keys.</li>
+                <li>If a relay leaves a record out, only the household holding its acknowledgement can show it.</li>
+                <li>This page learned the relay’s key from the relay when the street was created. It wasn’t pinned.</li>
+              </ul>
+            </section>
+            <p class="next-links"><a id="log">View this street’s signed log</a> · <a id="verify-link">Try more cheats on the verifier →</a> · <a href="./">Ask your agent about this street →</a></p>
+          </div>
+        </section>
+
+        <p role="status" id="message">Looking for a group on your street…</p>
+        <button id="retry" hidden>Retry</button>
+        </div>
       </div>
-      <svg id="connections" viewBox="0 0 440 118" aria-hidden="true" hidden>
-        <defs><g id="house-node"><path d="m-13 0 13-11 13 11M-10-2v14h20V-2M-3 12V4h6v8"/></g></defs>
-        <path class="network-bus" d="M24 59H414"/>
-        <g id="members"></g>
-      </svg>
+    </section>
+    <section class="view view-back" id="back-view" aria-label="Behind the scenes: what the browser and the relay do">
+      <div id="xray"></div>
+    </section>
     </div>
-    <p id="simulation"></p><ul id="tiers"></ul>
-  </section>
-  <section id="choices" hidden>
-    <h2 id="step">Your pledge</h2>
-    <p id="instructions">Choose the terms you are willing to publish. Your exact ceiling stays in this page.</p>
-    <div class="fields">
-      <label>Your private ceiling (£)<input id="ceiling" type="number" min="0.01" step="0.01" inputmode="decimal" autocomplete="off" required></label>
-      <label>Highest advertised price (£)<select id="band"></select></label>
-      <label>Smallest group you accept<input id="minimum" type="number" min="1" step="1" value="20" required></label>
-    </div>
-    <button id="review">Preview pledge</button>
-    <button id="skip" hidden>Finish without approving</button>
-  </section>
-  <section id="preview" hidden>
-    <h2 tabindex="-1" id="review-heading">Review your record</h2>
-    <dl class="disclosure"><div><dt>Private · only in this browser</dt><dd id="private-limit"></dd></div><div><dt>Published if you confirm</dt><dd id="public-limit"></dd></div></dl>
-    <p id="terms"></p>
-    <details><summary>Exact record to be sent to the public Accord relay</summary><pre id="record"></pre></details>
-    <button id="confirm">Confirm and send</button> <button id="cancel">Decline</button>
-  </section>
-  <section id="finish" hidden><h2>Finish this demo</h2><p>Close the approval window now to calculate the group’s final price.</p><button id="close">Close window and show receipt</button></section>
-  <section id="receipt" hidden>
-    <h2>Your settlement receipt</h2><p id="result"></p>
-    <button id="verify">Verify settlement</button>
-    <p id="verification" role="status"></p>
-    <a id="log">View this street’s signed log</a>
-    <p><a id="verify-link">Check this settlement yourself</a></p>
-  </section>
-  <p role="status" id="message">Opening a fresh demo street…</p>
-  <button id="retry" hidden>Retry</button>
+    <footer class="guide fx" id="guide">
+      <span class="guide-phase" id="guide-phase"></span>
+      <p class="guide-text" id="guide-text" role="status" aria-live="polite"></p>
+      <span class="guide-count" id="guide-count"></span>
+      <div class="guide-buttons">
+        <button id="guide-back" type="button" class="tab">← Back</button>
+        <button id="guide-skip" type="button" class="tab">Skip</button>
+        <button id="guide-next" type="button">Next</button>
+      </div>
+    </footer>
+  </div>
 </main>
 </body>
 </html>

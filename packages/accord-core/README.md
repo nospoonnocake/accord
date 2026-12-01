@@ -102,6 +102,7 @@ All functions are named exports of `src/index.js`. Amounts are integers in minor
 | `approvalProblem(approval, offer)` | reason or `null` | Why an approval can't count (structure only) |
 | `selectApprovals(offer, entries)` | `{ approvals, rejected }` | Rule 1 above, on `[{ record, received_at }]` in log order. Signatures must already be checked |
 | `settle(offer, approvals)` | `{ outcome, size, price_minor, included }` | Rule 2 above. Pure |
+| `settleTrace(offer, approvals)` | `{ n, min_group, steps, result }` | The same search as `settle`, with each group size tried: its tier price and who accepts the price, the size, and both. `result` always equals `settle`. Pure; for explaining or animating a settlement |
 | `projectFromPledges(offer, pledges)` | as `settle` | The provisional price if pledges became approvals. Commits nobody |
 | `verifyAndSettle(offer, entries, { requireOfferSignature = true })` async | settle result + `offer_id`, `inputs_hash`, `rejected` | Everything at once: validates the offer, checks every signature, selects, settles, and hashes the inputs used |
 

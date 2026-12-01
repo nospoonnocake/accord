@@ -1,0 +1,294 @@
+/* The street walkthrough as one board. It has two views of the same step, shown one at a
+   time: the website a household would use, and what happens behind it. A guide bar under
+   the board says where you are and moves you on at your own pace.
+   Builds on site.css, viz.css, tour.css and walk.css (the behind-the-scenes stage). */
+
+/* ---- Shell --------------------------------------------------------------------------- */
+
+body.walk { height: 100dvh; min-height: 30rem; display: grid; grid-template-rows: auto minmax(0, 1fr); overflow: hidden }
+body.walk::before { background: linear-gradient(#04101fee, #04101fe8), var(--scene) center top / cover no-repeat, #08192e }
+.walk header.bar { width: auto; margin: 0; padding: .35rem 1rem; display: flex; align-items: center; gap: .6rem 1rem; border-bottom: 1px solid #54708b55; background: #061526e0 }
+.walk header.bar h1 { margin: 0; font: 500 1rem/1.2 system-ui, sans-serif; letter-spacing: 0; color: var(--muted); white-space: nowrap }
+.walk header.bar h1::before { content: "/ " }
+.walk .rail { flex: 1; max-width: 42rem; margin: 0 auto; padding: .15rem 0 0; background: none; border: 0; backdrop-filter: none }
+.walk .rail li { gap: .15rem; font-size: .72rem }
+.walk .rail .n { width: 1.45rem; height: 1.45rem; font-size: .74rem }
+.walk .rail li + li::before, .walk .rail li + li::after { top: .68rem; width: calc(100% - 1.7rem); margin-right: .85rem }
+.walk main { width: auto; margin: 0; padding: .7rem 1rem .8rem; min-height: 0 }
+
+.board { height: 100%; min-height: 0; max-width: 96rem; margin: 0 auto; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; overflow: hidden;
+  background: #071829f7; border: 1px solid var(--line); border-radius: .7rem; box-shadow: 0 14px 50px #01081450 }
+.board-tabs { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .4rem .7rem; border-bottom: 1px solid #24445a; background: #0a2034 }
+.walk .street button.tab { display: inline-flex; align-items: center; gap: .45rem; padding: .25rem .75rem; background: #112c41; color: var(--muted); border: 1px solid var(--line); border-radius: 2rem;
+  font: 600 .85rem/1.5 system-ui, sans-serif; cursor: pointer; box-shadow: none }
+.walk .street button.tab b { display: grid; place-items: center; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 1.5px solid currentColor; font-size: .72rem }
+.walk .street button.tab[aria-pressed="true"] { background: var(--cyan); border-color: var(--cyan); color: #05202d }
+.walk .street button.tab:disabled { opacity: .45; cursor: default }
+.walk .street button.tab[hidden] { display: none }
+.truth-key { margin-left: auto; display: flex; flex-wrap: wrap; gap: .4rem; transition: opacity var(--t-base) }
+body:not([data-view="back"]) .truth-key { opacity: 0 }
+
+.board-body { position: relative; min-height: 0 }
+.view { position: absolute; inset: 0; display: flex; min-width: 0; min-height: 0 }
+/* The view that isn't showing stays laid out, so nothing in it changes size when it returns. */
+body:not([data-view="back"]) .view-back, body[data-view="back"] .view-site { visibility: hidden; pointer-events: none }
+/* The side that comes forward settles in; the other is simply gone, so the two never overlap. */
+body[data-view="back"] .view-back, body[data-view="site"] .view-site { animation: view-in 240ms var(--ease-out) }
+@keyframes view-in { from { opacity: 0; transform: translateY(6px) } }
+@media (prefers-reduced-motion: reduce) { .view { animation: none !important } }
+body:has(#pause-scene:checked) .view { animation: none !important }
+.view-site { justify-content: center; padding: 1rem 1rem 0 }
+.view-back #xray { flex: 1; min-width: 0; min-height: 0; display: flex }
+
+.guide { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: .4rem 1rem; min-height: 4.4rem; padding: .6rem .9rem; border-top: 1px solid #24445a; background: #0a2034 }
+.guide-phase { padding: .15rem .7rem; border-radius: 2rem; border: 1px solid var(--line); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; color: var(--cyan) }
+body[data-view="back"] .guide-phase { color: var(--violet); border-color: #4a3f86 }
+.guide-text { margin: 0; max-width: 84ch; font-size: 1.06rem; font-weight: 550; line-height: 1.4; color: var(--ink) }
+body[data-view="back"] .guide-text { font-size: .95rem; font-weight: 500; color: var(--muted) }
+.guide-count { font-size: .85rem; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums }
+.guide-buttons { display: flex; align-items: center; gap: .4rem }
+.walk .street #guide-next { position: relative; display: inline-flex; align-items: center; gap: .5rem; padding: .55rem 1.2rem; border-radius: .45rem; background: var(--cyan); border: 1px solid var(--cyan); color: #05202d; font: 700 1rem/1.3 system-ui, sans-serif; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 16px #8beefa33 }
+.walk .street #guide-next[hidden] { display: none }
+.walk .street #guide-next:disabled { opacity: .45; cursor: default; box-shadow: none }
+/* The same forward arrow as behind the scenes: it nudges, and the button breathes, while you can go on. */
+#guide-next .go { display: inline-block; animation: go-nudge 1.1s ease-in-out infinite }
+#guide-next::after { content: ""; position: absolute; inset: -4px; border-radius: .6rem; border: 2px solid var(--cyan); opacity: 0; animation: go-ring 1.7s ease-out infinite }
+#guide-next:disabled .go, #guide-next:disabled::after { animation: none }
+.walk .street #guide-next:hover:not(:disabled) { filter: brightness(1.08) }
+.guide [hidden] { display: none }
+
+@media (max-width: 60rem) {
+  .walk header.bar { flex-wrap: wrap }
+  .walk .rail { order: 3; flex-basis: 100%; max-width: none }
+  .walk .rail .l { display: none }
+  .walk main { padding: .4rem }
+  .truth-key { display: none }
+  .view-site { padding: .5rem .5rem 0 }
+  .guide { grid-template-columns: minmax(0, 1fr) auto; min-height: 0 }
+  .guide-phase { justify-self: start }
+  .guide-text { grid-column: 1 / -1; font-size: .98rem }
+  .guide-buttons { grid-column: 1 / -1; justify-content: flex-end }
+}
+
+/* ---- The website a household would use --------------------------------------------------- */
+
+.site {
+  --ink: #17332b; --muted: #5b6f67; --line: #d3dcd3; --cyan: #17685a; --amber: #9a5b12; --green: #1a7a4b; --red: #b42318;
+  --panel: #fff; --panel-2: #f2f5ee; --slate: #8b9b94;
+  width: min(100%, 66rem); min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: .7rem .7rem 0 0;
+  background: #fbfcf8; color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; box-shadow: 0 18px 60px #000a, 0 0 0 1px #ffffff1f }
+.site-chrome { display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; background: #e4e9e1; border-bottom: 1px solid #cdd6cd }
+.site-chrome i { width: .65rem; height: .65rem; border-radius: 50%; background: #bcc7be }
+.site-url { flex: 1; max-width: 34rem; margin: 0 auto; padding: .12rem .8rem; border-radius: 1rem; background: #fff; color: var(--muted); font: .78rem/1.6 var(--mono); text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.site-page { --pad: clamp(1rem, 2.6vw, 2rem); flex: 1; min-height: 0; overflow: auto; padding: 0 var(--pad) var(--pad); display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; align-content: start }
+.site-page > * { margin: 0 }
+.site-head { position: sticky; top: 0; z-index: 3; display: flex; align-items: baseline; gap: .8rem; margin: 0 calc(-1 * var(--pad)); padding: .75rem var(--pad); background: #fff; border-bottom: 1px solid var(--line) }
+.site-head b { font: 600 1.2rem/1.2 Georgia, serif; color: var(--cyan) }
+.site-head span { color: var(--muted); font-size: .9rem }
+.site-head em { margin-left: auto; padding: .05rem .6rem; border-radius: 1rem; background: #fde7c7; color: #7a4608; font: 700 .72rem/1.6 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase }
+
+.site a { color: var(--cyan) }
+.site .kicker { margin: 0 0 .3rem; color: var(--amber) }
+.site .chapter { padding: 0; background: none; border: 0; border-radius: 0; box-shadow: none }
+.site .chapter h2 { margin: 0; font: 500 clamp(1.5rem, 2.3vw, 2rem)/1.15 Georgia, serif; letter-spacing: -.01em; color: var(--ink) }
+.site .ch-head { margin-bottom: .8rem }
+.site .lede { margin: .5rem 0 0; font-size: 1.02rem; color: var(--ink); max-width: 62ch }
+.site .note, .site .hint { color: var(--muted) }
+.site h3.sub { margin: 1.1rem 0 .45rem; font: 700 .74rem/1.4 system-ui, sans-serif; letter-spacing: .09em; text-transform: uppercase; color: var(--muted) }
+.site #message { color: var(--muted) }
+.site pre { padding: .7rem .9rem; border-radius: .4rem; background: var(--panel-2); color: var(--ink) }
+.site summary { cursor: pointer; color: var(--muted) }
+
+/* Buttons and fields, in the site's own colours */
+.walk .site button { padding: .7rem 1.15rem; border: 1px solid var(--cyan); border-radius: .45rem; background: var(--cyan); color: #fff; font: 650 1rem/1.3 system-ui, sans-serif; cursor: pointer; box-shadow: none }
+.walk .site button:hover:not(:disabled) { filter: brightness(1.1) }
+.walk .site button:disabled { opacity: .55; cursor: wait }
+.walk .site #cancel, .walk .site #skip, .walk .site button.quiet { background: #fff; color: var(--ink); border-color: #9fb0a7; font-weight: 600 }
+.walk .site button.linkish { padding: 0 .2rem; background: none; border: 0; color: var(--cyan); font-weight: 600; text-decoration: underline; text-underline-offset: .2em }
+.walk .site input:not([type=checkbox]), .walk .site select { background: #fff; color: var(--ink); border: 1px solid #9fb0a7; border-radius: .35rem }
+.site .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1.1rem 0 0 }
+/* The decision bar: the way forward and the way out, always in view */
+.site .actions.bar { position: sticky; bottom: calc(-1 * var(--pad)); z-index: 2; margin: 1.1rem calc(-1 * var(--pad)) calc(-1 * var(--pad)); padding: .8rem var(--pad); background: #fbfcf8f5; border-top: 1px solid var(--line) }
+
+/* The order bar: what is being bought and how the group stands */
+.site .stage.strip { position: static; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: .4rem 1.4rem; padding: .7rem 1rem;
+  background: var(--panel-2); border: 1px solid var(--line); border-radius: .6rem; box-shadow: none }
+body[data-scene="offer"] .site .stage.strip, body:not([data-scene]) .site .stage.strip { display: none }
+.product { display: flex; align-items: center; gap: .8rem; min-width: 0 }
+.product-art { flex: none; width: 3.2rem; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+.pa-house { stroke: var(--ink) }
+.pa-panel { stroke: #1f4f7a; fill: #1f4f7a33 }
+.pa-sun { stroke: #d48a13 }
+.pa-battery { stroke: var(--green) }
+.product-what { min-width: 0 }
+.product-label { margin: 0; font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--amber) }
+.site .product h2 { margin: 0; font: 600 1rem/1.25 system-ui, sans-serif; color: var(--ink) }
+.site .product #package { margin: .1rem 0 0; font-size: .8rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.strip-main { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: .3rem 1rem }
+.site .stage .numbers { flex-wrap: nowrap; gap: .2rem 1rem; margin: 0 }
+.site .stage .numbers > div { position: relative; font-size: .76rem; line-height: 1.25; color: var(--muted) }
+.site .stage .numbers strong { font: 600 1.7rem/1.1 Georgia, serif; color: var(--ink) }
+.sim { display: block; font-size: .72rem; white-space: nowrap }
+.site #connections { margin: 0; max-height: 4.4rem; color: #a9b8ae }
+.site #connections .network-bus { stroke: #bfccc2 }
+.site #connections .network-charge { stroke: var(--cyan); filter: none }
+.site #members .joined { color: var(--cyan); filter: none }
+.site #members > g:last-child.joined { color: #c2710c; filter: none }
+.site .stage .agree, .site .stage .delta { grid-column: 1 / -1; margin: 0; font-size: .8rem; font-weight: 600 }
+.agree[data-ok="1"], .site .delta { color: var(--green) }
+.agree[data-ok="0"] { color: var(--red) }
+.site .stage #previous, .site .tm-next, .site .pvp, .site #ch-ceiling > .note { display: none }
+.site .tier-meter { grid-column: 1 / -1; margin: .1rem 0 0 }
+/* Where the page is asking for a decision, the order bar stays short so the decision is in view. */
+body:is([data-scene="ceiling"], [data-scene="review"], [data-scene="sending"], [data-scene="receipt"]) .site .tier-meter { display: none }
+.site .tm-bar { background: #dfe6dd }
+.site .tm-fill { background: linear-gradient(90deg, #4aa890, var(--cyan)); box-shadow: none }
+.site .tm-cut { background: var(--slate) }
+.site .tm-cut.is-reached { background: #c2710c }
+.site .tm-label { border-color: #b9c6bd; color: var(--muted) }
+.site .tm-label b { color: var(--ink) }
+.site .tm-label.is-reached { border-color: #c2710c }
+.site .tm-label.is-reached b { color: var(--amber) }
+.site .price-ghost { color: var(--slate) !important }
+
+.site .trail li { background: #fff; border-color: var(--line); color: var(--muted) }
+.site .trail li strong { color: var(--ink) }
+.site #trail-ceiling { border-color: #e0b77a }
+.site #trail-ceiling strong { color: var(--amber) }
+.site .lock, .site .lock::before { border-color: var(--amber) }
+
+/* Step 1: the product page */
+.pdp { display: grid; grid-template-columns: minmax(11rem, 19rem) minmax(0, 1fr); gap: 1.8rem; align-items: start; padding-top: .4rem }
+.pdp-art svg { display: block; width: 100%; height: auto }
+.pd-sky { fill: #dff0ee }
+.pd-sun { fill: #f2b340 }
+.pd-ground { fill: #b9d7ae }
+.pd-wall { fill: #fff; stroke: #17332b; stroke-width: 3; stroke-linejoin: round }
+.pd-roof { fill: #b9553f; stroke: #17332b; stroke-width: 3; stroke-linejoin: round }
+.pd-panel { fill: #1f4f7a; stroke: #a9d6ff; stroke-width: 1.6; stroke-linejoin: round }
+.pd-door { fill: #17685a; stroke: #17332b; stroke-width: 3; stroke-linejoin: round }
+.pd-window { fill: #c4e4f4; stroke: #17332b; stroke-width: 3; stroke-linejoin: round }
+.pd-battery { fill: #eef7f0; stroke: #1a7a4b; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round }
+.crumbs { margin: 0 0 .3rem; font-size: .8rem; color: var(--muted) }
+.pdp-by { margin: .3rem 0 0; color: var(--muted) }
+.pdp-price { margin: .7rem 0 0; color: var(--muted) }
+.pdp-price strong { margin-right: .3rem; font: 600 2.3rem/1 Georgia, serif; color: var(--ink) }
+.site .tier-cards { margin: 0 }
+.site .tier-cards li { background: #fff; border-color: var(--line); padding: .6rem .9rem }
+.site .tc-price { font: 600 1.5rem/1.1 Georgia, serif; color: var(--ink) }
+.site .tc-when, .site .tc-state { color: var(--muted) }
+.site .tier-cards .is-reached .tc-state { color: var(--cyan) }
+.site .tier-cards .is-next { border-color: #c2710c; box-shadow: 0 0 0 1px #c2710c33 }
+.site .tier-cards .is-next .tc-state { color: var(--amber) }
+.group-card { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; padding: .9rem 1.1rem; border: 1.5px solid var(--cyan); border-radius: .6rem; background: #edf6f1 }
+.group-what { flex: 1; min-width: 14rem }
+.group-top { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem }
+.group-top b { font: 600 1.2rem/1.3 Georgia, serif }
+.group-badge { padding: .1rem .65rem; border-radius: 1rem; background: #fde7c7; color: #7a4608; font-size: .8rem; font-weight: 700 }
+.site #group-facts { margin: .3rem 0 0 }
+.site .group-demo { margin: .2rem 0 0; font-size: .8rem; color: var(--muted) }
+
+/* Step 2: the budget ruler */
+.walk .site .ceiling-field input { width: 11rem; border-color: #c2710c }
+.site .ruler { margin: .5rem 0 .2rem; padding: 2.4rem .2rem 3.6rem }
+.site .ruler.is-unset { padding-bottom: 2.8rem }
+.site .ruler-track { background: #dfe6dd }
+.site .ruler-afford { background: linear-gradient(90deg, #f3d9b055, #e3a044) }
+.site .ruler-tier { color: var(--slate) }
+.site .ruler-tier.is-ok, .site .ruler-tier.is-ok .state { color: var(--cyan) }
+.site .ruler-tier .sub, .site .ruler-tier .state, .site .ruler-ends { color: var(--muted) }
+.site .ruler-mark::after { background: #c2710c; box-shadow: none }
+.site .ruler-badge { background: #c2710c; color: #fff; box-shadow: none }
+.site .ruler-badge .lock, .site .ruler-badge .lock::before { border-color: #fff }
+.site .says { min-height: 2.8em; margin: .3rem 0 0; font-weight: 600 }
+.site .ruler.is-unset :is(.ruler-mark, .ruler-afford) { display: none }
+.walk .site .ceiling-field input::placeholder { color: var(--slate); font-weight: 500 }
+.walk .site .hint button.linkish { font-size: inherit }
+
+/* Steps 3 and 4: terms and the order summary */
+.site .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 17rem)); gap: .6rem 1.2rem; margin: 0 }
+.site .fields label { font-weight: 600 }
+.site .fields .hint { font-weight: 400 }
+.site .fields select, .site .fields input { width: 100% }
+.site .whatif { margin: 1rem 0 0; padding: .8rem 1rem; background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid #c2710c; border-radius: .45rem }
+.site #whatif { min-height: 0 }
+.order { max-width: 44rem; margin: 0 0 .8rem; border: 1px solid var(--line); border-radius: .5rem; overflow: hidden; background: #fff }
+.order > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .8rem; align-items: baseline; padding: .55rem .95rem; border-bottom: 1px solid #e3e9e2 }
+.order > div:last-child { border-bottom: 0 }
+.order dt { color: var(--muted); font-size: .88rem }
+.order dd { margin: 0; font-weight: 600 }
+.order dd small { font-weight: 400; color: var(--muted) }
+.order .is-public dd { color: var(--cyan) }
+.order .is-private { background: #fdf4e4 }
+.order .is-private dt, .order .is-private dd { color: var(--amber) }
+.site .order-kind { margin: 0 0 .7rem; max-width: 60ch; font-weight: 600 }
+#receipt-order { margin-top: .8rem }
+
+/* After the pledge, the receipt, and what follows it */
+.site .price-flip .old { color: var(--slate); text-decoration-color: #c2710c }
+.site .price-flip .arrow { color: #c2710c }
+.site .price-flip .new { color: var(--green); text-shadow: none }
+.site .receipt-result { max-width: 44rem; background: #fff; border-color: var(--line); color: var(--ink) }
+.site .receipt-result[data-outcome="in"] { background: #e7f5ec; border-color: var(--green); color: #124d31 }
+.site .verify-step { border-top-color: var(--line) }
+.site .verify-step h3 { font: 500 1.35rem/1.2 Georgia, serif }
+.breakit { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--line) }
+.walk .site .breakit button { padding: .45rem .85rem; font-size: .92rem }
+#wi-status { min-height: 1.5em; font-weight: 600 }
+.closing { margin-top: 1rem; padding-top: .9rem; border-top: 1px solid var(--line) }
+.closing h3 { margin: 0 0 .5rem; font: 500 1.3rem/1.2 Georgia, serif }
+.who { width: 100%; max-width: 44rem; border-collapse: collapse; margin-bottom: .9rem; font-size: .9rem }
+.who th, .who td { padding: .4rem .35rem; border-bottom: 1px solid #e3e9e2; text-align: center; vertical-align: middle }
+.who thead th { color: var(--muted); font-weight: 600; font-size: .76rem }
+.who tbody th { text-align: left; font-weight: 600 }
+.who tbody th small { display: block; font-weight: 400; color: var(--muted) }
+.who .is-yes { color: var(--green); font-weight: 800 }
+.who .is-no { color: #b9c6bd }
+.who tbody tr:nth-child(-n+2) th { color: var(--amber) }
+.limits { margin: .2rem 0 .8rem; padding-left: 1.2rem; display: grid; gap: .3rem; font-size: .92rem; color: var(--muted) }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap }
+
+@media (max-width: 44rem) {
+  .pdp { grid-template-columns: minmax(0, 1fr); gap: .8rem }
+  .pdp-art { max-width: 14rem }
+  .site .stage.strip { grid-template-columns: minmax(0, 1fr) }
+  .site .fields { grid-template-columns: minmax(0, 1fr) }
+}
+
+/* ---- Questions about the purchase: a chat box on the website ----------------------------------- */
+
+.site { position: relative }
+/* The way in sits in the site's header, where it never covers a decision. */
+.walk .site button.chat-launch { position: absolute; right: calc(clamp(1rem, 2.6vw, 2rem) + 4.6rem); top: 2.95rem; z-index: 5; display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .85rem .3rem .7rem;
+  border: 1px solid var(--cyan); border-radius: 2rem; background: #fff; color: var(--cyan); font: 650 .88rem/1.4 system-ui, sans-serif }
+.walk .site button.chat-launch[hidden] { display: none }
+.chat-launch i { position: relative; width: 1.1rem; height: .85rem; border-radius: .3rem; background: var(--cyan) }
+.chat-launch i::after { content: ""; position: absolute; left: .25rem; bottom: -.28rem; border: .2rem solid transparent; border-top-color: var(--cyan); border-left-color: var(--cyan) }
+.chat-panel { position: absolute; right: 1rem; bottom: 1rem; z-index: 6; width: min(23rem, calc(100% - 2rem)); height: min(31rem, calc(100% - 4rem)); display: flex; flex-direction: column; overflow: hidden;
+  background: #fff; border: 1px solid var(--line); border-radius: .8rem; box-shadow: 0 18px 50px #0b22334d; animation: chat-in 240ms var(--ease-out) }
+.chat-panel[hidden] { display: none }
+@keyframes chat-in { from { opacity: 0; transform: translateY(10px) scale(.98) } }
+.chat-head { display: flex; align-items: flex-start; gap: .6rem; padding: .7rem .7rem .7rem .95rem; background: var(--cyan); color: #fff }
+.chat-head div { flex: 1; min-width: 0 }
+.chat-head b { display: block; font: 600 1.02rem/1.25 Georgia, serif }
+.chat-head small { display: block; margin-top: .15rem; font-size: .74rem; line-height: 1.3; opacity: .88 }
+.walk .site button.chat-close { padding: 0 .45rem; border: 0; background: none; color: #fff; font: 400 1.5rem/1 system-ui, sans-serif }
+.chat-log { flex: 1; min-height: 0; overflow: auto; padding: .8rem; display: grid; gap: .5rem; align-content: start; background: #f4f7f1 }
+.chat-msg { max-width: 90%; padding: .5rem .75rem; border-radius: .85rem; font-size: .92rem; line-height: 1.4; animation: chat-in 220ms var(--ease-out) }
+.chat-msg p { margin: 0 }
+.chat-msg p + p { margin-top: .4rem }
+.chat-msg.is-bot { justify-self: start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: .2rem }
+.chat-msg.is-you { justify-self: end; background: var(--cyan); color: #fff; border-bottom-right-radius: .2rem }
+.chat-msg.is-typing p { letter-spacing: .2em; color: var(--muted); animation: chat-typing 900ms ease-in-out infinite alternate }
+@keyframes chat-typing { from { opacity: .35 } }
+.chat-chips { display: flex; flex-wrap: wrap; gap: .35rem; padding: .55rem .8rem 0; background: #fff; border-top: 1px solid var(--line) }
+.chat-chips:empty { display: none }
+.walk .site button.chat-chip { padding: .25rem .7rem; border: 1px solid #9fb0a7; border-radius: 2rem; background: #fff; color: var(--ink); font: 500 .82rem/1.4 system-ui, sans-serif }
+.walk .site button.chat-chip:hover { border-color: var(--cyan); color: var(--cyan); filter: none }
+.chat-form { display: flex; gap: .4rem; padding: .6rem .8rem .7rem; background: #fff }
+.walk .site input.chat-input { flex: 1; min-width: 0; padding: .5rem .7rem; border-radius: 2rem; font: inherit; font-size: .92rem }
+.walk .site button.chat-send { flex: none; width: 2.3rem; height: 2.3rem; padding: 0; border-radius: 50%; font-size: 1.1rem }
+@media (max-width: 44rem) {
+  .chat-panel { right: .5rem; left: .5rem; bottom: .5rem; width: auto; height: min(30rem, calc(100% - 3.5rem)) }
+  .site-head span { display: none }
+}

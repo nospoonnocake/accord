@@ -120,6 +120,41 @@ export function settle(offer, approvals) {
 }
 
 /**
+ * The settlement search (R6) with every step recorded, for explanation and display.
+ * Pure. settleTrace(offer, approvals).result always deep-equals settle(offer, approvals).
+ *
+ * :param offer: A valid offer.
+ * :param approvals: Approvals from selectApprovals (one per signer).
+ * :return: { n, min_group, steps: [{ size, price_minor, accept_price, accept_size, qualifying,
+ *   settles }], result }. The three lists hold signer ids in input order.
+ */
+export function settleTrace(offer, approvals) {
+  const steps = [];
+  let result = { outcome: "NO_DEAL", size: 0, price_minor: null, included: [] };
+  for (let s = approvals.length; s >= offer.min_group; s--) {
+    const p = tierPrice(offer, s);
+    if (p === null) continue;
+    const accept_price = [];
+    const accept_size = [];
+    const qualifying = [];
+    for (const a of approvals) {
+      const okPrice = a.max_price_minor >= p;
+      const okSize = a.min_group <= s;
+      if (okPrice) accept_price.push(a.signer);
+      if (okSize) accept_size.push(a.signer);
+      if (okPrice && okSize) qualifying.push(a.signer);
+    }
+    const settles = qualifying.length >= s;
+    steps.push({ size: s, price_minor: p, accept_price, accept_size, qualifying, settles });
+    if (settles) {
+      result = { outcome: "SETTLED", size: qualifying.length, price_minor: p, included: [...qualifying].sort() };
+      break;
+    }
+  }
+  return { n: approvals.length, min_group: offer.min_group, steps, result };
+}
+
+/**
  * Project an offer from pledges (R4): run the settlement rule over pledges as if each
  * pledge's band maximum were an approval. A "SETTLED" projection means the offer is
  * provisional at that size and price; it commits nobody.
