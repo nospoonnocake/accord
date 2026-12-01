@@ -57,7 +57,18 @@ Because of R3, the first `s` that succeeds has `|Q| = s`, so every qualifying ho
 
 **R8. Receipts.** Each household can fetch the settlement and see the final size, price and whether its key is in `included`.
 
-**R9. Verification.** Anyone can take the published offer, approvals and settlement and re-run R6. Signatures expose altered records; re-running exposes a wrong result. **Limit:** omission of a valid approval is only detectable by the omitted household, through its `accord.ack`.
+**R9. Verification.** Anyone can take the published offer, approvals and settlement and re-run R6. Signatures expose altered records; re-running exposes a wrong result. **Limit:** omission of a valid approval is only detectable by the omitted household, through its `accord.ack`. The settlement's `inputs_hash` is `sha256(canonicalize({ offer, approvals }))` over the complete offer and the approvals used (sorted by signer), so it identifies the whole input set, not the approvals alone.
+
+**R10. Offer identity and trust.** The offer a household discovers, the offer it approves and the offer its receipt names must be the same record.
+
+- **Offer hash.** An offer is identified by `sha256(canonicalize(offer))` over the complete signed record, signature included (base64url; `offerHash` in accord-core). Wherever two copies meet (the supplier site's `offer.json`, the relay's coalition summary, the approval preview, the receipt, the verifier), they are compared by the full hash. An interface may show a shortened hash; a comparison never uses one.
+- **One record per `offer_id`.** Changing an offer's terms, or re-signing it, means issuing a new `offer_id`. P-256 signatures are randomised, so re-signing the same terms produces a different hash. A second record under an existing `offer_id` is therefore a substitution, never an update, even when both signatures are valid.
+- **Same bytes everywhere.** The supplier site publishes the signed record unchanged. Which origin served it is transport, not content: `supplier.origin` is part of the signed body and is never rewritten.
+- **Trusted signers.** A household page accepts an offer only from a supplier signer ID it pins (for the public demo, the IDs in the relay's `SUPPLIER_IDS`). A valid signature from any other key is rejected.
+- **Two time modes.** `verifyOffer` takes a `purpose`:
+  - `approve`, before showing an offer as joinable or signing an approval: the offer fails once the current time is past `expires_at`.
+  - `verify`, when checking a past settlement: the current time is ignored. Whether each approval was on time is decided by the relay's recorded `received_at` (R1), so a deal that settled before expiry still verifies afterwards.
+- **Problems** (`verifyOffer(...).problems[].code`): `not_canonical`, `schema`, `invalid_offer` (R3 and structure), `unsigned`, `bad_signature`, `untrusted_signer`, `expired` (`approve` only). Any problem means the offer is refused: the page says why and offers nothing to join or approve. A hash mismatch between two copies is refused the same way.
 
 ## 4. Frozen acceptance tests
 
@@ -68,6 +79,8 @@ All run with every household browser closed (relay-only):
 3. 14 approvals eligible at the £8,900 tier (offer min group 15) → `NO_DEAL`.
 
 Additional tests: exact replay ignored; forged signature rejected; approval after expiry rejected; offer with rising tiers rejected; 5 of 19 authorising only £8,500 → `NO_DEAL` (worked example); all 19 requiring min group 20 → `NO_DEAL`.
+
+Offer tests (R10): the published offer verifies against its pinned signer; an altered offer fails its signature; a validly signed offer from an untrusted key is refused; an unsigned offer is refused; an expired offer can't be approved but still verifies for a deal settled on time; a re-signed offer, or a different offer under the same `offer_id` signed by the same trusted key, verifies on its own but has a different hash.
 
 ## 5. Out of scope (stated in the threat model)
 

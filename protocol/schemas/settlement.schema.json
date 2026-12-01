@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/nospoonnocake/accord/protocol/schemas/settlement.schema.json",
   "title": "Accord settlement",
-  "description": "The relay's signed result of settlement rule R6 for one offer. Anyone can recompute it from the offer and the approvals in the public log; inputs_hash identifies the approvals used.",
+  "description": "The relay's signed result of settlement rule R6 for one offer. Anyone can recompute it from the offer and the approvals in the public log; inputs_hash is the SHA-256 of the canonical offer together with the approvals used, so it identifies the whole input set.",
   "type": "object",
   "additionalProperties": false,
   "required": [

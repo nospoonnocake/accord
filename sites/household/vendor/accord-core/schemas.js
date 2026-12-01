@@ -137,7 +137,7 @@ export const SCHEMAS = {
     ["type", "version", "coalition_id", "seq", "record_hash", "received_at"]),
 
   "accord.settlement": schema("settlement", "Accord settlement",
-    "The relay's signed result of settlement rule R6 for one offer. Anyone can recompute it from the offer and the approvals in the public log; inputs_hash identifies the approvals used.",
+    "The relay's signed result of settlement rule R6 for one offer. Anyone can recompute it from the offer and the approvals in the public log; inputs_hash is the SHA-256 of the canonical offer together with the approvals used, so it identifies the whole input set.",
     {
       type: { const: "accord.settlement" },
       version: { $ref: "#/$defs/version" },

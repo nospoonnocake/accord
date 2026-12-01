@@ -97,6 +97,8 @@ All functions are named exports of `src/index.js`. Amounts are integers in minor
 | `unsignedPart(record)` | object | The record without `signature`, which is what gets signed |
 | `sha256(text)` async, `thumbprint(jwk)` async, `toBase64Url(bytes)`, `fromBase64Url(text)` | | Helpers |
 | **Offers and settlement** | | |
+| `offerHash(offer)` async | base64url hash | SHA-256 of the complete signed offer, signature included. Compare copies of an offer by this, never by `offer_id` alone |
+| `verifyOffer(offer, { trustedSigners, purpose, now })` async | `{ ok, hash, offer_id, signer, expires_at, problems }` | Before showing an offer as joinable (`purpose: "approve"`, fails once expired) or checking a past settlement (`purpose: "verify"`, ignores the clock): schema, tier rule, signature, and a signer from `trustedSigners`. Problem codes: `not_canonical`, `schema`, `invalid_offer`, `unsigned`, `bad_signature`, `untrusted_signer`, `expired`. Never throws for a bad record |
 | `validateOffer(offer)` | `{ ok, errors }` | Structure plus the tier rule: prices never rise with group size, and the smallest tier starts at `min_group` |
 | `tierPrice(offer, size)` | `price_minor` or `null` | The tier price for a group of `size` |
 | `approvalProblem(approval, offer)` | reason or `null` | Why an approval can't count (structure only) |
