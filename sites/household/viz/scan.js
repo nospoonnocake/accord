@@ -11,6 +11,7 @@
 
 import {h, place, s} from './dom.js';
 import {createPlayer} from './motion.js';
+import {t} from '../l10n.js';
 
 // Hex-packed offsets, nearest first, for laying out a cluster of identical households.
 const HEX = (() => {
@@ -23,7 +24,7 @@ const HEX = (() => {
   return pts.map(([x, y]) => [x, y]);
 })();
 const KIND_ORDER = {approval: 0, missing: 1, rejected: 2};
-const REASON = {bad_signature: 'bad signature', late: 'arrived late', wrong_offer: 'other offer', wrong_expiry: 'wrong expiry', malformed: 'malformed'};
+const REASON = {bad_signature: t('bad signature'), late: t('arrived late'), wrong_offer: t('other offer'), wrong_expiry: t('wrong expiry'), malformed: t('malformed')};
 
 /**
  * Create a scan widget. Append `.el` where it should appear, then call update(model).
@@ -72,9 +73,9 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     s('g', {'clip-path': `url(#${idPrefix}-clip)`}, cursor),
     stairs, stairLabels, marker, bracket, dotLayer, labelLayer, claim, stamp, compact ? null : tally);
   const legend = h('ul', {class: 'scan-legend'});
-  const scrub = h('input', {type: 'range', class: 'scan-scrub', min: 0, max: 0, value: 0, step: 1, 'aria-label': 'Step through the search'});
-  const replayButton = h('button', {type: 'button', class: 'ghost scan-replay', text: 'Replay'});
-  const controls = compact ? null : h('div', {class: 'scan-controls'}, h('label', null, 'Step ', scrub), replayButton);
+  const scrub = h('input', {type: 'range', class: 'scan-scrub', min: 0, max: 0, value: 0, step: 1, 'aria-label': t('Step through the search')});
+  const replayButton = h('button', {type: 'button', class: 'ghost scan-replay', text: t('Replay')});
+  const controls = compact ? null : h('div', {class: 'scan-controls'}, h('label', null, t('Step') + ' ', scrub), replayButton);
   const el = h('div', {class: 'scan fx' + (compact ? ' compact' : ''), 'data-playing': '0', 'data-step': '0'},
     caption, svg, legend, controls);
 
@@ -146,8 +147,8 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     axes.replaceChildren(
       s('line', {x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: 'scan-axis'}),
       ...tickEls,
-      s('text', {x: W - m.r, y: H - 4, class: 'scan-axis-title end', text: 'smallest group accepted →'}),
-      compact ? null : s('text', {x: 10, y: m.t - 14, class: 'scan-axis-title', text: '↑ highest price accepted'}),
+      s('text', {x: W - m.r, y: H - 4, class: 'scan-axis-title end', text: t('smallest group accepted →')}),
+      compact ? null : s('text', {x: 10, y: m.t - 14, class: 'scan-axis-title', text: t('↑ highest price accepted')}),
     );
 
     // Below the supplier's minimum group nothing can settle.
@@ -155,7 +156,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     below.setAttribute('x', m.l); below.setAttribute('y', m.t);
     below.setAttribute('width', Math.max(0, edge - m.l)); below.setAttribute('height', H - m.t - m.b);
     belowLabel.setAttribute('x', m.l + 6); belowLabel.setAttribute('y', H - m.b - 8);
-    belowLabel.textContent = edge - m.l > 120 ? 'below supplier minimum' : '';
+    belowLabel.textContent = edge - m.l > 120 ? t('below supplier minimum') : '';
 
     // Tier staircase.
     let d = '';
@@ -164,13 +165,13 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       d += (i ? ` V${y(t.price_minor)}` : `M${x(t.min_group)} ${y(t.price_minor)}`) + ` H${x(next ? next.min_group : hi)}`;
     });
     stairs.setAttribute('d', d);
-    stairLabels.replaceChildren(...model.tiers.map((t, i) => {
+    stairLabels.replaceChildren(...model.tiers.map((tier, i) => {
       const next = model.tiers[i + 1];
       const end = next ? x(next.min_group) : W - m.r;
-      const roomy = end - x(t.min_group) > 150;
-      return s('text', {x: roomy ? (x(t.min_group) + end) / 2 : end, y: y(t.price_minor) + (roomy ? -9 : 17),
+      const roomy = end - x(tier.min_group) > 150;
+      return s('text', {x: roomy ? (x(tier.min_group) + end) / 2 : end, y: y(tier.price_minor) + (roomy ? -9 : 17),
         class: 'scan-tier-label' + (roomy ? '' : ' end'),
-        text: compact ? t.min_group + '+' : 'tier: ' + model.format(t.price_minor) + ' at ' + t.min_group + '+'});
+        text: compact ? tier.min_group + '+' : t('tier: {price} at {size}+', {price: model.format(tier.price_minor), size: tier.min_group})});
     }));
 
     // Cursor parts are drawn around (0, 0) and translated to (x(s), y(p)).
@@ -235,10 +236,10 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       const right = ax + radius + r + 6;
       if (members.length > 6) labels.push(s('text', {x: ax, y: ay - radius - r - 7, class: 'scan-count', text: '×' + members.length}));
       const you = members.find((mm) => mm.signer === model.you);
-      if (you) labels.push(s('text', {x: right, y: ay + 4, class: 'scan-tag is-you', text: 'You'}));
+      if (you) labels.push(s('text', {x: right, y: ay + 4, class: 'scan-tag is-you', text: t('You')}));
       const rejected = members.find((mm) => mm.kind === 'rejected');
-      if (rejected) labels.push(s('text', {x: right, y: ay + (you ? 18 : 4), class: 'scan-tag is-rejected', text: REASON[rejected.reason] || 'rejected'}));
-      if (members.some((mm) => mm.kind === 'missing')) labels.push(s('text', {x: right, y: ay + 18, class: 'scan-tag is-missing', text: 'not in this copy'}));
+      if (rejected) labels.push(s('text', {x: right, y: ay + (you ? 18 : 4), class: 'scan-tag is-rejected', text: REASON[rejected.reason] || t('rejected')}));
+      if (members.some((mm) => mm.kind === 'missing')) labels.push(s('text', {x: right, y: ay + 18, class: 'scan-tag is-missing', text: t('not in this copy')}));
     }
     labelLayer.replaceChildren(...labels);
     for (const [key, dot] of dots) {
@@ -259,13 +260,13 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
   function updateLegend() {
     const kinds = new Set(model.members.map((m) => m.kind));
     const items = [
-      ['is-in', 'accepts the price and the size'],
-      ['is-out-price', 'won’t pay this tier'],
-      ['is-out-size', 'needs a bigger group'],
-      ['is-locked', 'in the settled group'],
-      model.you ? ['is-you', 'you'] : null,
-      kinds.has('rejected') ? ['is-rejected', 'can’t count'] : null,
-      kinds.has('missing') ? ['is-missing', 'missing from this copy'] : null,
+      ['is-in', t('accepts the price and the size')],
+      ['is-out-price', t('won’t pay this tier')],
+      ['is-out-size', t('needs a bigger group')],
+      ['is-locked', t('in the settled group')],
+      model.you ? ['is-you', t('you')] : null,
+      kinds.has('rejected') ? ['is-rejected', t('can’t count')] : null,
+      kinds.has('missing') ? ['is-missing', t('missing from this copy')] : null,
     ].filter(Boolean);
     legend.replaceChildren(...items.map(([cls, text]) => h('li', null,
       s('svg', {viewBox: '-7 -7 14 14', width: 14, height: 14, 'aria-hidden': 'true'}, s('circle', {r: 4.5, class: 'scan-dot ' + cls})), text)));
@@ -294,7 +295,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     place(cursor, cx, cy);
     place(marker, cx, cy);
     el.style.setProperty('--step', stepDelay() + 'ms');
-    cornerLabel.textContent = step ? 'try ' + step.size + ' at ' + model.format(step.price_minor) : '';
+    cornerLabel.textContent = step ? t('try {size} at {price}', {size: step.size, price: model.format(step.price_minor)}) : '';
 
     const price = step ? new Set(step.accept_price) : null;
     const size = step ? new Set(step.accept_size) : null;
@@ -323,8 +324,8 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       tallyNeed.style.transform = `translateX(${(step ? step.size : model.n) / max * geo.tw}px)`;
       tally.classList.toggle('is-enough', Boolean(step && phase !== 'intro' && step.settles));
       tallyText.textContent = phase === 'intro' || !step
-        ? model.n + ' ' + (model.n === 1 ? 'approval counts' : 'approvals count')
-        : have + ' accept both · need ' + step.size;
+        ? (model.n === 1 ? t('{n} approval counts', {n: model.n}) : t('{n} approvals count', {n: model.n}))
+        : t('{count} accept both · need {size}', {count: have, size: step.size});
     }
 
     // Verdict decorations.
@@ -340,7 +341,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     }
     bracket.classList.toggle('is-on', settled);
     stamp.textContent = phase !== 'verdict' || (geo.narrow && !compact) ? '' : result.outcome === 'SETTLED'
-      ? 'SETTLED · ' + result.size + ' at ' + model.format(result.price_minor) : 'NO DEAL';
+      ? t('SETTLED · {size} at {price}', {size: result.size, price: model.format(result.price_minor)}) : t('NO DEAL');
     stamp.setAttribute('class', 'scan-stamp' + (phase === 'verdict' ? (settled ? ' is-settled' : ' is-nodeal') : ''));
 
     const claimed = model.claimed;
@@ -354,7 +355,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       const flip = kx > W * 0.55;
       claimText.setAttribute('x', flip ? kx - 16 : kx + 16); claimText.setAttribute('y', ky - (flip ? 17 : 14));
       claimText.setAttribute('text-anchor', flip ? 'end' : 'start');
-      claimText.textContent = claimDiffers ? 'relay claims ' + claimed.size + ' at ' + model.format(claimed.price_minor) : 'relay signed the same';
+      claimText.textContent = claimDiffers ? t('relay claims {size} at {price}', {size: claimed.size, price: model.format(claimed.price_minor)}) : t('relay signed the same');
       claimLine.setAttribute('x1', kx); claimLine.setAttribute('y1', ky);
       claimLine.setAttribute('x2', claimDiffers ? cx : kx); claimLine.setAttribute('y2', claimDiffers ? cy : ky);
     }
@@ -367,15 +368,20 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
   function captionFor(phase, step, result, falseClaim) {
     const f = model.format;
     const n = model.n;
-    if (phase === 'intro') return n + ' ' + (n === 1 ? 'approval counts' : 'approvals count') + '. Start with everyone, then try smaller groups.';
-    if (phase === 'step') {
-      return 'Trying ' + step.size + ' households at ' + f(step.price_minor) + ': ' + step.qualifying.length +
-        ' accept both the price and the size. ' + (step.settles ? 'Enough, so it settles.' : 'Need ' + step.size + ', so try smaller.');
+    if (phase === 'intro') {
+      return n === 1 ? t('{n} approval counts. Start with everyone, then try smaller groups.', {n})
+        : t('{n} approvals count. Start with everyone, then try smaller groups.', {n});
     }
-    const claimNote = falseClaim ? ' The relay’s claim of ' + falseClaim.size + ' at ' + f(falseClaim.price_minor) + ' does not follow from these records.' : '';
-    if (result.outcome === 'SETTLED') return 'Settles: ' + result.size + ' households at ' + f(result.price_minor) + ' each.' + claimNote;
-    if (!model.trace.steps.length) return 'Fewer approvals than the offer’s minimum group of ' + model.offer.min_group + ', so no size can settle.' + claimNote;
-    return 'No deal. No group size from ' + n + ' down to ' + model.offer.min_group + ' has enough households, so nobody is committed.' + claimNote;
+    if (phase === 'step') {
+      const values = {n: step.size, price: f(step.price_minor), accepting: step.qualifying.length, need: step.size};
+      return step.settles ? t('Trying {n} households at {price}: {accepting} accept both the price and the size. Enough, so it settles.', values)
+        : t('Trying {n} households at {price}: {accepting} accept both the price and the size. Need {need}, so try smaller.', values);
+    }
+    // A whole sentence of its own, added after the verdict when the relay's claim is false.
+    const claimNote = falseClaim ? ' ' + t('The relay’s claim of {size} at {price} does not follow from these records.', {size: falseClaim.size, price: f(falseClaim.price_minor)}) : '';
+    if (result.outcome === 'SETTLED') return t('Settles: {n} households at {price} each.', {n: result.size, price: f(result.price_minor)}) + claimNote;
+    if (!model.trace.steps.length) return t('Fewer approvals than the offer’s minimum group of {minimum}, so no size can settle.', {minimum: model.offer.min_group}) + claimNote;
+    return t('No deal. No group size from {from} down to {minimum} has enough households, so nobody is committed.', {from: n, minimum: model.offer.min_group}) + claimNote;
   }
 
   // ---- Public API -----------------------------------------------------------------

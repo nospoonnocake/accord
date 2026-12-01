@@ -5,6 +5,7 @@ import {settleTrace} from '../vendor/accord-core/index.js';
 import {h} from './dom.js';
 import {scanModel} from './model.js';
 import {createScan} from './scan.js';
+import {t} from '../l10n.js';
 
 const MAX_GROUPS = 5;
 
@@ -25,19 +26,19 @@ export function createLab(mount, {offer, prices, presets, format}) {
 
   function renderRows() {
     const rows = groups.map((g, i) => h('div', {class: 'lab-row'},
-      h('label', null, 'Households', h('input', {type: 'number', min: 0, max: 60, step: 1, value: g.count,
+      h('label', null, t('Households'), h('input', {type: 'number', min: 0, max: 60, step: 1, value: g.count,
         oninput: (e) => change(i, 'count', e.target.valueAsNumber)})),
-      h('label', null, 'Will pay up to', h('select', {onchange: (e) => change(i, 'max_price_minor', Number(e.target.value))},
+      h('label', null, t('Will pay up to'), h('select', {onchange: (e) => change(i, 'max_price_minor', Number(e.target.value))},
         ...prices.map((p) => {
           const option = h('option', {value: p, text: format(p)});
           option.selected = p === g.max_price_minor;
           return option;
         }))),
-      h('label', null, 'Only if the group is at least', h('input', {type: 'number', min: 1, max: 60, step: 1, value: g.min_group,
+      h('label', null, t('Only if the group is at least'), h('input', {type: 'number', min: 1, max: 60, step: 1, value: g.min_group,
         oninput: (e) => change(i, 'min_group', e.target.valueAsNumber)})),
-      groups.length > 1 ? h('button', {type: 'button', class: 'ghost lab-remove', 'aria-label': 'Remove group ' + (i + 1), text: 'Remove',
+      groups.length > 1 ? h('button', {type: 'button', class: 'ghost lab-remove', 'aria-label': t('Remove group {number}', {number: i + 1}), text: t('Remove'),
         onclick: () => { groups.splice(i, 1); renderRows(); settle(true); }}) : null));
-    const add = groups.length < MAX_GROUPS ? h('button', {type: 'button', class: 'ghost', text: 'Add a group',
+    const add = groups.length < MAX_GROUPS ? h('button', {type: 'button', class: 'ghost', text: t('Add a group'),
       onclick: () => { groups.push({count: 1, max_price_minor: prices[0], min_group: offer.min_group}); renderRows(); settle(true); }}) : null;
     mount.groups.replaceChildren(...rows, add);
   }
@@ -57,11 +58,13 @@ export function createLab(mount, {offer, prices, presets, format}) {
     const r = trace.result;
     const last = trace.steps[trace.steps.length - 1];
     mount.result.textContent = r.outcome === 'SETTLED'
-      ? 'SETTLED: ' + r.size + ' households at ' + format(r.price_minor) + ' each' +
-        (r.size < approvals.length ? ', and ' + (approvals.length - r.size) + ' left out because their conditions aren’t met.' : '.')
-      : !last ? 'NO DEAL: ' + approvals.length + ' households is below the supplier’s minimum of ' + offer.min_group + '.'
-      : 'NO DEAL: tried every size from ' + approvals.length + ' down to ' + offer.min_group + '. At ' + last.size + ' households and ' +
-        format(last.price_minor) + ', only ' + last.qualifying.length + ' accept both.';
+      ? (r.size < approvals.length
+        ? t('SETTLED: {n} households at {price} each, and {left} left out because their conditions aren’t met.',
+          {n: r.size, price: format(r.price_minor), left: approvals.length - r.size})
+        : t('SETTLED: {n} households at {price} each.', {n: r.size, price: format(r.price_minor)}))
+      : !last ? t('NO DEAL: {n} households is below the supplier’s minimum of {minimum}.', {n: approvals.length, minimum: offer.min_group})
+      : t('NO DEAL: tried every size from {from} down to {minimum}. At {n} households and {price}, only {accepting} accept both.',
+        {from: approvals.length, minimum: offer.min_group, n: last.size, price: format(last.price_minor), accepting: last.qualifying.length});
     scan.update(scanModel({offer, approvals, trace, format}), {play});
   }
 

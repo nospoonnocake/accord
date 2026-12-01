@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://accord-relay.accord-relay.workers.dev; form-action 'none'; base-uri 'none'">
   <title>Your demo street · Accord Coalition Protocol</title>
+  <script src="./theme.js"></script>
+  <script src="./lang.js"></script>
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./viz.css">
   <link rel="stylesheet" href="./tour.css">
@@ -14,7 +16,7 @@
 </head>
 <body class="walk">
 <header class="bar">
-  <a href="./">Accord</a> <h1>Your demo street</h1>
+  <a href="./" translate="no">Accord</a> <h1>Your demo street</h1>
   <ol id="rail" class="rail fx" aria-label="Walkthrough progress">
     <li data-state="todo"><span class="n">1</span><span class="l">Find a group</span></li>
     <li data-state="todo"><span class="n">2</span><span class="l">Your budget</span></li>
@@ -23,7 +25,7 @@
     <li data-state="todo"><span class="n">5</span><span class="l">Settle</span></li>
     <li data-state="todo"><span class="n">6</span><span class="l">Verify</span></li>
   </ol>
-  <label class="motion-option"><input id="pause-scene" type="checkbox"> Pause motion</label>
+  <div class="prefs"><label class="motion-option"><input id="pause-scene" type="checkbox"> Pause motion</label><button translate="no" type="button" class="theme-toggle" id="theme-toggle">Light mode</button><select class="lang-select" id="lang-select" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="es">Español</option></select></div>
 </header>
 <main class="street tour">
   <div class="board">
@@ -83,17 +85,8 @@
         <section id="ch-offer" class="chapter fx" aria-labelledby="offer-heading" hidden>
           <div class="pdp">
             <div class="pdp-art" aria-hidden="true">
-              <svg viewBox="0 0 240 180">
-                <rect class="pd-sky" x="0" y="0" width="240" height="180" rx="10"/>
-                <circle class="pd-sun" cx="196" cy="40" r="17"/>
-                <path class="pd-ground" d="M0 150h240v20a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z"/>
-                <path class="pd-wall" d="M52 92h120v58H52z"/>
-                <path class="pd-roof" d="M38 94 60 46H164L186 94Z"/>
-                <path class="pd-panel" d="M82 54H142L148 86H76ZM79 70H145M97 54 94 86M112 54V86M127 54 130 86"/>
-                <path class="pd-door" d="M102 150v-30h20v30"/>
-                <path class="pd-window" d="M66 106h22v20H66zM136 106h22v20h-22z"/>
-                <path class="pd-battery" d="M184 118h22v32h-22zM190 118v-5h10v5M189 128h12M189 136h12M189 144h12"/>
-              </svg>
+              <img class="only-dark" src="./product-home.svg" width="480" height="360" alt="">
+              <img class="only-light" src="./product-home-light.svg" width="480" height="360" alt="">
             </div>
             <div class="pdp-info">
               <p class="crumbs">Home solar · Group offers</p>

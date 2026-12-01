@@ -54,6 +54,9 @@ jobs:
       - name: Offer discovery check logic (fixtures, no network)
         run: node --test ops/check-discovery.test.mjs
 
+      - name: Light-theme pictures match the dark ones
+        run: node ops/make-light-art.mjs --check
+
       - name: Supplier site publishes the signed offer the relay uses
         run: node ops/sync-offer.mjs --check
 
@@ -72,6 +75,13 @@ jobs:
       - name: Relay bundles
         working-directory: relay
         run: npx --yes wrangler@4.169.1 deploy --dry-run --outdir "$RUNNER_TEMP/relay-build"
+
+      - name: Every string of the household site is translated (French, German, Polish, Spanish)
+        # Runs once the dictionaries (sites/household/lang/<code>.js) are committed.
+        if: hashFiles('sites/household/lang/fr.js') != ''
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          node ops/l10n-keys.mjs --check
 
       - name: Security headers and CSP (staged sites in headless Chrome)
         run: |

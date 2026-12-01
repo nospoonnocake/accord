@@ -1,12 +1,122 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solar for your street · Accord Coalition Protocol</title><link rel="stylesheet" href="site.css"><script type="module" src="site.js"></script></head>
-<body><header>Accord <span>/ Household</span><label class="motion-option"><input id="pause-scene" type="checkbox"> Pause motion</label></header>
+<meta name="description" content="Accord is an open protocol for group deals: each household signs the price and group size it accepts, a rule settles the deal, and anyone can check the result. This is a working demo with a simulated solar supplier.">
+<title>Solar for your street · Accord Coalition Protocol</title><script src="theme.js"></script><script src="lang.js"></script><link rel="stylesheet" href="site.css"><link rel="stylesheet" href="home.css"><script type="module" src="site.js"></script></head>
+<body class="home"><header><span class="brand" translate="no">Accord</span> <span>Coalition Protocol<span class="wide"> · household demo</span></span><div class="prefs"><label class="motion-option"><input id="pause-scene" type="checkbox"> Pause motion</label><button translate="no" type="button" class="theme-toggle" id="theme-toggle">Light mode</button><select class="lang-select" id="lang-select" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="es">Español</option></select></div></header>
 <main><div class="solar-hero">
-  <div><h1>Solar for your street</h1><p class="intro">See how one more household changes the price of a solar installation.</p>
-  <a class="primary-link" href="./street.html">Start the guided demo</a></div>
+  <div><p class="eyebrow">A working demo of the Accord protocol</p>
+  <h1>Solar for your street</h1>
+  <p class="intro">Accord is an open protocol for group deals. Each household signs the highest price it will pay and the smallest group it will join. The deal settles only when every signed condition holds, and anyone can check the result.</p>
+  <p class="hero-actions"><a class="primary-link" href="./street.html">Start the guided demo</a> <a class="ghost-link" href="./verify.html">Check a settled street yourself</a></p>
+  <p class="hero-note">A few minutes. No account and no AI key needed. The supplier and your 19 neighbours are simulated, and nothing is bought.</p></div>
 </div>
-<section aria-labelledby="offer-heading"><h2 id="offer-heading">Supplier offer</h2><p>Ask Lumenfold Solar for its group pricing through your browser agent.</p><button id="request" disabled>Request group offer</button><p role="status" id="offer-status">No offer requested.</p><div id="offer"></div></section>
-<section aria-labelledby="assistant-heading"><h2 id="assistant-heading">Agent assistant</h2>
-<p>Your messages go to your selected AI provider. Keep your address and budget out of chat.</p><p id="status" role="status">Loading agent settings…</p>
-<div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div><div data-ns-slot="settings"></div></div></section></main></body></html>
+
+<section class="how" aria-labelledby="how-heading"><h2 id="how-heading">How a group deal works here</h2>
+<div class="deal" id="deal" data-joined="false">
+  <div class="deal-street">
+    <p class="deal-label">A street in the demo</p>
+    <svg class="deal-houses" viewBox="0 0 400 90" role="img" aria-labelledby="deal-houses-title">
+      <title id="deal-houses-title">Twenty homes on a street: nineteen neighbours who have pledged, and yours.</title>
+      <defs><symbol id="deal-home" viewBox="0 0 34 38"><path class="deal-wall" d="M4 17.5 17 5l13 12.500V35H4Z"/><path class="deal-panel" d="M12.500 14.500 17 10l4.500 4.500Z"/><path class="deal-door" d="M14.500 35v-8h5v8"/></symbol></defs>
+      <use href="#deal-home" x="3" y="2" width="34" height="38"/>
+      <use href="#deal-home" x="43" y="2" width="34" height="38"/>
+      <use href="#deal-home" x="83" y="2" width="34" height="38"/>
+      <use href="#deal-home" x="123" y="2" width="34" height="38"/>
+      <use href="#deal-home" x="163" y="2" width="34" height="38"/>
+      <use href="#deal-home" x="203" y="2" width="34" height="38"/>
+      <use href="#deal-home" x="243" y="2" width="34" height="38"/>
+      <use href="#deal-home" x="283" y="2" width="34" height="38"/>
+      <use href="#deal-home" x="323" y="2" width="34" height="38"/>
+      <use href="#deal-home" x="363" y="2" width="34" height="38"/>
+      <use href="#deal-home" x="3" y="50" width="34" height="38"/>
+      <use href="#deal-home" x="43" y="50" width="34" height="38"/>
+      <use href="#deal-home" x="83" y="50" width="34" height="38"/>
+      <use href="#deal-home" x="123" y="50" width="34" height="38"/>
+      <use href="#deal-home" x="163" y="50" width="34" height="38"/>
+      <use href="#deal-home" x="203" y="50" width="34" height="38"/>
+      <use href="#deal-home" x="243" y="50" width="34" height="38"/>
+      <use href="#deal-home" x="283" y="50" width="34" height="38"/>
+      <use href="#deal-home" x="323" y="50" width="34" height="38"/>
+      <use href="#deal-home" x="363" y="50" width="34" height="38" class="you"/>
+    </svg>
+    <p class="deal-key"><span class="deal-key-in">19 neighbours have pledged</span><span class="deal-key-you">Your home</span></p>
+  </div>
+  <div class="deal-price">
+    <p class="deal-count"><b id="deal-count">19</b> homes in · projected price per home</p>
+    <p class="deal-figure" id="deal-figure">£8,900</p>
+    <ul class="deal-tiers">
+      <li class="is-reached"><b>£8,900</b> with 15 or more <span>Reached</span></li>
+      <li id="deal-top"><b>£8,500</b> with 20 or more <span id="deal-top-state">Needs 1 more</span></li>
+    </ul>
+    <button type="button" id="deal-join" aria-pressed="false">Add your home as the 20th</button>
+    <p class="deal-result" id="deal-result" role="status">One more home and every household pays £400 less.</p>
+  </div>
+</div>
+<ol class="how-steps">
+  <li><span class="how-n" aria-hidden="true">1</span><h3>A supplier signs a group offer</h3>
+    <p>The price falls as more homes join. The offer carries the supplier’s signature, so a changed copy is rejected.</p></li>
+  <li><span class="how-n" aria-hidden="true">2</span><h3>Each household signs its own terms</h3>
+    <p>The highest advertised price it accepts and the smallest group it will join. Your exact budget stays in your browser.</p></li>
+  <li><span class="how-n" aria-hidden="true">3</span><h3>A rule settles it, and you can re-run it</h3>
+    <p>The relay picks the largest group whose members all accept its size and price. Your browser recomputes that from the signed records.</p></li>
+</ol>
+</section>
+
+<section class="tour" aria-labelledby="tour-heading"><h2 id="tour-heading">See it happen, step by step</h2>
+<p class="lede">In the guided demo you join that street as the twentieth household. Each step shows the website a household would use, then what happened behind it.</p>
+<div class="tour-shots">
+  <a class="tour-shot" href="./street.html"><img class="only-dark" src="./preview-website.png" width="1056" height="624" loading="lazy" alt="The demo’s product page: a 4 kWp solar and battery package at £8,900 per home, £8,500 if one more home joins, with a Join this group button."><img class="only-light" src="./preview-website-light.png" width="1056" height="624" loading="lazy" alt="The demo’s product page: a 4 kWp solar and battery package at £8,900 per home, £8,500 if one more home joins, with a Join this group button.">
+    <span><b>On the website</b> Find the group, set a private budget, pledge and approve.</span></a>
+  <a class="tour-shot" href="./street.html"><img class="only-dark" src="./preview-behind.png" width="1056" height="624" loading="lazy" alt="Behind the scenes: a vault holding the private budget and signing key, beside the pledge record’s fields, the bytes that get signed, the signature, its hash and the relay’s signed acknowledgement."><img class="only-light" src="./preview-behind-light.png" width="1056" height="624" loading="lazy" alt="Behind the scenes: a vault holding the private budget and signing key, beside the pledge record’s fields, the bytes that get signed, the signature, its hash and the relay’s signed acknowledgement.">
+    <span><b>Behind the scenes</b> The record your browser signs, the relay’s checks, and the settlement rule run again in your browser.</span></a>
+</div>
+<p class="hero-actions tour-actions"><a class="primary-link" href="./street.html">Start the guided demo</a> <span class="hero-note">A few minutes. No account and no AI key needed.</span></p></section>
+
+<section id="get-offer" aria-labelledby="offer-heading">
+<p class="optional-tag">Optional · needs your own AI provider key</p>
+<h2 id="offer-heading">Ask the supplier through an AI assistant</h2>
+<p class="lede">A second route to the same offer. An assistant that runs in this page asks Lumenfold Solar, a simulated supplier on another website, for its signed group offer. It asks you before it makes contact, and your browser checks the supplier’s signature before any price is shown.</p>
+<ol class="steps" id="offer-steps" aria-label="Progress">
+  <li data-step="connect" data-state="current" aria-current="step"><span class="n">1</span>Connect an AI provider</li>
+  <li data-step="request" data-state="todo"><span class="n">2</span>Ask the supplier</li>
+  <li data-step="approve" data-state="todo"><span class="n">3</span>Approve the contact</li>
+  <li data-step="offer" data-state="todo"><span class="n">4</span>Check the offer</li>
+</ol>
+<div id="agent-app">
+  <div class="step-block" id="step-connect">
+    <div class="step-head"><h3 class="step-title"><span>Step 1</span> Connect an AI provider</h3><div data-ns-slot="header"></div></div>
+    <p id="status" role="status">Loading the assistant…</p>
+    <details id="ai-settings"><summary>⚙ AI model settings</summary><div data-ns-slot="settings"></div></details>
+  </div>
+  <div class="step-block" id="step-request">
+    <h3 class="step-title"><span>Step 2</span> Ask the supplier</h3>
+    <p class="block-note">One fixed request goes to the supplier: the group offer for a 4 kWp solar and 5 kWh battery installation. Nothing else is sent to it.</p>
+    <button id="request" disabled>Request group offer</button>
+    <p role="status" id="offer-status">No offer requested yet.</p>
+  </div>
+  <div class="step-block" id="step-chat">
+    <h3 class="step-title"><span>Step 3</span> Approve the contact</h3>
+    <p class="block-note step-later">The assistant’s request to contact the supplier appears here once an AI provider is connected.</p>
+    <p class="block-note">The assistant’s request to contact the supplier appears here for you to allow or decline. You can also type a question. Messages go to the AI provider you chose, so keep your address and budget out of chat.</p>
+    <div data-ns-slot="chat"></div>
+  </div>
+  <div class="step-block" id="step-offer">
+    <h3 class="step-title"><span>Step 4</span> Check the offer</h3>
+    <p class="block-note offer-waiting">The supplier’s offer appears here once your browser has checked its signature. From there you can join a group for it.</p>
+    <div class="offer-ghost" aria-hidden="true">
+      <div class="ghost-head"><i class="ghost-bar"></i><i class="ghost-pill">Signature not checked yet</i></div>
+      <i class="ghost-bar"></i>
+      <div class="ghost-tiers"><i></i><i></i></div>
+      <i class="ghost-bar"></i>
+      <i class="ghost-button"></i>
+    </div>
+    <div id="offer"></div>
+  </div>
+  <details class="step-block" id="who"><summary>Who takes part in this request</summary>
+    <p class="block-note">Your assistant runs in this page. The supplier’s agent is loaded from the supplier’s website and also runs in your browser, on your AI provider key.</p>
+    <div data-ns-slot="agents"></div></details>
+</div></section>
+
+<footer class="home-foot"><p><b>Accord Coalition Protocol.</b> A demo: the supplier and neighbours are simulated and nothing is bought.</p>
+<nav aria-label="More"><a href="./street.html">Guided demo</a><a href="./verify.html">Verifier</a><a href="https://accord-supplier-a.pages.dev/">Supplier site (simulated)</a><a href="https://github.com/nospoonnocake/accord">Source and protocol rules</a></nav></footer>
+</main></body></html>

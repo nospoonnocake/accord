@@ -8,6 +8,8 @@
 //                                       only accepts writes from the live site and that origin)
 //   --sizes desktop,mobile              which viewports (default both)
 //   --still                             tick "Pause motion" first, for steady frames
+//   --theme light                       the light theme (default: dark)
+//   --lang fr                           the language: en, fr, de, pl or es (default: en)
 //
 // Writes PNGs to ops/.dist/screenshots/<site>-<timestamp>/ (gitignored) and prints the paths.
 // Each size creates two demo streets on the relay (the street flow and the verifier).
@@ -26,6 +28,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const local = args.includes("--local");
 const still = args.includes("--still");
+const theme = args.includes("--theme") ? args[args.indexOf("--theme") + 1] : "dark";
+const lang = args.includes("--lang") ? args[args.indexOf("--lang") + 1] : "en";
 const sizesArg = args[args.indexOf("--sizes") + 1];
 const VIEWPORTS = {
   desktop: { width: 1440, height: 900, deviceScaleFactor: 2, mobile: false },
@@ -43,7 +47,7 @@ if (local) {
   base = "http://127.0.0.1:8081";
 }
 const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
-const outDir = path.join(ROOT, "ops", ".dist", "screenshots", `${local ? "local" : "live"}-${stamp}`);
+const outDir = path.join(ROOT, "ops", ".dist", "screenshots", `${local ? "local" : "live"}-${theme}-${lang}-${stamp}`);
 await mkdir(outDir, { recursive: true });
 
 // ---- Headless Chrome over the DevTools protocol -----------------------------------
@@ -93,6 +97,11 @@ async function shot(name, size) {
 async function open(url) {
   await cdp("Page.navigate", { url });
   await until(`document.readyState === 'complete'`, `load ${url}`);
+  // The theme and the language are saved choices (theme.js, lang.js). Save them, and load the page again if they were not already on.
+  if (await evaluate(`(() => { const on = document.documentElement.dataset.theme === ${JSON.stringify(theme)}; const said = document.documentElement.dataset.lang === ${JSON.stringify(lang)}; localStorage.setItem('accord.theme', ${JSON.stringify(theme)}); localStorage.setItem('accord.lang', ${JSON.stringify(lang)}); return !on || !said; })()`)) {
+    await cdp("Page.navigate", { url });
+    await until(`document.readyState === 'complete'`, `load ${url}`);
+  }
   if (still) await evaluate(`(() => { const p = document.getElementById('pause-scene'); if (p && !p.checked) p.click(); })()`);
 }
 
@@ -152,7 +161,8 @@ try {
     await click("#close");
     await until(visible("receipt"), "signed receipt");
     await click("#verify");
-    await until(`/Verified/.test(document.getElementById('verification').textContent)`, "street verification");
+    // The "break it" panel appears once verification has passed, in whatever language the page is in.
+    await until(`!document.getElementById('breakit').hidden`, "street verification");
     await stepTo("rule");
     await pause(4500); // let the search finish stepping
     await shot("06-behind-the-settlement-rule", size);

@@ -14,11 +14,11 @@ import {createTimeline} from './viz/timeline.js';
 import {actBeats, fold, sceneBeats, settleBeats, verifyBeats} from './scenes.js';
 
 import {rememberStreet} from './site-actions.js';
+import {locale, t} from './l10n.js';
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
 const el = id => document.getElementById(id);
 const currency = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP', minimumFractionDigits: 0});
 const pounds = minor => currency.format(minor / 100);
-const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
 let identity, coalition, offer, route, pending, retry, settlement, approvedOfferHash;
 let phase = 'pledge';
 let busy = false;
@@ -139,19 +139,19 @@ function backstage(list, {until} = {}) {
 }
 
 const HINTS = {
-  offer: () => openingSeen ? 'Join the group to carry on.'
-    : 'This is the page a household lands on: the package, its price, and a group on their street. Look it over, then see what the page did when it opened.',
-  ceiling: () => Number.isFinite(ceilingMinor()) && ceilingMinor() > 0 ? 'That budget stays in this browser. Continue when you’re happy with it.'
-    : 'Set a private budget: type a figure, drag the ruler, or use the example. Nothing is filled in for you.',
-  terms: () => phase === 'pledge' ? 'Choose your terms. Try a group of 21 and watch the page’s answer change.'
-    : 'The same terms again, but this time it is the commitment. Review it when you’re ready.',
-  review: () => 'Your call. Confirm or cancel on the page. Nothing is sent unless you confirm.',
-  sending: () => 'Sending your ' + phase + '…',
-  sent: () => 'You’re in the group, and the price moved for everyone. Continue to the approval, or stop here.',
-  approved: () => 'A real group closes when the offer expires. In this demo, close it yourself on the page.',
-  finish: () => 'A real group closes when the offer expires. In this demo, close it yourself on the page.',
-  receipt: () => published ? 'Verified. Break a copy to see which check catches it, or read who knew what.'
-    : 'The relay says the group has settled. Don’t take its word for it: verify.',
+  offer: () => openingSeen ? t('Join the group to carry on.')
+    : t('This is the page a household lands on: the package, its price, and a group on their street. Look it over, then see what the page did when it opened.'),
+  ceiling: () => Number.isFinite(ceilingMinor()) && ceilingMinor() > 0 ? t('That budget stays in this browser. Continue when you’re happy with it.')
+    : t('Set a private budget: type a figure, drag the ruler, or use the example. Nothing is filled in for you.'),
+  terms: () => phase === 'pledge' ? t('Choose your terms. Try a group of 21 and watch the page’s answer change.')
+    : t('The same terms again, but this time it is the commitment. Review it when you’re ready.'),
+  review: () => t('Your call. Confirm or cancel on the page. Nothing is sent unless you confirm.'),
+  sending: () => phase === 'pledge' ? t('Sending your pledge…') : t('Sending your approval…'),
+  sent: () => t('You’re in the group, and the price moved for everyone. Continue to the approval, or stop here.'),
+  approved: () => t('A real group closes when the offer expires. In this demo, close it yourself on the page.'),
+  finish: () => t('A real group closes when the offer expires. In this demo, close it yourself on the page.'),
+  receipt: () => published ? t('Verified. Break a copy to see which check catches it, or read who knew what.')
+    : t('The relay says the group has settled. Don’t take its word for it: verify.'),
 };
 
 /** The website's own way forward, if it has one that is safe to press for the visitor. */
@@ -162,16 +162,16 @@ const offerPeek = () => document.body.dataset.scene === 'offer' && !openingSeen 
 function updateGuide() {
   const text = el('guide-text'), next = el('guide-next');
   const back = view === 'back';
-  el('guide-phase').textContent = back ? 'Behind the scenes' : 'On the website';
+  el('guide-phase').textContent = back ? t('Behind the scenes') : t('On the website');
   el('guide-back').hidden = el('guide-skip').hidden = !back;
   if (back) {
     const {index, limit, count} = timeline;
     const last = index >= count - 1;
     const waiting = !last && index >= limit;
     // The note itself is on the stage, beside what it describes. The bar says how to move.
-    text.textContent = waiting ? 'Waiting for the relay to answer…'
-      : last ? 'That’s all of it. Click anywhere to go back to the website.' : 'Click anywhere to continue, or press →.';
-    el('guide-count').textContent = count > 1 ? 'Step ' + (index + 1) + ' of ' + count : '';
+    text.textContent = waiting ? t('Waiting for the relay to answer…')
+      : last ? t('That’s all of it. Click anywhere to go back to the website.') : t('Click anywhere to continue, or press →.');
+    el('guide-count').textContent = count > 1 ? t('Step {step} of {total}', {step: index + 1, total: count}) : '';
     el('guide-back').disabled = index <= 0;
     el('guide-skip').hidden = last;
     el('guide-skip').disabled = waiting;
@@ -179,13 +179,13 @@ function updateGuide() {
     return;
   }
   const scene = document.body.dataset.scene;
-  text.textContent = scene ? HINTS[scene]?.() || '' : 'Opening the page…';
+  text.textContent = scene ? HINTS[scene]?.() || '' : t('Opening the page…');
   el('guide-count').textContent = '';
   // The budget step has no way on until the visitor has set a figure themselves.
   const unset = scene === 'ceiling' && !(Number.isFinite(ceilingMinor()) && ceilingMinor() > 0);
   const cta = unset ? null : siteNext();
   next.hidden = false;
-  next.replaceChildren(offerPeek() ? 'See behind the scenes' : cta ? 'Next: ' + cta.textContent.trim() : 'Next',
+  next.replaceChildren(offerPeek() ? t('See behind the scenes') : cta ? t('Next: {action}', {action: cta.textContent.trim()}) : t('Next'),
     h('b', {class: 'go', 'aria-hidden': 'true', text: '→'}));
   next.disabled = !offerPeek() && !cta;
 }
@@ -282,7 +282,7 @@ async function request(path, method = 'GET', data) {
   }
   if (!response.ok) {
     const reason = (await response.json().catch(() => ({}))).error;
-    throw new Error(reason || 'Relay returned HTTP ' + response.status);
+    throw new Error(reason || t('Relay returned HTTP {status}', {status: response.status}));
   }
   return response.json();
 }
@@ -307,17 +307,23 @@ async function run(task) {
   }
 }
 
+/** A translated sentence with a link in it: the words between <1> and </1> become the link. */
+function withLink(text, href) {
+  const [before, words, after] = text.split(/<\/?1>/);
+  return words == null ? [text] : [before, h('a', {href, text: words}), after];
+}
+
 /** Say what went wrong in terms a visitor can act on. */
 function showProblem(error) {
   const message = el('message');
   if (error.message === 'rate_limited') {
-    message.replaceChildren('The demo relay only lets one address open so many new streets an hour, and that limit has been reached. Try again in a few minutes. Meanwhile, ',
-      h('a', {href: './verify#part-changes', text: 'the verifier’s examples'}), ' sign and settle everything in your browser, with no relay.');
+    message.replaceChildren(...withLink(t('The demo relay only lets one address open so many new streets an hour, and that limit has been reached. Try again in a few minutes. Meanwhile, <1>the verifier’s examples</1> sign and settle everything in your browser, with no relay.'),
+      './verify#part-changes'));
   } else if (error.name === 'TimeoutError' || error.name === 'AbortError') {
-    message.textContent = 'The relay didn’t answer within 30 seconds. Nothing was lost: try again.';
+    message.textContent = t('The relay didn’t answer within 30 seconds. Nothing was lost: try again.');
   } else if (error instanceof TypeError && /fetch|network/i.test(error.message)) {
-    message.textContent = 'The relay couldn’t be reached. Check your connection and try again.';
-  } else message.textContent = 'Could not complete this step. ' + error.message;
+    message.textContent = t('The relay couldn’t be reached. Check your connection and try again.');
+  } else message.textContent = t('Could not complete this step. {reason}', {reason: error.message});
 }
 
 // ---- The street (stage) ------------------------------------------------------------
@@ -331,7 +337,7 @@ function buildTierMeter() {
   const cuts = tiers.map((tier, i) => {
     const at = tier.min_group / scale * 100 + '%';
     const cut = h('i', {class: 'tm-cut'});
-    const label = h('span', {class: 'tm-label'}, tier.min_group + '+ homes · ', h('b', {text: pounds(tier.price_minor)}));
+    const label = h('span', {class: 'tm-label'}, t('{n}+ homes', {n: tier.min_group}) + ' · ', h('b', {text: pounds(tier.price_minor)}));
     cut.style.left = at;
     label.style.right = (100 - tier.min_group / scale * 100) + '%';
     label.style.top = (i * 1.2 + .4) + 'rem';
@@ -359,17 +365,18 @@ function updateTierMeter(count) {
     label.classList.toggle('is-reached', reachedNow);
   }
   const upcoming = tiersByGroup().find((tier) => tier.min_group > count);
-  meter.next.textContent = upcoming
-    ? plural(upcoming.min_group - count, 'more household unlocks ', 'more households unlock ') + pounds(upcoming.price_minor) + ' each'
-    : 'Lowest price reached: ' + pounds(tiersByGroup().at(-1).price_minor) + ' each';
+  const n = upcoming ? upcoming.min_group - count : 0;
+  meter.next.textContent = !upcoming ? t('Lowest price reached: {price} each', {price: pounds(tiersByGroup().at(-1).price_minor)})
+    : n === 1 ? t('{n} more household unlocks {price} each', {n, price: pounds(upcoming.price_minor)})
+      : t('{n} more households unlock {price} each', {n, price: pounds(upcoming.price_minor)});
 }
 
 function showProjection(summary) {
   shownSummary = summary;
   const view = summary.offers.find(item => item.offer.offer_id === offer.offer_id);
   el('count').textContent = summary.pledges.count;
-  el('price').textContent = view.projection.price_minor == null ? 'Pending' : pounds(view.projection.price_minor);
-  el('simulation').textContent = '(' + summary.pledges.simulated + ' simulated)';
+  el('price').textContent = view.projection.price_minor == null ? t('Pending') : pounds(view.projection.price_minor);
+  el('simulation').textContent = t('({n} simulated)', {n: summary.pledges.simulated});
   const graph = el('connections');
   const count = summary.pledges.count;
   const slots = coalition.pledges.simulated + 1;
@@ -417,12 +424,12 @@ function showProjection(summary) {
       ghost.addEventListener('animationend', () => ghost.remove());
       price.after(ghost);
     }
-    el('price-delta').textContent = '−' + pounds(shownPrice - nowPrice) + ' each, for all ' + count + ' households';
+    el('price-delta').textContent = t('−{saving} each, for all {n} households', {saving: pounds(shownPrice - nowPrice), n: count});
     el('price-delta').hidden = false;
   }
   shownPrice = nowPrice;
   if (firstProjection.price != null && view.projection.price_minor !== firstProjection.price) {
-    el('previous').textContent = 'Before your pledge · ' + firstProjection.count + ' households at ' + pounds(firstProjection.price) + ' each';
+    el('previous').textContent = t('Before your pledge · {n} households at {price} each', {n: firstProjection.count, price: pounds(firstProjection.price)});
     el('previous').hidden = false;
   }
   const current = Object.freeze({count, priceMinor: view.projection.price_minor});
@@ -472,8 +479,10 @@ function showAgreement() {
   // While the X-ray is still following a record, the strip lags the log on purpose: say nothing yet.
   chip.hidden = !same && street.agrees;
   chip.dataset.ok = same ? '1' : '0';
-  chip.textContent = same ? '✓ this browser computes the same from the signed log'
-    : '≠ the relay says this; this browser computes ' + (street.computed.outcome === 'SETTLED' ? street.computed.size + ' at ' + pounds(street.computed.price_minor) : 'no deal') + ' from the signed log';
+  chip.textContent = same ? t('✓ this browser computes the same from the signed log')
+    : street.computed.outcome === 'SETTLED'
+      ? t('≠ the relay says this; this browser computes {size} at {price} from the signed log', {size: street.computed.size, price: pounds(street.computed.price_minor)})
+      : t('≠ the relay says this; this browser computes no deal from the signed log');
 }
 
 /** Read the published records, check their signatures, and keep the other households' terms for the live projection. */
@@ -510,18 +519,19 @@ function updateWhatif() {
   const trace = settleTrace(offer, you ? [...neighbours, you] : neighbours);
   const result = trace.result;
   let text;
-  if (result.outcome !== 'SETTLED') text = 'With these terms there is no deal: no group satisfies everyone it would include.';
+  if (result.outcome !== 'SETTLED') text = t('With these terms there is no deal: no group satisfies everyone it would include.');
   else if (!you || !result.included.includes(identity.id)) {
-    text = 'With these terms you would be outside the group: ' + result.size + ' households at ' + pounds(result.price_minor) + '.' +
-      (you && you.min_group > result.size ? ' You asked for at least ' + you.min_group + '.' : '');
+    text = you && you.min_group > result.size
+      ? t('With these terms you would be outside the group: {n} households at {price}. You asked for at least {asked}.', {n: result.size, price: pounds(result.price_minor), asked: you.min_group})
+      : t('With these terms you would be outside the group: {n} households at {price}.', {n: result.size, price: pounds(result.price_minor)});
   } else if (without.outcome === 'SETTLED' && result.price_minor < without.price_minor) {
-    text = 'With these terms: ' + result.size + ' households at ' + pounds(result.price_minor) + ' each. Your household moves the whole group to the next tier: ' +
-      pounds(without.price_minor - result.price_minor) + ' less for every household.';
+    text = t('With these terms: {n} households at {price} each. Your household moves the whole group to the next tier: {saving} less for every household.',
+      {n: result.size, price: pounds(result.price_minor), saving: pounds(without.price_minor - result.price_minor)});
   } else {
-    text = 'With these terms you join: ' + result.size + ' households at ' + pounds(result.price_minor) + ' each.';
+    text = t('With these terms you join: {n} households at {price} each.', {n: result.size, price: pounds(result.price_minor)});
   }
   const ceiling = Math.round(el('ceiling').valueAsNumber * 100);
-  if (you && Number.isFinite(ceiling) && ceiling > 0 && ceiling < you.max_price_minor) text += ' This tier is above your private ceiling, so the page won’t let you send it.';
+  if (you && Number.isFinite(ceiling) && ceiling > 0 && ceiling < you.max_price_minor) text += ' ' + t('This tier is above your private ceiling, so the page won’t let you send it.');
   el('whatif').textContent = text;
   el('whatif-wrap').hidden = false;
   whatifScan.update(scanModel({offer, approvals: you ? [...neighbours, you] : neighbours, you: identity.id, trace, format: pounds}));
@@ -532,21 +542,26 @@ function updateWhatif() {
 /** Explain what the ceiling currently allows, and mark tiers above it in the price list. */
 function onCeiling(minor) {
   const tiers = [...offer.tiers].sort((a, b) => a.price_minor - b.price_minor);
-  const within = tiers.filter((t) => t.price_minor <= minor);
-  const over = tiers.filter((t) => t.price_minor > minor);
-  const list = (ts) => ts.map((t) => pounds(t.price_minor)).join(' and ');
+  const within = tiers.filter((tier) => tier.price_minor <= minor);
+  const over = tiers.filter((tier) => tier.price_minor > minor);
+  const list = (ts) => ts.map((tier) => pounds(tier.price_minor)).reduce((list, last) => t('{list} and {last}', {list, last}));
   let says;
-  if (!Number.isFinite(minor)) says = 'No budget set yet. Type a figure, drag the ruler, or use the example.';
-  else if (!within.length) says = 'That’s below every tier price, so the page won’t let you join at any price. That’s the safety catch working. Try a figure above ' + pounds(tiers[0].price_minor) + '.';
-  else if (!over.length) says = 'Every tier price is within your budget. You could publish up to ' + pounds(tiers.at(-1).price_minor) + ', and nobody would learn you’d go as high as ' + pounds(minor) + '.';
-  else says = list(within) + (within.length > 1 ? ' are' : ' is') + ' within your budget. ' + list(over) + (over.length > 1 ? ' are' : ' is') + ' not, so the page won’t let you publish ' + (over.length > 1 ? 'them.' : 'it.');
+  if (!Number.isFinite(minor)) says = t('No budget set yet. Type a figure, drag the ruler, or use the example.');
+  else if (!within.length) says = t('That’s below every tier price, so the page won’t let you join at any price. That’s the safety catch working. Try a figure above {price}.', {price: pounds(tiers[0].price_minor)});
+  else if (!over.length) says = t('Every tier price is within your budget. You could publish up to {price}, and nobody would learn you’d go as high as {ceiling}.', {price: pounds(tiers.at(-1).price_minor), ceiling: pounds(minor)});
+  else if (within.length > 1) says = over.length > 1
+    ? t('{within} are within your budget. {over} are not, so the page won’t let you publish them.', {within: list(within), over: list(over)})
+    : t('{within} are within your budget. {over} is not, so the page won’t let you publish it.', {within: list(within), over: list(over)});
+  else says = over.length > 1
+    ? t('{within} is within your budget. {over} are not, so the page won’t let you publish them.', {within: list(within), over: list(over)})
+    : t('{within} is within your budget. {over} is not, so the page won’t let you publish it.', {within: list(within), over: list(over)});
   el('ceiling-says').textContent = says;
   el('pvp-ceiling').textContent = Number.isFinite(minor) ? pounds(minor) : '—';
-  el('pvp-public').textContent = within.length ? 'Up to ' + pounds(within.at(-1).price_minor) : 'Nothing';
-  el('pvp-public-note').textContent = within.length ? 'a tier price, never your ceiling' : 'no tier fits this budget';
+  el('pvp-public').textContent = within.length ? t('Up to {price}', {price: pounds(within.at(-1).price_minor)}) : t('Nothing');
+  el('pvp-public-note').textContent = within.length ? t('a tier price, never your ceiling') : t('no tier fits this budget');
   for (const option of el('band').options) {
     const price = Number(option.value);
-    option.textContent = pounds(price) + (Number.isFinite(minor) && price > minor ? ' · above your ceiling' : '');
+    option.textContent = Number.isFinite(minor) && price > minor ? t('{price} · above your ceiling', {price: pounds(price)}) : pounds(price);
   }
   if (Number.isFinite(minor) && !el('trail-ceiling').hidden) setTrail('trail-ceiling', pounds(minor));
   stage.refresh();
@@ -566,7 +581,7 @@ async function openStreet() {
   if (query.has('offer') || query.has('h')) {
     if (query.getAll('offer').length !== 1 || query.getAll('h').length !== 1 ||
         query.get('offer') !== offer.offer_id || query.get('h') !== hash) {
-      throw new Error('This street does not match the supplier offer you opened. Return to the supplier offer to check its terms.');
+      throw new Error(t('This street does not match the supplier offer you opened. Return to the supplier offer to check its terms.'));
     }
   }
   for (const id of ['approval-offer-reference', 'receipt-offer-reference']) {
@@ -580,37 +595,42 @@ async function openStreet() {
   rememberStreet({coalition_id: coalition.coalition_id, offer_id: offer.offer_id, signer: identity.id});
   // What is being bought stays on screen for the whole flow, straight from the signed offer.
   el('group-heading').textContent = offer.package.description;
-  el('package').textContent = 'from ' + offer.supplier.name + ' · priced per home, by how many homes buy together';
+  el('package').textContent = t('from {supplier} · priced per home, by how many homes buy together', {supplier: offer.supplier.name});
   for (const tier of offer.tiers) el('band').add(new Option(pounds(tier.price_minor), tier.price_minor));
   showProjection(coalition);
 
   const count = coalition.pledges.count;
   const tiers = tiersByGroup();
   const upcoming = tiers.find((tier) => tier.min_group > count);
+  const more = upcoming ? upcoming.min_group - count : 0;
   el('offer-heading').textContent = offer.package.description;
-  el('pdp-by').textContent = 'Sold and installed by ' + offer.supplier.name;
+  el('pdp-by').textContent = t('Sold and installed by {supplier}', {supplier: offer.supplier.name});
   el('pdp-price').textContent = coalition.offers[0].projection?.price_minor == null ? '' : pounds(coalition.offers[0].projection.price_minor);
-  el('pdp-terms').textContent = 'per home as the group stands' +
-    (upcoming ? ' · ' + pounds(upcoming.price_minor) + ' if ' + plural(upcoming.min_group - count, 'more home joins', 'more homes join') : '');
-  el('offer-lede').textContent = offer.supplier.name + ' sells this package for less the more homes on a street buy it together. ' +
-    'Join the group on your street: if enough neighbours join, every home in it pays the lower price.';
+  el('pdp-terms').textContent = !upcoming ? t('per home as the group stands')
+    : more === 1 ? t('per home as the group stands · {price} if {n} more home joins', {price: pounds(upcoming.price_minor), n: more})
+      : t('per home as the group stands · {price} if {n} more homes join', {price: pounds(upcoming.price_minor), n: more});
+  el('offer-lede').textContent = t('{supplier} sells this package for less the more homes on a street buy it together. Join the group on your street: if enough neighbours join, every home in it pays the lower price.', {supplier: offer.supplier.name});
   // The group this visitor can join. In the demo there is exactly one, opened a moment ago.
-  el('groups-heading').textContent = 'Groups open for this package · 1 found';
-  el('group-badge').textContent = upcoming
-    ? plural(upcoming.min_group - count, 'more home', 'more homes') + ' and everyone pays ' + pounds(upcoming.price_minor)
-    : 'Lowest price reached';
+  el('groups-heading').textContent = t('Groups open for this package · 1 found');
+  el('group-badge').textContent = !upcoming ? t('Lowest price reached')
+    : more === 1 ? t('{n} more home and everyone pays {price}', {n: more, price: pounds(upcoming.price_minor)})
+      : t('{n} more homes and everyone pays {price}', {n: more, price: pounds(upcoming.price_minor)});
   const now = coalition.offers[0].projection;
-  el('group-facts').textContent = plural(count, 'household', 'households') + ' pledged so far · ' +
-    (now?.price_minor == null ? 'no price yet' : pounds(now.price_minor) + ' each as it stands');
-  el('price-heading').textContent = 'Price per home · offer open until ' + closes();
-  el('finish-lede').textContent = 'A real group closes when the supplier’s offer expires, on ' + closes() +
-    '. In this demo you can close it now. The relay then finds the largest group whose members all accept its size and price, and signs the result.';
+  if (now?.price_minor == null) {
+    el('group-facts').textContent = count === 1 ? t('{n} household pledged so far · no price yet', {n: count})
+      : t('{n} households pledged so far · no price yet', {n: count});
+  } else {
+    el('group-facts').textContent = count === 1 ? t('{n} household pledged so far · {price} each as it stands', {n: count, price: pounds(now.price_minor)})
+      : t('{n} households pledged so far · {price} each as it stands', {n: count, price: pounds(now.price_minor)});
+  }
+  el('price-heading').textContent = t('Price per home · offer open until {date}', {date: closes()});
+  el('finish-lede').textContent = t('A real group closes when the supplier’s offer expires, on {date}. In this demo you can close it now. The relay then finds the largest group whose members all accept its size and price, and signs the result.', {date: closes()});
   el('tier-cards').replaceChildren(...tiers.map((tier) => {
     const done = count >= tier.min_group;
     return h('li', {class: done ? 'is-reached' : tier === upcoming ? 'is-next' : ''},
       h('span', {class: 'tc-price', text: pounds(tier.price_minor)}),
-      h('span', {class: 'tc-when', text: 'each, at ' + tier.min_group + '+ households'}),
-      h('span', {class: 'tc-state', text: done ? 'Reached' : tier === upcoming ? 'Needs ' + (tier.min_group - count) + ' more' : 'Not yet'}));
+      h('span', {class: 'tc-when', text: t('each, at {n}+ households', {n: tier.min_group})}),
+      h('span', {class: 'tc-state', text: done ? t('Reached') : tier === upcoming ? t('Needs {n} more', {n: tier.min_group - count}) : t('Not yet')}));
   }));
   ruler = createCeilingRuler(el('ceiling-ruler'), el('ceiling'), {tiers: offer.tiers, format: pounds, onChange: onCeiling});
   setPhaseText();
@@ -618,8 +638,8 @@ async function openStreet() {
   // The opening needs the log itself, not just the summary's counts, so wait for it and check it.
   await refreshNeighbours();
   if (Date.parse(offer.expires_at) <= Date.now()) {
-    el('message').replaceChildren('This supplier offer has expired, so the street can’t take new approvals. ',
-      h('a', {href: './verify#part-changes', text: 'The verifier’s examples'}), ' still run, entirely in your browser.');
+    el('message').replaceChildren(...withLink(t('This supplier offer has expired, so the street can’t take new approvals. <1>The verifier’s examples</1> still run, entirely in your browser.'),
+      './verify#part-changes'));
     return;
   }
   el('message').textContent = '';
@@ -629,19 +649,19 @@ async function openStreet() {
 }
 
 /** When the supplier's offer closes, as a household would read it. */
-const closes = () => new Date(offer.expires_at).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
+const closes = () => new Date(offer.expires_at).toLocaleDateString(locale, {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'});
 
 function setPhaseText() {
   if (phase === 'pledge') {
-    el('terms-kicker').textContent = 'Step 3 of 6 · Pledge';
-    el('step').textContent = 'Tell the group your terms';
-    el('instructions').textContent = 'A pledge says “count me in at up to this price, if the group is at least this big”. It’s public, and it commits you to nothing.';
-    el('review').textContent = 'Review pledge';
+    el('terms-kicker').textContent = t('Step 3 of 6 · Pledge');
+    el('step').textContent = t('Tell the group your terms');
+    el('instructions').textContent = t('A pledge says “count me in at up to this price, if the group is at least this big”. It’s public, and it commits you to nothing.');
+    el('review').textContent = t('Review pledge');
   } else {
-    el('terms-kicker').textContent = 'Step 4 of 6 · Approve';
-    el('step').textContent = 'Approve the purchase';
-    el('instructions').textContent = 'This is the commitment. You agree to buy at up to your price, if at least your minimum number of households also approve by ' + closes() + '.';
-    el('review').textContent = 'Review approval';
+    el('terms-kicker').textContent = t('Step 4 of 6 · Approve');
+    el('step').textContent = t('Approve the purchase');
+    el('instructions').textContent = t('This is the commitment. You agree to buy at up to your price, if at least your minimum number of households also approve by {date}.', {date: closes()});
+    el('review').textContent = t('Review approval');
   }
 }
 
@@ -650,7 +670,7 @@ async function review() {
   if (!ceiling.reportValidity() || !minimum.reportValidity()) return;
   const maxPrice = Number(el('band').value);
   if (Math.round(ceiling.valueAsNumber * 100) < maxPrice) {
-    el('message').textContent = 'The selected tier exceeds your private ceiling. Choose a lower tier or leave the group.';
+    el('message').textContent = t('The selected tier exceeds your private ceiling. Choose a lower tier or leave the group.');
     return;
   }
   const record = {type: 'accord.' + phase, version: '0.1', coalition_id: coalition.coalition_id,
@@ -661,20 +681,20 @@ async function review() {
   // Signing in memory allows the visitor to inspect every outgoing byte before authorising publication.
   pending = await signRecord(record, identity);
   ceilingSet = true;
-  el('review-kicker').textContent = (phase === 'pledge' ? 'Step 3 of 6' : 'Step 4 of 6') + ' · Confirm';
-  el('review-heading').textContent = 'Confirm your ' + phase;
+  el('review-kicker').textContent = phase === 'pledge' ? t('Step 3 of 6 · Confirm') : t('Step 4 of 6 · Confirm');
+  el('review-heading').textContent = phase === 'pledge' ? t('Confirm your pledge') : t('Confirm your approval');
   el('approval-offer-reference').parentElement.hidden = phase !== 'approval';
-  el('review-lede').textContent = 'Nothing has been sent. Check what you’re agreeing to, then confirm or cancel.';
+  el('review-lede').textContent = t('Nothing has been sent. Check what you’re agreeing to, then confirm or cancel.');
   el('order-product').textContent = offer.package.description;
   el('order-supplier').textContent = offer.supplier.name;
   el('private-limit').textContent = pounds(Math.round(ceiling.valueAsNumber * 100));
-  el('public-limit').textContent = 'Accepts ' + pounds(maxPrice) + ' at ' + record.min_group + '+';
+  el('public-limit').textContent = t('Accepts {price} at {group}+', {price: pounds(maxPrice), group: record.min_group});
   // The approval wording is the protocol's own (rule R5), filled in from the record and the offer.
   el('terms').textContent = phase === 'pledge'
-    ? 'This is a pledge. It tells the street you’d join on these terms, and commits you to nothing.'
-    : 'This is a commitment. You agree to buy at up to ' + pounds(maxPrice) + ' if at least ' + record.min_group + ' households confirm by ' + closes() + '.';
+    ? t('This is a pledge. It tells the street you’d join on these terms, and commits you to nothing.')
+    : t('This is a commitment. You agree to buy at up to {price} if at least {n} households confirm by {date}.', {price: pounds(maxPrice), n: record.min_group, date: closes()});
   el('record').textContent = JSON.stringify(pending, null, 2);
-  el('confirm').textContent = phase === 'pledge' ? 'Confirm pledge' : 'Confirm approval';
+  el('confirm').textContent = phase === 'pledge' ? t('Confirm pledge') : t('Confirm approval');
   el('message').textContent = '';
   go('review');
   // Signed and held. What it took to build is shown behind the scenes once the visitor has decided.
@@ -682,9 +702,9 @@ async function review() {
   tape.previous = lastAct;
   // An approval is shown growing out of the pledge. These notes are checked, not asserted.
   if (phase === 'approval') tape.act.notes = {
-    offer_id: 'was package_id' + (pending.offer_id === offer.offer_id ? ' · the signed offer’s id ✓' : ''),
-    max_price_minor: 'was band_max_minor',
-    expires_at: 'new' + (pending.expires_at === offer.expires_at ? ' · the offer’s own expiry ✓' : ''),
+    offer_id: pending.offer_id === offer.offer_id ? t('was {field} · the signed offer’s id ✓', {field: 'package_id'}) : t('was {field}', {field: 'package_id'}),
+    max_price_minor: t('was {field}', {field: 'band_max_minor'}),
+    expires_at: pending.expires_at === offer.expires_at ? t('new · the offer’s own expiry ✓') : t('new'),
   };
 }
 
@@ -710,9 +730,9 @@ function effectOf(act, summary) {
 async function submit() {
   // Preserve the identical signed bytes if the write succeeds but its response is lost.
   go('sending', {focus: false});
-  el('message').textContent = 'Sending your ' + phase + '…';
-  el('review-heading').textContent = 'Sending your ' + phase;
-  el('review-lede').textContent = 'Your signed ' + phase + ' is on its way to the relay.';
+  el('message').textContent = phase === 'pledge' ? t('Sending your pledge…') : t('Sending your approval…');
+  el('review-heading').textContent = phase === 'pledge' ? t('Sending your pledge') : t('Sending your approval');
+  el('review-lede').textContent = phase === 'pledge' ? t('Your signed pledge is on its way to the relay.') : t('Your signed approval is on its way to the relay.');
   const act = tape.act;
   act.failed = false;
   act.attempts++;
@@ -724,11 +744,11 @@ async function submit() {
     ({ack, duplicate} = await request(route + '/records', 'POST', {record: pending}));
     if (ack?.signer !== coalition.relay_signer || ack.coalition_id !== coalition.coalition_id ||
         ack.record_hash !== await sha256(canonicalize(pending)) || !await verifyRecord(ack))
-      throw new Error('The relay acknowledgement could not be verified.');
+      throw new Error(t('The relay acknowledgement could not be verified.'));
   } catch (error) {
     act.failed = true;
-    el('review-heading').textContent = 'Your ' + phase + ' wasn’t acknowledged';
-    el('review-lede').textContent = 'Nothing came back from the relay. Retry sends exactly the same signed bytes, so it can’t be counted twice.';
+    el('review-heading').textContent = phase === 'pledge' ? t('Your pledge wasn’t acknowledged') : t('Your approval wasn’t acknowledged');
+    el('review-lede').textContent = t('Nothing came back from the relay. Retry sends exactly the same signed bytes, so it can’t be counted twice.');
     // The way to retry is on the website.
     timeline.seek(beatAt('flight'));
     setView('site');
@@ -747,7 +767,7 @@ async function submit() {
   timeline.setLimit(beats.length - 1);
   // The website moves on as soon as the relay has answered, as a real page would.
   showProjection(summary);
-  const terms = pounds(pending.band_max_minor ?? pending.max_price_minor) + ' if ' + pending.min_group + '+ · receipt #' + ack.seq;
+  const terms = t('{price} if {group}+ · receipt #{seq}', {price: pounds(pending.band_max_minor ?? pending.max_price_minor), group: pending.min_group, seq: ack.seq});
   pending = null;
   lastAct = act;
   el('record').textContent = '';
@@ -767,18 +787,19 @@ async function submit() {
 
 function describePledgeEffect(before, after) {
   const dropped = before.price != null && after.price != null && after.price < before.price;
-  el('sent-heading').textContent = dropped ? 'Your pledge moved the whole street' : 'Your pledge is counted';
+  el('sent-heading').textContent = dropped ? t('Your pledge moved the whole street') : t('Your pledge is counted');
   el('sent-lede').textContent = dropped
-    ? 'With you, ' + after.count + ' households have pledged. That reaches the next tier, so the projected price fell by ' +
-      pounds(before.price - after.price) + ' for every household, including your ' + (after.count - 1) + ' neighbours.'
-    : after.count + ' households have now pledged. The projected price is ' + (after.price == null ? 'pending' : pounds(after.price)) +
-      '. Your terms didn’t change the tier this time.';
+    ? t('With you, {n} households have pledged. That reaches the next tier, so the projected price fell by {saving} for every household, including your {neighbours} neighbours.',
+      {n: after.count, saving: pounds(before.price - after.price), neighbours: after.count - 1})
+    : after.price == null
+      ? t('{n} households have now pledged. The projected price is pending. Your terms didn’t change the tier this time.', {n: after.count})
+      : t('{n} households have now pledged. The projected price is {price}. Your terms didn’t change the tier this time.', {n: after.count, price: pounds(after.price)});
   const flip = el('price-flip');
   flip.hidden = !dropped;
   if (dropped) {
     flip.querySelector('.old').textContent = pounds(before.price);
     flip.querySelector('.new').textContent = pounds(after.price);
-    flip.querySelector('.for').textContent = 'each, for all ' + after.count + ' households';
+    flip.querySelector('.for').textContent = t('each, for all {n} households', {n: after.count});
   }
 }
 
@@ -786,31 +807,30 @@ async function settle() {
   const result = await request(route + '/demo-close/' + encodeURIComponent(offer.offer_id), 'POST');
   if (result.type !== 'accord.settlement' || result.signer !== coalition.relay_signer ||
       result.offer_id !== offer.offer_id || result.coalition_id !== coalition.coalition_id || !await verifyRecord(result))
-    throw new Error('The signed settlement could not be verified.');
+    throw new Error(t('The signed settlement could not be verified.'));
   settlement = result;
   const included = result.included.includes(identity.id);
   // On the X-ray the relay is a closed box: approvals in, one signed claim out. Nothing is checked yet.
   tape.settlement = {record: result, sigOk: true, included, approvals: tape.log.filter((tick) => tick.type === 'accord.approval').length};
-  el('result').textContent = result.outcome === 'SETTLED'
-    ? result.size + ' households settled at ' + pounds(result.price_minor) + ' each. ' +
-      (included ? 'Your household is included.' : 'Your household is outside the settled group.')
-    : 'No deal. No households are committed.';
+  el('result').textContent = result.outcome !== 'SETTLED' ? t('No deal. No households are committed.')
+    : included ? t('{n} households settled at {price} each. Your household is included.', {n: result.size, price: pounds(result.price_minor)})
+      : t('{n} households settled at {price} each. Your household is outside the settled group.', {n: result.size, price: pounds(result.price_minor)});
   el('result').dataset.outcome = result.outcome === 'SETTLED' ? (included ? 'in' : 'out') : 'none';
   el('log').href = relay + route + '/log';
   const receiptParams = new URLSearchParams({coalition: coalition.coalition_id});
   if (approvedOfferHash) receiptParams.set('h', approvedOfferHash);
   const verifierPath = location.hostname === '127.0.0.1' ? './verify.html' : './verify';
   el('verify-link').href = verifierPath + '?' + receiptParams;
-  setTrail('trail-settle', result.outcome === 'SETTLED' ? result.size + ' at ' + pounds(result.price_minor) : 'no deal');
+  setTrail('trail-settle', result.outcome === 'SETTLED' ? t('{size} at {price}', {size: result.size, price: pounds(result.price_minor)}) : t('no deal'));
   const done = result.outcome === 'SETTLED';
   el('receipt-order').replaceChildren(...[
-    ['You’re buying', done && included ? offer.package.description : 'Nothing: ' + (done ? 'your household isn’t in the settled group' : 'the group didn’t settle')],
-    ['From', offer.supplier.name],
-    done ? ['Price per home', pounds(result.price_minor)] : null,
-    done ? ['Group', result.size + ' households'] : null,
-    ['Signed by', 'the relay · signature checked in this browser'],
+    [t('You’re buying'), done && included ? offer.package.description : done ? t('Nothing: your household isn’t in the settled group') : t('Nothing: the group didn’t settle')],
+    [t('From'), offer.supplier.name],
+    done ? [t('Price per home'), pounds(result.price_minor)] : null,
+    done ? [t('Group'), t('{n} households', {n: result.size})] : null,
+    [t('Signed by'), t('the relay · signature checked in this browser')],
   ].filter(Boolean).map(([term, value]) => h('div', null, h('dt', {text: term}), h('dd', {text: value}))));
-  el('message').textContent = 'Relay signature checked in this browser.';
+  el('message').textContent = t('Relay signature checked in this browser.');
   go('receipt');
   backstage(settleBeats(ctx));
 }
@@ -826,12 +846,10 @@ function playAudit(report) {
   backstage(verifyBeats(ctx));
 }
 
-const settled = (r) => r.outcome === 'SETTLED' ? r.size + ' households at ' + pounds(r.price_minor) : 'no deal';
-
 async function verifySettlement() {
   const status = el('verification');
   setRail(5);
-  status.textContent = 'Reading the published records and checking them…';
+  status.textContent = t('Reading the published records and checking them…');
   el('breakit').hidden = true;
   el('closing').hidden = true;
   el('wi-status').textContent = '';
@@ -841,18 +859,18 @@ async function verifySettlement() {
     report = await audit({coalition, offer, log, claim: settlement, receipts: tape.receipts, signer: identity.id, format: pounds});
     checkedLog = log;
   } catch (error) {
-    status.textContent = 'Could not verify this settlement. ' + error.message;
+    status.textContent = t('Could not verify this settlement. {reason}', {reason: error.message});
     return;
   }
   playAudit(report);
   if (!report.ok) {
-    status.textContent = 'Could not verify this settlement. ' + report.message;
+    status.textContent = t('Could not verify this settlement. {reason}', {reason: report.message});
     return;
   }
   published = report;
   status.textContent = report.computed.outcome === 'SETTLED'
-    ? 'Verified from the published records. The same ' + report.computed.size + ' households qualify at ' + pounds(report.computed.price_minor) + ' each.'
-    : 'Verified from the published records. No group qualifies.';
+    ? t('Verified from the published records. The same {n} households qualify at {price} each.', {n: report.computed.size, price: pounds(report.computed.price_minor)})
+    : t('Verified from the published records. No group qualifies.');
   setRail(5, true);
   el('wi-dropped').hidden = report.receipt.status !== 'ok';
   el('breakit').hidden = false;
@@ -869,17 +887,17 @@ async function whatIf(kind) {
   const mine = approvals.filter((e) => e.record.signer === identity.id);
   let removed = neighbour ? [neighbour] : [];
   let claim = settlement, claimSigned = true, hypothetical;
-  if (kind === 'hide') hypothetical = {title: 'Suppose a copy of the log hides one neighbour’s approval.', note: 'one neighbour’s approval hidden'};
+  if (kind === 'hide') hypothetical = {title: t('Suppose a copy of the log hides one neighbour’s approval.'), note: t('one neighbour’s approval hidden')};
   if (kind === 'absent') {
     claim = null;
-    hypothetical = {title: 'Suppose one neighbour had never approved.', note: 'one neighbour never approved'};
+    hypothetical = {title: t('Suppose one neighbour had never approved.'), note: t('one neighbour never approved')};
   }
   if (kind === 'dropped') {
     removed = mine;
     // What an honest-looking relay would then have published. Unsigned: only the relay can sign it.
     claim = await verifyAndSettle(offer, without(checkedLog, removed).entries.filter((e) => e.record.type === 'accord.approval' && e.record.offer_id === offer.offer_id));
     claimSigned = false;
-    hypothetical = {title: 'Suppose the relay had dropped your approval before settling.', note: 'your approval left out; the claim is unsigned, since only the relay could sign it'};
+    hypothetical = {title: t('Suppose the relay had dropped your approval before settling.'), note: t('your approval left out; the claim is unsigned, since only the relay could sign it')};
   }
   const report = await audit({coalition, offer, log: without(checkedLog, removed), claim, claimSigned, removed, hypothetical,
     receipts: tape.receipts, signer: identity.id, format: pounds});
@@ -889,35 +907,40 @@ async function whatIf(kind) {
     const r = report.computed;
     const own = mine.at(-1)?.record;
     const inside = r.included?.includes(identity.id);
-    status.textContent = 'With one neighbour missing, the rule gives ' + settled(r) + (r.outcome !== 'SETTLED' ? '.' : inside ? ', with your household in it.'
-      : !own ? ', without your household: you never approved.'
-        : own.max_price_minor < r.price_minor ? ', without your household: the price at that size is above the ' + pounds(own.max_price_minor) + ' you approved.'
-          : ', without your household: you asked for a group of at least ' + own.min_group + '.');
+    const group = {n: r.size, price: r.outcome === 'SETTLED' ? pounds(r.price_minor) : ''};
+    status.textContent = r.outcome !== 'SETTLED' ? t('With one neighbour missing, the rule gives no deal.')
+      : inside ? t('With one neighbour missing, the rule gives {n} households at {price}, with your household in it.', group)
+        : !own ? t('With one neighbour missing, the rule gives {n} households at {price}, without your household: you never approved.', group)
+          : own.max_price_minor < r.price_minor
+            ? t('With one neighbour missing, the rule gives {n} households at {price}, without your household: the price at that size is above the {approved} you approved.', {...group, approved: pounds(own.max_price_minor)})
+            : t('With one neighbour missing, the rule gives {n} households at {price}, without your household: you asked for a group of at least {asked}.', {...group, asked: own.min_group});
   } else {
-    status.textContent = report.ok ? 'Every check still passes on this copy.'
-      : 'Caught at check ' + report.failed + ' of 5. ' + report.message;
+    status.textContent = report.ok ? t('Every check still passes on this copy.')
+      : t('Caught at check {check} of 5. {reason}', {check: report.failed, reason: report.message});
   }
 }
 
 async function restorePublished() {
   if (!published) return;
   playAudit(published);
-  el('wi-status').textContent = 'Back to the published records: every check passes.';
+  el('wi-status').textContent = t('Back to the published records: every check passes.');
 }
 
 /** Who ended up knowing what, from what this session actually held and sent. */
 function showClosing(report) {
   const mine = [...tape.receipts].reverse().find((r) => r.kind === 'approval') || tape.receipts.at(-1);
-  const terms = lastAct ? 'up to ' + pounds(lastAct.record.max_price_minor ?? lastAct.record.band_max_minor) + ' if ' + lastAct.record.min_group + '+' : 'none sent';
+  const terms = lastAct ? t('up to {price} if {group}+', {price: pounds(lastAct.record.max_price_minor ?? lastAct.record.band_max_minor), group: lastAct.record.min_group}) : t('none sent');
   const rows = [
-    ['Your exact ceiling', Number.isFinite(ceilingMinor()) ? pounds(ceilingMinor()) : '—', [true, false, false, false, false]],
-    ['Your signing key', 'the private half', [true, false, false, false, false]],
-    ['Your signed terms', terms + (mine ? ' · #' + mine.ack.seq + ' in the log' : ''), [true, true, true, true, true]],
-    ['The settlement', settled(report.computed) + ' · recomputed here', [true, true, true, true, true]],
+    [t('Your exact ceiling'), Number.isFinite(ceilingMinor()) ? pounds(ceilingMinor()) : '—', [true, false, false, false, false]],
+    [t('Your signing key'), t('the private half'), [true, false, false, false, false]],
+    [t('Your signed terms'), mine ? t('{terms} · #{seq} in the log', {terms, seq: mine.ack.seq}) : terms, [true, true, true, true, true]],
+    [t('The settlement'), report.computed.outcome === 'SETTLED'
+      ? t('{n} households at {price} · recomputed here', {n: report.computed.size, price: pounds(report.computed.price_minor)})
+      : t('no deal · recomputed here'), [true, true, true, true, true]],
   ];
   el('who-rows').replaceChildren(...rows.map(([what, value, who]) => h('tr', null,
     h('th', {scope: 'row'}, what, h('small', {text: value})),
-    ...who.map((yes) => h('td', {class: yes ? 'is-yes' : 'is-no'}, yes ? '✓' : '—', h('span', {class: 'sr-only', text: yes ? ' knows it' : ' never sees it'}))))));
+    ...who.map((yes) => h('td', {class: yes ? 'is-yes' : 'is-no'}, yes ? '✓' : '—', h('span', {class: 'sr-only', text: yes ? ' ' + t('knows it') : ' ' + t('never sees it')}))))));
   el('closing').hidden = false;
 }
 
@@ -933,7 +956,7 @@ el('ceiling-example').onclick = () => {
 el('ceiling-next').onclick = () => {
   if (!el('ceiling').checkValidity()) {
     // Nothing is assumed: the visitor sets the figure, or takes the example on purpose.
-    el('ceiling-says').textContent = 'Set a budget first: type a figure, drag the ruler, or use the example.';
+    el('ceiling-says').textContent = t('Set a budget first: type a figure, drag the ruler, or use the example.');
     el('ceiling').focus({preventScroll: true});
     return;
   }
@@ -949,7 +972,7 @@ el('ceiling-back').onclick = () => go('offer');
 // Cancelling before anything is signed just steps back out: to the product page, or to the pledge already made.
 el('terms-cancel').onclick = () => {
   go(phase === 'pledge' ? 'offer' : 'sent');
-  el('message').textContent = 'Cancelled. Nothing was sent.';
+  el('message').textContent = t('Cancelled. Nothing was sent.');
 };
 el('approve-next').onclick = () => { go('terms'); updateWhatif(); };
 el('review').onclick = () => run(review);
@@ -964,12 +987,12 @@ el('cancel').onclick = () => {
   pending = null;
   el('record').textContent = '';
   go('terms');
-  el('message').textContent = 'Cancelled. Nothing was sent.';
+  el('message').textContent = t('Cancelled. Nothing was sent.');
   el('review').focus({preventScroll: true});
 };
 el('skip').onclick = () => {
-  setTrail('trail-approval', 'skipped');
-  el('message').textContent = 'You have not approved the offer. Your pledge alone commits you to nothing.';
+  setTrail('trail-approval', t('skipped'));
+  el('message').textContent = t('You have not approved the offer. Your pledge alone commits you to nothing.');
   go('finish');
 };
 

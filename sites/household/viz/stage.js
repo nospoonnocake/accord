@@ -15,6 +15,7 @@
 import {clip, h, s} from './dom.js';
 import {motionOK} from './motion.js';
 import {createRecordSheet, createToken} from './record-card.js';
+import {locale, t} from '../l10n.js';
 
 const BOARD = {w: 2630, h: 700};
 const R = {
@@ -40,14 +41,16 @@ const TICK = {cols: 13, size: 28, left: 16, top: 108};
 const SLOT_Y = 8;
 
 const gatesFor = (kind) => [
-  ['Seen these exact bytes before?', 'if so, return the same ack'],
-  ['Room left in the log', ''],
-  ['Closed schema', 'a record with an extra field stops here'],
-  ['Signature verifies', ''],
-  ['Right street', 'coalition id matches'],
-  kind === 'approval' ? ['Approval rules', 'offer known, still open, on time, same expiry'] : ['Pledge rules', 'right package, whole numbers'],
-  ['Append to the log, sign the ack', ''],
+  [t('Seen these exact bytes before?'), t('if so, return the same ack')],
+  [t('Room left in the log'), ''],
+  [t('Closed schema'), t('a record with an extra field stops here')],
+  [t('Signature verifies'), ''],
+  [t('Right street'), t('coalition id matches')],
+  kind === 'approval' ? [t('Approval rules'), t('offer known, still open, on time, same expiry')] : [t('Pledge rules'), t('right package, whole numbers')],
+  [t('Append to the log, sign the ack'), ''],
 ];
+/** What a record's kind is called on the token that carries it. */
+const KIND = {pledge: t('pledge'), approval: t('approval')};
 
 /**
  * :param mount: element to build the stage in.
@@ -85,6 +88,11 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
   const heading = (text) => h('p', {class: 'xr-title', text});
   const truth = (level, text) => h('span', {class: 'xr-truth', 'data-truth': level, text});
   const fine = (text) => h('p', {class: 'xr-fine', text});
+  /** A translated sentence as nodes, with the words between <1> and </1> in bold, wherever the language puts them. */
+  const lead = (text) => {
+    const [before, bold, after] = text.split(/<\/?1>/);
+    return after == null ? [text] : [before, h('b', {text: bold}), after].filter(Boolean);
+  };
   /** Rows of term / value, each marked with how far the value can be trusted. */
   const rowsOf = (list) => list.filter(Boolean).map(([term, value, level, cls]) =>
     h('div', {'data-truth': level || null, class: cls || null}, h('dt', {text: term}), h('dd', null, value)));
@@ -94,12 +102,12 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
   const keyWrap = h('span', {class: 'xr-keywrap'}, s('svg', {class: 'xr-key', viewBox: '0 0 48 24', width: 48, height: 24, 'aria-hidden': 'true'},
     s('circle', {cx: 10, cy: 12, r: 7}), s('path', {d: 'M17 12h27M36 12v7M42 12v5'})));
   const keyFacts = h('ul', {class: 'xr-facts'});
-  const keyBlock = h('div', {class: 'xr-block xr-keyblock'}, h('p', {class: 'xr-k', text: 'Signing key'}), keyWrap, keyFacts);
+  const keyBlock = h('div', {class: 'xr-block xr-keyblock'}, h('p', {class: 'xr-k', text: t('Signing key')}), keyWrap, keyFacts);
   const tray = h('div', {class: 'xr-tray'});
-  const trayBlock = h('div', {class: 'xr-block'}, h('p', {class: 'xr-k', text: 'Receipts kept'}), tray);
-  const vault = region('vault', heading('Vault'), truth('private', 'never leaves this browser'), 'Vault',
-    h('div', {class: 'xr-block'}, h('p', {class: 'xr-k', text: 'Private ceiling'}), ceilingValue,
-      fine('Checked in this page against the tier you pick. No record has a field for it.')), keyBlock, trayBlock);
+  const trayBlock = h('div', {class: 'xr-block'}, h('p', {class: 'xr-k', text: t('Receipts kept')}), tray);
+  const vault = region('vault', heading(t('Vault')), truth('private', t('never leaves this browser')), t('Vault'),
+    h('div', {class: 'xr-block'}, h('p', {class: 'xr-k', text: t('Private ceiling')}), ceilingValue,
+      fine(t('Checked in this page against the tier you pick. No record has a field for it.'))), keyBlock, trayBlock);
 
   // Workbench: the record being built, or the ledger, a draft, or a settlement that came back
   const benchKind = h('span', {class: 'xr-kind'});
@@ -107,44 +115,44 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
   const ledgerList = h('ol', {class: 'xr-requests'});
   const ledgerFacts = h('dl', {class: 'xr-rows'});
   const ledgerDoor = h('code', {class: 'xr-door'});
-  const ledgerEl = h('div', {class: 'xr-pane'}, h('p', {class: 'xr-k', text: 'Every request this page has made'}), ledgerList, ledgerFacts,
-    h('p', {class: 'xr-k', text: 'The only place this page may send to'}), ledgerDoor);
+  const ledgerEl = h('div', {class: 'xr-pane'}, h('p', {class: 'xr-k', text: t('Every request this page has made')}), ledgerList, ledgerFacts,
+    h('p', {class: 'xr-k', text: t('The only place this page may send to')}), ledgerDoor);
   const draftList = h('dl', {class: 'rs-fields'});
   const draftErrors = h('p', {class: 'xr-refused'});
-  const draftEl = h('div', {class: 'xr-pane'}, h('p', {class: 'xr-k', text: 'A neighbour’s valid pledge, plus one field'}), draftList,
-    h('p', {class: 'xr-k', text: 'What the schema check says'}), draftErrors,
-    fine('Run here with the same check the relay runs first. This draft is never signed or sent.'));
+  const draftEl = h('div', {class: 'xr-pane'}, h('p', {class: 'xr-k', text: t('A neighbour’s valid pledge, plus one field')}), draftList,
+    h('p', {class: 'xr-k', text: t('What the schema check says')}), draftErrors,
+    fine(t('Run here with the same check the relay runs first. This draft is never signed or sent.')));
   const settleRows = h('dl', {class: 'xr-rows'});
-  const settleEl = h('div', {class: 'xr-pane'}, h('p', {class: 'xr-k', text: 'What the relay published'}), settleRows);
-  const bench = region('bench', heading('Workbench'), benchKind, 'Workbench',
+  const settleEl = h('div', {class: 'xr-pane'}, h('p', {class: 'xr-k', text: t('What the relay published')}), settleRows);
+  const bench = region('bench', heading(t('Workbench')), benchKind, t('Workbench'),
     h('span', {class: 'xr-slot xr-slot-out', 'aria-hidden': 'true'}), sheet.el, ledgerEl, draftEl, settleEl);
   const panes = {record: sheet.el, ledger: ledgerEl, draft: draftEl, settlement: settleEl};
 
   // Relay intake (published code, drawn as a blueprint), or the closed box of settlement
-  const intakeTitle = heading('Intake');
+  const intakeTitle = heading(t('Intake'));
   const gateList = h('ol', {class: 'xr-gates'});
   const source = h('a', {class: 'xr-source', href: sourceUrl, target: '_blank', rel: 'noopener', text: 'coalition.js › submit'});
   const gatePane = h('div', {class: 'xr-pane'},
-    h('p', {class: 'xr-fine'}, 'The order the relay’s code checks a record in. Your browser can’t watch it; the signed ack is the evidence. ', source), gateList);
+    h('p', {class: 'xr-fine'}, t('The order the relay’s code checks a record in. Your browser can’t watch it; the signed ack is the evidence.') + ' ', source), gateList);
   const box = h('div', {class: 'xr-box', 'data-box': 'idle'}, h('i', {class: 'xr-box-lid'}),
-    h('b', {text: 'The settlement rule runs here'}), h('span', {text: 'inside the relay'}));
+    h('b', {text: t('The settlement rule runs here')}), h('span', {text: t('inside the relay')}));
   const boxPane = h('div', {class: 'xr-pane'}, box,
-    h('p', {class: 'xr-fine'}, 'Approvals go in, one signed result comes out. Nothing in between is visible from your browser. ',
+    h('p', {class: 'xr-fine'}, t('Approvals go in, one signed result comes out. Nothing in between is visible from your browser.') + ' ',
       h('a', {class: 'xr-source', href: sourceUrl, target: '_blank', rel: 'noopener', text: 'coalition.js › settleOffer'})));
-  const intake = region('intake', intakeTitle, truth('code', 'published code'), 'Intake',
+  const intake = region('intake', intakeTitle, truth('code', t('published code')), t('Intake'),
     h('span', {class: 'xr-slot xr-slot-in', 'aria-hidden': 'true'}), gatePane, boxPane);
 
   // Public log
   const logCount = h('span', {class: 'xr-kind'});
   const relayKey = h('p', {class: 'xr-fine'});
   const tickBox = h('div', {class: 'xr-ticks'});
-  const log = region('log', heading('Public log'), logCount, 'Public log', relayKey, tickBox,
+  const log = region('log', heading(t('Public log')), logCount, t('Public log'), relayKey, tickBox,
     h('ul', {class: 'xr-legend'},
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'offer'}), 'offer'),
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge'}), 'pledge'),
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'approval'}), 'approval'),
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1'}), 'checked here'),
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1', 'data-mine': '1'}), 'yours')));
+      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'offer'}), t('offer')),
+      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge'}), t('pledge')),
+      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'approval'}), t('approval')),
+      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1'}), t('checked here')),
+      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1', 'data-mine': '1'}), t('yours'))));
   tickBox.style.left = TICK.left + 'px';
   tickBox.style.top = TICK.top + 'px';
 
@@ -156,40 +164,40 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     return {li, detail};
   };
   const stages = [
-    stageRow(1, 'Download the log'), stageRow(2, 'Check every signature'), stageRow(3, 'Match the acknowledgements'),
-    stageRow(4, 'Run the settlement rule'), stageRow(5, 'Find your own records'),
+    stageRow(1, t('Download the log')), stageRow(2, t('Check every signature')), stageRow(3, t('Match the acknowledgements')),
+    stageRow(4, t('Run the settlement rule')), stageRow(5, t('Find your own records')),
   ];
   const ruleLine = (code) => { const value = h('em'); return {el: h('div', null, h('code', {text: code}), value), value}; };
   const rule = {
-    n: ruleLine('N = approvals that count'),
-    s: ruleLine('for s = N down to the minimum'),
-    p: ruleLine('  p = tier price for a group of s'),
-    q: ruleLine('  Q = those with max ≥ p and min ≤ s'),
-    ok: ruleLine('  if |Q| ≥ s: settle Q at p'),
-    none: ruleLine('otherwise: no deal'),
+    n: ruleLine(t('N = approvals that count')),
+    s: ruleLine(t('for s = N down to the minimum')),
+    p: ruleLine('  ' + t('p = tier price for a group of s')),
+    q: ruleLine('  ' + t('Q = those with max ≥ p and min ≤ s')),
+    ok: ruleLine('  ' + t('if |Q| ≥ s: settle Q at p')),
+    none: ruleLine(t('otherwise: no deal')),
   };
   const ruleBox = h('div', {class: 'xr-rule'}, ...Object.values(rule).map((line) => line.el));
   const auditCompare = h('dl', {class: 'xr-compare'});
   stages[3].li.lastElementChild.append(ruleBox, auditCompare);
-  const audit = region('audit', heading('Verify'), truth('checked', 'recomputed here'), 'Verify',
+  const audit = region('audit', heading(t('Verify')), truth('checked', t('recomputed here')), t('Verify'),
     banner, h('ol', {class: 'xr-stages'}, ...stages.map((st) => st.li)));
 
   // Projection and the settlement search
   const projNote = h('p', {class: 'xr-fine'});
   const introList = h('ol', {class: 'xr-read'},
-    h('li', null, h('b', {text: 'Each dot'}), ' is a household, placed at the terms it signed: the smallest group it accepts and the highest price.'),
-    h('li', null, h('b', {text: 'The stair line'}), ' is the supplier’s price for each group size.'),
-    h('li', null, h('b', {text: 'The shaded corner'}), ' holds every household that accepts that price and that size. Enough dots inside, and the group settles.'));
+    h('li', null, lead(t('<1>Each dot</1> is a household, placed at the terms it signed: the smallest group it accepts and the highest price.'))),
+    h('li', null, lead(t('<1>The stair line</1> is the supplier’s price for each group size.'))),
+    h('li', null, lead(t('<1>The shaded corner</1> holds every household that accepts that price and that size. Enough dots inside, and the group settles.'))));
   const compare = h('dl', {class: 'xr-compare'});
   const fullWrap = h('div', {class: 'xr-fullscan'}, fullScan?.el);
-  const proj = region('proj', heading('The rule, plotted'), truth('checked', 'computed here'), 'The rule',
+  const proj = region('proj', heading(t('The rule, plotted')), truth('checked', t('computed here')), t('The rule'),
     projNote, scan.el, fullWrap, compare, introList);
 
   // The supplier's signed offer
   const offerRows = h('dl', {class: 'xr-rows'});
   const offerSeal = h('div', {class: 'xr-check'}, h('i', {class: 'rs-seal'}), h('span'));
   const offerRule = h('div', {class: 'xr-check'}, h('i', {class: 'xr-okmark', text: '✓'}), h('span'));
-  const offer = region('offer', heading('Signed offer'), h('span', {class: 'xr-kind', text: 'accord.offer'}), 'Offer',
+  const offer = region('offer', heading(t('Signed offer')), h('span', {class: 'xr-kind', text: 'accord.offer'}), t('Offer'),
     offerRows, offerSeal, offerRule);
 
   // Wires, boundary and travelling records
@@ -205,17 +213,17 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
   const settleToken = createToken('relay');
   const board = place(h('div', {class: 'xr-board', 'data-lod': 'detail'},
     wires,
-    h('p', {class: 'xr-col xr-col-home', text: 'Your browser'}),
-    h('p', {class: 'xr-col xr-col-relay', text: 'Public relay'}),
-    h('p', {class: 'xr-col xr-col-check', text: 'Recomputed in your browser'}),
-    h('p', {class: 'xr-col xr-col-offer', text: 'Supplier'}),
-    h('span', {class: 'xr-boundary-label', text: 'browser boundary'}),
+    h('p', {class: 'xr-col xr-col-home', text: t('Your browser')}),
+    h('p', {class: 'xr-col xr-col-relay', text: t('Public relay')}),
+    h('p', {class: 'xr-col xr-col-check', text: t('Recomputed in your browser')}),
+    h('p', {class: 'xr-col xr-col-offer', text: t('Supplier')}),
+    h('span', {class: 'xr-boundary-label', text: t('browser boundary')}),
     vault, bench, intake, log, audit, proj, offer, over, record.el, ackToken.el, settleToken.el), {x: 0, y: 0, w: BOARD.w, h: BOARD.h});
   // The note for each beat: what happened, how far it can be trusted, and the way on.
   const note = h('p');
   const chip = h('span', {class: 'xr-truth', hidden: true});
   const counter = h('span', {class: 'xr-callout-count'});
-  const goLabel = h('span', {text: 'Continue'});
+  const goLabel = h('span', {text: t('Continue')});
   const go = h('button', {type: 'button', class: 'xr-continue'}, goLabel, h('b', {'aria-hidden': 'true', text: '→'}));
   const callout = h('div', {class: 'xr-callout', role: 'status', 'aria-live': 'polite'}, note,
     h('div', {class: 'xr-callout-foot'}, chip, counter, go));
@@ -302,7 +310,7 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       note.textContent = text;
       chip.hidden = !st.truth;
       chip.dataset.truth = st.truth || '';
-      chip.textContent = {checked: 'checked here', relay: 'relay says', code: 'published code'}[st.truth] || '';
+      chip.textContent = {checked: t('checked here'), relay: t('relay says'), code: t('published code')}[st.truth] || '';
       if (narrow()) {
         callout.classList.add('is-docked');
         callout.style.transform = '';
@@ -329,16 +337,16 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
 
   // ---- Drawing -----------------------------------------------------------------------
 
-  const outcome = (r) => r?.outcome === 'SETTLED' ? r.size + ' at ' + format(r.price_minor) : 'no deal';
+  const outcome = (r) => r?.outcome === 'SETTLED' ? t('{size} at {price}', {size: r.size, price: format(r.price_minor)}) : t('no deal');
 
   function drawVault(st, act) {
     const set = ceiling();
-    ceilingValue.textContent = set || 'Not set yet';
+    ceilingValue.textContent = set || t('Not set yet');
     ceilingValue.classList.toggle('is-unset', !set);
     const facts = ['ECDSA P-256'];
     if (tape?.keyExtractable != null) facts.push('extractable: ' + tape.keyExtractable);
-    if (tape?.signer) facts.push('signer id ' + clip(tape.signer, 8, 4));
-    facts.push('in memory only; gone when this tab closes');
+    if (tape?.signer) facts.push(t('signer id {id}', {id: clip(tape.signer, 8, 4)}));
+    facts.push(t('in memory only; gone when this tab closes'));
     keyFacts.replaceChildren(...facts.map((text) => h('li', {text})));
     const kept = (tape?.receipts || []).filter((r) => r.ack !== act?.ack || st.ack === 'kept');
     const key = kept.map((r) => r.ack.seq).join(',');
@@ -347,11 +355,11 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       tray.dataset.key = key;
       tray.replaceChildren(...kept.map((r, i) => {
         const token = createToken('relay');
-        token.set({label: 'ack #' + r.ack.seq, hash: r.ack.record_hash});
+        token.set({label: t('ack #{seq}', {seq: r.ack.seq}), hash: r.ack.record_hash});
         token.el.classList.add('is-still');
         if (fresh && i === kept.length - 1) token.el.classList.add('is-new');
         return token.el;
-      }), ...(kept.length ? [] : [fine('None yet.')]));
+      }), ...(kept.length ? [] : [fine(t('None yet.'))]));
     }
   }
 
@@ -360,24 +368,24 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     if (!L) return;
     const recent = L.requests.slice(-5);
     ledgerList.replaceChildren(
-      ...(L.requests.length > recent.length ? [h('li', {class: 'is-more', text: '+ ' + (L.requests.length - recent.length) + ' earlier'})] : []),
+      ...(L.requests.length > recent.length ? [h('li', {class: 'is-more', text: t('+ {n} earlier', {n: L.requests.length - recent.length})})] : []),
       ...recent.map((r) => h('li', {'data-state': r.state}, h('b', {text: r.method}), h('span', {text: clip(r.path, 30, 12)}),
-        h('em', {text: r.state === 'pending' ? 'in flight' : r.bytes ? r.bytes + ' bytes' : 'no body'}))));
+        h('em', {text: r.state === 'pending' ? t('in flight') : r.bytes ? t('{n} bytes', {n: r.bytes}) : t('no body')}))));
     ledgerFacts.replaceChildren(...rowsOf([
-      ['Logged by this page', L.requests.length + (L.pending ? ' (' + L.pending + ' in flight)' : '')],
-      ['Seen by the browser', L.seen + ' in its own resource timing', L.bypass ? 'bad' : 'checked'],
-      ['Blocked by the policy', String(L.blocked)],
-      ['Values equal to your ceiling', L.hits === 0 ? 'none' : L.isPublic ? L.hits + ', a tier price you chose to publish' : String(L.hits),
+      [t('Logged by this page'), L.pending ? t('{count} ({pending} in flight)', {count: L.requests.length, pending: L.pending}) : String(L.requests.length)],
+      [t('Seen by the browser'), t('{count} in its own resource timing', {count: L.seen}), L.bypass ? 'bad' : 'checked'],
+      [t('Blocked by the policy'), String(L.blocked)],
+      [t('Values equal to your ceiling'), L.hits === 0 ? t('none') : L.isPublic ? t('{count}, a tier price you chose to publish', {count: L.hits}) : String(L.hits),
         L.hits === 0 ? 'checked' : L.isPublic ? null : 'bad'],
     ]));
-    ledgerDoor.textContent = L.door || 'no connect-src policy found';
+    ledgerDoor.textContent = L.door || t('no connect-src policy found');
   }
 
   function drawDraft() {
     const d = draft?.();
     draftList.replaceChildren(...(d?.rows || []).map(([key, value, bad]) =>
       h('div', {class: 'rs-field' + (bad ? ' is-bad' : '')}, h('dt', {text: key}), h('dd', {text: value}))));
-    draftErrors.textContent = d ? (d.errors.length ? d.errors.join(' · ') : 'accepted') : 'No published pledge to try this on yet.';
+    draftErrors.textContent = d ? (d.errors.length ? d.errors.join(' · ') : t('accepted')) : t('No published pledge to try this on yet.');
   }
 
   function drawSettlement() {
@@ -386,13 +394,15 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     const r = S.record;
     const settled = r.outcome === 'SETTLED';
     settleRows.replaceChildren(...rowsOf([
-      ['Outcome', settled ? 'SETTLED' : 'NO DEAL', 'relay'],
-      settled ? ['Group', r.size + ' households', 'relay'] : null,
-      settled ? ['Price', format(r.price_minor) + ' each', 'relay'] : null,
-      ['Included', r.included.length + ' keys · yours ' + (S.included ? 'is' : 'is not') + ' among them', 'relay'],
-      ['Inputs hash', clip(r.inputs_hash || '—', 12, 4), 'relay', 'is-mono'],
-      r.deadline ? ['Closed by', r.deadline === 'demo_close' ? 'a demo close, not a real expiry' : r.deadline, 'relay'] : null,
-      ['Signature', 'the relay’s key ' + clip(r.signer, 6, 4) + (S.sigOk ? ' · verifies' : ' · does not verify'), S.sigOk ? 'checked' : 'bad'],
+      [t('Outcome'), settled ? t('SETTLED') : t('NO DEAL'), 'relay'],
+      settled ? [t('Group'), t('{n} households', {n: r.size}), 'relay'] : null,
+      settled ? [t('Price'), t('{price} each', {price: format(r.price_minor)}), 'relay'] : null,
+      [t('Included'), S.included ? t('{n} keys · yours is among them', {n: r.included.length})
+        : t('{n} keys · yours is not among them', {n: r.included.length}), 'relay'],
+      [t('Inputs hash'), clip(r.inputs_hash || '—', 12, 4), 'relay', 'is-mono'],
+      r.deadline ? [t('Closed by'), r.deadline === 'demo_close' ? t('a demo close, not a real expiry') : r.deadline, 'relay'] : null,
+      [t('Signature'), S.sigOk ? t('the relay’s key {key} · verifies', {key: clip(r.signer, 6, 4)})
+        : t('the relay’s key {key} · does not verify', {key: clip(r.signer, 6, 4)}), S.sigOk ? 'checked' : 'bad'],
     ]));
   }
 
@@ -402,16 +412,16 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     if (sheetAct !== act) {
       sheetAct = act;
       sheet.fill(act, format);
-      record.set({label: act?.kind || 'record', hash: act?.hash});
+      record.set({label: KIND[act?.kind] || act?.kind || t('record'), hash: act?.hash});
       gateList.replaceChildren(...gatesFor(act?.kind).map(([name, hint], i) => {
         const li = h('li', null, h('i', {class: 'xr-gate-mark', 'aria-hidden': 'true'}), h('span', null, name, hint ? h('small', {text: hint}) : null));
         li.style.setProperty('--i', i);
         return li;
       }));
     }
-    benchKind.textContent = mode === 'ledger' ? 'network ledger' : mode === 'draft' ? 'a draft, never sent'
+    benchKind.textContent = mode === 'ledger' ? t('network ledger') : mode === 'draft' ? t('a draft, never sent')
       : mode === 'settlement' ? 'accord.settlement' : st.fields === 'was' && tape?.previous ? 'accord.' + tape.previous.kind
-        : act ? 'accord.' + act.kind : 'empty';
+        : act ? 'accord.' + act.kind : t('empty');
     if (mode === 'ledger') drawLedger();
     if (mode === 'draft') drawDraft();
     if (mode === 'settlement') drawSettlement();
@@ -438,7 +448,7 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     const boxed = st.intake === 'box';
     gatePane.hidden = boxed;
     boxPane.hidden = !boxed;
-    intakeTitle.textContent = boxed ? 'Settlement' : 'Intake';
+    intakeTitle.textContent = boxed ? t('Settlement') : t('Intake');
     box.dataset.box = st.box || 'idle';
   }
 
@@ -470,9 +480,9 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       }));
     }
     const present = shown.filter((t) => !t.gone).length;
-    logCount.textContent = shown.length ? present + ' records' : 'loading';
+    logCount.textContent = shown.length ? t('{n} records', {n: present}) : t('loading');
     relayKey.textContent = tape?.relaySigner
-      ? 'Relay key ' + clip(tape.relaySigner, 6, 4) + ', first seen when this street was created. Not pinned.' : '';
+      ? t('Relay key {key}, first seen when this street was created. Not pinned.', {key: clip(tape.relaySigner, 6, 4)}) : '';
     const at = shown.findIndex((t) => t.seq === mine);
     return tickPos(at >= 0 ? at : shown.length);
   }
@@ -492,32 +502,33 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     record.el.classList.toggle('is-flight', st.token === 'flight');
     record.el.classList.toggle('is-failed', Boolean(act?.failed) && st.token === 'ready');
 
-    ackToken.set({label: act?.ack ? 'ack #' + act.ack.seq : 'ack', hash: act?.ack?.record_hash});
+    ackToken.set({label: act?.ack ? t('ack #{seq}', {seq: act.ack.seq}) : t('ack'), hash: act?.ack?.record_hash});
     const slot = boardPos(sheet.row('ack'));
     move(ackToken, st.ack === 'back' ? {x: slot.x + 2, y: slot.y + 26, o: 1}
       : st.ack === 'match' || st.ack === 'kept' ? {x: slot.x + 2, y: slot.y + 26, o: 0} : tick);
 
     // The settlement: out of the relay's closed box, across the boundary, onto the workbench.
-    settleToken.set({label: 'settlement', hash: tape?.settlement?.record.inputs_hash});
+    settleToken.set({label: t('settlement'), hash: tape?.settlement?.record.inputs_hash});
     move(settleToken, st.result === 'out' ? {...inSlot, o: 1} : st.result === 'home' ? {...outSlot, o: 1}
       : {x: R.intake.x + R.intake.w / 2 - TOKEN.w / 2, y: R.intake.y + 170, o: 0, k: .4});
   }
 
   function drawOffer(st) {
     const o = tape?.offer;
-    if (!o) return offerRows.replaceChildren(...rowsOf([['Offer', 'loading']]));
+    if (!o) return offerRows.replaceChildren(...rowsOf([[t('Offer'), t('loading')]]));
     const tiers = [...o.tiers].sort((a, b) => a.min_group - b.min_group);
-    const expires = new Date(o.expires_at).toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC'}) + ' UTC';
+    const expires = new Date(o.expires_at).toLocaleString(locale, {dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC'}) + ' UTC';
     offerRows.replaceChildren(...rowsOf([
-      ['From', o.supplier.name],
-      ['For', o.package.description],
-      ...tiers.map((t) => ['At ' + t.min_group + '+ homes', format(t.price_minor) + ' each', null, 'is-tier']),
-      ['Smallest group', String(o.min_group)],
-      ['Open until', expires],
-      ['Signer', clip(o.signer, 8, 4), null, 'is-mono'],
+      [t('From'), o.supplier.name],
+      [t('For'), o.package.description],
+      ...tiers.map((tier) => [t('At {n}+ homes', {n: tier.min_group}), t('{price} each', {price: format(tier.price_minor)}), null, 'is-tier']),
+      [t('Smallest group'), String(o.min_group)],
+      [t('Open until'), expires],
+      [t('Signer'), clip(o.signer, 8, 4), null, 'is-mono'],
     ]));
-    offerSeal.lastChild.textContent = 'Signature verifies, and the signer is the key this page has pinned for ' + o.supplier.name + '.';
-    offerRule.lastChild.textContent = 'Price never rises as the group grows: ' + tiers.map((t) => format(t.price_minor) + ' at ' + t.min_group + '+').join(', ') + '.';
+    offerSeal.lastChild.textContent = t('Signature verifies, and the signer is the key this page has pinned for {supplier}.', {supplier: o.supplier.name});
+    offerRule.lastChild.textContent = t('Price never rises as the group grows: {prices}.',
+      {prices: tiers.map((tier) => t('{price} at {group}+', {price: format(tier.price_minor), group: tier.min_group})).join(', ')});
     offerSeal.classList.toggle('is-on', (st.offer ?? 2) >= 1);
     offerRule.classList.toggle('is-on', (st.offer ?? 2) >= 2);
   }
@@ -537,17 +548,17 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       if (street && st.proj === 'street') scan.update(street.model);
       if (audited && report && (st.audit || 0) >= 4) fullScan?.update(report.model);
     }
-    projNote.textContent = audited ? 'The settlement rule, run in this page over the approvals in the log.'
-      : 'The settlement rule, run in this page over the published terms.';
+    projNote.textContent = audited ? t('The settlement rule, run in this page over the approvals in the log.')
+      : t('The settlement rule, run in this page over the published terms.');
     const rows = [];
-    const agree = (ok) => [ok ? '=' : '≠', ok ? 'they agree' : 'they differ', ok ? 'checked' : 'bad'];
-    if (effect && st.proj === 'without') rows.push(['Before yours', outcome(effect.before), 'checked']);
+    const agree = (ok) => [ok ? '=' : '≠', ok ? t('they agree') : t('they differ'), ok ? 'checked' : 'bad'];
+    if (effect && st.proj === 'without') rows.push([t('Before yours'), outcome(effect.before), 'checked']);
     if (effect && st.proj === 'with') {
-      rows.push(['Computed here', outcome(effect.after), 'checked']);
-      if (effect.relay) rows.push(['Relay’s summary', outcome(effect.relay), 'relay'], agree(effect.agrees));
+      rows.push([t('Computed here'), outcome(effect.after), 'checked']);
+      if (effect.relay) rows.push([t('Relay’s summary'), outcome(effect.relay), 'relay'], agree(effect.agrees));
     }
     if (street && st.proj === 'street') {
-      rows.push(['Computed here', outcome(street.computed), 'checked'], ['Relay’s summary', outcome(street.relay), 'relay'], agree(street.agrees));
+      rows.push([t('Computed here'), outcome(street.computed), 'checked'], [t('Relay’s summary'), outcome(street.relay), 'relay'], agree(street.agrees));
     }
     compare.replaceChildren(...rowsOf(rows));
     introList.hidden = !st.intro;
@@ -559,43 +570,58 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     const report = tape?.audit;
     const step = ruleStep;
     rule.n.value.textContent = report ? 'N = ' + report.counted : '';
-    rule.s.el.firstChild.textContent = 'for s = N down to ' + (tape?.offer?.min_group ?? 'the minimum');
+    const least = tape?.offer?.min_group;
+    rule.s.el.firstChild.textContent = least != null ? t('for s = N down to {minimum}', {minimum: least}) : t('for s = N down to the minimum');
     rule.s.value.textContent = step ? 's = ' + step.size : '';
     rule.p.value.textContent = step ? 'p = ' + format(step.price_minor) : '';
     rule.q.value.textContent = step ? '|Q| = ' + step.qualifying.length : '';
-    rule.ok.value.textContent = step ? step.qualifying.length + (step.settles ? ' ≥ ' : ' < ') + step.size + (step.settles ? ' · settles' : ' · try smaller') : '';
+    rule.ok.value.textContent = !step ? '' : step.settles ? t('{count} ≥ {size} · settles', {count: step.qualifying.length, size: step.size})
+      : t('{count} < {size} · try smaller', {count: step.qualifying.length, size: step.size});
     rule.ok.el.dataset.ok = step ? (step.settles ? '1' : '0') : '';
     const none = Boolean(report) && ruleEnd && report.computed.outcome !== 'SETTLED';
-    rule.none.value.textContent = none ? 'no size held' : '';
+    rule.none.value.textContent = none ? t('no size held') : '';
     rule.none.el.dataset.ok = none ? '0' : '';
   }
 
   /** What check 5 found: every record this browser holds an acknowledgement for, against the log. */
   function receiptLine(c) {
-    const seqs = c.held.map((r) => '#' + r.seq).join(' and ');
+    if (c.status === 'none') return t('This browser sent nothing, so it holds no acknowledgement.');
+    if (c.status === 'missing') {
+      return c.kind === 'approval' ? t('You hold ack #{seq} for your approval, signed by the relay. This log has no #{seq}.', {seq: c.seq})
+        : t('You hold ack #{seq} for your pledge, signed by the relay. This log has no #{seq}.', {seq: c.seq});
+    }
+    // One whole line for each case: one ack or several, then what it means for this household.
     const many = c.held.length > 1;
-    if (c.status === 'none') return 'This browser sent nothing, so it holds no acknowledgement.';
-    if (c.status === 'missing') return 'You hold ack #' + c.seq + ' for your ' + c.kind + ', signed by the relay. This log has no #' + c.seq + '.';
-    const found = 'Your ' + (many ? 'acks ' : 'ack ') + seqs + ' → the same ' + (many ? 'entries' : 'entry') + ' in the log, same ' + (many ? 'hashes' : 'hash');
-    if (c.status === 'pledge') return found + '. A pledge doesn’t count at settlement, so you’re outside this group by choice.';
-    return found + (c.included ? ' · your key is in the settled group' : ' · your terms weren’t met, so you’re outside the group');
+    const seq = c.held[0].seq;
+    const seqs = c.held.map((r) => '#' + r.seq).reduce((list, last) => t('{list} and {last}', {list, last}));
+    if (c.status === 'pledge') {
+      return many ? t('Your acks {seqs} → the same entries in the log, same hashes. A pledge doesn’t count at settlement, so you’re outside this group by choice.', {seqs})
+        : t('Your ack #{seq} → the same entry in the log, same hash. A pledge doesn’t count at settlement, so you’re outside this group by choice.', {seq});
+    }
+    if (c.included) {
+      return many ? t('Your acks {seqs} → the same entries in the log, same hashes · your key is in the settled group', {seqs})
+        : t('Your ack #{seq} → the same entry in the log, same hash · your key is in the settled group', {seq});
+    }
+    return many ? t('Your acks {seqs} → the same entries in the log, same hashes · your terms weren’t met, so you’re outside the group', {seqs})
+      : t('Your ack #{seq} → the same entry in the log, same hash · your terms weren’t met, so you’re outside the group', {seq});
   }
 
   function drawAudit(st) {
     const report = tape?.audit || null;
     const at = st.audit || 0;
     banner.hidden = !report?.hypothetical;
-    banner.textContent = report?.hypothetical ? 'Hypothetical · a local copy · ' + report.hypothetical.note : '';
+    banner.textContent = report?.hypothetical ? t('Hypothetical · a local copy · {note}', {note: report.hypothetical.note}) : '';
     const failed = (n) => Boolean(report?.problems.some((p) => p.stage === n));
     const details = report ? [
-      report.records + ' records, ' + report.settlements + ' settlement' + (report.settlements === 1 ? '' : 's') +
-        (report.gone ? ' · ' + report.gone + ' taken out of this copy' : '') + (report.contains ? '' : ' · this offer or receipt is not in it'),
-      report.sigOk + ' of ' + report.records + ' signatures verify',
-      report.ackBad ? report.ackBad + ' of ' + report.approvals + ' approvals don’t match their acknowledgement'
-        : report.approvals + ' approvals match the relay’s acknowledgements',
-      'The same function the relay runs, over ' + report.counted + ' approvals.',
+      (report.settlements === 1 ? t('{records} records, {n} settlement', {records: report.records, n: report.settlements})
+        : t('{records} records, {n} settlements', {records: report.records, n: report.settlements})) +
+        (report.gone ? ' · ' + t('{n} taken out of this copy', {n: report.gone}) : '') + (report.contains ? '' : ' · ' + t('this offer or receipt is not in it')),
+      t('{count} of {total} signatures verify', {count: report.sigOk, total: report.records}),
+      report.ackBad ? t('{count} of {total} approvals don’t match their acknowledgement', {count: report.ackBad, total: report.approvals})
+        : t('{n} approvals match the relay’s acknowledgements', {n: report.approvals}),
+      t('The same function the relay runs, over {n} approvals.', {n: report.counted}),
       receiptLine(report.receipt),
-    ] : Array(5).fill('Nothing to check yet.');
+    ] : Array(5).fill(t('Nothing to check yet.'));
     stages.forEach(({li, detail}, i) => {
       const n = i + 1;
       // The rule's verdict waits for the comparison that follows it.
@@ -608,12 +634,12 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     const rows = [];
     if (report && at >= 5) {
       const same = report.sameResult && report.sameInputs;
-      rows.push(['Computed here', outcome(report.computed), 'checked']);
+      rows.push([t('Computed here'), outcome(report.computed), 'checked']);
       if (report.claim) {
-        rows.push([report.claimSigned ? 'Relay signed' : 'A relay could publish', outcome(report.claim), 'relay'],
-          ['Inputs hash', clip(report.computed.inputs_hash || '—', 8, 0) + (report.sameInputs ? ' = ' : ' ≠ ') + clip(report.claim.inputs_hash || '—', 8, 0),
+        rows.push([report.claimSigned ? t('Relay signed') : t('A relay could publish'), outcome(report.claim), 'relay'],
+          [t('Inputs hash'), clip(report.computed.inputs_hash || '—', 8, 0) + (report.sameInputs ? ' = ' : ' ≠ ') + clip(report.claim.inputs_hash || '—', 8, 0),
             report.sameInputs ? 'checked' : 'bad', 'is-mono'],
-          [same ? '=' : '≠', same ? 'same result from the same inputs' : 'they differ', same ? 'checked' : 'bad']);
+          [same ? '=' : '≠', same ? t('same result from the same inputs') : t('they differ'), same ? 'checked' : 'bad']);
       }
     }
     auditCompare.replaceChildren(...rowsOf(rows));
@@ -675,10 +701,10 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     progress({index, count, limit}) {
       const last = index >= count - 1;
       const waiting = !last && index >= limit;
-      counter.textContent = count > 1 ? (index + 1) + ' of ' + count : '';
+      counter.textContent = count > 1 ? t('{step} of {count}', {step: index + 1, count}) : '';
       go.disabled = waiting;
       go.classList.toggle('is-waiting', waiting);
-      goLabel.textContent = waiting ? 'Waiting for the relay' : last ? 'Back to the website' : 'Continue';
+      goLabel.textContent = waiting ? t('Waiting for the relay') : last ? t('Back to the website') : t('Continue');
       view.classList.toggle('can-continue', !waiting);
     },
     /** Follow the settlement search as the plot steps through it. */

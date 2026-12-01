@@ -1,9 +1,6 @@
-/* Motion graphics for the street and verifier pages. Builds on site.css. */
+/* Motion graphics for the street and verifier pages. Builds on site.css, which holds the colours. */
 
 :root {
-  --amber: #ffc885; --violet: #b9a2ff; --green: #5fd69b; --red: #ff8a8a; --slate: #628295;
-  --panel: #122d40; --panel-2: #0c2032;
-  --region: rgba(139,238,250,.10); --region-edge: rgba(139,238,250,.55);
   --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", monospace;
   --t-fast: 140ms; --t-base: 280ms; --t-slow: 600ms; --t-beat: 900ms;
   --ease-out: cubic-bezier(.2,.8,.2,1);
@@ -26,20 +23,20 @@ body:has(#pause-scene:checked) .fx, body:has(#pause-scene:checked) .fx * { trans
 .scan.compact { padding: .6rem .7rem .4rem; margin: .8rem 0 0 }
 .scan-caption { margin: 0 0 .4rem; min-height: 3em; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums }
 .scan.compact .scan-caption { display: none }
-.scan[data-phase="verdict"][data-outcome="SETTLED"] .scan-caption { color: #d9ffe9 }
-.scan[data-phase="verdict"][data-outcome="NO_DEAL"] .scan-caption { color: #ffd9c2 }
+.scan[data-phase="verdict"][data-outcome="SETTLED"] .scan-caption { color: var(--good-ink) }
+.scan[data-phase="verdict"][data-outcome="NO_DEAL"] .scan-caption { color: var(--warm-ink) }
 .scan-svg { display: block; max-width: 100%; height: auto; overflow: visible; font: 12px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums }
 
-.scan-grid line { stroke: #24445a; stroke-width: 1 }
-.scan-grid line.is-tier { stroke: #2f5a72; stroke-dasharray: 2 4 }
+.scan-grid line { stroke: var(--hair); stroke-width: 1 }
+.scan-grid line.is-tier { stroke: var(--hair-2); stroke-dasharray: 2 4 }
 .scan-ylabel { fill: var(--muted); text-anchor: end }
 .scan-ylabel.is-tier { fill: var(--ink); font-weight: 650 }
-.scan-axes line { stroke: #4b6b82 }
+.scan-axes line { stroke: var(--axis) }
 .scan-xlabel { fill: var(--muted); text-anchor: middle }
 .scan-axis-title { fill: var(--muted); font-size: 11px; letter-spacing: .04em }
 .scan-axis-title.end { text-anchor: end }
-.scan-hatch-line { stroke: #24445a; stroke-width: 2 }
-.scan-note { fill: #6f8ea3; font-size: 11px }
+.scan-hatch-line { stroke: var(--hair); stroke-width: 2 }
+.scan-note { fill: var(--faint); font-size: 11px }
 .scan-stairs { fill: none; stroke: var(--cyan); stroke-width: 2.5; stroke-linejoin: round; opacity: .9 }
 .scan-tier-label { fill: var(--cyan); font-size: 11px; font-weight: 600; text-anchor: middle }
 .scan-tier-label.end { text-anchor: end }
@@ -48,8 +45,8 @@ body:has(#pause-scene:checked) .fx, body:has(#pause-scene:checked) .fx * { trans
 .scan-region { fill: var(--region); stroke: var(--region-edge); stroke-width: 1; transition: opacity var(--t-base), fill var(--t-slow), stroke var(--t-slow) }
 .scan-vline, .scan-hline { stroke: var(--region-edge); stroke-width: 1.2; stroke-dasharray: 4 4; transition: opacity var(--t-base) }
 .scan[data-phase="intro"] .scan-region, .scan[data-phase="intro"] .scan-vline, .scan[data-phase="intro"] .scan-hline { opacity: 0 }
-.scan[data-phase="verdict"][data-outcome="NO_DEAL"] .scan-region { fill: rgba(98,130,149,.12); stroke: var(--slate) }
-.scan[data-phase="verdict"][data-outcome="SETTLED"] .scan-region { fill: rgba(95,214,155,.10); stroke: rgba(95,214,155,.6) }
+.scan[data-phase="verdict"][data-outcome="NO_DEAL"] .scan-region { fill: color-mix(in srgb, var(--slate) 12%, transparent); stroke: var(--slate) }
+.scan[data-phase="verdict"][data-outcome="SETTLED"] .scan-region { fill: color-mix(in srgb, var(--green) 10%, transparent); stroke: color-mix(in srgb, var(--green) 60%, transparent) }
 .scan-corner { fill: var(--panel-2); stroke: var(--cyan); stroke-width: 2.5; transition: stroke var(--t-base), opacity var(--t-base) }
 .scan-corner-label { fill: var(--cyan); font-size: 11px; font-weight: 650; transition: opacity var(--t-base) }
 .scan[data-phase="intro"] .scan-corner, .scan[data-phase="intro"] .scan-corner-label { opacity: 0 }
@@ -61,12 +58,12 @@ body:has(#pause-scene:checked) .fx, body:has(#pause-scene:checked) .fx * { trans
 .scan-dot { fill: var(--cyan); stroke: var(--cyan); stroke-width: 1.5; opacity: .85;
   transition: transform var(--t-slow) var(--ease-out), fill var(--t-base), stroke var(--t-base), opacity var(--t-base) }
 .scan-dot.is-entering, .scan-dot.is-leaving { opacity: 0 }
-.scan-dot.is-in { fill: var(--cyan); opacity: 1; stroke: #d6fbff }
+.scan-dot.is-in { fill: var(--cyan); opacity: 1; stroke: var(--bright-2) }
 .scan-dot.is-out-price { fill: transparent; stroke: var(--slate); opacity: 1 }
 .scan-dot.is-out-size { fill: transparent; stroke: var(--slate); stroke-dasharray: 2 2; opacity: 1 }
-.scan-dot.is-locked { fill: var(--green); stroke: #d9ffe9; opacity: 1; animation: lock-snap var(--t-slow) var(--ease-snap) backwards }
+.scan-dot.is-locked { fill: var(--green); stroke: var(--good-ink); opacity: 1; animation: lock-snap var(--t-slow) var(--ease-snap) backwards }
 .scan-dot.is-rejected { fill: transparent; stroke: var(--red); stroke-width: 2; stroke-dasharray: 3 2; opacity: 1 }
-.scan-dot.is-missing { fill: transparent; stroke: #8aa4b6; stroke-dasharray: 1 2; opacity: .8 }
+.scan-dot.is-missing { fill: transparent; stroke: var(--faint-2); stroke-dasharray: 1 2; opacity: .8 }
 .scan-dot.is-you { stroke: var(--amber); stroke-width: 2.5 }
 .scan-dot.is-you:not(.is-locked):not(.is-out-price):not(.is-out-size) { fill: var(--amber) }
 @keyframes lock-snap { from { stroke-width: 6 } }
@@ -74,14 +71,14 @@ body:has(#pause-scene:checked) .fx, body:has(#pause-scene:checked) .fx * { trans
 .scan-tag { font-size: 11px; font-weight: 650 }
 .scan-tag.is-you { fill: var(--amber) }
 .scan-tag.is-rejected { fill: var(--red) }
-.scan-tag.is-missing { fill: #8aa4b6 }
+.scan-tag.is-missing { fill: var(--faint-2) }
 .scan-labels { transition: opacity var(--t-base) }
 
 .scan-bracket { fill: none; stroke: var(--green); stroke-width: 1.5; stroke-dasharray: 6 4; opacity: 0; transition: opacity var(--t-slow) }
 .scan-bracket.is-on { opacity: 1 }
 .scan-stamp { text-anchor: end; font-size: 15px; font-weight: 800; letter-spacing: .08em; opacity: 0; transition: opacity var(--t-base) }
 .scan-stamp.is-settled { fill: var(--green); opacity: 1 }
-.scan-stamp.is-nodeal { fill: #ffb48a; opacity: 1 }
+.scan-stamp.is-nodeal { fill: var(--nodeal); opacity: 1 }
 .scan-claim { opacity: 0; transition: opacity var(--t-slow) }
 .scan-claim.is-on { opacity: 1 }
 .scan-claim-ring { fill: none; stroke: var(--violet); stroke-width: 2 }
@@ -92,7 +89,7 @@ body:has(#pause-scene:checked) .fx, body:has(#pause-scene:checked) .fx * { trans
 .scan-claim.is-on.is-false { animation: claim-pulse var(--t-beat) ease-in-out 2 }
 @keyframes claim-pulse { 50% { opacity: .35 } }
 
-.scan-tally-track { fill: #1a3447 }
+.scan-tally-track { fill: var(--track) }
 .scan-tally-fill { fill: var(--cyan); transform-box: fill-box; transform-origin: left; transition: transform var(--step) var(--ease-io), fill var(--t-base) }
 .scan-tally.is-enough .scan-tally-fill { fill: var(--green) }
 .scan-tally-need { stroke: var(--amber); stroke-width: 2.5; transition: transform var(--step) var(--ease-io) }
@@ -148,7 +145,7 @@ details.scan-table summary { cursor: pointer; color: var(--muted); margin: .6rem
 .evidence.is-changing .ev-chain + .ev-chain .ev-link[data-ok="0"] .ev-half { animation-delay: .9s }
 .evidence.is-changing .ev-link[data-ok="0"] .ev-eq { animation: eq-flip var(--t-slow) var(--ease-snap) .5s backwards }
 .evidence.is-changing .ev-chain + .ev-chain .ev-link[data-ok="0"] .ev-eq { animation-delay: .9s }
-@keyframes tamper-glow { 50% { text-shadow: 0 0 12px var(--red); color: #fff } }
+@keyframes tamper-glow { 50% { text-shadow: 0 0 12px var(--red); color: var(--hi-ink) } }
 @keyframes link-break { from { transform: none; background: var(--green) } }
 @keyframes eq-flip { from { transform: rotate(-90deg) scale(.6); opacity: .3 } }
 
@@ -160,13 +157,13 @@ details.scan-table summary { cursor: pointer; color: var(--muted); margin: .6rem
 
 /* ---- Street: houses, bus charge, glow, price cliff ---------------------------------- */
 
-#connections .network-charge { stroke: var(--cyan); stroke-width: 2.6; stroke-dasharray: 0 20; filter: drop-shadow(0 0 3px #8beefa88); transition: stroke-dasharray var(--t-slow) var(--ease-out) }
+#connections .network-charge { stroke: var(--cyan); stroke-width: 2.6; stroke-dasharray: 0 20; filter: drop-shadow(0 0 3px color-mix(in srgb, var(--cyan) 53.3%, transparent)); transition: stroke-dasharray var(--t-slow) var(--ease-out) }
 #members .joined use { animation: house-on var(--t-slow) var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 55ms) }
 @keyframes house-on { from { opacity: .15 } }
-#members .joined { filter: drop-shadow(0 0 2px #8beefa66) }
-#members > g:last-child.joined { filter: drop-shadow(0 0 4px #ffc885aa) }
+#members .joined { filter: drop-shadow(0 0 2px color-mix(in srgb, var(--cyan) 40%, transparent)) }
+#members > g:last-child.joined { filter: drop-shadow(0 0 4px color-mix(in srgb, var(--amber) 66.7%, transparent)) }
 body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(55% 45% at 72% 22%, #ffc88530, transparent 70%);
+  background: radial-gradient(55% 45% at 72% 22%, color-mix(in srgb, var(--amber) 18.8%, transparent), transparent 70%);
   opacity: var(--street-energy, 0); transition: opacity 1.2s ease }
 @media (prefers-reduced-motion: reduce) {
   #members .joined use, #connections .network-charge { animation: none; transition: none }
@@ -180,7 +177,7 @@ body:has(#pause-scene:checked) #members .joined use { animation: none }
 @media (prefers-reduced-motion: reduce) { #price.cliff, .delta { animation: none } }
 body:has(#pause-scene:checked) :is(#price.cliff, .delta) { animation: none }
 
-.whatif { margin: 1rem 0 1.2rem; padding: .9rem 1rem; border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: .45rem; background: #0b1d2e }
+.whatif { margin: 1rem 0 1.2rem; padding: .9rem 1rem; border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: .45rem; background: var(--well) }
 .whatif .viz-label { margin: 0 }
 #whatif { margin: .35rem 0 0; font-weight: 600; min-height: 3em }
 .whatif .note { margin: .4rem 0 0; font-size: .85rem; color: var(--muted) }
@@ -193,9 +190,9 @@ body:has(#pause-scene:checked) :is(#price.cliff, .delta) { animation: none }
 
 /* ---- What-if lab ----------------------------------------------------------------- */
 
-.lab-row { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem 1rem; padding: .6rem 0; border-bottom: 1px solid #24445a }
+.lab-row { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem 1rem; padding: .6rem 0; border-bottom: 1px solid var(--hair) }
 .lab-row label { display: grid; gap: .25rem; font-size: .88rem; color: var(--muted) }
-.lab-row input, .lab-row select { width: 9rem; padding: .4rem; font: inherit; color: var(--ink); background: #0c2032; border: 1px solid #7291a5; border-radius: .3rem }
+.lab-row input, .lab-row select { width: 9rem; padding: .4rem; font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--field-edge); border-radius: .3rem }
 .lab-row input[type=number] { width: 6.5rem }
 #lab-groups > .ghost { margin-top: .7rem }
 #lab-result { font-weight: 650; margin: 1rem 0 0; min-height: 1.5em }

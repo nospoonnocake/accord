@@ -20,3 +20,4 @@ marketing/
 node_modules/
 .wrangler/
 ops/.dist/
+.claude/launch.json
