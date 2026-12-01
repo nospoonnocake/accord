@@ -8,11 +8,15 @@
 
 **Agents discover opportunities. People authorise commitments. Accord verifies agreements.**
 
+[![The household demo's home page: “Solar for your street”, a short explanation of Accord, and buttons to start the guided demo or check a settled street yourself.](sites/images/accord-dark-cut-header.png)](https://accord-household.pages.dev/)
+
 ## Why Accord is different
 
 Agents usually act for one person. Agreements between many people usually run through a middleman: a platform or organiser who sees everyone’s limits, decides the outcome and asks to be trusted. Accord removes that middleman. Each person’s limit stays on their own device, only the condition they accept is published, and anyone can recompute the outcome from the signed records. When conditions conflict (one will pay £8,900, another only £8,500, a third joins only if 20 homes do), Accord settles the largest group that satisfies everyone included, or there’s no deal.
 
 **The first demonstration is neighbourhood solar.** With 19 simulated households, the projected price is £8,900 per installation. Join as the twentieth and it drops to £8,500. Your exact budget stays in a private field in your browser, and you decide whether to approve the advertised price and group size. The same code settles a community broadband deal. Version 0.1 covers agreements where each commitment depends on how many others join, on terms you can state as numbers: group orders, community energy tariffs, shared bookings.
+
+![How a group deal works in the demo: 19 neighbours have pledged, so the projected price is £8,900 per home; the £8,500 tier needs one more, and the twentieth home would save every household £400. Three steps follow: a supplier signs a group offer, each household signs its own terms, and a rule settles it that you can re-run.](sites/images/accord-dark-cut-group-deal.png)
 
 ## Try the public demo
 
