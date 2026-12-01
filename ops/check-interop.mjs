@@ -43,7 +43,7 @@ const writeJson = (f, v) => writeFile(f, JSON.stringify(v, null, 2));
 // ---- Fixtures -------------------------------------------------------------------
 
 async function stage(site, project) {
-  const r = spawnSync(process.execPath, [path.join(ROOT, "ops", "deploy.mjs"), site, project, "--dry-run"], { cwd: ROOT, encoding: "utf8" });
+  const r = spawnSync(process.execPath, [path.join(ROOT, "ops", "deploy.mjs"), site, project, "--dry-run", "--local"], { cwd: ROOT, encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
   return path.join(DIST, project);
 }

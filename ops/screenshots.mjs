@@ -37,7 +37,7 @@ for (const s of sizes) assert.ok(VIEWPORTS[s], `unknown size ${s}; use ${Object.
 let server;
 let base = "https://accord-household.pages.dev";
 if (local) {
-  const r = spawnSync(process.execPath, [path.join(ROOT, "ops", "deploy.mjs"), "sites/household", "accord-household", "--dry-run", "--allow-dirty"], { cwd: ROOT, encoding: "utf8" });
+  const r = spawnSync(process.execPath, [path.join(ROOT, "ops", "deploy.mjs"), "sites/household", "accord-household", "--dry-run", "--local", "--allow-dirty"], { cwd: ROOT, encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
   server = await serveStaged(path.join(ROOT, "ops", ".dist", "accord-household"), 8081, "127.0.0.1");
   base = "http://127.0.0.1:8081";
