@@ -76,6 +76,8 @@ From a browser this works only on a listed origin. From a server or a script it 
 | `get_settlement` | `coalition_id`, `offer_id` | The settlement, or when it will settle |
 | `get_receipt` | `coalition_id`, `offer_id`, `signer` | Whether that signer is included, at what size and price |
 
+**Discovery.** `GET /.well-known/mcp/server-card.json` returns the MCP server card for this endpoint, built from the relay's own origin. The public relay is listed in the [NANDA Index](https://api.nandaindex.org/api/v1/index/accord-relay) as `accord-relay`, with that card. The listing proves who registered it, not that the service is up; the smoke test checks that.
+
 **There is no write tool, by design.** An agent can find and explain a deal; only page code can submit a record, after the person confirms it. A misconfigured agent therefore can't commit anyone.
 
 ```sh

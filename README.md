@@ -73,7 +73,7 @@ A signature attributes a record to a signing key and makes changes to its conten
 | [Supplier site](sites/suppliers/supplier-a/) | Publishes Lumenfold’s price tiers through a read-only site action. |
 | [Protocol core](packages/accord-core/README.md) | Dependency-free JavaScript for P-256 signing, offer validation and deterministic settlement. Reusable on its own: quickstart, API and examples. |
 | [Protocol rules](protocol/semantics.md) | Defines the public records, consent conditions and settlement examples. |
-| [Relay](relay/API.md) | A Cloudflare Durable Object stores each street’s signed records and settles its group offer. HTTP and read-only MCP interface in [API.md](relay/API.md), internals in [DESIGN.md](relay/DESIGN.md). |
+| [Relay](relay/API.md) | A Cloudflare Durable Object stores each street’s signed records and settles its group offer. HTTP and read-only MCP interface in [API.md](relay/API.md), internals in [DESIGN.md](relay/DESIGN.md). Agents can find the MCP service through its [server card](https://accord-relay.accord-relay.workers.dev/.well-known/mcp/server-card.json) and the [NANDA Index entry](https://api.nandaindex.org/api/v1/index/accord-relay) (`accord-relay`). |
 | [Verifier](sites/household/verify.html) | Recomputes any settlement in the browser, animates the settlement search from `settleTrace`, and demonstrates tampering. |
 
 ## What we test
