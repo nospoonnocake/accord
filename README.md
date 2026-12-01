@@ -126,3 +126,7 @@ For an interactive local session, serve the two sites on different origins with 
 node .upstream/skills/agentify-website/scripts/serve_site.mjs sites/household --port 8081 --open-as 127.0.0.1
 node .upstream/skills/agentify-website/scripts/serve_site.mjs sites/suppliers/supplier-a --port 8082 --open-as localhost
 ```
+
+## How Accord was built
+
+Accord was built with the assistance of Anthropic Claude Opus 5.5, Anthropic Fable 5.2 and OpenAI Astra 6.2.
