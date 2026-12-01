@@ -975,6 +975,12 @@
   ]
  },
  {
+  "key": "Prices are signed in pounds. Amounts marked ≈ use £1 = {rate} ({date}) and are only a guide.",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
   "key": "Sunmere Solar (simulated)",
   "where": [
    "l10n.js"
@@ -2777,6 +2783,12 @@
  },
  {
   "key": "Could not verify this settlement. {reason}",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "Currency",
   "where": [
    "street.js"
   ]

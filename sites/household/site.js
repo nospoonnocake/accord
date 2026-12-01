@@ -1,7 +1,7 @@
 import {connectSupplier, requestText} from './peer.js';
 import {displayOffer, displayDiscoveredOffers} from './offer-view.js';
 import {findOffers} from './find-offers.js';
-import {t} from './l10n.js';
+import {pounds, t} from './l10n.js';
 
 const status = document.querySelector('#status');
 const offerStatus = document.querySelector('#offer-status');
@@ -29,13 +29,16 @@ const blocks = ['#step-connect', '#step-request', '#step-chat', '#step-offer'].m
 // The figures are the demo offer's two tiers, as the page copy states them.
 
 const deal = document.querySelector('#deal');
+// The page's HTML says £8,900 in English form; write it the way the page's language writes money.
+document.querySelector('#deal-figure').textContent = pounds(890000);
+document.querySelectorAll('#deal li > b').forEach((b, i) => { b.textContent = pounds([890000, 850000][i]); });
 document.querySelector('#deal-join').addEventListener('click', (event) => {
   const joined = deal.dataset.joined !== 'true';
   deal.dataset.joined = String(joined);
   event.currentTarget.setAttribute('aria-pressed', String(joined));
   event.currentTarget.textContent = joined ? t('Take your home out again') : t('Add your home as the 20th');
   document.querySelector('#deal-count').textContent = joined ? '20' : '19';
-  document.querySelector('#deal-figure').textContent = joined ? '£8,500' : '£8,900';
+  document.querySelector('#deal-figure').textContent = pounds(joined ? 850000 : 890000);
   document.querySelector('#deal-top').classList.toggle('is-reached', joined);
   document.querySelector('#deal-top-state').textContent = joined ? t('Reached') : t('Needs 1 more');
   document.querySelector('#deal-result').textContent = joined

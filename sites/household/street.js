@@ -14,11 +14,9 @@ import {createTimeline} from './viz/timeline.js';
 import {actBeats, fold, sceneBeats, settleBeats, verifyBeats} from './scenes.js';
 
 import {rememberStreet} from './site-actions.js';
-import {data, locale, t} from './l10n.js';
+import {approx, data, locale, pounds, poundsApprox, rateNote, t} from './l10n.js';
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
 const el = id => document.getElementById(id);
-const currency = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP', minimumFractionDigits: 0});
-const pounds = minor => currency.format(minor / 100);
 let identity, coalition, offer, route, pending, retry, settlement, approvedOfferHash;
 let phase = 'pledge';
 let busy = false;
@@ -608,7 +606,7 @@ async function openStreet() {
   const more = upcoming ? upcoming.min_group - count : 0;
   el('offer-heading').textContent = data(offer.package.description);
   el('pdp-by').textContent = t('Sold and installed by {supplier}', {supplier: data(offer.supplier.name)});
-  el('pdp-price').textContent = coalition.offers[0].projection?.price_minor == null ? '' : pounds(coalition.offers[0].projection.price_minor);
+  el('pdp-price').textContent = coalition.offers[0].projection?.price_minor == null ? '' : poundsApprox(coalition.offers[0].projection.price_minor);
   el('pdp-terms').textContent = !upcoming ? t('per home as the group stands')
     : more === 1 ? t('per home as the group stands · {price} if {n} more home joins', {price: pounds(upcoming.price_minor), n: more})
       : t('per home as the group stands · {price} if {n} more homes join', {price: pounds(upcoming.price_minor), n: more});
@@ -829,9 +827,10 @@ async function settle() {
   el('receipt-order').replaceChildren(...[
     [t('You’re buying'), done && included ? data(offer.package.description) : done ? t('Nothing: your household isn’t in the settled group') : t('Nothing: the group didn’t settle')],
     [t('From'), data(offer.supplier.name)],
-    done ? [t('Price per home'), pounds(result.price_minor)] : null,
+    done ? [t('Price per home'), poundsApprox(result.price_minor)] : null,
     done ? [t('Group'), t('{n} households', {n: result.size})] : null,
     [t('Signed by'), t('the relay · signature checked in this browser')],
+    done && approx(result.price_minor) ? [t('Currency'), rateNote()] : null,
   ].filter(Boolean).map(([term, value]) => h('div', null, h('dt', {text: term}), h('dd', {text: value}))));
   el('message').textContent = t('Relay signature checked in this browser.');
   go('receipt');

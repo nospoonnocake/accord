@@ -24,8 +24,31 @@ const root = globalThis.document?.documentElement;
 
 /** The language code in use: en, fr, de, pl or es. */
 export const language = root?.dataset.lang || 'en';
-/** The locale for dates. Money stays in en-GB form (£8,900) in every language. */
+/** The locale for dates and numbers. */
 export const locale = {en: 'en-GB', fr: 'fr-FR', de: 'de-DE', pl: 'pl-PL', es: 'es-ES'}[language];
+
+// Money. Offers are signed in pounds, so every price is shown in pounds, written the way the
+// visitor's language writes numbers (£8,900, 8 900 £, 8.900 £). Next to the main prices,
+// other languages also get a rough figure in the visitor's own currency, for orientation
+// only: the rates are fixed here and dated, and nothing signed uses them.
+const gbp = new Intl.NumberFormat(locale, {style: 'currency', currency: 'GBP', currencyDisplay: 'narrowSymbol', minimumFractionDigits: 0, maximumFractionDigits: 2});
+/** Pounds for an amount in pence, in the page's number format. */
+export const pounds = (minor) => gbp.format(minor / 100);
+/** The date of the fixed rates below. EUR: ECB reference rate; PLN: market rate that day. */
+export const RATE_DATE = '2026-12-01';
+const LOCAL = {fr: ['EUR', 1.197], de: ['EUR', 1.197], es: ['EUR', 1.197], pl: ['PLN', 5.33]}[language];
+const local = LOCAL && new Intl.NumberFormat(locale, {style: 'currency', currency: LOCAL[0], currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0});
+/** A rough amount in the visitor's currency, rounded to 100 ("≈ 10 700 €"), or '' in English. */
+export const approx = (minor) => LOCAL && Number.isFinite(minor)
+  ? '≈ ' + local.format(Math.round(minor / 100 * LOCAL[1] / 100) * 100) : '';
+/** Pounds followed by the rough local amount where there is one: "8 900 £ (≈ 10 700 €)". */
+export const poundsApprox = (minor) => approx(minor) ? pounds(minor) + ' (' + approx(minor) + ')' : pounds(minor);
+/** The note that goes with rough amounts, or '' in English. */
+export const rateNote = () => LOCAL
+  ? t('Prices are signed in pounds. Amounts marked ≈ use £1 = {rate} ({date}) and are only a guide.',
+    {rate: new Intl.NumberFormat(locale, {style: 'currency', currency: LOCAL[0], currencyDisplay: 'narrowSymbol', maximumFractionDigits: 3}).format(LOCAL[1]),
+      date: new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeZone: 'UTC'}).format(new Date(RATE_DATE))})
+  : '';
 
 let dictionary = {};
 if (language !== 'en') {

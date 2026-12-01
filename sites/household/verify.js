@@ -12,12 +12,12 @@ import {createEvidence} from './viz/evidence.js';
 import {createLab} from './viz/lab.js';
 import {createPartNav} from './viz/partnav.js';
 import {trustedSuppliers} from './trusted-offer.js';
-import {data, t} from './l10n.js';
+import {data, pounds, t} from './l10n.js';
 
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
 const ID_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
 const el = id => document.getElementById(id);
-const money = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP', minimumFractionDigits: 0, maximumFractionDigits: 2});
+const money = {format: (major) => pounds(Math.round(major * 100))};
 
 let published = null;   // records exactly as the relay published them
 let working = null;     // the copy being checked (possibly tampered with, locally)
