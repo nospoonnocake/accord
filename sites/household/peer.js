@@ -57,7 +57,7 @@ export function connectSupplier(engine, householdOrigin, showOffer) {
     const receipts = await execute(...args);
     for (const receipt of receipts || []) {
       if (receipt.action === supplier + '/harbourlight#get_group_offer' && receipt.status === 'succeeded') {
-        showOffer(receipt.result, supplier);
+        await showOffer(receipt.result);
       }
     }
     return receipts;

@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {canonicalize, sha256} from '../packages/accord-core/src/index.js';
 
 // Optional real-relay exercise for sites/check-local-offer.mjs --street.
-export async function checkStreet({call, evaluate, until, publicSite}) {
+export async function checkStreet({call, evaluate, until, publicSite, discoveredStreet}) {
   const click = id => evaluate('document.getElementById(' + JSON.stringify(id) + ').click()');
   const text = id => evaluate('document.getElementById(' + JSON.stringify(id) + ').textContent');
   const visible = id => until(() => evaluate('Boolean(document.getElementById(' + JSON.stringify(id) + ')?.getClientRects().length)'), id);
@@ -11,7 +13,21 @@ export async function checkStreet({call, evaluate, until, publicSite}) {
     window.projections = [];
     document.addEventListener('accord:projection', event => window.projections.push(event.detail));
   `});
-  await call('Page.navigate', {url:origin + '/street.html'});
+  const street = new URL(discoveredStreet || '/street.html', origin);
+  let expectedHash;
+  if (!publicSite) {
+    const source = new URL('../protocol/examples/offer-supplier-a.signed.json', import.meta.url);
+    const offer = JSON.parse(await readFile(source, 'utf8'));
+    expectedHash = await sha256(canonicalize(offer));
+    assert.equal(street.searchParams.get('offer'), offer.offer_id);
+    assert.equal(street.searchParams.get('h'), expectedHash);
+    street.searchParams.set('h', expectedHash.slice(0, 12));
+    await call('Page.navigate', {url:street.href});
+    await until(() => evaluate('document.querySelector("#message")?.textContent.includes("does not match")'), 'offer mismatch');
+    assert.equal(await evaluate('document.querySelector("#tour-start").getClientRects().length'), 0);
+    street.searchParams.set('h', expectedHash);
+  }
+  await call('Page.navigate', {url:street.href});
   await visible('tour-start');
   await click('tour-start');
   await visible('ceiling');
@@ -54,6 +70,10 @@ export async function checkStreet({call, evaluate, until, publicSite}) {
   assert.match(await text('previous'), /19 households at £8,900/);
   await click('review');
   await visible('cancel');
+  if (expectedHash) {
+    await visible('approval-offer-reference');
+    assert.equal(await evaluate('document.getElementById("approval-offer-reference").title'), expectedHash);
+  }
   await click('cancel');
   assert.equal(await evaluate('window.bodies.length'),2);
   await click('review');
@@ -62,6 +82,10 @@ export async function checkStreet({call, evaluate, until, publicSite}) {
   await visible('close');
   await click('close');
   await visible('receipt');
+  if (expectedHash) {
+    await visible('receipt-offer-reference');
+    assert.equal(await evaluate('document.getElementById("receipt-offer-reference").title'), expectedHash);
+  }
   assert.deepEqual(await evaluate('window.projections'), [
     {previous:null, current:{count:19, priceMinor:890000}},
     {previous:{count:19, priceMinor:890000}, current:{count:20, priceMinor:850000}}

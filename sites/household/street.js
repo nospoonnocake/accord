@@ -1,4 +1,5 @@
-import {canonicalize, generateIdentity, settleTrace, sha256, signRecord, validateOffer, validateRecord, verifyAndSettle, verifyRecord} from './vendor/accord-core/index.js';
+import {canonicalize, generateIdentity, settleTrace, sha256, signRecord, validateRecord, verifyAndSettle, verifyRecord} from './vendor/accord-core/index.js';
+import {checkJoinableOffer} from './trusted-offer.js';
 import {createAssistant} from './assistant.js';
 import {audit, without} from './audit.js';
 import {createCeilingRuler} from './viz/ceiling.js';
@@ -14,7 +15,6 @@ import {actBeats, fold, sceneBeats, settleBeats, verifyBeats} from './scenes.js'
 
 import {rememberStreet} from './site-actions.js';
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
-const supplierSigner = 'MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4';
 const el = id => document.getElementById(id);
 const currency = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP', minimumFractionDigits: 0});
 const pounds = minor => currency.format(minor / 100);
@@ -561,8 +561,19 @@ async function openStreet() {
   identity = await generateIdentity();
   coalition = await request('/demo-coalitions', 'POST');
   offer = coalition.offers[0]?.offer;
-  if (!validateOffer(offer).ok || offer.signer !== supplierSigner || !await verifyRecord(offer))
-    throw new Error('The signed supplier offer could not be verified.');
+  const hash = await checkJoinableOffer(offer);
+  const query = new URLSearchParams(location.search);
+  if (query.has('offer') || query.has('h')) {
+    if (query.getAll('offer').length !== 1 || query.getAll('h').length !== 1 ||
+        query.get('offer') !== offer.offer_id || query.get('h') !== hash) {
+      throw new Error('This street does not match the supplier offer you opened. Return to the supplier offer to check its terms.');
+    }
+  }
+  for (const id of ['approval-offer-reference', 'receipt-offer-reference']) {
+    const reference = el(id);
+    reference.textContent = offer.offer_id + ' · ' + hash.slice(0, 12);
+    reference.title = hash;
+  }
   route = '/coalitions/' + encodeURIComponent(coalition.coalition_id);
   Object.assign(tape, {signer: identity.id, keyExtractable: identity.privateKey.extractable, relaySigner: coalition.relay_signer, offer});
   latestSummary = coalition;
@@ -644,6 +655,7 @@ async function review() {
   }
   const record = {type: 'accord.' + phase, version: '0.1', coalition_id: coalition.coalition_id,
     min_group: minimum.valueAsNumber};
+  if (phase === 'approval') await checkJoinableOffer(offer);
   if (phase === 'pledge') Object.assign(record, {package_id: offer.package.id, band_max_minor: maxPrice});
   else Object.assign(record, {offer_id: offer.offer_id, expires_at: offer.expires_at, max_price_minor: maxPrice});
   // Signing in memory allows the visitor to inspect every outgoing byte before authorising publication.
@@ -651,6 +663,7 @@ async function review() {
   ceilingSet = true;
   el('review-kicker').textContent = (phase === 'pledge' ? 'Step 3 of 6' : 'Step 4 of 6') + ' · Confirm';
   el('review-heading').textContent = 'Confirm your ' + phase;
+  el('approval-offer-reference').parentElement.hidden = phase !== 'approval';
   el('review-lede').textContent = 'Nothing has been sent. Check what you’re agreeing to, then confirm or cancel.';
   el('order-product').textContent = offer.package.description;
   el('order-supplier').textContent = offer.supplier.name;
