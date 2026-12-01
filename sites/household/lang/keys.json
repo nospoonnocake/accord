@@ -736,7 +736,19 @@
   ]
  },
  {
+  "key": "Compare group solar offers",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Each household signs its own terms",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Find offers",
   "where": [
    "index.html"
   ]
@@ -815,6 +827,12 @@
   "where": [
    "index.html",
    "site.js"
+  ]
+ },
+ {
+  "key": "Search the NANDA Index and check the signed terms from trusted suppliers.",
+  "where": [
+   "index.html"
   ]
  },
  {
@@ -953,7 +971,19 @@
   ]
  },
  {
+  "key": "At 19 homes: {before} per home. At 20: {after}.",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
   "key": "Could not verify this offer.",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Found, but this supplier is outside the trusted list.",
   "where": [
    "offer-view.js"
   ]
@@ -971,7 +1001,25 @@
   ]
  },
  {
+  "key": "No eligible tier",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "No group solar offers are listed.",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
   "key": "Offer closes",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Offer failed verification: {reason}",
   "where": [
    "offer-view.js"
   ]
@@ -984,6 +1032,12 @@
  },
  {
   "key": "Offer reference",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Offers checked. Only verified terms can be joined.",
   "where": [
    "offer-view.js"
   ]
@@ -1708,6 +1762,12 @@
   ]
  },
  {
+  "key": "Searching the NANDA Index…",
+  "where": [
+   "site.js"
+  ]
+ },
+ {
   "key": "supplier’s agent, loaded from its website",
   "where": [
    "site.js"
@@ -1727,6 +1787,12 @@
  },
  {
   "key": "The assistant could not load. Reload the page to try again. The guided demo does not need it.",
+  "where": [
+   "site.js"
+  ]
+ },
+ {
+  "key": "The offer index could not be read. Try again.",
   "where": [
    "site.js"
   ]
