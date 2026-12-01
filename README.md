@@ -129,4 +129,4 @@ node .upstream/skills/agentify-website/scripts/serve_site.mjs sites/suppliers/su
 
 ## How Accord was built
 
-Accord was built with the assistance of Anthropic Claude Opus 5.5, Anthropic Fable 5.2 and OpenAI Astra 6.2.
+Accord was built with the assistance of Anthropic Claude Opus 5.5 and Fable 5.2 and OpenAI Astra 6.2, for research, design review, coding and testing. Every change runs through the checks above.
