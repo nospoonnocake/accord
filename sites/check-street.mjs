@@ -94,8 +94,30 @@ export async function checkStreet({call, evaluate, until, publicSite, discovered
   const logUrl = new URL(await evaluate('document.getElementById("log").href'));
   const verifierUrl = new URL(await evaluate('document.getElementById("verify-link").href'));
   assert.equal(verifierUrl.origin,origin);
-  assert.equal(verifierUrl.pathname,'/verify');
+  assert.equal(verifierUrl.pathname,publicSite ? '/verify' : '/verify.html');
   assert.equal(verifierUrl.searchParams.get('coalition'),logUrl.pathname.split('/').at(-2));
+  const approvedHash = expectedHash || await evaluate('document.getElementById("approval-offer-reference").title');
+  assert.equal(verifierUrl.searchParams.get('h'), approvedHash);
+  const {targetId} = await call('Target.createTarget', {url:'about:blank'});
+  try {
+    const {sessionId} = await call('Target.attachToTarget', {targetId, flatten:true});
+    await call('Page.navigate', {url:verifierUrl.href}, sessionId);
+    await until(() => evaluate('Boolean(document.querySelector("#report .verdict.pass"))', sessionId), 'fresh-tab settlement');
+    assert.equal(await evaluate('window.opener === null', sessionId), true);
+    assert.equal(await evaluate('document.querySelector("#offer-match").dataset.match', sessionId), 'true');
+    assert.equal(await evaluate('document.querySelector("#offer-hash").textContent', sessionId), approvedHash);
+    const loggedHash = await evaluate(`(async () => {
+      const {offerHash} = await import('./vendor/accord-core/index.js');
+      const log = await (await fetch(document.getElementById('raw-log').href)).json();
+      const offerId = document.getElementById('offer-ref').textContent;
+      const entry = log.entries.find(({record}) => record.type === 'accord.offer' && record.offer_id === offerId);
+      return offerHash(entry.record);
+    })()`, sessionId);
+    assert.equal(loggedHash, approvedHash);
+    console.log('PASS: a fresh tab verified the settlement and matched the full approved offer hash to the signed log.');
+  } finally {
+    await call('Target.closeTarget', {targetId});
+  }
   await click('verify');
   await until(async () => (await text('verification')).includes('same 20 households qualify at £8,500'), 'local recomputation');
   // Remove one approval from the test browser's copy. The real public log stays intact.

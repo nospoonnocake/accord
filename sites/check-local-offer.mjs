@@ -72,16 +72,16 @@ try {
       pending.delete(message.id);
     }
   };
-  async function call(method, params) {
+  async function call(method, params, sessionId) {
     const id = ++seq;
     const reply = new Promise(resolve => pending.set(id, resolve));
-    ws.send(JSON.stringify({id,method,params}));
+    ws.send(JSON.stringify({id,method,params,sessionId}));
     const response = await reply;
     if (response.error) throw new Error(response.error.message);
     return response.result;
   }
-  async function evaluate(expression) {
-    const result = await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});
+  async function evaluate(expression, sessionId) {
+    const result = await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true}, sessionId);
     if (result.exceptionDetails) throw new Error(result.exceptionDetails.exception?.description || result.exceptionDetails.text);
     return result.result.value;
   }

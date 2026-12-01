@@ -19,7 +19,7 @@ const el = id => document.getElementById(id);
 const currency = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP', minimumFractionDigits: 0});
 const pounds = minor => currency.format(minor / 100);
 const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
-let identity, coalition, offer, route, pending, retry, settlement;
+let identity, coalition, offer, route, pending, retry, settlement, approvedOfferHash;
 let phase = 'pledge';
 let busy = false;
 let firstProjection, lastProjection;
@@ -738,6 +738,7 @@ async function submit() {
   act.duplicate = Boolean(duplicate);
   // Keep the acknowledgement: it is this household's proof that the relay had the record.
   tape.receipts.push({kind: phase, ack, terms: {max: pending.band_max_minor ?? pending.max_price_minor, min: pending.min_group}});
+  if (phase === 'approval') approvedOfferHash = await sha256(canonicalize(offer));
   const before = {count: Number(el('count').textContent), price: shownPrice};
   const summary = await request(route);
   latestSummary = summary;
@@ -796,7 +797,10 @@ async function settle() {
     : 'No deal. No households are committed.';
   el('result').dataset.outcome = result.outcome === 'SETTLED' ? (included ? 'in' : 'out') : 'none';
   el('log').href = relay + route + '/log';
-  el('verify-link').href = './verify?' + new URLSearchParams({coalition: coalition.coalition_id});
+  const receiptParams = new URLSearchParams({coalition: coalition.coalition_id});
+  if (approvedOfferHash) receiptParams.set('h', approvedOfferHash);
+  const verifierPath = location.hostname === '127.0.0.1' ? './verify.html' : './verify';
+  el('verify-link').href = verifierPath + '?' + receiptParams;
   setTrail('trail-settle', result.outcome === 'SETTLED' ? result.size + ' at ' + pounds(result.price_minor) : 'no deal');
   const done = result.outcome === 'SETTLED';
   el('receipt-order').replaceChildren(...[
