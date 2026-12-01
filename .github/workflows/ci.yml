@@ -72,6 +72,12 @@ jobs:
           sites/suppliers/supplier-a/lumenfold.hocon
           --manifest sites/suppliers/supplier-a/agent-manifest.json --check
 
+      - name: Organisers' build check, supplier B
+        run: >
+          node .upstream/skills/agentify-website/scripts/build_network.mjs
+          sites/suppliers/supplier-b/sunmere.hocon
+          --manifest sites/suppliers/supplier-b/agent-manifest.json --check
+
       - name: Relay bundles
         working-directory: relay
         run: npx --yes wrangler@4.169.1 deploy --dry-run --outdir "$RUNNER_TEMP/relay-build"

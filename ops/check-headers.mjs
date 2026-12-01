@@ -22,6 +22,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITES = [
   { dir: "sites/household", project: "accord-household", host: "127.0.0.1", port: 8081 },
   { dir: "sites/suppliers/supplier-a", project: "accord-supplier-a", host: "localhost", port: 8082 },
+  { dir: "sites/suppliers/supplier-b", project: "accord-supplier-b", host: "localhost", port: 8083 },
 ];
 
 // ---- Production staging names no loopback origin -----------------------------------
@@ -39,6 +40,9 @@ for (const s of SITES) {
 
   // connect-src never has a wildcard, and only the household may read the NANDA Index (R11).
   const headers = await readFile(path.join(stage, "_headers"), "utf8");
+  if (s.project.startsWith("accord-supplier-")) {
+    assert.match(headers, /^\/offer\.json\r?\n  Access-Control-Allow-Origin: \*$/m);
+  }
   const connect = [...headers.matchAll(/connect-src ([^;\r\n]*)/g)].map((m) => m[1].trim().split(" "));
   assert.ok(connect.length > 0, `${s.dir}: a connect-src is set`);
   for (const sources of connect) {
@@ -109,6 +113,9 @@ try {
   check(await reach("https://accord-relay.accord-relay.workers.dev/") === "reached", "relay is reachable");
   check(await reach("https://api.openai.com/v1/models") === "reached", "OpenAI router is reachable (401 without a key is fine)");
   check(await reach("http://localhost:8082/agent-manifest.json") === "reached", "supplier manifest is reachable");
+  for (const port of [8082, 8083]) {
+    check(await reach(`http://localhost:${port}/offer.json`) === "reached", `supplier on port ${port} shares its offer across origins`);
+  }
   check(await reach("https://example.com/") === "blocked", "an unlisted destination is blocked by the CSP");
   check(violations.some((v) => v.includes("example.com")), "the block is reported as a CSP violation");
 

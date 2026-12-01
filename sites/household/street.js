@@ -1,4 +1,4 @@
-import {canonicalize, generateIdentity, settleTrace, sha256, signRecord, validateRecord, verifyAndSettle, verifyRecord} from './vendor/accord-core/index.js';
+import {canonicalize, generateIdentity, settleTrace, sha256, signRecord, tierPrice, validateRecord, verifyAndSettle, verifyRecord} from './vendor/accord-core/index.js';
 import {checkJoinableOffer} from './trusted-offer.js';
 import {createAssistant} from './assistant.js';
 import {audit, without} from './audit.js';
@@ -574,10 +574,11 @@ function onCeiling(minor) {
 async function openStreet() {
   rememberStreet(null);
   identity = await generateIdentity();
-  coalition = await request('/demo-coalitions', 'POST');
+  const query = new URLSearchParams(location.search);
+  const selected = query.get('offer');
+  coalition = await request('/demo-coalitions', 'POST', selected ? {offer_id: selected} : undefined);
   offer = coalition.offers[0]?.offer;
   const hash = await checkJoinableOffer(offer);
-  const query = new URLSearchParams(location.search);
   if (query.has('offer') || query.has('h')) {
     if (query.getAll('offer').length !== 1 || query.getAll('h').length !== 1 ||
         query.get('offer') !== offer.offer_id || query.get('h') !== hash) {
@@ -597,6 +598,8 @@ async function openStreet() {
   el('group-heading').textContent = offer.package.description;
   el('package').textContent = t('from {supplier} · priced per home, by how many homes buy together', {supplier: offer.supplier.name});
   for (const tier of offer.tiers) el('band').add(new Option(pounds(tier.price_minor), tier.price_minor));
+  const joiningPrice = tierPrice(offer, coalition.pledges.count + 1);
+  if (joiningPrice !== null) el('band').value = String(joiningPrice);
   showProjection(coalition);
 
   const count = coalition.pledges.count;

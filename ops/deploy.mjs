@@ -159,6 +159,9 @@ export function headersFile(manifest, project) {
   for (const p of publicPaths(manifest)) {
     lines.push(p, "  Access-Control-Allow-Origin: *", "");
   }
+  if (project === "accord-supplier-a" || project === "accord-supplier-b") {
+    lines.push("/offer.json", "  Access-Control-Allow-Origin: *", "");
+  }
   lines.push(
     "/runtime/sandbox-worker.js",
     "  ! Content-Security-Policy",

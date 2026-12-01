@@ -45,7 +45,9 @@ try {
     }
     await serve(household,'8081','127.0.0.1');
     await serve(supplier,'8082','localhost');
+    if (streetTest) await serve('sites/suppliers/supplier-b','8083','localhost');
     for (const args of [['http://localhost:8082/lumenfold','--origin','http://127.0.0.1:8081'],
+                        ...(streetTest ? [['http://localhost:8083/sunmere','--origin','http://127.0.0.1:8081']] : []),
                         ['http://127.0.0.1:8081/accord_household']]) {
       const child = start(process.execPath, [scripts + 'check_partner.mjs', ...args]);
       child.stdout.pipe(process.stdout);
@@ -128,6 +130,8 @@ try {
     if (streetTest) {
       const {checkRejectedOffers} = await import('./check-rejected-offers.mjs');
       await checkRejectedOffers({household, supplier, openHousehold, requestOffer, call, evaluate, until});
+      const {checkFoundOffers} = await import('./check-found-offers.mjs');
+      await checkFoundOffers({call, evaluate, until, openHousehold});
     }
   }
   if (process.argv.includes('--street') || publicStreet) {

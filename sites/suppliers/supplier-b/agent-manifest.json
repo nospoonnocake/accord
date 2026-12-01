@@ -1,0 +1,73 @@
+{
+  "brand": "Sunmere Solar (simulated)",
+  "networks": [
+    {
+      "name": "sunmere",
+      "front_man": "supplier_agent",
+      "hocon": "./sunmere.network.json",
+      "description": "Read the public group offer for a solar installation with battery storage.",
+      "tags": [
+        "group-buying"
+      ],
+      "sample_queries": [
+        "Request the group offer for solar-4kw-battery-5kwh.",
+        "Can I book an installation?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "sunmere",
+    "front_man": "supplier_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#205647"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sunmere",
+        "front_man": "supplier_agent",
+        "aliases": [
+          "sunmere",
+          "supplier_agent"
+        ],
+        "url": "sunmere"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_group_offer"
+    ]
+  }
+}

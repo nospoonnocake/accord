@@ -12,7 +12,8 @@
       "sample_queries": [
         "Request the group offer for solar-4kw-battery-5kwh.",
         "How many neighbours have pledged in my street, and what is the projected price?",
-        "Can I book an installation?"
+        "Can I book an installation?",
+        "Find and compare solar group offers."
       ]
     }
   ],
@@ -23,8 +24,10 @@
   },
   "allowed_peers": [
     "http://localhost:8082",
+    "http://localhost:8083",
     "https://accord-supplier-a.pages.dev",
-    "https://accord-relay.accord-relay.workers.dev"
+    "https://accord-relay.accord-relay.workers.dev",
+    "https://accord-supplier-b.pages.dev"
   ],
   "peer_policy": {
     "mode": "closed",
@@ -72,7 +75,8 @@
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "get_street_state"
+      "get_street_state",
+      "find_offers"
     ]
   }
 }

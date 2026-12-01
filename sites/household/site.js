@@ -1,5 +1,6 @@
 import {connectSupplier, requestText} from './peer.js';
-import {displayOffer} from './offer-view.js';
+import {displayOffer, displayDiscoveredOffers} from './offer-view.js';
+import {findOffers} from './find-offers.js';
 import {t} from './l10n.js';
 
 const status = document.querySelector('#status');
@@ -7,6 +8,21 @@ const offerStatus = document.querySelector('#offer-status');
 const offerPanel = document.querySelector('#offer');
 const request = document.querySelector('#request');
 const rail = document.querySelector('#offer-steps');
+const searchButton = document.querySelector('#find-offers');
+document.addEventListener('accord:searching', () => {
+  searchButton.disabled = true;
+  document.querySelector('#found-offers').replaceChildren();
+  document.querySelector('#find-status').textContent = t('Searching the NANDA Index…');
+});
+document.addEventListener('accord:offers', ({detail}) => {
+  displayDiscoveredOffers(detail);
+  searchButton.disabled = false;
+});
+document.addEventListener('accord:search-error', () => {
+  document.querySelector('#find-status').textContent = t('The offer index could not be read. Try again.');
+  searchButton.disabled = false;
+});
+searchButton.addEventListener('click', () => findOffers().catch(() => {}));
 const blocks = ['#step-connect', '#step-request', '#step-chat', '#step-offer'].map((id) => document.querySelector(id));
 
 // ---- The street graphic: what the twentieth home does to the price -------------------------

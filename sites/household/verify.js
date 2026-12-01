@@ -11,10 +11,10 @@ import {createScan} from './viz/scan.js';
 import {createEvidence} from './viz/evidence.js';
 import {createLab} from './viz/lab.js';
 import {createPartNav} from './viz/partnav.js';
+import {trustedSuppliers} from './trusted-offer.js';
 import {t} from './l10n.js';
 
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
-const supplierSigner = 'MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4';
 const ID_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
 const el = id => document.getElementById(id);
 const money = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP', minimumFractionDigits: 0, maximumFractionDigits: 2});
@@ -287,7 +287,8 @@ async function load(id) {
 
 async function check() {
   el('status').textContent = t('Checking every signature and recomputing in this browser…');
-  const report = await audit({...working, supplierSigner});
+  const supplierSigner = trustedSuppliers.find(s => s.origin === working.offer.supplier.origin)?.signer;
+  const report = await audit({...working, supplierSigner: supplierSigner ?? 'untrusted'});
   const kept = new Set(working.entries.map(e => e.record.signer));
   render('report', report, {
     missing: published.entries.filter(e => !kept.has(e.record.signer)).map(e => e.record),

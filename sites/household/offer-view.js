@@ -1,4 +1,5 @@
 import {checkJoinableOffer} from './trusted-offer.js';
+import {tierPrice} from './vendor/accord-core/index.js';
 import {locale, t} from './l10n.js';
 
 const pounds = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP',
@@ -28,12 +29,17 @@ export async function displayOffer(offer) {
     status.textContent = t('Could not verify this offer.');
     throw error;
   }
+  panel.replaceChildren(offerCard(offer, hash));
+  status.textContent = t('Offer received. Signed by {supplier}; the signature checked out.', {supplier: offer.supplier.name});
+}
+
+function offerCard(offer, hash, prefix = '') {
   const card = node('article', undefined, {className: 'offer-card'});
-  card.setAttribute('aria-labelledby', 'offer-title');
+  card.setAttribute('aria-labelledby', prefix + 'offer-title');
 
   const head = node('div', undefined, {className: 'offer-head'}, card);
   node('p', t('Group offer from'), {className: 'offer-kicker'}, head);
-  node('h4', offer.supplier.name, {id: 'offer-title', tabIndex: -1}, head);
+  node('h4', offer.supplier.name, {id: prefix + 'offer-title', tabIndex: -1}, head);
   node('p', offer.supplier.origin, {className: 'offer-origin'}, head);
   node('p', t('✓ Signature checked in your browser'), {className: 'offer-verified'}, head);
   node('p', offer.package.description, {className: 'offer-product'}, card);
@@ -69,16 +75,39 @@ export async function displayOffer(offer) {
 
   // The hash covers the whole signed offer. The street page refuses a street whose offer has another.
   const reference = node('p', t('Offer reference') + ' ', {className: 'offer-ref'}, card);
-  node('code', offer.offer_id + ' · ' + hash.slice(0, 12), {id: 'discovered-offer-reference', title: hash}, reference);
+  node('code', offer.offer_id + ' · ' + hash.slice(0, 12), {id: prefix + 'discovered-offer-reference', title: hash}, reference);
 
   const action = node('p', undefined, {className: 'offer-action'}, card);
-  node('a', t('Join a group for this offer'), {id: 'join-offer',
+  node('a', t('Join a group for this offer'), {id: prefix + 'join-offer',
     href: (location.hostname === '127.0.0.1' ? './street.html?' : './street?') +
       new URLSearchParams({offer: offer.offer_id, h: hash})}, action);
   action.append(' ');
   node('span', t('Opens the demo street, which checks it is using this exact signed offer. Nothing is bought.'),
     {className: 'offer-note'}, action);
 
-  panel.replaceChildren(card);
-  status.textContent = t('Offer received. Signed by {supplier}; the signature checked out.', {supplier: offer.supplier.name});
+  return card;
+}
+
+export function displayDiscoveredOffers(results) {
+  const cards = results.map((result, index) => {
+    if (result.state === 'joinable') {
+      const card = offerCard(result.offer, result.hash, 'found-' + index + '-');
+      const at = count => {
+        const price = tierPrice(result.offer, count);
+        return price === null ? t('No eligible tier') : pounds.format(price / 100);
+      };
+      node('p', t('At 19 homes: {before} per home. At 20: {after}.', {before: at(19), after: at(20)}),
+        {className: 'offer-product'}, card.querySelector('.offer-head'));
+      return card;
+    }
+    const card = node('article', undefined, {className: 'offer-problem'});
+    node('h4', result.ad.supplier_origin, undefined, card);
+    node('p', result.ad.package_id, undefined, card);
+    node('p', result.state === 'untrusted' ? t('Found, but this supplier is outside the trusted list.') :
+      t('Offer failed verification: {reason}', {reason: result.problems.map(p => p.code).join(', ')}), undefined, card);
+    return card;
+  });
+  document.querySelector('#found-offers').replaceChildren(...cards);
+  document.querySelector('#find-status').textContent = results.length
+    ? t('Offers checked. Only verified terms can be joined.') : t('No group solar offers are listed.');
 }

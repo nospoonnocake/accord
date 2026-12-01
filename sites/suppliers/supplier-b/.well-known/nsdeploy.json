@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "sunmere",
+      "front_man": "supplier_agent",
+      "aliases": [
+        "sunmere",
+        "supplier_agent"
+      ],
+      "url": "sunmere"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

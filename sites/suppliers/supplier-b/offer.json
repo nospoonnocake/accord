@@ -1,0 +1,35 @@
+{
+  "type": "accord.offer",
+  "version": "0.1",
+  "offer_id": "offer-supplier-b-0001",
+  "supplier": {
+    "name": "Sunmere Solar (simulated)",
+    "origin": "https://accord-supplier-b.pages.dev"
+  },
+  "package": {
+    "id": "solar-4kw-battery-5kwh",
+    "description": "4 kWp solar panels and a 5 kWh battery, installed"
+  },
+  "currency": "GBP",
+  "tiers": [
+    {
+      "min_group": 30,
+      "price_minor": 830000
+    },
+    {
+      "min_group": 12,
+      "price_minor": 870000
+    }
+  ],
+  "min_group": 12,
+  "issued_at": "2026-12-01T13:00:00Z",
+  "expires_at": "2027-01-31T23:59:00Z",
+  "signer": "lvN8QrKbg9uT9R-jk8f0ezhJfZmRJO7g8J6sJMp3Jp0",
+  "signer_key": {
+    "crv": "P-256",
+    "kty": "EC",
+    "x": "h_rnUdI6La05H6I609Qw20zhRmQMmQtZ1Pziflj4b8E",
+    "y": "aEzkHhbnW-Vw6vyfruzuzlE1LED09fU6fwShPS8SGU8"
+  },
+  "signature": "7xKErqOvCGZcK60bijcpdwWgyvlDFJzZojUQIYfNgY8CR1LvLY-_e4oXjwYWmPhHCzBUKb6dN6MFSCu9Th8qlw"
+}

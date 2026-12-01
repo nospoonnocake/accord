@@ -1,3 +1,5 @@
+import {findOffers} from './find-offers.js';
+
 const storageKey = 'accord.activeStreet';
 
 // Only public identifiers cross from the private street page to the assistant.
@@ -19,6 +21,11 @@ export function getStreetState() {
 }
 
 export function registerActions(actions) {
+  actions.register({
+    name: 'find_offers', effect: 'read', availability: 'local-only',
+    description: 'Find signed group solar offers through the NANDA Index and compare verified price tiers.',
+    inputSchema: {type: 'object', properties: {}, additionalProperties: false}, execute: findOffers
+  });
   actions.register({
     name: 'get_street_state', effect: 'read', availability: 'local-only',
     description: 'Read only the active coalition, offer and public signer identifiers for this browser tab.',
