@@ -51,6 +51,9 @@ jobs:
             fi
           done
 
+      - name: Supplier site publishes the signed offer the relay uses
+        run: node ops/sync-offer.mjs --check
+
       - name: Organisers' build check, household
         run: >
           node .upstream/skills/agentify-website/scripts/build_network.mjs
@@ -118,6 +121,9 @@ jobs:
         run: >
           node .upstream/skills/agentify-website/scripts/check_partner.mjs
           https://accord-household.pages.dev/accord_household
+
+      - name: Deployed supplier and relay hold the same signed offer (creates one demo coalition)
+        run: node ops/check-live-offer.mjs
 
       - name: Relay smoke test (12 checks, creates one demo coalition)
         run: node relay/test/smoke.mjs https://accord-relay.accord-relay.workers.dev
