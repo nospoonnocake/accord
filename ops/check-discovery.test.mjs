@@ -3,17 +3,14 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { EXTENSION_KEY, generateIdentity, offerHash, signRecord, unsignedPart } from "../packages/accord-core/src/index.js";
+import { EXTENSION_KEY, advertiseOffer, generateIdentity, offerHash, signRecord, unsignedPart } from "../packages/accord-core/src/index.js";
 import { NANDA_SEARCH, ORG_ID, RELAY, checkDiscovery, localOffers } from "./check-discovery.mjs";
 
 const OFFERS = await localOffers();
 const NOW = "2026-12-01T12:00:00Z";
 
 async function adsFor(offers) {
-  return Promise.all(offers.map(async (o) => ({
-    offer_id: o.offer_id, offer_hash: await offerHash(o), offer_url: `${o.supplier.origin}/offer.json`,
-    supplier_origin: o.supplier.origin, supplier_signer: o.signer, package_id: o.package.id,
-  })));
+  return Promise.all(offers.map(advertiseOffer));
 }
 
 /** A fake web: the index entry, each supplier's offer.json, and the relay's demo streets. */
@@ -51,7 +48,7 @@ test("advertising too few, too many or different offers fails", async () => {
   const ads = await adsFor(OFFERS);
   const one = failures(await checkDiscovery({ offers: OFFERS, getJson: await world({ ads: ads.slice(0, 1) }), now: NOW }));
   assert.ok(one.some((m) => /exactly this checkout/.test(m)));
-  const wrongHash = failures(await checkDiscovery({ offers: OFFERS, getJson: await world({ ads: [{ ...ads[0], offer_hash: "A".repeat(43) }, ads[1]] }), now: NOW }));
+  const wrongHash = failures(await checkDiscovery({ offers: OFFERS, getJson: await world({ ads: [{ ...ads[0], offerHash: "A".repeat(43) }, ads[1]] }), now: NOW }));
   assert.ok(wrongHash.some((m) => /exactly this checkout/.test(m)));
   assert.ok(wrongHash.some((m) => /joinable/.test(m)), "a wrong advertised hash also makes the offer invalid");
 });

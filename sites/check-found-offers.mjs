@@ -1,22 +1,19 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {EXTENSION_KEY, offerHash, tierPrice} from '../packages/accord-core/src/index.js';
+import {EXTENSION_KEY, advertiseOffer, tierPrice} from '../packages/accord-core/src/index.js';
 
 // Use the two published files with a fixture index so discovery can run before
 // either supplier is advertised. The browser runs its normal action and renderer.
 export async function checkFoundOffers({call, evaluate, until, openHousehold}) {
   const offers = await Promise.all(['a','b'].map(async suffix => JSON.parse(
     await readFile(new URL('./suppliers/supplier-' + suffix + '/offer.json', import.meta.url), 'utf8'))));
-  const ads = await Promise.all(offers.map(async offer => ({
-    offer_id:offer.offer_id, offer_hash:await offerHash(offer), offer_url:offer.supplier.origin + '/offer.json',
-    supplier_origin:offer.supplier.origin, supplier_signer:offer.signer, package_id:offer.package.id
-  })));
+  const ads = await Promise.all(offers.map(advertiseOffer));
   const unknown = 'https://unlisted.example';
   const marker = 'INDEX_DESCRIPTION_FIXTURE';
   const entry = {status:'active', tags:['accord-offer'], description:marker, extensions:{
     [EXTENSION_KEY]: {version:'0.1', role:'relay', relay:'https://accord-relay.accord-relay.workers.dev/v0',
-      offers:[...ads, {...ads[0], supplier_origin:unknown, offer_url:unknown + '/offer.json'},
-        {...ads[1], offer_hash:ads[0].offer_hash}]}
+      offers:[...ads, {...ads[0], supplierOrigin:unknown, offerUrl:unknown + '/offer.json'},
+        {...ads[1], offerHash:ads[0].offerHash}]}
   }};
   await openHousehold();
   await evaluate(`(() => {
@@ -50,7 +47,7 @@ export async function checkFoundOffers({call, evaluate, until, openHousehold}) {
   assert.equal(links.length,2);
   for (const [i, href] of links.entries()) {
     const offer = offers[i];
-    assert.equal(new URL(href).searchParams.get('h'), ads[i].offer_hash);
+    assert.equal(new URL(href).searchParams.get('h'), ads[i].offerHash);
     const summary = {coalition_id:'fixture-street', pledges:{count:19,simulated:19}, offers:[{offer,
       projection:{outcome:'SETTLED',size:19,price_minor:tierPrice(offer,19)}}]};
     const script = await call('Page.addScriptToEvaluateOnNewDocument', {source:`

@@ -6,7 +6,7 @@
 // may see, and it carries no index free text. No network access happens here: the
 // caller passes fetchOffer.
 
-import { verifyOffer } from "./offer.js";
+import { offerHash, verifyOffer } from "./offer.js";
 
 export const EXTENSION_KEY = "io.github.nospoonnocake.accord";
 export const OFFER_TAG = "accord-offer";
@@ -42,12 +42,28 @@ function sameOriginHttps(url, origin) {
 }
 
 /**
+ * The advertisement for one signed offer, as an index entry carries it (R11). Field names
+ * are camelCase because that's how indexes such as NANDA store extension keys: an entry
+ * saved with offer_id comes back as offerId.
+ *
+ * :param offer: A signed offer record.
+ * :return: { offerId, offerHash, offerUrl, supplierOrigin, supplierSigner, packageId }.
+ */
+export async function advertiseOffer(offer) {
+  return {
+    offerId: offer.offer_id, offerHash: await offerHash(offer), offerUrl: `${offer.supplier.origin}/offer.json`,
+    supplierOrigin: offer.supplier.origin, supplierSigner: offer.signer, packageId: offer.package.id,
+  };
+}
+
+/**
  * The offers a relay's index entry advertises (R11). Malformed advertisements are ignored,
  * never repaired. Returned fields are still untrusted: they're only claims.
  *
  * :param entry: One index entry, e.g. a NANDA search result.
  * :return: { offers: [{ offer_id, offer_hash, offer_url, supplier_origin, supplier_signer,
- *   package_id, relay }], ignored: number }.
+ *   package_id, relay }], ignored: number }. Advertisements use advertiseOffer's camelCase
+ *   names; the offers returned use the protocol's snake_case names.
  */
 export function advertisedOffers(entry) {
   const ext = entry?.extensions?.[EXTENSION_KEY];
@@ -58,17 +74,17 @@ export function advertisedOffers(entry) {
   const offers = [];
   let ignored = 0;
   for (const ad of ext.offers.slice(0, MAX_OFFERS)) {
-    const origin = httpsOrigin(ad?.supplier_origin);
+    const origin = httpsOrigin(ad?.supplierOrigin);
     const ok = ad && typeof ad === "object" &&
-      typeof ad.offer_id === "string" && SHORT_ID.test(ad.offer_id) &&
-      typeof ad.offer_hash === "string" && B64ID.test(ad.offer_hash) &&
-      typeof ad.supplier_signer === "string" && B64ID.test(ad.supplier_signer) &&
-      typeof ad.package_id === "string" && SHORT_ID.test(ad.package_id) &&
-      origin && typeof ad.offer_url === "string" && sameOriginHttps(ad.offer_url, origin);
+      typeof ad.offerId === "string" && SHORT_ID.test(ad.offerId) &&
+      typeof ad.offerHash === "string" && B64ID.test(ad.offerHash) &&
+      typeof ad.supplierSigner === "string" && B64ID.test(ad.supplierSigner) &&
+      typeof ad.packageId === "string" && SHORT_ID.test(ad.packageId) &&
+      origin && typeof ad.offerUrl === "string" && sameOriginHttps(ad.offerUrl, origin);
     if (!ok) { ignored++; continue; }
     offers.push({
-      offer_id: ad.offer_id, offer_hash: ad.offer_hash, offer_url: ad.offer_url,
-      supplier_origin: origin, supplier_signer: ad.supplier_signer, package_id: ad.package_id, relay,
+      offer_id: ad.offerId, offer_hash: ad.offerHash, offer_url: ad.offerUrl,
+      supplier_origin: origin, supplier_signer: ad.supplierSigner, package_id: ad.packageId, relay,
     });
   }
   ignored += Math.max(0, ext.offers.length - MAX_OFFERS);

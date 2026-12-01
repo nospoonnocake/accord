@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import {
-  EXTENSION_KEY, advertisedOffers, agentView, classifyAdvertisedOffer, generateIdentity, offerHash, signRecord, unsignedPart,
+  EXTENSION_KEY, advertiseOffer, advertisedOffers, agentView, classifyAdvertisedOffer, generateIdentity, offerHash, signRecord, unsignedPart,
 } from "../src/index.js";
 
 const PUBLISHED = JSON.parse(await readFile(new URL("../../../protocol/examples/offer-supplier-a.signed.json", import.meta.url), "utf8"));
@@ -21,9 +21,15 @@ async function adFor(offer, overrides = {}) {
     supplier_origin: offer.supplier.origin, supplier_signer: offer.signer, package_id: offer.package.id, ...overrides,
   };
 }
+// The tests describe adverts with the protocol's snake_case names; an index entry carries
+// them in camelCase (advertiseOffer), so entry() converts. Non-objects pass through as junk.
+const camel = (key) => key.replace(/_([a-z])/g, (_, c) => c.toUpperCase());
+const wire = (ad) => (ad && typeof ad === "object" && !Array.isArray(ad)
+  ? Object.fromEntries(Object.entries(ad).map(([k, v]) => [camel(k), v])) : ad);
 const entry = (offers, extra = {}) => ({
   display_name: INJECTION, description: INJECTION, tags: ["accord-offer"],
-  extensions: { [EXTENSION_KEY]: { version: "0.1", role: "relay", relay: "https://relay.example/v0", offers, ...extra } },
+  extensions: { [EXTENSION_KEY]: { version: "0.1", role: "relay", relay: "https://relay.example/v0",
+    offers: Array.isArray(offers) ? offers.map(wire) : offers, ...extra } },
 });
 /** A fetchOffer that serves fixed records and remembers every URL it was asked for. */
 function server(records) {
@@ -41,6 +47,16 @@ test("advertisedOffers reads a well-formed advertisement", async () => {
   const { offers, ignored } = advertisedOffers(entry([ad]));
   assert.equal(ignored, 0);
   assert.deepEqual(offers, [{ ...ad, relay: "https://relay.example/v0" }]);
+});
+
+test("advertiseOffer writes the camelCase advert that advertisedOffers reads back", async () => {
+  const advert = await advertiseOffer(PUBLISHED);
+  assert.deepEqual(Object.keys(advert).sort(), ["offerHash", "offerId", "offerUrl", "packageId", "supplierOrigin", "supplierSigner"]);
+  const raw = { tags: ["accord-offer"], extensions: { [EXTENSION_KEY]: { version: "0.1", role: "relay", relay: "https://relay.example/v0", offers: [advert] } } };
+  assert.deepEqual(advertisedOffers(raw).offers, [{ ...(await adFor(PUBLISHED)), relay: "https://relay.example/v0" }]);
+  // The snake_case spelling isn't the advert format, so it is ignored rather than guessed at.
+  raw.extensions[EXTENSION_KEY].offers = [await adFor(PUBLISHED)];
+  assert.deepEqual(advertisedOffers(raw), { offers: [], ignored: 1 });
 });
 
 test("advertisedOffers ignores malformed advertisements and never repairs them", async () => {

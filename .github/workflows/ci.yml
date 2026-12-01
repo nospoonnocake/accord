@@ -145,6 +145,12 @@ jobs:
           https://accord-supplier-a.pages.dev/lumenfold
           --origin https://accord-household.pages.dev
 
+      - name: Partner check, supplier B as seen from the household origin
+        run: >
+          node .upstream/skills/agentify-website/scripts/check_partner.mjs
+          https://accord-supplier-b.pages.dev/sunmere
+          --origin https://accord-household.pages.dev
+
       - name: Partner check, household
         run: >
           node .upstream/skills/agentify-website/scripts/check_partner.mjs
@@ -152,6 +158,9 @@ jobs:
 
       - name: Signed-offer chain, deployed supplier to receipt (live relay, creates one demo coalition)
         run: bash ops/at-deployed.sh "${{ steps.versions.outputs.supplier }}" ops/check-offer-chain.mjs
+
+      - name: Offer discovery through the NANDA Index (live index, supplier sites and relay; creates two demo coalitions)
+        run: node ops/check-discovery.mjs
 
       - name: Relay smoke test (14 checks, creates two demo coalitions)
         run: node relay/test/smoke.mjs https://accord-relay.accord-relay.workers.dev
