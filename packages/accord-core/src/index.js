@@ -12,6 +12,7 @@ export {
 } from "./crypto.js";
 export { SCHEMAS, validateRecord } from "./schemas.js";
 export { offerHash, verifyOffer } from "./offer.js";
+export { EXTENSION_KEY, OFFER_TAG, advertisedOffers, agentView, classifyAdvertisedOffer } from "./discovery.js";
 export {
   approvalProblem,
   projectFromPledges,

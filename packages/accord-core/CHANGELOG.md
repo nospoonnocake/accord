@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Discovery (protocol rule R11): `advertisedOffers`, `classifyAdvertisedOffer` and `agentView`, plus `EXTENSION_KEY` and `OFFER_TAG`. An index entry is treated as a hint: offers become joinable only from pinned suppliers after full verification, and no index text reaches a model.
 - `offerHash(offer)` and `verifyOffer(offer, { trustedSigners, purpose, now })`: identify an offer by the hash of the complete signed record, and check it's a valid offer from a trusted supplier before it's shown as joinable (`approve`) or used to check a past settlement (`verify`). Protocol rule R10.
 - The settlement schema's description of `inputs_hash` now says it covers the offer as well as the approvals; the hash itself is unchanged.
 - `settleTrace(offer, approvals)`: the settlement search with every step recorded, for explaining or animating a result. `settle` is unchanged, and `settleTrace(...).result` always equals it.

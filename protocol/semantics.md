@@ -70,6 +70,17 @@ Because of R3, the first `s` that succeeds has `|Q| = s`, so every qualifying ho
   - `verify`, when checking a past settlement: the current time is ignored. Whether each approval was on time is decided by the relay's recorded `received_at` (R1), so a deal that settled before expiry still verifies afterwards.
 - **Problems** (`verifyOffer(...).problems[].code`): `not_canonical`, `schema`, `invalid_offer` (R3 and structure), `unsigned`, `bad_signature`, `untrusted_signer`, `expired` (`approve` only). Any problem means the offer is refused: the page says why and offers nothing to join or approve. A hash mismatch between two copies is refused the same way.
 
+**R11. Discovering offers.** A household may learn about offers from an agent index such as the NANDA Index. **An index entry is a hint, never evidence**: anyone can register one, and nothing in it is trusted until the household has checked it.
+
+- **Advertisement.** A relay's index entry carries the tag `accord-offer` and, under the extension key `io.github.nospoonnocake.accord`, an object `{ version: "0.1", role: "relay", relay, offers: [...] }`. Each offer entry gives `offer_id`, `offer_hash` (the R10 hash), `offer_url`, `supplier_origin`, `supplier_signer` and `package_id`. `offer_url` must be HTTPS on `supplier_origin`. At most 20 offers per entry; anything malformed is ignored, not repaired (`advertisedOffers` in accord-core).
+- **Three states** (`classifyAdvertisedOffer`):
+  - `joinable`: `supplier_signer` and `supplier_origin` are a pair the household pins; the record fetched from `offer_url` passes `verifyOffer` in `approve` mode against that signer; its `offer_id`, `supplier.origin` and `package.id` match the advertisement; and its full hash equals `offer_hash`.
+  - `untrusted`: the pair isn't pinned. **Nothing is fetched**, so the page needs no network access to unknown sites.
+  - `invalid`: the pair is pinned, but the fetch fails or any check above fails. The problem codes say which.
+- **Trust is never widened by discovery.** Adding a supplier means pinning its signer and origin, allowing its origin as a peer, and adding its signer to the relay's `SUPPLIER_IDS`: a reviewed change, never something an index entry causes.
+- **Index text never reaches the model.** Names, descriptions and other free text in an index entry are untrusted input. The household agent receives only fields derived from verified records (`agentView`): state, offer ID, supplier name and tiers from the **verified** offer, expiry, hash and problem codes. Untrusted and invalid entries are counted, not described.
+- **Limit (stated):** an index or a relay can leave an offer out of its results. Discovery can't prove completeness; it can only make what it does show checkable.
+
 ## 4. Frozen acceptance tests
 
 All run with every household browser closed (relay-only):
@@ -81,6 +92,8 @@ All run with every household browser closed (relay-only):
 Additional tests: exact replay ignored; forged signature rejected; approval after expiry rejected; offer with rising tiers rejected; 5 of 19 authorising only £8,500 → `NO_DEAL` (worked example); all 19 requiring min group 20 → `NO_DEAL`.
 
 Offer tests (R10): the published offer verifies against its pinned signer; an altered offer fails its signature; a validly signed offer from an untrusted key is refused; an unsigned offer is refused; an expired offer can't be approved but still verifies for a deal settled on time; a re-signed offer, or a different offer under the same `offer_id` signed by the same trusted key, verifies on its own but has a different hash.
+
+Discovery tests (R11): a pinned, valid advertised offer is joinable; an unpinned one is untrusted and never fetched; a pinned one whose record is altered, re-signed, expired, from another origin, for another package or under a different hash is invalid; a malformed advertisement is ignored; the agent's view contains no index free text.
 
 ## 5. Out of scope (stated in the threat model)
 
