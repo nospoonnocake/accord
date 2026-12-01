@@ -24,11 +24,25 @@ const SITES = [
   { dir: "sites/suppliers/supplier-a", project: "accord-supplier-a", host: "localhost", port: 8082 },
 ];
 
-// ---- Stage both sites with deploy.mjs --dry-run ------------------------------------
+// ---- Production staging names no loopback origin -----------------------------------
+
+const LOOPBACK_TEXT = /localhost|127\.0\.0\.1|\[::1\]/;
+for (const s of SITES) {
+  const r = spawnSync(process.execPath, [path.join(ROOT, "ops", "deploy.mjs"), s.dir, s.project, "--dry-run"], { cwd: ROOT, encoding: "utf8" });
+  assert.equal(r.status, 0, r.stderr);
+  const stage = path.join(ROOT, "ops", ".dist", s.project);
+  for (const file of ["_headers", "agent-manifest.json"]) {
+    const text = await readFile(path.join(stage, file), "utf8");
+    assert.ok(!LOOPBACK_TEXT.test(text), `${s.dir}: production ${file} must not name a loopback origin`);
+  }
+  console.log(`ok - ${s.dir}: production _headers and manifest name no loopback origin`);
+}
+
+// ---- Stage both sites with deploy.mjs --dry-run --local ----------------------------
 
 const servers = [];
 for (const s of SITES) {
-  const r = spawnSync(process.execPath, [path.join(ROOT, "ops", "deploy.mjs"), s.dir, s.project, "--dry-run"], { cwd: ROOT, encoding: "utf8" });
+  const r = spawnSync(process.execPath, [path.join(ROOT, "ops", "deploy.mjs"), s.dir, s.project, "--dry-run", "--local"], { cwd: ROOT, encoding: "utf8" });
   assert.equal(r.status, 0, r.stderr);
   servers.push(await serveStaged(path.join(ROOT, "ops", ".dist", s.project), s.port, s.host));
 }

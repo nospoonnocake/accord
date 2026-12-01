@@ -5,6 +5,8 @@
 //
 //   --dry-run  Stage the files and write _headers, but deploy nothing.
 //   --create   Create the Pages project first (only needed once per project).
+//   --local    With --dry-run only: keep loopback peers (localhost test supplier) in the
+//              staged manifest and CSP. Without it, they are removed before publishing.
 //
 // Before the first real deploy, run `npx wrangler@4.169.1 login` once in your own
 // terminal. This script never reads .env or any API key.
@@ -57,6 +59,21 @@ async function readManifest(siteDir) {
     throw new Error(`No agent-manifest.json in ${siteDir}. Build the site first.`);
   }
   return JSON.parse(await readFile(manifestFile, "utf8"));
+}
+
+const LOOPBACK = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
+
+/**
+ * A copy of a manifest without loopback peers, for publishing. The local test peer
+ * (http://localhost:8082) is only reachable on a developer's machine, so the public
+ * manifest and CSP should not name it.
+ *
+ * :param manifest: The site's manifest.
+ * :return: The manifest with loopback origins removed from allowed_peers.
+ */
+export function forProduction(manifest) {
+  if (!Array.isArray(manifest.allowed_peers)) return manifest;
+  return { ...manifest, allowed_peers: manifest.allowed_peers.filter((p) => !LOOPBACK.test(p)) };
 }
 
 /**
@@ -185,7 +202,17 @@ async function main() {
     recursive: true,
     filter: (src) => !/(^|[\\/])(\.env.*|node_modules|\.git)$/.test(src),
   });
-  const manifest = await readManifest(stage);
+  // --local keeps loopback peers, for the local header test that serves both sites on
+  // localhost. It is refused for a real deploy, so the public site never names them.
+  if (flags.has("--local") && !flags.has("--dry-run")) {
+    console.error("--local is only for --dry-run staging; a real deploy always drops loopback peers.");
+    process.exit(1);
+  }
+  let manifest = await readManifest(stage);
+  if (!flags.has("--local")) {
+    manifest = forProduction(manifest);
+    await writeFile(path.join(stage, "agent-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+  }
   await writeFile(path.join(stage, "_headers"), headersFile(manifest));
   console.log(`Staged ${siteDir} -> ${stage}`);
   console.log(`CORS on: ${publicPaths(manifest).join(", ")}`);
