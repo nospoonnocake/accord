@@ -66,6 +66,12 @@
   ]
  },
  {
+  "key": "One square per home on the street",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Our group offer",
   "where": [
    "index.html"
@@ -84,7 +90,7 @@
   ]
  },
  {
-  "key": "Simulated terms, for the demo. The counter below is this offer’s own public group, which starts empty. Join opens a separate demo street with 19 simulated neighbours on the Accord household site, where you choose your own limit.",
+  "key": "Simulated terms, for the demo. Join takes you to a demo street on the Accord household site that already has 19 simulated pledges, where you choose your own limit. The counter below only counts real sign-ups on this site.",
   "where": [
    "index.html"
   ]

@@ -683,3 +683,23 @@ header .motion-option input { accent-color: var(--band-muted) }
 .checks-fold { margin: 0 0 1.4rem }
 .checks-fold > summary { cursor: pointer; padding: .4rem 0; color: var(--muted); font: 500 .95rem/1.4 var(--sans) }
 .checks-fold > summary:hover { color: var(--ink) }
+.how-after + .how-after { margin-top: .8rem; padding-top: 0; border-top: 0 }
+.verify-flow li { color: var(--band-muted); font-weight: 400 }
+/* Round 12: the street's roofs are dark slate, panels light, windows pale; your plot stays empty until you join */
+.street-art .roof, .street-art .chimney { fill: #0d1733 }
+.street-art .pv { fill: #7fb2ff }
+.street-art .pv-line { stroke: #0d1733 }
+.street-art .win { fill: #ffe3b0 }
+.street-art .win.dark { fill: #3a4a78 }
+.street-art .you .wall { fill: color-mix(in srgb, var(--cyan) 14%, transparent); stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 5 4 }
+.street-art .you :is(.win, .door) { opacity: 0 }
+.deal[data-joined="true"] .street-art .you .wall { fill: var(--cyan); stroke-dasharray: none }
+.deal[data-joined="true"] .street-art .you :is(.win, .door) { opacity: 1 }
+/* Demo: step eyebrows in ink, the public value in ink; mustard only marks the private budget */
+.site .kicker { color: var(--muted) }
+.order .is-public dd, #public-limit { color: var(--ink) !important; font-weight: 600 }
+.xr-board .scan-legend li:last-child:has(.scan-below) { display: none }
+/* Verifier: numbered steps again, and one left-aligned row of parts */
+.verify-flow li::before { content: counter(vf); font: 600 1.3rem/1 var(--display) }
+.part-nav ol { display: flex !important; flex-wrap: wrap; gap: .3rem 2rem !important; justify-content: flex-start }
+.part-nav a { font-size: .95rem }

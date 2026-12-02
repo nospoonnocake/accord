@@ -675,6 +675,12 @@
   ]
  },
  {
+  "key": "<1>Why not just count sign-ups?</1> If one neighbour drops out, a counter still says “19 in”. The rule checks every household’s own terms, and can find that no group works, so nobody is committed to a deal they didn’t accept.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "<1>Your budget stays private.</1> Only the price you accept is published, never the most you could pay.",
   "where": [
    "index.html"
@@ -717,12 +723,6 @@
   ]
  },
  {
-  "key": "A working demo of the Accord protocol",
-  "where": [
-   "index.html"
-  ]
- },
- {
   "key": "A working demo<1> · group deals, checked by anyone</1>",
   "where": [
    "index.html"
@@ -751,6 +751,12 @@
   "where": [
    "index.html",
    "site.js"
+  ]
+ },
+ {
+  "key": "An open protocol for group buying · working demo",
+  "where": [
+   "index.html"
   ]
  },
  {
@@ -3336,7 +3342,7 @@
   ]
  },
  {
-  "key": "Nothing has been sent. Your budget stays in this browser; only the price you chose, {price}, is published.",
+  "key": "Nothing has been sent. Your budget stays in this browser and only limits which prices you can pick; the price you chose, {price}, is what gets signed and published.",
   "where": [
    "street.js"
   ]
@@ -4112,12 +4118,6 @@
   ]
  },
  {
-  "key": "Recompute a group settlement in this browser from its signed records, then tamper with one record and watch verification fail.",
-  "where": [
-   "verify.html"
-  ]
- },
- {
   "key": "Restore published records",
   "where": [
    "verify.html"
@@ -4162,6 +4162,12 @@
  },
  {
   "key": "Technical details",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "The relay is the server that collects everyone’s signed records and announces the result. Recompute that result in this browser, then tamper with one record and watch verification fail.",
   "where": [
    "verify.html"
   ]

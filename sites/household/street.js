@@ -727,7 +727,7 @@ async function review() {
   // is within the budget. Say so where the choice is confirmed.
   const needs = tiersByGroup().find((tier) => tier.price_minor <= maxPrice);
   const dearer = Math.max(...offer.tiers.map((tier) => tier.price_minor)) > maxPrice;
-  el('review-lede').textContent = t('Nothing has been sent. Your budget stays in this browser; only the price you chose, {price}, is published.', {price: pounds(maxPrice)}) +
+  el('review-lede').textContent = t('Nothing has been sent. Your budget stays in this browser and only limits which prices you can pick; the price you chose, {price}, is what gets signed and published.', {price: pounds(maxPrice)}) +
     (needs && dearer ? ' ' + t('You’ll only be in the group if it reaches {n} homes, where the price is {price}. Below that you’re out, even where the price would be within your budget.', {n: Math.max(needs.min_group, minimum.valueAsNumber), price: pounds(needs.price_minor)}) : '');
   el('order-product').textContent = data(offer.package.description);
   el('order-supplier').textContent = data(offer.supplier.name);
