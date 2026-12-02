@@ -1,10 +1,4 @@
-import {getGroupOffer} from './site-actions.js';
-import {displayOffer} from './offer-view.js';
-import {t} from './l10n.js';
-
-getGroupOffer().then(offer => displayOffer(offer, location.origin)).catch(error => {
-  document.querySelector('#offer-status').textContent = error.message;
-});
+// The offer itself is shown by <crowd-checkout> (vendor/crowd-checkout), from offer.json.
 try {
   const {boot} = await import('./runtime/index.js');
   await boot('#agent-app');

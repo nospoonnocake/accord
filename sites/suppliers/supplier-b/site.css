@@ -140,3 +140,6 @@ code { font: .88rem/1.4 ui-monospace, Consolas, monospace; color: var(--ink) }
 .tiers li, .tiers li.is-best, .tiers li + li { padding: 1.3rem 1.4rem !important }
 .tiers li + li { border-left: 2px solid var(--ink) !important }
 @media (max-width: 48rem) { .tiers li + li { border-left: 0 !important; border-top: 2px solid var(--ink) } }
+
+/* The offer is drawn by <crowd-checkout>; it takes the brand through its custom properties. */
+crowd-checkout { margin-top: 1.4rem; --cc-accent: #14213d; --cc-on-accent: #ffc21a; --cc-ink: #14213d; --cc-muted: #4f5b75; --cc-line: #e4e1d8; --cc-card: #fff4d6; --cc-good: #14213d; --cc-radius: 0; --cc-font: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif }

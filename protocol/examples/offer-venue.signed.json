@@ -1,0 +1,35 @@
+{
+  "type": "accord.offer",
+  "offer_id": "offer-venue-0001",
+  "supplier": {
+    "name": "Larkspur Hall (simulated)",
+    "origin": "https://accord-venue.pages.dev"
+  },
+  "package": {
+    "id": "private-gig-one-evening",
+    "description": "A private evening gig by a touring band, booked for the group"
+  },
+  "currency": "GBP",
+  "tiers": [
+    {
+      "min_group": 40,
+      "price_minor": 12000
+    },
+    {
+      "min_group": 60,
+      "price_minor": 9500
+    }
+  ],
+  "min_group": 40,
+  "issued_at": "2026-12-02T12:00:00Z",
+  "expires_at": "2027-01-31T23:59:00Z",
+  "version": "0.1",
+  "signer": "dR20fPQguwC21tvO6FQAj7oTAjjZTq9nHnJcXLS2ZOc",
+  "signer_key": {
+    "crv": "P-256",
+    "kty": "EC",
+    "x": "QU6_Tgl457lc6v-tM8H8DUPnuWEQCtyFhRvKdlAh3vE",
+    "y": "VRe6FjxZzByYx3N23O2LgKZgSrx9X5HZEnbrDSEp5tY"
+  },
+  "signature": "DggDeXKO93Od0yM8CIBf9m0j3RspCDm0TTn31n7BTo6a8fM06QtSYJad2ESomVNqsGC-dUN3Th-2-V-fOqjYrw"
+}

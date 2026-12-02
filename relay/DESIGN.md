@@ -26,7 +26,7 @@ Code: `relay/src/`. End-to-end check: `node relay/test/smoke.mjs [base URL]`, ag
 
 | Route | Who calls it | Notes |
 |---|---|---|
-| `POST /v0/demo-coalitions` | household page | New coalition seeded with a supplier's signed offer (Lumenfold's by default) and simulated households, one fewer than the offer's best price needs: 19 for Lumenfold, 29 for Sunmere (signed pledge + approval each; rule in `src/demo.js`). Rate-limited per IP. |
+| `POST /v0/demo-coalitions` | household page | New coalition seeded with Lumenfold's signed offer and 19 simulated households (signed pledge + approval each). Rate-limited per IP. |
 | `GET /v0/coalitions/:id` | anyone | Summary, including `offers[].projection` (the price before/after your pledge) |
 | `POST /v0/coalitions/:id/records` | page code only | Body `{ "record": <signed record> }` → `{ ack }` (201), `{ ack, duplicate: true }` (200) or `{ error }` |
 | `GET /v0/coalitions/:id/log` | anyone | Every record with `received_at` and the relay's signed ack, plus settlements |
@@ -38,7 +38,7 @@ Code: `relay/src/`. End-to-end check: `node relay/test/smoke.mjs [base URL]`, ag
 Supplier offers aren't bound to a coalition: one signed offer can be used by many coalitions. Approvals are bound to both the coalition and the offer. The relay accepts offers only from supplier keys listed in `SUPPLIER_IDS`.
 **The MCP endpoint is read-only. There is no write tool on it at all.** That's stronger than filtering tool names in the household's MCP descriptor, because a misconfigured descriptor still can't expose a write. The household page submits pledges and approvals from **site code** to the plain HTTP endpoint below, after the signing site action and user confirmation. This mirrors the commerce demo's rule that agents have no authorisation or settlement power. If another agentic site later needs to write, it gets a separate `/mcp-write` endpoint that accepts only signed records. It's out of scope for now.
 
-**Simulated households** (19 on a Lumenfold street): each has its own throwaway key, and `"simulated": true` is inside the signed record. All 19 run through the same verifier as the visitor's pledge. **Each demo run gets its own coalition**, seeded with its neighbours, so one visitor's pledge never changes the next visitor's starting count.
+**19 simulated households:** each has its own throwaway key, and `"simulated": true` is inside the signed record. All 19 run through the same verifier as the visitor's pledge. **Each demo run gets its own coalition**, seeded with the 19, so one visitor's pledge never changes the next visitor's starting count.
 
 ### 2. Plain HTTP (for site code and verifiers)
 

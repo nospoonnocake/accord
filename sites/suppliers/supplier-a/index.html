@@ -2,7 +2,7 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lumenfold Solar · a simulated supplier in the Accord demo</title>
 <meta name="description" content="Lumenfold Solar is a simulated supplier in the Accord demo. It publishes a signed group offer for rooftop solar with battery storage that any agent can read and check.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><script src="lang.js"></script><link rel="stylesheet" href="site.css"><script type="module" src="site.js"></script></head>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><script src="lang.js"></script><link rel="stylesheet" href="site.css"><script type="module" src="vendor/crowd-checkout/crowd-checkout.js"></script><script type="module" src="site.js"></script></head>
 <body>
 <header class="top"><a class="brand" href="./" translate="no"><span class="logo" aria-hidden="true"></span>Lumenfold Solar</a><span class="sim">Simulated supplier</span>
   <nav aria-label="Accord demo"><a href="https://accord-household.pages.dev/">Household demo</a><select class="lang-select" id="lang-select" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="es">Español</option></select></nav></header>
@@ -16,7 +16,7 @@
 </div>
 
 <section aria-labelledby="offer-heading"><h2 id="offer-heading">Our group offer</h2>
-<p role="status" id="offer-status" class="lede">Loading published terms…</p><div id="offer"></div></section>
+<p class="lede">Simulated terms, for the demo. Join opens a demo street of 19 simulated households on the Accord household site, where you choose your own limit.</p><crowd-checkout offer="offer.json" signer="MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4" join="https://accord-household.pages.dev/street" demo chart one="household" many="households" theme="light"></crowd-checkout></section>
 
 <section aria-labelledby="agents-heading"><h2 id="agents-heading">For agents</h2>
 <p class="lede">Agents (AI assistants that can shop for someone) read this offer without scraping the page. A household’s assistant asks ours through a read-only action, after its own user allows the contact.</p>

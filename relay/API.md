@@ -13,16 +13,17 @@ The relay is a convenience, not a trust anchor. Anything it publishes can be che
 | An **agent or agentic site** | Read a coalition's state, settlement or one household's receipt | Read-only MCP, below |
 | A **verifier** (anyone) | Re-check any coalition | `GET …/log`, then `verifyAndSettle`; or `examples/verify-coalition.mjs` |
 | A **participant page** | Submit a signed pledge or approval that the user confirmed | `POST …/records` |
-| **Trying it out** | Create a demo coalition: a signed supplier offer plus simulated households, one fewer than its best price needs (19 for Lumenfold, 29 for Sunmere) | `POST /v0/demo-coalitions` |
+| **Trying it out** | Create a demo coalition: a signed offer plus simulated members (19 households for solar, 59 fans for the venue) | `POST /v0/demo-coalitions` |
+| A **vendor** using [CrowdCheckout](../packages/crowd-checkout/README.md) | Open the public basket for your signed offer | `POST /v0/baskets` |
 
 **Limits of v0.1:**
-- The public relay creates **demo coalitions only**. It accepts offers only from supplier keys it lists (`SUPPLIER_IDS`).
+- The public relay creates demo coalitions and **baskets**: one real coalition per signed offer, which settles when the offer expires. It accepts offers only from vendor keys it lists (`SUPPLIER_IDS`).
 - Browsers can POST only from listed origins (`ALLOWED_ORIGINS`). Reads are open to any origin. The list includes `http://127.0.0.1:8081` and `http://localhost:8082` so CI can run this repo's pages against the live relay. The list is a browser rule, not access control: clients outside a browser ignore it, so writes are protected by signature checks, not by origin.
 - For your own deals, run your own instance (below).
 
 ## HTTP
 
-All bodies are JSON. Coalition IDs match `^[A-Za-z0-9-]{8,64}$`.
+All bodies are JSON. Coalition IDs match `^[A-Za-z0-9_-]{8,64}$`.
 
 | Method and path | Body or result |
 | --- | --- |
@@ -31,7 +32,8 @@ All bodies are JSON. Coalition IDs match `^[A-Za-z0-9-]{8,64}$`.
 | `GET /v0/coalitions/:id/settlements/:offer_id` | The signed `accord.settlement`, or `{ status: "pending", settles_at }` |
 | `GET /v0/coalitions/:id/receipts/:offer_id/:signer` | The settlement plus `included: true/false` for that signer |
 | `POST /v0/coalitions/:id/records` | `{ "record": <signed record> }` → `201 { ack }`. An identical resubmission → `200 { ack, duplicate: true }`. Otherwise `4xx { error, details? }` |
-| `POST /v0/demo-coalitions` | → `201` summary of a new demo coalition. Rate-limited to 300 per IP per hour (`429 { error: "rate_limited" }`) |
+| `POST /v0/demo-coalitions` | `{ "offer_id"? }` → `201` summary of a new demo coalition for that bundled offer (default: Lumenfold). Rate-limited to 300 per IP per hour (`429 { error: "rate_limited" }`) |
+| `POST /v0/baskets` | `{ "offer": <signed offer> }` → `201` summary of the offer's basket, coalition ID `basket-<offer hash>`, or `200` if it is already open. Refused: `offer_required`, `malformed`, `schema`, `bad_signature`, `unknown_supplier` (403), `invalid_offer`, `late`. Rate-limited like demo coalitions |
 | `POST /v0/coalitions/:id/demo-close/:offer_id` | Demo only: close the approval window now and settle. The settlement says `deadline: "demo_close"` |
 
 **Submitting a record.** The relay checks, in order: the closed schema, the signature, the coalition, then type-specific rules (package, offer exists and isn't settled, on time, supplier allowed, tiers valid). Rejections are `schema`, `bad_signature`, `wrong_coalition`, `wrong_package`, `unknown_offer`, `already_settled`, `late`, `unknown_supplier`, `invalid_offer`, `duplicate_offer`, `coalition_full` and `unsupported_type`.

@@ -7,6 +7,8 @@
 //   --create   Create the Pages project first (only needed once per project).
 //   --local    With --dry-run only: keep loopback peers (localhost test supplier) in the
 //              staged manifest and CSP. Without it, they are removed before publishing.
+//   --plain    A plain vendor site with no agent (no agent-manifest.json), such as the
+//              CrowdCheckout venue example: no peers, and CORS on /offer.json only.
 //
 // Before the first real deploy, run `npx wrangler@4.169.1 login` once in your own
 // terminal. This script never reads .env or any API key.
@@ -53,8 +55,12 @@ const LLM_ROUTERS = [
  * :param siteDir: The site folder.
  * :return: The parsed agent-manifest.json.
  */
-async function readManifest(siteDir) {
+async function readManifest(siteDir, plain = false) {
   const manifestFile = path.join(siteDir, "agent-manifest.json");
+  if (plain) {
+    if (existsSync(manifestFile)) throw new Error(`${siteDir} has an agent-manifest.json; deploy it without --plain.`);
+    return { plain: true, allowed_peers: [] };
+  }
   if (!existsSync(manifestFile)) {
     throw new Error(`No agent-manifest.json in ${siteDir}. Build the site first.`);
   }
@@ -118,6 +124,7 @@ export function pageCsp(manifest, framable, project) {
  * :return: URL paths that need the CORS header.
  */
 function publicPaths(manifest) {
+  if (manifest.plain) return ["/offer.json"];
   const paths = new Set(["/agent-manifest.json", "/links.json", "/agent-mcp.json"]);
   for (const entry of Array.isArray(manifest.networks) ? manifest.networks : []) {
     const file = entry && typeof entry.hocon === "string" ? entry.hocon : "";
@@ -246,8 +253,8 @@ async function main() {
     console.error("--local is only for --dry-run staging; a real deploy always drops loopback peers.");
     process.exit(1);
   }
-  let manifest = await readManifest(stage);
-  if (!flags.has("--local")) {
+  let manifest = await readManifest(stage, flags.has("--plain"));
+  if (!flags.has("--local") && !manifest.plain) {
     manifest = forProduction(manifest);
     await writeFile(path.join(stage, "agent-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
   }

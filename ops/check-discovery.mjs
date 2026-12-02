@@ -1,7 +1,8 @@
 // Check offer discovery end to end (protocol/semantics.md, R11): the relay's NANDA Index entry
 // advertises exactly the signed offers in this checkout, each advertised offer is joinable
 // (fetched from its pinned supplier site, verified, same hash), and a relay street created for
-// it uses the same record. Creates one demo street per offer.
+// it uses the same record. Creates one demo group per offer (three: two solar streets and the
+// CrowdCheckout venue).
 //
 // Usage: node ops/check-discovery.mjs
 // The logic is checkDiscovery(), with fetch injected, so ops/check-discovery.test.mjs can run
@@ -13,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import { OFFER_TAG, advertisedOffers, classifyAdvertisedOffer, offerHash } from "../packages/accord-core/src/index.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-export const OFFER_FILES = ["offer-supplier-a.signed.json", "offer-supplier-b.signed.json"];
+export const OFFER_FILES = ["offer-supplier-a.signed.json", "offer-supplier-b.signed.json", "offer-venue.signed.json"];
 export const NANDA_SEARCH = `https://api.nandaindex.org/api/v1/search?q=${OFFER_TAG}`;
 export const RELAY = "https://accord-relay.accord-relay.workers.dev/v0";
 export const ORG_ID = "accord-relay";

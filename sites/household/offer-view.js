@@ -1,9 +1,6 @@
 import {checkJoinableOffer} from './trusted-offer.js';
 import {tierPrice} from './vendor/accord-core/index.js';
-import {data, locale, t} from './l10n.js';
-
-const pounds = new Intl.NumberFormat('en-GB', {style: 'currency', currency: 'GBP',
-  minimumFractionDigits: 0, maximumFractionDigits: 2});
+import {data, locale, pounds, poundsApprox, rateNote, t} from './l10n.js';
 
 /** An element with text content and optional properties, appended to a parent if one is given. */
 function node(tag, text, props, parent) {
@@ -50,17 +47,19 @@ function offerCard(offer, hash, prefix = '') {
   list.setAttribute('aria-label', t('Price per household'));
   tiers.forEach((tier, index) => {
     const item = node('li', undefined, undefined, list);
-    node('span', pounds.format(tier.price_minor / 100), {className: 'tier-price'}, item);
+    node('span', poundsApprox(tier.price_minor), {className: 'tier-price'}, item);
     item.append(' ');
     node('span', t('per household with at least {n} households', {n: tier.min_group}), {className: 'tier-when'}, item);
     const previous = tiers[index - 1];
     if (previous && previous.price_minor > tier.price_minor) {
       item.append(' ');
-      node('span', t('{saving} less each than with {n}', {saving: pounds.format((previous.price_minor - tier.price_minor) / 100),
+      node('span', t('{saving} less each than with {n}', {saving: pounds(previous.price_minor - tier.price_minor),
         n: previous.min_group}), {className: 'tier-saving'}, item);
     }
     if (index === tiers.length - 1 && index > 0) item.className = 'is-best';
   });
+
+  if (rateNote()) node('p', rateNote(), {className: 'offer-note'}, card);
 
   const facts = node('dl', undefined, {className: 'offer-facts'}, card);
   for (const [term, value] of [

@@ -48,7 +48,7 @@ test("advertising too few, too many or different offers fails", async () => {
   const ads = await adsFor(OFFERS);
   const one = failures(await checkDiscovery({ offers: OFFERS, getJson: await world({ ads: ads.slice(0, 1) }), now: NOW }));
   assert.ok(one.some((m) => /exactly this checkout/.test(m)));
-  const wrongHash = failures(await checkDiscovery({ offers: OFFERS, getJson: await world({ ads: [{ ...ads[0], offerHash: "A".repeat(43) }, ads[1]] }), now: NOW }));
+  const wrongHash = failures(await checkDiscovery({ offers: OFFERS, getJson: await world({ ads: [{ ...ads[0], offerHash: "A".repeat(43) }, ...ads.slice(1)] }), now: NOW }));
   assert.ok(wrongHash.some((m) => /exactly this checkout/.test(m)));
   assert.ok(wrongHash.some((m) => /joinable/.test(m)), "a wrong advertised hash also makes the offer invalid");
 });
@@ -56,7 +56,7 @@ test("advertising too few, too many or different offers fails", async () => {
 test("a supplier site serving an altered record fails", async () => {
   const altered = structuredClone(OFFERS[1]);
   altered.tiers = [{ min_group: 30, price_minor: 800000 }, { min_group: 12, price_minor: 870000 }];
-  const served = [OFFERS[0], altered];
+  const served = [OFFERS[0], altered, ...OFFERS.slice(2)];
   const f = failures(await checkDiscovery({ offers: OFFERS, getJson: await world({ served }), now: NOW }));
   assert.deepEqual(f, [`${OFFERS[1].offer_id}: joinable (supplier site serves the advertised signed offer)`]);
 });
@@ -64,6 +64,6 @@ test("a supplier site serving an altered record fails", async () => {
 test("a relay street holding a different record for the advertised offer fails", async () => {
   const supplier = await generateIdentity();
   const other = await signRecord({ ...unsignedPart(OFFERS[0]), signer: undefined, signer_key: undefined }, supplier);
-  const f = failures(await checkDiscovery({ offers: OFFERS, getJson: await world({ streets: [other, OFFERS[1]] }), now: NOW }));
+  const f = failures(await checkDiscovery({ offers: OFFERS, getJson: await world({ streets: [other, ...OFFERS.slice(1)] }), now: NOW }));
   assert.deepEqual(f, [`${OFFERS[0].offer_id}: a relay street uses the same full hash`]);
 });

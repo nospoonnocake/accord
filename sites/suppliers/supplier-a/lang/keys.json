@@ -48,12 +48,6 @@
   ]
  },
  {
-  "key": "Loading published terms…",
-  "where": [
-   "index.html"
-  ]
- },
- {
   "key": "Lumenfold Solar · a simulated supplier in the Accord demo",
   "where": [
    "index.html"
@@ -97,6 +91,12 @@
  },
  {
   "key": "Simulated supplier",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Simulated terms, for the demo. Join opens a demo street of 19 simulated households on the Accord household site, where you choose your own limit.",
   "where": [
    "index.html"
   ]
@@ -177,114 +177,6 @@
   "key": "Switch to light mode",
   "where": [
    "l10n.js"
-  ]
- },
- {
-  "key": "{n} homes",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "{n} or more homes",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "{saving} less each than with {n}",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "Group offer · {id}",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "Join a group for this offer",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "Offer closes",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "Offer hash",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "Opens the Accord household demo on a simulated street. It checks this exact signed record, by its hash, before you can join. Nothing is bought.",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "Package",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "per home",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "Published at {place}. Any site can check the signature against our key.",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "Signed by {supplier}",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "Signing key",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "Smallest group",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "Specification",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "The signed record, as agents read it",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "The supplier returned an unrecognised offer.",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "Unsigned",
-  "where": [
-   "offer-view.js"
   ]
  },
  {

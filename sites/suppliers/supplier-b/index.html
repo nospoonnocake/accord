@@ -2,7 +2,7 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sunmere Solar · a simulated supplier in the Accord demo</title>
 <meta name="description" content="Sunmere Solar is a simulated supplier in the Accord demo. It publishes a signed group offer for rooftop solar with battery storage that any agent can read and check.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><script src="lang.js"></script><link rel="stylesheet" href="site.css"><script type="module" src="site.js"></script></head>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><script src="lang.js"></script><link rel="stylesheet" href="site.css"><script type="module" src="vendor/crowd-checkout/crowd-checkout.js"></script><script type="module" src="site.js"></script></head>
 <body>
 <header class="top"><a class="brand" href="./" translate="no"><span class="logo" aria-hidden="true"></span>Sunmere Solar</a><span class="sim">Simulated supplier</span>
   <nav aria-label="Accord demo"><a href="https://accord-household.pages.dev/">Household demo</a><select class="lang-select" id="lang-select" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="es">Español</option></select></nav></header>
@@ -17,7 +17,7 @@
 
 <section aria-labelledby="offer-heading"><h2 id="offer-heading">Our group offer</h2>
 <p class="lede">Neighbours sign up with the price they’ll accept. Nobody pays a penny unless the group closes at a price every member agreed to.</p>
-<p role="status" id="offer-status" class="lede">Loading published terms…</p><div id="offer"></div></section>
+<p class="lede">Simulated terms, for the demo. Join opens a demo street of 19 simulated households on the Accord household site, where you choose your own limit.</p><crowd-checkout offer="offer.json" signer="lvN8QrKbg9uT9R-jk8f0ezhJfZmRJO7g8J6sJMp3Jp0" join="https://accord-household.pages.dev/street" demo chart one="household" many="households" theme="light"></crowd-checkout></section>
 
 <section class="dev" aria-labelledby="agents-heading"><h2 id="agents-heading">Can an AI assistant read this offer?</h2>
 <p class="lede">Yes. Agents (AI assistants that can shop for someone) read our signed offer straight from <a href="./offer.json" translate="no">offer.json</a>, and ask our own assistant through one read-only action described in <a href="./agent-manifest.json" translate="no">agent-manifest.json</a> and <a href="./agent-mcp.json" translate="no">agent-mcp.json</a>. They only make contact after their own user allows it.</p>

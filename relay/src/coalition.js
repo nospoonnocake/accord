@@ -16,10 +16,13 @@ import {
   verifyAndSettle,
   verifyRecord,
 } from "../../packages/accord-core/src/index.js";
-import { demoNeighbours } from "./demo.js";
 
 const VERSION = "0.1";
-const MAX_ENTRIES = 300;
+// Each person adds two records (pledge and approval), so this allows groups of several hundred.
+const MAX_ENTRIES = 1000;
+const SIMULATED_HOUSEHOLDS = 19;
+const SOLAR_PACKAGE = "solar-4kw-battery-5kwh";
+const MAX_SIMULATED = 99;
 const isPosInt = (n) => Number.isSafeInteger(n) && n > 0;
 
 export class Coalition extends DurableObject {
@@ -45,12 +48,20 @@ export class Coalition extends DurableObject {
   // ---- Creation ------------------------------------------------------------------
 
   /**
-   * Create a demo coalition: the given signed offer plus simulated households, one fewer than
-   * its best price needs (demo.js), each with its own throwaway key, a signed pledge and a
-   * signed approval, all labelled simulated.
+   * Create a demo coalition: the given signed offer plus simulated members, each with its
+   * own throwaway key, a signed pledge and a signed approval, all labelled simulated.
+   *
+   * The solar street has 19 households, so the visitor is the 20th. Any other offer gets one
+   * fewer member than its largest tier needs, so the visitor's join reaches that tier.
    */
   async initDemo(coalitionId, offer) {
     if (await this.meta()) throw new Error("coalition already exists");
+    const solar = offer.package.id === SOLAR_PACKAGE;
+    const tiers = [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
+    const seed = solar
+      ? { count: SIMULATED_HOUSEHOLDS, band: 900000, price: 890000, group: 15, label: "Simulated household" }
+      : { count: Math.min(MAX_SIMULATED, tiers.at(-1).min_group - 1), band: tiers[0].price_minor,
+        price: tiers[0].price_minor, group: offer.min_group, label: "Simulated member" };
     const meta = {
       coalition_id: coalitionId,
       package_id: offer.package.id,
@@ -60,26 +71,56 @@ export class Coalition extends DurableObject {
     await this.ctx.storage.put("meta", meta);
     await this.ctx.storage.put("seq", 0);
     await this.append(offer);
-    const plan = demoNeighbours(offer);
-    for (let i = 1; i <= plan.count; i++) {
-      const household = await generateIdentity();
-      const common = { version: VERSION, coalition_id: coalitionId, simulated: true, label: `Simulated household ${i}` };
+    for (let i = 1; i <= seed.count; i++) {
+      const member = await generateIdentity();
+      const common = { version: VERSION, coalition_id: coalitionId, simulated: true, label: `${seed.label} ${i}` };
       await this.append(await signRecord({
         ...common,
         type: "accord.pledge",
         package_id: meta.package_id,
-        ...plan.pledge,
-      }, household));
+        band_max_minor: seed.band,
+        min_group: seed.group,
+      }, member));
       await this.append(await signRecord({
         ...common,
         type: "accord.approval",
         offer_id: offer.offer_id,
         expires_at: offer.expires_at,
-        ...plan.approval,
-      }, household));
+        max_price_minor: seed.price,
+        min_group: seed.group,
+      }, member));
     }
     await this.scheduleAlarm();
     return this.summary();
+  }
+
+  /**
+   * Open a vendor's basket: a real (not demo) coalition for one signed offer, with nobody in
+   * it yet. It settles when the offer expires. Opening an existing basket returns it.
+   *
+   * :return: { summary, existed } or { error, status }.
+   */
+  async initBasket(coalitionId, offer) {
+    if (await this.meta()) return { summary: await this.summary(), existed: true };
+    const shape = validateRecord(offer);
+    if (!shape.ok) return { error: "schema", details: shape.errors.slice(0, 10), status: 400 };
+    if (!(await verifyRecord(offer))) return { error: "bad_signature", status: 400 };
+    const allowed = String(this.env.SUPPLIER_IDS || "").split(",").map((s) => s.trim());
+    if (!allowed.includes(offer.signer)) return { error: "unknown_supplier", status: 403 };
+    if (!validateOffer(offer).ok) return { error: "invalid_offer", status: 400 };
+    if (Date.now() > Date.parse(offer.expires_at)) return { error: "late", status: 400 };
+    const meta = {
+      coalition_id: coalitionId,
+      package_id: offer.package.id,
+      demo: false,
+      basket: true,
+      created_at: new Date().toISOString(),
+    };
+    await this.ctx.storage.put("meta", meta);
+    await this.ctx.storage.put("seq", 0);
+    await this.append(offer);
+    await this.scheduleAlarm();
+    return { summary: await this.summary(), existed: false };
   }
 
   // ---- Writes --------------------------------------------------------------------
