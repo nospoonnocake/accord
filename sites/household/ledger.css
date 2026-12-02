@@ -805,3 +805,24 @@ body.home { overflow-x: clip }
 #tamper-section .actions.choices button { height: auto !important; min-height: 100%; display: flex; align-items: center }
 #tamper-section .actions.choices #restore { grid-column: 1 / -1; justify-self: start; min-height: 0; padding: .3rem 0 !important; border: 0 !important; border-bottom: 1px solid var(--ink) !important; background: none !important; box-shadow: none !important; font-weight: 600 }
 #tamper-section .actions.choices #restore { width: max-content !important; display: inline-block }
+
+/* Round 16: collisions, widths and spacing */
+.scan text.scan-tier-label, .scan text.scan-tag, .scan text.scan-claim-text, .scan text.scan-axis-title { paint-order: stroke !important; stroke: var(--scan-bg, var(--page)) !important; stroke-width: 5px !important; stroke-linejoin: round }
+.verify .scan-svg { max-width: 46rem }
+.verify :is(.scan-legend, .scan-controls, .scan-caption), .verify .scan + details, .verify details:has(> table) { max-width: 46rem }
+.verify table { table-layout: fixed; width: 100%; font-variant-numeric: tabular-nums }
+.part-nav a { justify-content: flex-start !important; text-align: left }
+@media (max-width: 60rem) {
+  .home .hero-actions { justify-content: flex-start; text-align: left }
+  .home .hero-actions .text-link { text-align: left }
+  .home .beyond a { text-align: left }
+}
+.rs-eq { margin-bottom: 1rem }
+.verify h2 + p { margin-top: .6rem }
+.more-scenarios > summary { margin-bottom: 1.5rem }
+/* One result treatment: a coloured top rule, no side bar */
+.verdict.fail, .verdict.info, .verdict.pass, .receipt-result { box-shadow: none !important }
+.verdict.fail { border-top-color: var(--fail) !important }
+.verdict.info { border-top-color: var(--muted) !important }
+/* Demo step rail: even gaps between labels */
+@media (min-width: 60.01rem) { .rail { grid-template-columns: repeat(6, auto); justify-content: start; column-gap: 2.2rem } }

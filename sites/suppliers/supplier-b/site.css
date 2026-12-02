@@ -109,7 +109,7 @@ code { font: .88rem/1.4 ui-monospace, Consolas, monospace; color: var(--ink) }
 }
 
 /* Hero motif: one square per home; the 12th and 30th, where the price drops, filled and numbered */
-.tally-hero { margin: 0; padding: 2.5rem max(1.25rem, calc((100vw - 66rem) / 2)) 2.5rem 0; align-self: center }
+.tally-hero { margin: 0; padding: 3.5rem max(1.25rem, calc((100vw - 66rem) / 2)) 2.5rem 0; align-self: start }
 .tally-hero svg { display: block; width: 100%; max-width: 26rem; height: auto }
 .tally-hero .tile { fill: none; stroke: var(--ink); stroke-width: 3 }
 .tally-hero .tile.mark { fill: var(--ink) }

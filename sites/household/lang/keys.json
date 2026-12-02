@@ -669,13 +669,13 @@
   ]
  },
  {
-  "key": "<1>The organiser can’t cheat.</1> The organiser runs the relay, the server that collects the signed records and runs the rule. It can’t change a record or fake the result without anyone’s browser catching it.",
+  "key": "<1>The organiser can’t cheat.</1> The organiser runs the relay, the server that collects the signed records and runs the rule. It can’t alter a signed record, hide an approval or inflate the result without anyone’s browser catching it.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "<1>Why not just count sign-ups?</1> If one neighbour drops out, a counter still says “19 in”. The rule checks every household’s own terms, and can find that no group works, so nobody is committed to a deal they didn’t accept.",
+  "key": "<1>Why not just count sign-ups?</1> Say five neighbours only agreed to £8,500, the price for a group of 20. If someone else drops out, a counter still says “19 in” at £8,900, but those five never agreed to that. The rule checks every household’s own terms, finds no group that works, and nobody is committed.",
   "where": [
    "index.html"
   ]
