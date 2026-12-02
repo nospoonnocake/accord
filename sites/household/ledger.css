@@ -542,7 +542,7 @@ body:is([data-scene="review"], [data-scene="sending"], [data-scene="sent"], [dat
 .street-art .back .wall { fill: #2a3f7a; stroke: none }
 .street-art .you-label { fill: var(--cyan); font: 700 13px var(--sans); text-anchor: middle }
 .deal[data-joined="true"] .street-art .you-label { fill: var(--sun) }
-.home .hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) }
+@media (min-width: 60.01rem) { .home .hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) } }
 
 /* Dark mode: a band that is still a band, the trust band still sunny, no page seam. */
 body::before { content: none }
@@ -583,5 +583,79 @@ body::before { content: none }
   .verify .scan-tally { display: none }
 }
 main.verify { padding-top: 0 }
-.home .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+@media (min-width: 60.01rem) { .home .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } }
 .home .hero h1 { font-size: clamp(2.6rem, 4.6vw, 4.2rem) }
+
+/* Round 10: the hero street as ten semi-detached pairs */
+.street-art .wall { stroke: none }
+.street-art .wall.a { fill: #f6efe2 }
+.street-art .wall.b { fill: #f1dcc4 }
+.street-art .roof { fill: #26345f }
+.street-art .chimney { fill: #26345f }
+.street-art .party { stroke: var(--band); stroke-width: 1.5 }
+.street-art .pv { fill: #4c7cf0; opacity: 1 }
+.street-art .pv-line { stroke: #26345f; stroke-width: 1 }
+.street-art .win.dark { fill: #b9a98f }
+.street-art .you .wall { fill: var(--cyan); stroke: none; stroke-dasharray: none }
+.street-art .you :is(.win, .door) { opacity: 1 }
+.street-art .you .win { fill: #ffd9a8 }
+.street-art .you :is(.pv, .pv-line) { opacity: 0 }
+.deal[data-joined="true"] .street-art .you :is(.pv, .pv-line) { opacity: 1 }
+.street-art .you-flag .pole { stroke: var(--band-ink); stroke-width: 1.5 }
+.street-art .you-flag .flag { fill: var(--cyan) }
+.street-art .you-label { fill: #fff; font: 700 11px var(--sans); text-anchor: middle }
+.deal[data-joined="true"] .street-art .you-flag .flag { fill: var(--sun) }
+.deal[data-joined="true"] .street-art .you-label { fill: var(--band) }
+.street-art .win { fill: #f2a531 }
+.street-art .win.dark { fill: #3a4a78 }
+@media (max-width: 60rem) { .home .deal { max-width: 34rem } }
+
+/* Round 10: verifier band carries the four checks; verdicts get a coloured rule */
+.verify .solar-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 3rem; align-items: end }
+.verify .solar-hero h1, .home .hero h1 { font-weight: 600; letter-spacing: -.02em }
+.verify-flow { list-style: none; counter-reset: vf; margin: 0 0 .4rem; padding: 0; display: grid; gap: 0 }
+.verify-flow li { counter-increment: vf; display: flex; gap: .9rem; align-items: baseline; padding: .7rem 0; border-top: 1px solid color-mix(in srgb, var(--band-ink) 22%, transparent); color: var(--band-ink); font: 500 1.02rem/1.35 var(--sans) }
+.verify-flow li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--band-ink) 22%, transparent) }
+.verify-flow li::before { content: counter(vf); min-width: 1.4rem; color: var(--sun); font: 600 1.5rem/1 var(--display) }
+@media (max-width: 52rem) { .verify .solar-hero { grid-template-columns: 1fr; gap: 1.2rem } }
+:root { --pass: #1d6b47; --fail: #c4271b }
+:root[data-theme="dark"] { --pass: #5fd39a; --fail: #ff6b5b }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pass: #5fd39a; --fail: #ff6b5b } }
+.verdict, .receipt-result { padding-left: 2.4rem !important }
+.verdict.pass, .receipt-result[data-outcome="in"] { box-shadow: inset 4px 0 0 var(--pass) }
+.verdict.fail { box-shadow: inset 4px 0 0 var(--fail) }
+.verdict.info { box-shadow: inset 4px 0 0 var(--muted) }
+.verdict::before, .receipt-result::before { left: .9rem !important }
+.verdict.pass::before, .receipt-result[data-outcome="in"]::before { color: var(--pass) !important }
+.verdict.fail::before { color: var(--fail) !important }
+.verdict.fail { color: var(--fail) }
+.checks li.pass .mark { color: var(--pass) }
+.checks li.fail .mark { color: var(--fail) }
+.verify :is(.why, .explain), .watch { font-style: normal }
+/* Scenario buttons: the active one is filled */
+.verify .actions.choices button[aria-pressed="true"] { background: var(--ink); color: var(--page) !important; border-color: var(--ink) }
+/* Tour: callouts in the text face, upright; the chart's own controls hidden inside the board */
+.xr-callout { font: 500 .98rem/1.45 var(--sans) }
+.xr-truth[data-truth="private"] { font-style: normal }
+.xr-board .scan-controls { display: none }
+/* Dark mode: one navy family, a softer yellow band */
+:root[data-theme="dark"] { --page: #0b1430 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #0b1430 } }
+:root[data-theme="dark"] .home .trust { --bandbg: #d9a531 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .trust { --bandbg: #d9a531 } }
+/* Header: the motion toggle is a quiet control */
+header .motion-option input { accent-color: var(--band-muted) }
+@media (max-width: 40rem) { header .motion-option { display: none } }
+.how-after { max-width: 62ch; margin: 2.2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted) }
+.how-after strong { color: var(--ink) }
+.rs .rs-tag, .rs .rs-meta { display: none }
+@media (max-width: 40rem) {
+  .part-nav ol { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 1rem; overflow: visible }
+  .verify details table { display: block; overflow-x: auto; max-width: 100% }
+}
+/* Phones: the action bar sits in the flow after the content, buttons side by side */
+@media (max-width: 40rem) {
+  .site .actions.bar { position: static; display: flex; flex-wrap: wrap; gap: .5rem }
+  .site .actions.bar button { flex: 1 1 auto }
+}
+.rs-plain { font: 500 1.05rem/1.45 var(--sans) !important; font-style: normal !important }

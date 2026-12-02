@@ -156,7 +156,7 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       h('li', null, h('i', {class: 'xr-tick', 'data-type': 'offer', text: '1'}), t('offer')),
       h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', text: '2'}), t('pledge')),
       h('li', null, h('i', {class: 'xr-tick', 'data-type': 'approval', text: '3'}), t('approval')),
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1', 'data-mine': '1', text: '40'}), t('yours'))));
+      h('li', {class: 'xr-legend-mine', hidden: true}, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1', 'data-mine': '1', text: '40'}), t('yours'))));
   tickBox.style.left = TICK.left + 'px';
   tickBox.style.top = TICK.top + 'px';
 
@@ -362,9 +362,9 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     const set = ceiling();
     ceilingValue.textContent = set || t('Not set yet');
     ceilingValue.classList.toggle('is-unset', !set);
-    const facts = ['ECDSA P-256'];
-    if (tape?.keyExtractable != null) facts.push('extractable: ' + tape.keyExtractable);
+    const facts = [];
     if (tape?.signer) facts.push(t('signer id {id}', {id: clip(tape.signer, 8, 4)}));
+    if (tape?.keyExtractable === false) facts.push(t('can’t be copied out of this browser'));
     facts.push(t('in memory only; gone when this tab closes'));
     keyFacts.replaceChildren(...facts.map((text) => h('li', {text})));
     const kept = (tape?.receipts || []).filter((r) => r.ack !== act?.ack || st.ack === 'kept');
@@ -501,7 +501,9 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     const present = shown.filter((t) => !t.gone).length;
     logCount.textContent = shown.length ? t('{n} records', {n: present}) : t('loading');
     relayKey.textContent = tape?.relaySigner
-      ? t('Relay key {key}: the ID of the relay, the shared server that stores everyone’s signed records.', {key: clip(tape.relaySigner, 6, 4)}) : '';
+      ? t('Every offer, pledge and approval is a signed entry here, kept in order by the relay, a shared server.') : '';
+    const mineKey = log.querySelector('.xr-legend-mine');
+    if (mineKey) mineKey.hidden = !shown.some((t) => t.seq === mine);
     const at = shown.findIndex((t) => t.seq === mine);
     return tickPos(at >= 0 ? at : shown.length);
   }

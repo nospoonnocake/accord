@@ -58,8 +58,8 @@ export function createRecordSheet() {
   const rows = {
     fields: step('fields', '1', h('span', null, t('What you agree to') + ' ', sortedTag), list),
     bytes: step('bytes', '2', t('The exact bytes signed'), bytes, bytesMeta),
-    seal: step('seal', '3', t('Your signature · ECDSA P-256'), h('div', {class: 'rs-line'}, h('i', {class: 'rs-seal'}), sig)),
-    hash: step('hash', '4', t('Its fingerprint · SHA-256 hash'), h('div', {class: 'rs-line'}, h('i', {class: 'rs-hashmark', text: '#'}), hash)),
+    seal: step('seal', '3', t('Your signature'), h('div', {class: 'rs-line'}, h('i', {class: 'rs-seal'}), sig)),
+    hash: step('hash', '4', t('Its fingerprint'), h('div', {class: 'rs-line'}, h('i', {class: 'rs-hashmark', text: '#'}), hash)),
     ack: step('ack', '5', t('The relay’s stamped acknowledgement'), ackLine, h('div', {class: 'rs-line'}, h('i', {class: 'rs-hashmark', text: '#'}), ackHash)),
   };
   const eq = h('div', {class: 'rs-eq', 'aria-hidden': 'true'}, h('b', {text: '='}), h('span', {text: t('same hash · checked here')}));

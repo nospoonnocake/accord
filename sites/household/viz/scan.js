@@ -271,7 +271,10 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       kinds.has('missing') ? ['is-missing', t('missing from this copy')] : null,
     ].filter(Boolean);
     legend.replaceChildren(...items.map(([cls, text]) => h('li', null,
-      s('svg', {viewBox: '-7 -7 14 14', width: 14, height: 14, 'aria-hidden': 'true'}, s('circle', {r: 4.5, class: 'scan-dot ' + cls})), text)));
+      s('svg', {viewBox: '-7 -7 14 14', width: 14, height: 14, 'aria-hidden': 'true'}, s('circle', {r: 4.5, class: 'scan-dot ' + cls})), text)),
+      // The hatched band is the group sizes below the supplier's smallest tier.
+      h('li', null, s('svg', {viewBox: '0 0 14 14', width: 14, height: 14, 'aria-hidden': 'true'},
+        s('rect', {width: 14, height: 14, fill: `url(#${idPrefix}-hatch)`, class: 'scan-below'})), t('too small for any tier')));
   }
 
   // ---- States ---------------------------------------------------------------------

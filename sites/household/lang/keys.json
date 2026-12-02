@@ -603,6 +603,12 @@
   ]
  },
  {
+  "key": "<1>After it settles.</1> Every household keeps a signed receipt, and the supplier gets one list: who is in, at one price. In this version an approval is a signed, conditional commitment, not a payment; taking a card hold that is charged only if the group closes is the next step.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "<1>Anyone can check.</1> Your browser downloads the records and recomputes the result itself.",
   "where": [
    "index.html"
@@ -754,7 +760,7 @@
   ]
  },
  {
-  "key": "Behind the scenes: a vault holding the private budget and signing key, beside the pledge record’s fields, the bytes that get signed, the signature, its hash and the relay’s signed acknowledgement.",
+  "key": "Behind the scenes: a vault holding the private budget and signing key, beside the pledge in plain words and the signed fields it is made of.",
   "where": [
    "index.html"
   ]
@@ -859,6 +865,12 @@
   ]
  },
  {
+  "key": "Offers are signed and machine-readable, so an AI assistant can fetch and check one for you. Needs your own AI provider key.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "One fixed request goes to the supplier: the group offer for a 4 kWp solar and 5 kWh battery installation. Nothing else is sent to it.",
   "where": [
    "index.html"
@@ -951,7 +963,7 @@
   ]
  },
  {
-  "key": "The demo’s product page: a 4 kWp solar and battery package at £8,900 per home, £8,500 if one more home joins, with a Join this group button.",
+  "key": "The demo’s product page: a 4 kWp solar and battery package at £8,900 per home, £8,500 each at 20 homes, one more than the street has now.",
   "where": [
    "index.html"
   ]
@@ -964,12 +976,6 @@
  },
  {
   "key": "The relay, a shared server, runs one rule: the largest group whose members all accept its size and price goes ahead. If all 20 accept £8,500, all 20 pay £8,500; if only 19 do, they pay £8,900. Anyone can re-run it.",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "The same offer, fetched by an assistant in this page. Needs your own AI provider key.",
   "where": [
    "index.html"
   ]
@@ -2357,7 +2363,7 @@
   ]
  },
  {
-  "key": "Budget <1/> · private",
+  "key": "Budget <1/> · private, the seller never sees it",
   "where": [
    "street.html"
   ]
@@ -3990,7 +3996,20 @@
   ]
  },
  {
+  "key": "Check every signature",
+  "where": [
+   "verify.html",
+   "viz/stage.js"
+  ]
+ },
+ {
   "key": "Close the approval window now",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "Compare with the relay’s result",
   "where": [
    "verify.html"
   ]
@@ -3999,6 +4018,13 @@
   "key": "Create and settle a fresh demo street",
   "where": [
    "verify.html"
+  ]
+ },
+ {
+  "key": "Download the log",
+  "where": [
+   "verify.html",
+   "viz/stage.js"
   ]
  },
  {
@@ -4044,6 +4070,12 @@
   ]
  },
  {
+  "key": "Part 3 · More scenarios",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
   "key": "Part 4 · Limits",
   "where": [
    "verify.html"
@@ -4083,6 +4115,13 @@
   "key": "Restore published records",
   "where": [
    "verify.html"
+  ]
+ },
+ {
+  "key": "Run the settlement rule",
+  "where": [
+   "verify.html",
+   "viz/stage.js"
   ]
  },
  {
@@ -5100,7 +5139,7 @@
   ]
  },
  {
-  "key": "Its fingerprint · SHA-256 hash",
+  "key": "Its fingerprint",
   "where": [
    "viz/record-card.js"
   ]
@@ -5160,7 +5199,7 @@
   ]
  },
  {
-  "key": "Your signature · ECDSA P-256",
+  "key": "Your signature",
   "where": [
    "viz/record-card.js"
   ]
@@ -5348,6 +5387,12 @@
  },
  {
   "key": "tier: {price} at {size}+",
+  "where": [
+   "viz/scan.js"
+  ]
+ },
+ {
+  "key": "too small for any tier",
   "where": [
    "viz/scan.js"
   ]
@@ -5623,7 +5668,7 @@
   ]
  },
  {
-  "key": "Check every signature",
+  "key": "can’t be copied out of this browser",
   "where": [
    "viz/stage.js"
   ]
@@ -5665,12 +5710,6 @@
   ]
  },
  {
-  "key": "Download the log",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
   "key": "Each dot is a home: up is the most it will pay, right is the smallest group it needs. The rule tries the largest group first and settles at the first price that enough homes accept.",
   "where": [
    "viz/stage.js"
@@ -5684,6 +5723,12 @@
  },
  {
   "key": "Enough of them?",
+  "where": [
+   "viz/stage.js"
+  ]
+ },
+ {
+  "key": "Every offer, pledge and approval is a signed entry here, kept in order by the relay, a shared server.",
   "where": [
    "viz/stage.js"
   ]
@@ -5929,12 +5974,6 @@
   ]
  },
  {
-  "key": "Relay key {key}: the ID of the relay, the shared server that stores everyone’s signed records.",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
   "key": "Relay signed",
   "where": [
    "viz/stage.js"
@@ -5966,12 +6005,6 @@
  },
  {
   "key": "Run here with the same check the relay runs first. This draft is never signed or sent.",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
-  "key": "Run the settlement rule",
   "where": [
    "viz/stage.js"
   ]
