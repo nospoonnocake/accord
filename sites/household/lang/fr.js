@@ -312,7 +312,6 @@ export default {
   "Settle": "Conclure",
   "Settled <1/>": "Conclusion <1/>",
   "Skip": "Passer",
-  "Smallest group you’ll join<1/><2>Public. Try 21 and watch the plot.</2>": "Plus petit groupe que vous rejoindrez<1/><2>Public. Essayez 21 et observez le graphique.</2>",
   "Solar for your home": "Le solaire pour votre maison",
   "Step 2 of 6 · Your budget": "Étape 2 sur 6 · Votre budget",
   "Step 3 of 6 · Confirm": "Étape 3 sur 6 · Confirmer",
@@ -339,7 +338,6 @@ export default {
   "What if a neighbour hadn’t approved?": "Et si un voisin n’avait pas approuvé ?",
   "What if the relay had dropped you?": "Et si le relais vous avait écarté ?",
   "What this doesn’t prove": "Ce que cela ne prouve pas",
-  "What your terms would do · worked out here, plotted on the right": "Effet de vos conditions · calculé ici, tracé à droite",
   "Who knew what": "Qui savait quoi",
   "Why keep it private? If your real budget were public, a supplier could price up to it.": "Pourquoi le garder privé ? Si votre vrai budget était public, un fournisseur pourrait aligner son prix dessus.",
   "You": "Vous",
@@ -1002,7 +1000,6 @@ export default {
   "<1>Your street from the demo.</1> These are the records your receipt points to, checked below in this browser.": "<1>Votre rue de la démo.</1> Voici les enregistrements auxquels renvoie votre reçu, vérifiés ci-dessous dans ce navigateur.",
   "More scenarios": "Autres scénarios",
   "When the deal changes · another kind of deal · build your own street": "Quand l’accord change · un autre type d’accord · construisez votre propre rue",
-  "<1>The organiser can’t cheat.</1> The relay, a shared server, collects the signed records and runs the rule. It can’t change a record or fake the result without anyone’s browser catching it.": "<1>L’organisateur ne peut pas tricher.</1> Le relais, un serveur partagé, rassemble les enregistrements signés et applique la règle. Il ne peut ni modifier un enregistrement ni truquer le résultat sans que le navigateur de quelqu’un s’en aperçoive.",
   "A few minutes, no account.": "Quelques minutes, sans compte.",
   "A few minutes, no account. The supplier and your 19 neighbours are simulated, and nothing is bought.": "Quelques minutes, sans compte. Le fournisseur et vos 19 voisins sont simulés, et rien n’est acheté.",
   "Accord lets households buy together, like solar panels for a whole street, without having to trust the organiser. Everyone signs their own terms, a public rule decides who is in, and anyone can check the result.": "Accord permet aux foyers d’acheter ensemble, comme des panneaux solaires pour toute une rue, sans devoir faire confiance à l’organisateur. Chacun signe ses propres conditions, une règle publique décide qui en fait partie, et tout le monde peut vérifier le résultat.",
@@ -1039,5 +1036,8 @@ export default {
   "<1/> kWp": "<1/> kWc",
   "Home battery": "Batterie domestique",
   "Panels on the roof": "Panneaux sur le toit",
-  "Solar array": "Installation solaire"
+  "Solar array": "Installation solaire",
+  "<1>The organiser can’t cheat.</1> The organiser runs the relay, the server that collects the signed records and runs the rule. It can’t change a record or fake the result without anyone’s browser catching it.": "<1>L’organisateur ne peut pas tricher.</1> L’organisateur gère le relais, le serveur qui rassemble les enregistrements signés et applique la règle. Il ne peut ni modifier un enregistrement ni truquer le résultat sans que le navigateur de quelqu’un s’en aperçoive.",
+  "Smallest group you’ll join<1/><2>Public. Try 21 and watch the answer below change.</2>": "Plus petit groupe que vous rejoindrez<1/><2>Public. Essayez 21 et regardez la réponse ci-dessous changer.</2>",
+  "What your terms would do · worked out in this browser": "Ce que feraient vos conditions · calculé dans ce navigateur"
 };

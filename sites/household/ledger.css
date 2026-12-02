@@ -756,3 +756,23 @@ body.home { overflow-x: clip }
 .site .fields :is(select, input) { box-sizing: border-box; height: 3rem; padding: 0 .8rem; font-size: 1.1rem }
 /* The action bar sits in the flow after the step's content at every width, so it never covers it */
 .site .actions.bar { position: static; margin-top: 1.4rem }
+/* Verifier hero: the four checks as one quiet caption line, not a second list */
+.verify-flow { display: flex; flex-wrap: wrap; gap: .3rem 0; align-self: end }
+.verify-flow li { padding: 0; border: 0 !important; color: var(--band-muted); font: 500 .95rem/1.5 var(--sans) }
+.verify-flow li + li::before { content: "→"; margin: 0 .6rem; color: var(--sun) }
+/* Round 14: panel headers in the demo board are not page headers */
+.xr-region > header { width: auto; margin: 0; padding: 4px 14px; align-items: center; font-weight: inherit; color: inherit; border-bottom: 1px solid var(--hair) }
+.xr-region[data-region="intake"] > header { padding-left: 190px }
+/* Spec sheet numbers line up at the top even when a label wraps */
+.pdp-spec > div { justify-content: flex-end }
+/* One hairline before the footer, not two */
+.home-foot { border-top: 0 !important }
+/* Hero prices use the display face everywhere */
+.price-flip :is(.old, .new) { font-family: var(--display); font-weight: 600 }
+/* Verifier hero: the caption line sits level with the end of the intro */
+.verify .solar-hero { align-items: end }
+/* Restore is an undo, not a fourth attack: a quiet text button below the grid */
+#tamper-section .actions.choices #restore { grid-column: 1 / -1; justify-self: start; padding: .3rem 0; border: 0; border-bottom: 1px solid var(--ink); background: none; box-shadow: none; font-weight: 600 }
+/* Part 3's summary reads like the other parts: eyebrow, then title */
+.more-scenarios > summary span { font: 600 1.6rem/1.2 var(--display) }
+.xr-callout { max-width: 16rem }

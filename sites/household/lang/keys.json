@@ -669,7 +669,7 @@
   ]
  },
  {
-  "key": "<1>The organiser can’t cheat.</1> The relay, a shared server, collects the signed records and runs the rule. It can’t change a record or fake the result without anyone’s browser catching it.",
+  "key": "<1>The organiser can’t cheat.</1> The organiser runs the relay, the server that collects the signed records and runs the rule. It can’t change a record or fake the result without anyone’s browser catching it.",
   "where": [
    "index.html"
   ]
@@ -2662,7 +2662,7 @@
   ]
  },
  {
-  "key": "Smallest group you’ll join<1/><2>Public. Try 21 and watch the plot.</2>",
+  "key": "Smallest group you’ll join<1/><2>Public. Try 21 and watch the answer below change.</2>",
   "where": [
    "street.html"
   ]
@@ -2840,7 +2840,7 @@
   ]
  },
  {
-  "key": "What your terms would do · worked out here, plotted on the right",
+  "key": "What your terms would do · worked out in this browser",
   "where": [
    "street.html"
   ]
