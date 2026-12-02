@@ -1230,7 +1230,19 @@
   ]
  },
  {
+  "key": "A private evening gig by a touring band, booked for the group",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
   "key": "Dark mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Larkspur Hall (simulated)",
   "where": [
    "l10n.js"
   ]
@@ -4004,6 +4016,18 @@
   ]
  },
  {
+  "key": "({n} people changed their approval; only the latest counts)",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "({n} person changed their approval; only the latest counts)",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "{n} approval arrived late and cannot count",
   "where": [
    "verify.js"
@@ -4107,6 +4131,12 @@
   ]
  },
  {
+  "key": "{n} people at {price}",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "{n} record does not match the schema",
   "where": [
    "verify.js"
@@ -4131,7 +4161,19 @@
   ]
  },
  {
+  "key": "✓ This is the same signed offer you approved.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "✓ This is the same signed offer your household approved.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "✗ This is not the offer you approved: the hashes differ.",
   "where": [
    "verify.js"
   ]
@@ -4210,6 +4252,12 @@
  },
  {
   "key": "Changed the published settlement to claim {n} households at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "Changed the published settlement to claim {n} people at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.",
   "where": [
    "verify.js"
   ]
@@ -4373,6 +4421,18 @@
  },
  {
   "key": "SETTLED · {n} households · {price}",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "SETTLED · {n} people · {price}",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "SETTLED · {n} person · {price}",
   "where": [
    "verify.js"
   ]

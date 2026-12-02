@@ -983,5 +983,15 @@ export default {
   "This group isn’t open yet. The vendor opens it when the offer starts.": "Ta grupa nie jest jeszcze otwarta. Sprzedawca otwiera ją, gdy oferta startuje.",
   "This link is incomplete. Open the offer again from the vendor’s site.": "Ten link jest niepełny. Otwórz ofertę ponownie ze strony sprzedawcy.",
   "You agreed to pay up to {price} each if at least {n} join. Your limit never left this browser.": "Zgodziłeś się zapłacić do {price} za osobę, jeśli dołączy co najmniej {n}. Twój limit nigdy nie opuścił tej przeglądarki.",
-  "This offer is not from a vendor this site knows.": "Ta oferta nie pochodzi od sprzedawcy, którego zna ta strona."
+  "This offer is not from a vendor this site knows.": "Ta oferta nie pochodzi od sprzedawcy, którego zna ta strona.",
+  "Larkspur Hall (simulated)": "Larkspur Hall (symulowany)",
+  "A private evening gig by a touring band, booked for the group": "Prywatny wieczorny koncert zespołu w trasie, zarezerwowany dla grupy",
+  "({n} person changed their approval; only the latest counts)": "({n} osoba zmieniła zatwierdzenie; liczy się tylko najnowsze)",
+  "({n} people changed their approval; only the latest counts)": {"one":"({n} osoba zmieniła zatwierdzenie; liczy się tylko najnowsze)","few":"({n} osoby zmieniły zatwierdzenie; liczy się tylko najnowsze)","many":"({n} osób zmieniło zatwierdzenie; liczy się tylko najnowsze)","other":"({n} osób zmieniło zatwierdzenie; liczy się tylko najnowsze)"},
+  "SETTLED · {n} person · {price}": "ROZLICZONO · {n} osoba · {price}",
+  "SETTLED · {n} people · {price}": {"one":"ROZLICZONO · {n} osoba · {price}","few":"ROZLICZONO · {n} osoby · {price}","many":"ROZLICZONO · {n} osób · {price}","other":"ROZLICZONO · {n} osób · {price}"},
+  "{n} people at {price}": {"one":"{n} osoba po {price}","few":"{n} osoby po {price}","many":"{n} osób po {price}","other":"{n} osób po {price}"},
+  "✓ This is the same signed offer you approved.": "✓ To ta sama podpisana oferta, którą zatwierdziłeś.",
+  "✗ This is not the offer you approved: the hashes differ.": "✗ To nie jest oferta, którą zatwierdziłeś: skróty się różnią.",
+  "Changed the published settlement to claim {n} people at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.": {"one":"Zmieniono opublikowane rozliczenie tak, by twierdziło: {n} osoba po {price}, tylko w tej przeglądarce. Podpis przekaźnika nie jest już poprawny, a z zatwierdzeń ono nie wynika.","few":"Zmieniono opublikowane rozliczenie tak, by twierdziło: {n} osoby po {price}, tylko w tej przeglądarce. Podpis przekaźnika nie jest już poprawny, a z zatwierdzeń ono nie wynika.","many":"Zmieniono opublikowane rozliczenie tak, by twierdziło: {n} osób po {price}, tylko w tej przeglądarce. Podpis przekaźnika nie jest już poprawny, a z zatwierdzeń ono nie wynika.","other":"Zmieniono opublikowane rozliczenie tak, by twierdziło: {n} osób po {price}, tylko w tej przeglądarce. Podpis przekaźnika nie jest już poprawny, a z zatwierdzeń ono nie wynika."}
 };

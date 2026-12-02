@@ -179,6 +179,8 @@ function translatePage() {
 t('4 kWp solar panels and a 5 kWh battery, installed');
 t('Lumenfold Solar (simulated)');
 t('Sunmere Solar (simulated)');
+t('Larkspur Hall (simulated)');
+t('A private evening gig by a touring band, booked for the group');
 
 if (root) {
   if (language !== 'en') translatePage();

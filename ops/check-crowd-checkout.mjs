@@ -203,7 +203,7 @@ try {
   const verifier = await chrome.evaluate("document.getElementById('verify-link').href");
   await chrome.go(verifier);
   await chrome.until("(document.querySelector('.verdict')?.textContent || '').startsWith('Verified')", "the verifier", 45000);
-  assert.match(await chrome.evaluate("document.querySelector('.verdict').textContent"), /60 households · £95/);
+  assert.match(await chrome.evaluate("document.querySelector('.verdict').textContent"), /60 people · £95/);
   ok("the visitor tipped the group to 60; it settled at £95 with them in it, and the verifier recomputes it");
 
   assert.deepEqual(chrome.problems, [], "no script errors or CSP violations");

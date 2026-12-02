@@ -983,5 +983,15 @@ export default {
   "This group isn’t open yet. The vendor opens it when the offer starts.": "Este grupo aún no está abierto. El vendedor lo abre cuando empieza la oferta.",
   "This link is incomplete. Open the offer again from the vendor’s site.": "Este enlace está incompleto. Vuelve a abrir la oferta desde el sitio del vendedor.",
   "You agreed to pay up to {price} each if at least {n} join. Your limit never left this browser.": "Has aceptado pagar hasta {price} por persona si se unen al menos {n}. Tu límite nunca ha salido de este navegador.",
-  "This offer is not from a vendor this site knows.": "Esta oferta no es de un vendedor que este sitio conozca."
+  "This offer is not from a vendor this site knows.": "Esta oferta no es de un vendedor que este sitio conozca.",
+  "Larkspur Hall (simulated)": "Larkspur Hall (simulado)",
+  "A private evening gig by a touring band, booked for the group": "Un concierto privado nocturno de una banda de gira, reservado para el grupo",
+  "({n} person changed their approval; only the latest counts)": "({n} persona cambió su aprobación; solo cuenta la última)",
+  "({n} people changed their approval; only the latest counts)": "({n} personas cambiaron su aprobación; solo cuenta la última)",
+  "SETTLED · {n} person · {price}": "ACUERDO · {n} persona · {price}",
+  "SETTLED · {n} people · {price}": "ACUERDO · {n} personas · {price}",
+  "{n} people at {price}": "{n} personas a {price}",
+  "✓ This is the same signed offer you approved.": "✓ Esta es la misma oferta firmada que aprobaste.",
+  "✗ This is not the offer you approved: the hashes differ.": "✗ Esta no es la oferta que aprobaste: los hashes no coinciden.",
+  "Changed the published settlement to claim {n} people at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.": "Se ha cambiado la resolución publicada para que afirme {n} personas a {price}, solo en este navegador. La firma del relé ya no es válida, y las aprobaciones no lo respaldan."
 };

@@ -18,6 +18,10 @@ const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
 const ID_PATTERN = /^[A-Za-z0-9._-]{1,64}$/;
 const el = id => document.getElementById(id);
 const money = {format: (major) => pounds(Math.round(major * 100))};
+// Deals priced per home are worded in households; anything else (a CrowdCheckout basket such
+// as the venue's) in people. Offers with no package (the what-if lab) are the solar street's.
+const HOME_PACKAGES = new Set(['solar-4kw-battery-5kwh', 'fttp-900']);
+const perPerson = (offer) => Boolean(offer?.package?.id) && !HOME_PACKAGES.has(offer.package.id);
 
 let published = null;   // records exactly as the relay published them
 let working = null;     // the copy being checked (possibly tampered with, locally)
@@ -68,6 +72,7 @@ async function run(task, status) {
 async function audit({offer, entries, settlement, relaySigner, supplierSigner: expectedSupplier, unit = ''}) {
   // `unit`, when given, puts a formatted price into its per-period wording ("£28/month").
   const price = minor => minor == null ? '—' : unit ? unit(money.format(minor / 100)) : money.format(minor / 100);
+  const people = perPerson(offer);
   const checks = [];
   const add = (ok, text) => checks.push({ok, text});
 
@@ -94,6 +99,8 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
     : signers.size === 1 ? t('{n} approvals in the log from 1 signing key', {n: entries.length})
     : t('{n} approvals in the log from {keys} different signing keys', {n: entries.length, keys: signers.size});
   const replacedNote = !replaced ? ''
+    : people ? (replaced === 1 ? t('({n} person changed their approval; only the latest counts)', {n: replaced})
+      : t('({n} people changed their approval; only the latest counts)', {n: replaced}))
     : replaced === 1 ? t('({n} household changed its approval; only the latest counts)', {n: replaced})
     : t('({n} households changed their approval; only the latest counts)', {n: replaced});
   const simulatedNote = simulated ? t('({n} marked simulated inside the signed record)', {n: simulated}) : '';
@@ -137,7 +144,10 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
   const trace = settleTrace(offer, approvals);
   const search = trace.steps.map(step => ({size: step.size, price: price(step.price_minor),
     acceptPrice: step.accept_price.length, acceptSize: step.accept_size.length, both: step.qualifying.length, ok: step.settles}));
-  const outcome = computed.outcome === 'SETTLED'
+  const outcome = computed.outcome === 'SETTLED' && people
+    ? (computed.size === 1 ? t('SETTLED · {n} person · {price}', {n: computed.size, price: price(computed.price_minor)})
+      : t('SETTLED · {n} people · {price}', {n: computed.size, price: price(computed.price_minor)}))
+    : computed.outcome === 'SETTLED'
     ? (computed.size === 1 ? t('SETTLED · {n} household · {price}', {n: computed.size, price: price(computed.price_minor)})
       : t('SETTLED · {n} households · {price}', {n: computed.size, price: price(computed.price_minor)}))
     : computed.outcome === 'NO_DEAL' ? t('NO DEAL · nobody is committed') : computed.outcome;
@@ -149,8 +159,9 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
       canonicalize(computed.included) === canonicalize(settlement.included);
     add(same, same ? t('Recomputed result matches the published settlement, including the hash of its inputs')
       : t('Recomputed result differs from the published settlement'));
-    const claimed = settlement.outcome === 'SETTLED'
-      ? t('{n} households at {price}', {n: settlement.size, price: price(settlement.price_minor)}) : t('no deal');
+    const claimed = settlement.outcome !== 'SETTLED' ? t('no deal')
+      : people ? t('{n} people at {price}', {n: settlement.size, price: price(settlement.price_minor)})
+      : t('{n} households at {price}', {n: settlement.size, price: price(settlement.price_minor)});
     verdict = checks.every(c => c.ok)
       ? {ok: true, text: t('Verified. Recomputed {result}, which matches the published settlement.', {result: outcome})}
       : {ok: false, text: t('Verification failed. The relay published “{claim}”; the records as checked give {result}.', {claim: claimed, result: outcome})};
@@ -266,8 +277,9 @@ async function load(id) {
   match.hidden = approved === null;
   if (approved !== null) {
     match.dataset.match = String(approved === hash);
-    match.textContent = approved === hash
-      ? t('✓ This is the same signed offer your household approved.')
+    match.textContent = perPerson(offer)
+      ? (approved === hash ? t('✓ This is the same signed offer you approved.') : t('✗ This is not the offer you approved: the hashes differ.'))
+      : approved === hash ? t('✓ This is the same signed offer your household approved.')
       : t('✗ This is not the offer your household approved: the hashes differ.');
   }
   if (!settlement) {
@@ -344,8 +356,10 @@ const TAMPER = {
     const top = [...working.offer.tiers].sort((a, b) => b.min_group - a.min_group)[0];
     working.settlement.size = top.min_group;
     working.settlement.price_minor = top.price_minor;
-    return t('Changed the published settlement to claim {n} households at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.',
-      {n: top.min_group, price: money.format(top.price_minor / 100)});
+    const claim = {n: top.min_group, price: money.format(top.price_minor / 100)};
+    return perPerson(working.offer)
+      ? t('Changed the published settlement to claim {n} people at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.', claim)
+      : t('Changed the published settlement to claim {n} households at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.', claim);
   },
 };
 

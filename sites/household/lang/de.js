@@ -983,5 +983,15 @@ export default {
   "This group isn’t open yet. The vendor opens it when the offer starts.": "Diese Gruppe ist noch nicht geöffnet. Der Anbieter öffnet sie, wenn das Angebot beginnt.",
   "This link is incomplete. Open the offer again from the vendor’s site.": "Dieser Link ist unvollständig. Öffnen Sie das Angebot erneut von der Website des Anbieters.",
   "You agreed to pay up to {price} each if at least {n} join. Your limit never left this browser.": "Sie haben zugestimmt, bis zu {price} pro Person zu zahlen, wenn mindestens {n} beitreten. Ihr Limit hat diesen Browser nie verlassen.",
-  "This offer is not from a vendor this site knows.": "Dieses Angebot stammt nicht von einem Anbieter, den diese Website kennt."
+  "This offer is not from a vendor this site knows.": "Dieses Angebot stammt nicht von einem Anbieter, den diese Website kennt.",
+  "Larkspur Hall (simulated)": "Larkspur Hall (simuliert)",
+  "A private evening gig by a touring band, booked for the group": "Ein privater Abendauftritt einer Band auf Tour, für die Gruppe gebucht",
+  "({n} person changed their approval; only the latest counts)": "({n} Person hat ihre Zusage geändert; nur die neueste zählt)",
+  "({n} people changed their approval; only the latest counts)": "({n} Personen haben ihre Zusage geändert; nur die neueste zählt)",
+  "SETTLED · {n} person · {price}": "ABSCHLUSS · {n} Person · {price}",
+  "SETTLED · {n} people · {price}": "ABSCHLUSS · {n} Personen · {price}",
+  "{n} people at {price}": "{n} Personen zu je {price}",
+  "✓ This is the same signed offer you approved.": "✓ Das ist dasselbe signierte Angebot, dem Sie zugestimmt haben.",
+  "✗ This is not the offer you approved: the hashes differ.": "✗ Das ist nicht das Angebot, dem Sie zugestimmt haben: Die Hashes unterscheiden sich.",
+  "Changed the published settlement to claim {n} people at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.": "Der veröffentlichte Abschluss wurde so geändert, dass er {n} Personen zu je {price} behauptet, nur in diesem Browser. Die Signatur des Relays ist nicht mehr gültig, und die Zusagen stützen ihn nicht."
 };

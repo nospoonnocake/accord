@@ -983,5 +983,15 @@ export default {
   "This group isn’t open yet. The vendor opens it when the offer starts.": "Ce groupe n’est pas encore ouvert. Le vendeur l’ouvre au début de l’offre.",
   "This link is incomplete. Open the offer again from the vendor’s site.": "Ce lien est incomplet. Rouvrez l’offre depuis le site du vendeur.",
   "You agreed to pay up to {price} each if at least {n} join. Your limit never left this browser.": "Vous avez accepté de payer jusqu’à {price} chacun si au moins {n} personnes rejoignent. Votre limite n’a jamais quitté ce navigateur.",
-  "This offer is not from a vendor this site knows.": "Cette offre ne vient pas d’un vendeur que ce site connaît."
+  "This offer is not from a vendor this site knows.": "Cette offre ne vient pas d’un vendeur que ce site connaît.",
+  "Larkspur Hall (simulated)": "Larkspur Hall (simulé)",
+  "A private evening gig by a touring band, booked for the group": "Un concert privé en soirée d’un groupe en tournée, réservé pour le groupe",
+  "({n} person changed their approval; only the latest counts)": "({n} personne a modifié son approbation ; seule la dernière compte)",
+  "({n} people changed their approval; only the latest counts)": "({n} personnes ont modifié leur approbation ; seule la dernière compte)",
+  "SETTLED · {n} person · {price}": "CONCLU · {n} personne · {price}",
+  "SETTLED · {n} people · {price}": "CONCLU · {n} personnes · {price}",
+  "{n} people at {price}": "{n} personnes à {price}",
+  "✓ This is the same signed offer you approved.": "✓ C’est la même offre signée que celle que vous avez approuvée.",
+  "✗ This is not the offer you approved: the hashes differ.": "✗ Ce n’est pas l’offre que vous avez approuvée : les empreintes diffèrent.",
+  "Changed the published settlement to claim {n} people at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.": "Conclusion publiée modifiée pour affirmer {n} personnes à {price}, dans ce navigateur seulement. La signature du relais n’est plus valide, et les approbations ne l’étayent pas."
 };
