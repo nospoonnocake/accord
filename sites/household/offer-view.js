@@ -87,16 +87,43 @@ function offerCard(offer, hash, prefix = '') {
   return card;
 }
 
+/**
+ * A table of the joinable offers' prices at each group size any of them names, cheapest
+ * marked, so two suppliers can be compared at a glance before reading their cards.
+ */
+function comparisonTable(offers) {
+  const table = node('table', undefined, {className: 'offer-compare'});
+  if (offers.length < 2) return table;
+  const sizes = [...new Set(offers.flatMap((offer) => offer.tiers.map((tier) => tier.min_group)))].sort((a, b) => a - b);
+  node('caption', t('Price per home, by how many homes join'), undefined, table);
+  const headRow = node('tr', undefined, undefined, node('thead', undefined, undefined, table));
+  node('th', t('Supplier'), {scope: 'col'}, headRow);
+  for (const size of sizes) node('th', t('{n} homes', {n: size}), {scope: 'col'}, headRow);
+  const body = node('tbody', undefined, undefined, table);
+  const best = sizes.map((size) => Math.min(...offers.map((offer) => tierPrice(offer, size) ?? Infinity)));
+  for (const offer of offers) {
+    const row = node('tr', undefined, undefined, body);
+    node('th', data(offer.supplier.name), {scope: 'row'}, row);
+    sizes.forEach((size, i) => {
+      const price = tierPrice(offer, size);
+      const cell = node('td', price === null ? t('below its minimum') : pounds(price), undefined, row);
+      // On a phone the table stacks, and each price carries its group size as a label.
+      cell.dataset.label = t('{n} homes', {n: size});
+      if (price === null) cell.className = 'is-none';
+      // Cheapest only where at least one other supplier also has a price, and a higher one.
+      else if (price === best[i] && offers.some((other) => { const theirs = tierPrice(other, size); return theirs !== null && theirs > price; })) {
+        cell.className = 'is-best';
+        node('span', t('cheapest'), {className: 'compare-tag'}, cell);
+      }
+    });
+  }
+  return table;
+}
+
 export function displayDiscoveredOffers(results) {
   const cards = results.map((result, index) => {
     if (result.state === 'joinable') {
       const card = offerCard(result.offer, result.hash, 'found-' + index + '-');
-      const at = count => {
-        const price = tierPrice(result.offer, count);
-        return price === null ? t('No eligible tier') : poundsApprox(price);
-      };
-      node('p', t('At 19 homes: {before} per home. At 20: {after}.', {before: at(19), after: at(20)}),
-        {className: 'offer-product'}, card.querySelector('.offer-head'));
       return card;
     }
     const card = node('article', undefined, {className: 'offer-problem'});
@@ -106,6 +133,8 @@ export function displayDiscoveredOffers(results) {
       t('Offer failed verification: {reason}', {reason: result.problems.map(p => p.code).join(', ')}), undefined, card);
     return card;
   });
+  document.querySelector('#offer-compare').replaceChildren(
+    comparisonTable(results.filter((result) => result.state === 'joinable').map((result) => result.offer)));
   document.querySelector('#found-offers').replaceChildren(...cards);
   document.querySelector('#find-status').textContent = results.length
     ? t('Offers checked. Only verified terms can be joined.') : t('No group solar offers are listed.');

@@ -1,60 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 240 180">
-<title>A home with solar panels and a battery</title>
-<desc>An isometric house traced in cyan with a solar panel on its roof, amber windows and a battery beside it, on a dotted landscape under a dotted sun.</desc>
-  <defs>
-    <linearGradient id="pd-night" x2="1" y2=".8"><stop stop-color="#f4f9fc"/><stop offset=".47" stop-color="#e8f3f8"/><stop offset=".78" stop-color="#ece9f8"/><stop offset="1" stop-color="#f7e6ef"/></linearGradient>
-    <radialGradient id="pd-dawn"><stop stop-color="#ffb070" stop-opacity=".42"/><stop offset=".43" stop-color="#f59aa8" stop-opacity=".16"/><stop offset="1" stop-color="#e0a0c8" stop-opacity="0"/></radialGradient>
-    <linearGradient id="pd-spectrum"><stop stop-color="#7a5fd6"/><stop offset=".32" stop-color="#0086b0"/><stop offset=".61" stop-color="#0a9fb5"/><stop offset=".82" stop-color="#5a6fe0"/><stop offset="1" stop-color="#c050c8"/></linearGradient>
-    <linearGradient id="pd-glass" x2=".9" y2="1"><stop stop-color="#1f6aa5"/><stop offset=".6" stop-color="#17568c"/><stop offset="1" stop-color="#1c7f95"/></linearGradient>
-    <linearGradient id="pd-room" x2=".8" y2="1"><stop stop-color="#ffe38a"/><stop offset=".55" stop-color="#ff9f4a"/><stop offset="1" stop-color="#c9683f"/></linearGradient>
-    <pattern id="pd-samples" width="3.4" height="3.4" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".56" fill="#2a8ea6" opacity=".75"/></pattern>
-    <clipPath id="pd-frame"><rect width="240" height="180" rx="10"/></clipPath>
-    <g id="pd-windows"><rect width="13" height="12" fill="url(#pd-room)"/><path d="M6 0v12M0 6h13" stroke="#6b4a2c" stroke-width="1.3"/></g>
-  </defs>
-  <g clip-path="url(#pd-frame)">
-  <rect width="240" height="180" fill="url(#pd-night)"/>
-  <ellipse cx="196" cy="40" rx="92" ry="64" fill="url(#pd-dawn)"/>
-  <g fill="none" stroke="#e07f24" stroke-linecap="round"><path d="M180 44a16 16 0 0 1 32 0" stroke-width="1.7" stroke-dasharray=".2 3.2"/><circle cx="196" cy="44" r="25" stroke-width="1.7" stroke-dasharray=".6 6.2"/></g>
-  <g fill="none" stroke="url(#pd-spectrum)" stroke-linecap="round" opacity=".75">
-    <path d="M-8 107.5 L0 108.5 L8 109.4 L16 109.9 L24 110.1 L32 110.1 L40 109.7 L48 109.1 L56 108.3 L64 107.3 L72 106.2 L80 105.1 L88 103.9 L96 102.8 L104 101.8 L112 101.0 L120 100.4 L128 100.0 L136 99.9 L144 100.1 L152 100.5 L160 101.2 L168 102.1 L176 103.2 L184 104.4 L192 105.7 L200 107.0 L208 108.2 L216 109.3 L224 110.2 L232 110.9 L240 111.4 L248 111.6" stroke-width="0.75" stroke-dasharray=".1 3.0"/>
-    <path d="M-8 111.9 L0 112.8 L8 113.5 L16 113.8 L24 113.9 L32 113.8 L40 113.3 L48 112.7 L56 111.9 L64 110.9 L72 109.9 L80 108.8 L88 107.8 L96 106.9 L104 106.1 L112 105.5 L120 105.1 L128 104.9 L136 105.0 L144 105.3 L152 105.9 L160 106.7 L168 107.6 L176 108.7 L184 109.9 L192 111.0 L200 112.2 L208 113.2 L216 114.1 L224 114.8 L232 115.3 L240 115.5 L248 115.4" stroke-width="0.79" stroke-dasharray=".1 3.1"/>
-    <path d="M-8 117.2 L0 117.9 L8 118.4 L16 118.7 L24 118.6 L32 118.4 L40 117.9 L48 117.2 L56 116.4 L64 115.5 L72 114.6 L80 113.7 L88 112.8 L96 112.1 L104 111.5 L112 111.0 L120 110.8 L128 110.9 L136 111.1 L144 111.6 L152 112.2 L160 113.1 L168 114.0 L176 115.1 L184 116.1 L192 117.2 L200 118.1 L208 119.0 L216 119.6 L224 120.1 L232 120.3 L240 120.2 L248 119.9" stroke-width="0.83" stroke-dasharray=".1 3.2"/>
-    <path d="M-8 122.8 L0 123.4 L8 123.8 L16 123.9 L24 123.8 L32 123.5 L40 122.9 L48 122.3 L56 121.5 L64 120.7 L72 119.9 L80 119.1 L88 118.4 L96 117.9 L104 117.4 L112 117.2 L120 117.2 L128 117.3 L136 117.7 L144 118.3 L152 119.0 L160 119.8 L168 120.7 L176 121.7 L184 122.6 L192 123.5 L200 124.3 L208 124.9 L216 125.4 L224 125.6 L232 125.5 L240 125.2 L248 124.7" stroke-width="0.88" stroke-dasharray=".1 3.4"/>
-    <path d="M-8 128.6 L0 129.1 L8 129.3 L16 129.4 L24 129.2 L32 128.9 L40 128.4 L48 127.8 L56 127.1 L64 126.4 L72 125.7 L80 125.1 L88 124.5 L96 124.1 L104 123.9 L112 123.8 L120 123.9 L128 124.2 L136 124.6 L144 125.2 L152 126.0 L160 126.8 L168 127.6 L176 128.5 L184 129.3 L192 130.0 L200 130.5 L208 130.9 L216 131.1 L224 131.1 L232 130.8 L240 130.3 L248 129.6" stroke-width="0.92" stroke-dasharray=".1 3.5"/>
-    <path d="M-8 134.6 L0 135.0 L8 135.1 L16 135.1 L24 134.9 L32 134.6 L40 134.1 L48 133.6 L56 133.0 L64 132.4 L72 131.9 L80 131.4 L88 131.0 L96 130.8 L104 130.7 L112 130.7 L120 130.9 L128 131.3 L136 131.8 L144 132.4 L152 133.1 L160 133.9 L168 134.6 L176 135.3 L184 135.9 L192 136.4 L200 136.8 L208 137.0 L216 136.9 L224 136.7 L232 136.2 L240 135.5 L248 134.6" stroke-width="0.96" stroke-dasharray=".1 3.6"/>
-    <path d="M-8 140.7 L0 141.0 L8 141.1 L16 141.1 L24 140.9 L32 140.6 L40 140.2 L48 139.7 L56 139.3 L64 138.8 L72 138.4 L80 138.1 L88 137.8 L96 137.7 L104 137.7 L112 137.9 L120 138.2 L128 138.6 L136 139.1 L144 139.7 L152 140.3 L160 141.0 L168 141.6 L176 142.1 L184 142.6 L192 142.9 L200 143.0 L208 143.0 L216 142.7 L224 142.3 L232 141.6 L240 140.8 L248 139.8" stroke-width="1.00" stroke-dasharray=".1 3.7"/>
-    <path d="M-8 147.0 L0 147.3 L8 147.4 L16 147.3 L24 147.2 L32 146.9 L40 146.6 L48 146.2 L56 145.9 L64 145.5 L72 145.2 L80 145.0 L88 144.9 L96 144.9 L104 145.1 L112 145.3 L120 145.6 L128 146.0 L136 146.5 L144 147.0 L152 147.6 L160 148.1 L168 148.5 L176 148.9 L184 149.2 L192 149.3 L200 149.2 L208 148.9 L216 148.5 L224 147.9 L232 147.1 L240 146.1 L248 145.0" stroke-width="1.04" stroke-dasharray=".1 3.8"/>
-    <path d="M-8 153.5 L0 153.7 L8 153.8 L16 153.8 L24 153.7 L32 153.5 L40 153.2 L48 153.0 L56 152.7 L64 152.5 L72 152.4 L80 152.3 L88 152.3 L96 152.4 L104 152.5 L112 152.8 L120 153.1 L128 153.5 L136 154.0 L144 154.4 L152 154.8 L160 155.2 L168 155.4 L176 155.6 L184 155.7 L192 155.6 L200 155.3 L208 154.9 L216 154.3 L224 153.5 L232 152.6 L240 151.5 L248 150.4" stroke-width="1.08" stroke-dasharray=".1 3.9"/>
-    <path d="M-8 160.1 L0 160.3 L8 160.4 L16 160.5 L24 160.4 L32 160.3 L40 160.2 L48 160.0 L56 159.9 L64 159.8 L72 159.7 L80 159.7 L88 159.8 L96 159.9 L104 160.2 L112 160.4 L120 160.7 L128 161.1 L136 161.4 L144 161.7 L152 162.0 L160 162.2 L168 162.3 L176 162.3 L184 162.1 L192 161.8 L200 161.4 L208 160.8 L216 160.0 L224 159.2 L232 158.2 L240 157.1 L248 155.9" stroke-width="1.12" stroke-dasharray=".1 4.0"/>
-    <path d="M-8 166.9 L0 167.1 L8 167.3 L16 167.4 L24 167.4 L32 167.4 L40 167.4 L48 167.3 L56 167.3 L64 167.3 L72 167.3 L80 167.4 L88 167.5 L96 167.7 L104 167.9 L112 168.1 L120 168.3 L128 168.6 L136 168.8 L144 168.9 L152 169.1 L160 169.1 L168 169.0 L176 168.8 L184 168.5 L192 168.0 L200 167.4 L208 166.7 L216 165.8 L224 164.9 L232 163.8 L240 162.7 L248 161.6" stroke-width="1.17" stroke-dasharray=".1 4.2"/>
-    <path d="M-8 173.8 L0 174.2 L8 174.4 L16 174.5 L24 174.7 L32 174.7 L40 174.8 L48 174.8 L56 174.9 L64 175.0 L72 175.0 L80 175.2 L88 175.3 L96 175.4 L104 175.6 L112 175.8 L120 175.9 L128 176.0 L136 176.1 L144 176.1 L152 176.1 L160 175.9 L168 175.6 L176 175.3 L184 174.8 L192 174.1 L200 173.4 L208 172.6 L216 171.7 L224 170.6 L232 169.6 L240 168.5 L248 167.4" stroke-width="1.21" stroke-dasharray=".1 4.3"/>
-    <path d="M-8 181.0 L0 181.4 L8 181.7 L16 181.9 L24 182.1 L32 182.3 L40 182.4 L48 182.6 L56 182.7 L64 182.8 L72 182.9 L80 183.0 L88 183.1 L96 183.3 L104 183.3 L112 183.4 L120 183.4 L128 183.4 L136 183.3 L144 183.2 L152 182.9 L160 182.6 L168 182.2 L176 181.6 L184 181.0 L192 180.3 L200 179.4 L208 178.5 L216 177.5 L224 176.5 L232 175.5 L240 174.4 L248 173.4" stroke-width="1.25" stroke-dasharray=".1 4.4"/>
-  </g>
-  <g transform="translate(104 120) scale(1.3)" stroke-linejoin="round">
-    <path d="M-72 9-1 45 70 9-1-27Z" fill="#e3eef4" fill-opacity=".86" stroke="#1594ad" stroke-width=".7" stroke-dasharray="1 2.4"/>
-    <path d="M-49 7 0 31 46 8V-36L24-54 0-19-49-42Z" fill="#ffffff" stroke="#1f7f9c" stroke-width=".9"/>
-    <path d="M-49 7 0 31 46 8V-36L24-54 0-19-49-42Z" fill="url(#pd-samples)"/>
-    <path d="M0-19v50L46 8" fill="none" stroke="#4fa9c2" stroke-dasharray="1 2"/>
-    <path d="m-53-43 25-35 54 25L1-16Z" fill="#dcebf5" stroke="#1f86b5"/>
-    <path d="m-28-78 24 17 54 26-24-18Z" fill="#cfdff0" stroke="#6a6fd0" stroke-width=".9"/>
-    <g transform="matrix(1 .46 -.64 .91 -28 -72)">
-      <rect width="45" height="31" fill="url(#pd-glass)" stroke="#0f6f96" stroke-width="1.35"/>
-      <path d="M11 0v31m11-31v31m12-31v31M0 15.5h45" fill="none" stroke="#a5dcf5" stroke-width=".85"/>
-      <rect width="45" height="31" fill="#5be2ff" opacity=".08"/>
-    </g>
-    <g transform="matrix(1 .48 0 1 -43 -20)"><use href="#pd-windows"/><use href="#pd-windows" x="19"/></g>
-    <g transform="matrix(.83 -.42 0 1 6 -2)"><rect width="10" height="25" fill="#3b5d73" stroke="#6f7f8a"/><circle cx="8" cy="13" r=".9" fill="#ffcf7d"/><use href="#pd-windows" x="21" y="-4"/></g>
-  </g>
-  <g transform="translate(30 158) scale(1.25)"><path d="M0 0v-15m0 6-4-5m4 2 4-5" fill="none" stroke="#2a8ea6" stroke-width="1"/><g fill="#12a3b8"><circle cx="0.9" cy="-23.0" r="0.8"/><circle cx="-1.2" cy="-21.4" r="0.9"/><circle cx="0.2" cy="-26.0" r="1.1"/><circle cx="1.5" cy="-20.2" r="0.8"/><circle cx="-2.7" cy="-23.7" r="1.0"/><circle cx="2.5" cy="-25.4" r="0.8"/><circle cx="-0.9" cy="-18.4" r="0.9"/><circle cx="-1.6" cy="-27.6" r="1.1"/><circle cx="3.5" cy="-21.1" r="0.8"/><circle cx="-3.7" cy="-20.8" r="1.0"/><circle cx="1.8" cy="-28.5" r="0.8"/><circle cx="1.3" cy="-16.9" r="0.9"/><circle cx="-3.9" cy="-26.3" r="1.1"/><circle cx="4.6" cy="-24.5" r="0.8"/><circle cx="-2.8" cy="-17.1" r="1.0"/><circle cx="-0.7" cy="-30.4" r="0.8"/><circle cx="4.0" cy="-18.1" r="0.9"/><circle cx="-5.4" cy="-22.7" r="1.1"/><circle cx="3.9" cy="-28.7" r="0.8"/><circle cx="-0.3" cy="-14.7" r="1.0"/><circle cx="-3.7" cy="-29.6" r="0.8"/><circle cx="5.9" cy="-21.8" r="0.9"/><circle cx="-5.0" cy="-17.9" r="1.1"/><circle cx="1.4" cy="-31.9" r="0.8"/><circle cx="3.2" cy="-14.9" r="1.0"/><circle cx="-6.2" cy="-25.9" r="0.8"/><circle cx="6.0" cy="-27.1" r="0.9"/><circle cx="-2.6" cy="-13.9" r="1.1"/><circle cx="-2.3" cy="-32.5" r="0.8"/><circle cx="6.2" cy="-18.2" r="1.0"/><circle cx="-6.9" cy="-20.3" r="0.8"/><circle cx="3.9" cy="-31.9" r="0.9"/><circle cx="1.2" cy="-12.4" r="1.1"/><circle cx="-5.9" cy="-29.7" r="0.8"/></g></g>
-  <path d="M160 137 183 150" fill="none" stroke="#e07f24" stroke-width="1" stroke-linecap="round" stroke-dasharray=".2 2.6"/>
-  <g stroke-linejoin="round">
-    <path d="M183.0 148.5 L198.0 156.0 L198.0 118.0 L183.0 110.5Z" fill="#ffffff" stroke="#1f7f9c" stroke-width="1.1"/>
-    <path d="M183.0 148.5 L198.0 156.0 L198.0 118.0 L183.0 110.5Z" fill="url(#pd-samples)"/>
-    <path d="M198.0 156.0 L211.0 149.5 L211.0 111.5 L198.0 118.0Z" fill="#dcebf5" stroke="#1f86b5" stroke-width="1.1"/>
-    <path d="M183.0 110.5 L198.0 118.0 L211.0 111.5 L196.0 104.0Z" fill="#cfdff0" stroke="#6a6fd0" stroke-width="1"/>
-    <path d="M186.0 145.4 L195.3 150.1 L195.3 142.5 L186.0 137.8Z" fill="url(#pd-room)"/>
-    <path d="M186.0 134.8 L195.3 139.5 L195.3 131.8 L186.0 127.2Z" fill="url(#pd-room)"/>
-    <path d="M186.0 124.2 L195.3 128.8 L195.3 121.2 L186.0 116.6Z" fill="#e07f24" fill-opacity=".22"/>
-  </g>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
+<style>
+text{font:600 12px "Inter","Segoe UI",system-ui,sans-serif;fill:#5e584d}
+.wall{fill:#f6efe2;stroke:#13254d;stroke-width:2}.side{fill:#ead9c0}.roof{fill:#4a5f9c}.pv{fill:#4c7cf0}.pvl{fill:none;stroke:#2f4682;stroke-width:1}
+.win{fill:#f2a531}.frame{fill:none;stroke:#13254d;stroke-width:2}.door{fill:#13254d}.chim{fill:#4a5f9c}
+.bat{fill:#13254d}.batl{fill:none;stroke:#7fa0ff;stroke-width:2}.ground{stroke:#15171d;stroke-width:2}
+.dim{fill:none;stroke:#d9480f;stroke-width:1}.dimt{fill:#d9480f}
+</style>
+<path class="ground" d="M36 286H444"/>
+<rect class="chim" x="276" y="80" width="18" height="34"/>
+<rect class="wall" x="112" y="186" width="240" height="100"/>
+<path class="roof" d="M100 186 168 104H296L364 186Z"/>
+<path class="pv" d="M173.5 116H194.5L180.6 144H150.3Z"/><path class="pv" d="M197.5 116H218.5L213.9 144H183.6Z"/><path class="pv" d="M221.5 116H242.5L247.1 144H216.9Z"/><path class="pv" d="M245.5 116H266.5L280.4 144H250.1Z"/><path class="pv" d="M269.5 116H290.5L313.7 144H283.4Z"/><path class="pv" d="M145.4 150H177.6L163.7 178H122.1Z"/><path class="pv" d="M180.6 150H212.9L208.2 178H166.7Z"/><path class="pv" d="M215.9 150H248.1L252.8 178H211.2Z"/><path class="pv" d="M251.1 150H283.4L297.3 178H255.8Z"/><path class="pv" d="M286.4 150H318.6L341.9 178H300.3Z"/>
+<rect class="win" x="140" y="206" width="44" height="36"/><path class="frame" d="M140 206h44v36h-44zM162 206v36M140 224h44"/>
+<rect class="win" x="280" y="206" width="44" height="36"/><path class="frame" d="M280 206h44v36h-44zM302 206v36M280 224h44"/>
+<rect class="door" x="214" y="226" width="36" height="60"/>
+<rect class="bat" x="366" y="226" width="30" height="60"/><path class="batl" d="M373 240h16M373 250h16M373 260h16"/>
+<path class="dim" d="M406 226V286M402 226h8M402 286h8"/><text class="dimt" x="414" y="260">5 kWh</text>
+<path class="dim" d="M168 304H296M168 300v8M296 300v8"/><text class="dimt" x="232" y="322" text-anchor="middle">4 kWp array · 10 panels</text>
 </svg>

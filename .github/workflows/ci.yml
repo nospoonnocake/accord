@@ -89,12 +89,14 @@ jobs:
         working-directory: relay
         run: npx --yes wrangler@4.169.1 deploy --dry-run --outdir "$RUNNER_TEMP/relay-build"
 
-      - name: Every string of the household site is translated (French, German, Polish, Spanish)
+      - name: Every string of the household and supplier sites is translated (French, German, Polish, Spanish)
         # Runs once the dictionaries (sites/household/lang/<code>.js) are committed.
         if: hashFiles('sites/household/lang/fr.js') != ''
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
           node ops/l10n-keys.mjs --check
+          node ops/l10n-keys.mjs --check --site sites/suppliers/supplier-a
+          node ops/l10n-keys.mjs --check --site sites/suppliers/supplier-b
 
       - name: Security headers and CSP (staged sites in headless Chrome)
         run: |

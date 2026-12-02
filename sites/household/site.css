@@ -3,64 +3,72 @@
    one. Pages add their own stylesheets on top. */
 
 :root {
-  /* Text, lines and accents */
-  --ink: #eaf8ff; --muted: #c3d5e3; --line: #35576f; --header-ink: #f0fbff;
-  --cyan: #8beefa; --amber: #ffc885; --violet: #b9a2ff; --green: #5fd69b; --red: #ff8a8a; --slate: #628295;
-  --on-accent: #05202d; --on-amber: #2a1a05; --on-red: #2a0808; --on-ink: #05202d; --hi-ink: #fff;
-  --bright: #9ff0ff; --bright-2: #d6fbff; --bright-warm: #ffd9a8; --code: #cfeaf7; --intro: #dbe8f1;
+  /* Type: Fraunces for headings and figures, Inter for reading text and controls (fonts/). */
+  --serif: "Fraunces", "Iowan Old Style", Charter, Cambria, Georgia, serif;
+  --display: "Fraunces", "Iowan Old Style", Charter, Cambria, Georgia, serif;
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --r: 2px;
+  /* Night: deep navy, warm white ink, solar orange for action, sun yellow for highlights.
+     --cyan is the accent's historic name; every stylesheet and drawing reads it. */
+  --ink: #f1ede4; --muted: #a9b0c0; --line: #2b3550; --header-ink: #f6f2ea;
+  --cyan: #ff7040; --amber: #ffcf5a; --violet: #c8cbe0; --green: #f1ede4; --red: #ff8a66; --slate: #7d859a;
+  --on-accent: #1a0a03; --on-amber: #1e1405; --on-red: #2a0808; --on-ink: #0e1424; --hi-ink: #fff;
+  --bright: #f6f2ea; --bright-2: #fff; --bright-warm: #ff7040; --code: #e6e2d8; --intro: #d6d9e3;
+  --band: #15285a; --band-ink: #f6f2ea; --band-muted: #c2cae0; --sun: #ffcf5a;
   /* Surfaces */
-  --page: #08192e; --card: rgba(8,26,45,.96); --card-2: rgba(8,26,45,.9); --tile: #0d2438;
-  --panel: #122d40; --panel-2: #0c2032; --well: #0b1d2e; --well-2: #10293d;
-  --field: #0c2032; --field-edge: #7291a5; --track: #1a3447;
-  --hair: #24445a; --hair-2: #2f5a72; --axis: #4b6b82; --faint: #6f8ea3; --faint-2: #8aa4b6; --bus: #58859a;
-  --shadow: #01081438; --shadow-2: #01081466; --head-edge: #54708b80; --ghost-bg: #08192eb3;
-  --region: rgba(139,238,250,.10); --region-edge: rgba(139,238,250,.55);
+  --page: #0a0f1c; --card: #101829; --card-2: #121a2e; --tile: #141d33;
+  --panel: #152038; --panel-2: #121a2e; --well: #111a2d; --well-2: #1a2540;
+  --field: #121a2e; --field-edge: #6c7590; --track: #223050;
+  --hair: #1f2a45; --hair-2: #2b3550; --axis: #4d587a; --faint: #8891a8; --faint-2: #99a1b6; --bus: #4d587a;
+  --shadow: #0000; --shadow-2: #0007; --head-edge: #2b3550; --ghost-bg: transparent;
+  --region: rgba(255,112,64,.08); --region-edge: rgba(255,112,64,.5);
   /* States */
-  --good-bg: #0f3b2e; --good-ink: #d9ffe9; --bad-bg: #45141c; --bad-ink: #ffe3e3; --bad-ink-2: #ffc2c2;
-  --info-bg: #0d2a3d; --warm-ink: #ffd9c2; --nodeal: #ffb48a; --rail-error: #ffb4a8;
-  --amber-soft: #e9c79b; --amber-pale: #ffe2bd;
-  /* The page backdrop: the illustration under a scrim of the page colour */
-  --scrim: 3,14,29; --scene-live: url("./solar-district.svg"); --scene-still: url("./solar-district-still.svg");
-  --scene: var(--scene-live); --sky: linear-gradient(155deg, #06172a 38%, #1b1839 85%, #2b173b);
+  --good-bg: transparent; --good-ink: #f1ede4; --bad-bg: #2a1814; --bad-ink: #ffd9d2; --bad-ink-2: #ffbdb2;
+  --info-bg: #141d33; --warm-ink: #ffd3b8; --nodeal: #ff9d73; --rail-error: #ff9f8f;
+  --amber-soft: #c9b98f; --amber-pale: #f1dba8;
+  /* No backdrop illustration */
+  --scrim: 14,20,36; --scene-live: none; --scene-still: none;
+  --scene: var(--scene-live); --sky: #0e1424;
   /* The guided demo: its board, and the browser, relay and vault areas behind the scenes */
-  --page-rgb: 8,25,46; --veil: 4,16,31; --bar-bg: #061526e0; --bar-edge: #54708b55;
-  --stage: #071829f7; --stage-solid: #071829; --tabs-bg: #0a2034; --tab: #112c41; --board-shadow: #01081450;
-  --frame-shadow: 0 18px 60px #000a, 0 0 0 1px #ffffff1f; --cyan-deep: #4bb8c9;
-  --vault-bg: #1f180d; --token-bg: #0e2a3d;
-  --relay-bg: #131233; --relay-bg-2: #17163a; --relay-token-bg: #1c1a45; --relay-edge: #4a3f86; --relay-dash: #5b4fa8;
-  --relay-mid: #7d6fd0; --relay-mid-2: #8f7fe0; --relay-code-edge: #9d8ee6; --relay-ink: #cfc2ff; --relay-ink-2: #9d92d6;
-  /* The note bubble is the opposite of the stage it sits on */
-  --bubble-bg: #f3fbff; --bubble-ink: #0b2233; --bubble-btn-ink: #fff; --bubble-muted: #5d7482; --bubble-shadow: #010814c0;
-  --bubble-ok-bg: #d9f3e4; --bubble-ok-ink: #11663f; --bubble-ok-edge: #7cc9a0; --bubble-violet: #5a45c8;
+  --page-rgb: 14,20,36; --veil: 14,20,36; --bar-bg: #0e1424f2; --bar-edge: #2b3550;
+  --stage: #101830; --stage-solid: #101830; --tabs-bg: #121a2e; --tab: #152038; --board-shadow: #0000;
+  --frame-shadow: 0 0 0 1px #2b3550; --cyan-deep: #d9582e;
+  --vault-bg: #1c2440; --token-bg: #1a2540;
+  --relay-bg: #141d33; --relay-bg-2: #16203a; --relay-token-bg: #1f2b48; --relay-edge: #3a4566; --relay-dash: #4d587a;
+  --relay-mid: #8891a8; --relay-mid-2: #99a1b6; --relay-code-edge: #a9b0c0; --relay-ink: #e6e2d8; --relay-ink-2: #b7bfd3;
+  /* The note is paper on the stage */
+  --bubble-bg: #152038; --bubble-ink: #f1ede4; --bubble-btn-ink: #0e1424; --bubble-muted: #a9b0c0; --bubble-shadow: #0000;
+  --bubble-ok-bg: transparent; --bubble-ok-ink: #f1ede4; --bubble-ok-edge: transparent; --bubble-violet: #c8cbe0;
 }
 :root[data-theme="light"] {
-  --ink: #0f2a3d; --muted: #4a6072; --line: #c3d1db; --header-ink: #0f2a3d;
-  --cyan: #0a6c84; --amber: #8f520c; --violet: #5540bf; --green: #17703f; --red: #b3261e; --slate: #6f8796;
-  --on-accent: #fff; --on-amber: #fff; --on-red: #fff; --on-ink: #fff; --hi-ink: #0f2a3d;
-  --bright: #0a6c84; --bright-2: #064a5c; --bright-warm: #8f520c; --code: #1d4257; --intro: #24404f;
-  --page: #eef3f6; --card: rgba(255,255,255,.96); --card-2: rgba(255,255,255,.92); --tile: #f4f8fa;
-  --panel: #fff; --panel-2: #f3f7f9; --well: #f1f5f8; --well-2: #e1f0f4;
-  --field: #fff; --field-edge: #93a8b6; --track: #dbe5eb;
-  --hair: #d5e0e7; --hair-2: #b9cbd6; --axis: #8ea5b3; --faint: #5f7888; --faint-2: #6f8796; --bus: #9fb4c1;
-  --shadow: #0f2a3d1f; --shadow-2: #0f2a3d33; --head-edge: #c3d1db; --ghost-bg: #ffffffcc;
-  --region: rgba(10,108,132,.08); --region-edge: rgba(10,108,132,.5);
-  --good-bg: #e4f4ea; --good-ink: #124d31; --bad-bg: #fdecea; --bad-ink: #7a1a14; --bad-ink-2: #8f1f18;
-  --info-bg: #e6f2f6; --warm-ink: #7a3a10; --nodeal: #a8501a; --rail-error: #b3261e;
-  --amber-soft: #7a5a2a; --amber-pale: #6b3f0a;
-  --scrim: 238,243,246; --scene-live: url("./solar-district-light.svg"); --scene-still: url("./solar-district-still-light.svg");
-  --sky: linear-gradient(155deg, #eef5f9 38%, #efeaf7 85%, #f6e9f1);
-  --page-rgb: 238,243,246; --veil: 238,243,246; --bar-bg: #ffffffe6; --bar-edge: #c3d1db;
-  --stage: #f7fafcf7; --stage-solid: #f7fafc; --tabs-bg: #e9eff3; --tab: #fff; --board-shadow: #0f2a3d26;
-  --frame-shadow: 0 16px 44px #0f2a3d2e, 0 0 0 1px #0f2a3d24; --cyan-deep: #3d9db3;
-  --vault-bg: #fff6e6; --token-bg: #e6f2f6;
-  --relay-bg: #f4f1ff; --relay-bg-2: #f7f5ff; --relay-token-bg: #ece8ff; --relay-edge: #c9bff0; --relay-dash: #b3a8ea;
-  --relay-mid: #7a68d8; --relay-mid-2: #8573dc; --relay-code-edge: #8573dc; --relay-ink: #4a36b0; --relay-ink-2: #6a5cc0;
-  --bubble-bg: #0f2a3d; --bubble-ink: #f3fbff; --bubble-btn-ink: #0f2a3d; --bubble-muted: #a9bfcc; --bubble-shadow: #0f2a3d59;
-  --bubble-ok-bg: #1d4a37; --bubble-ok-ink: #9be7c0; --bubble-ok-edge: #3f9c6d; --bubble-violet: #cfc2ff;
+  --ink: #15171d; --muted: #565a66; --line: #ddd5c4; --header-ink: #15171d;
+  --cyan: #d9480f; --amber: #8a5a00; --violet: #2c3552; --green: #15171d; --red: #a61b2b; --slate: #8a8578;
+  --on-accent: #fff; --on-amber: #fff; --on-red: #fff; --on-ink: #fff; --hi-ink: #15171d;
+  --bright: #15171d; --bright-2: #000; --bright-warm: #d9480f; --code: #22252c; --intro: #2c2f37;
+  --band: #13254d; --band-ink: #fbf8f1; --band-muted: #c3cadc; --sun: #ffc53d;
+  --page: #fbf8f1; --card: #fffdf8; --card-2: #fffdf8; --tile: #f4efe4;
+  --panel: #fffdf8; --panel-2: #f5f0e6; --well: #f3eee3; --well-2: #ece5d6;
+  --field: #fff; --field-edge: #9a9383; --track: #ebe4d6;
+  --hair: #ebe4d6; --hair-2: #d6cdbb; --axis: #a39b8a; --faint: #706a5e; --faint-2: #7b7568; --bus: #b3ab9b;
+  --shadow: #0000; --shadow-2: #15171d14; --head-edge: #ddd5c4; --ghost-bg: transparent;
+  --region: rgba(217,72,15,.06); --region-edge: rgba(217,72,15,.45);
+  --good-bg: transparent; --good-ink: #15171d; --bad-bg: #f9e4e1; --bad-ink: #7a1520; --bad-ink-2: #8d1a26;
+  --info-bg: #f3eee3; --warm-ink: #7a3a12; --nodeal: #a04d1c; --rail-error: #a61b2b;
+  --amber-soft: #6e5a3a; --amber-pale: #4a4237;
+  --scrim: 251,248,241; --scene-live: none; --scene-still: none;
+  --sky: #fbf8f1;
+  --page-rgb: 251,248,241; --veil: 251,248,241; --bar-bg: #fbf8f1f2; --bar-edge: #ddd5c4;
+  --stage: #fffdf8; --stage-solid: #fffdf8; --tabs-bg: #f5f0e6; --tab: #fffdf8; --board-shadow: #0000;
+  --frame-shadow: 0 0 0 1px #d6cdbb; --cyan-deep: #e86a3a;
+  --vault-bg: #fff4d4; --token-bg: #f3eee3;
+  --relay-bg: #eef0f6; --relay-bg-2: #f2f3f8; --relay-token-bg: #e3e7f0; --relay-edge: #b7bfd3; --relay-dash: #9aa3ba;
+  --relay-mid: #5d6680; --relay-mid-2: #6a7390; --relay-code-edge: #5d6680; --relay-ink: #13254d; --relay-ink-2: #3d4766;
+  --bubble-bg: #fffdf8; --bubble-ink: #15171d; --bubble-btn-ink: #fffdf8; --bubble-muted: #565a66; --bubble-shadow: #0000;
+  --bubble-ok-bg: transparent; --bubble-ok-ink: #15171d; --bubble-ok-edge: transparent; --bubble-violet: #13254d;
 }
 
 * { box-sizing: border-box }
-body { position: relative; isolation: isolate; margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 "DM Sans",system-ui,sans-serif }
+body { position: relative; isolation: isolate; margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.6 var(--sans) }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgba(var(--scrim),.92), rgba(var(--scrim),.75) 28%, transparent 57%),
@@ -71,34 +79,36 @@ header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .55re
 header span { font-weight: 450; color: var(--muted) }
 header a, main a { color: var(--cyan) }
 main { padding: 2.5rem 0 }
-h1 { font: 500 clamp(2.6rem,7vw,4.8rem)/1.08 Georgia,serif; margin: 0 }
-h2 { margin: 0; font-size: 1.4rem }
+h1 { font: 500 clamp(2.6rem,7vw,4.8rem)/1.04 var(--display); letter-spacing: -.015em; margin: 0 }
+h2 { margin: 0; font: 500 1.65rem/1.2 var(--serif); letter-spacing: -.005em }
+h3 { font-family: var(--serif); font-weight: 600 }
 .intro { max-width: 42rem; font-size: 1.15rem }
-main > section { margin: 1.6rem 0; padding: clamp(1rem,4vw,2rem); background: var(--card); border: 1px solid var(--line); border-radius: .6rem; box-shadow: 0 14px 50px var(--shadow) }
+/* Sections are chapters on one sheet: a heavy rule above, no box around. */
+main > section { margin: 3.2rem 0 0; padding: 1.4rem 0 0; border-top: 2px solid var(--ink) }
 
 /* The header's switches: motion, theme and language */
 .prefs { display: flex; align-items: center; gap: .55rem; margin-left: auto }
 header .brand { font-weight: 750; color: var(--header-ink) }
-.lang-select { padding: .15rem .35rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--page); color: var(--muted); font: 450 .85rem/1.5 inherit; font-family: inherit; cursor: pointer }
+.lang-select { padding: .15rem .35rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--page); color: var(--muted); font: 450 .85rem/1.5 inherit; font-family: inherit; cursor: pointer }
 .lang-select:hover { border-color: var(--cyan); color: var(--ink) }
 /* In another language the page waits, unseen, for its words (see lang.js). */
 html[data-l10n="pending"] body { visibility: hidden }
 .motion-option { cursor: pointer; color: var(--muted); font-size: .85rem; font-weight: 450; white-space: nowrap }
 .motion-option input { accent-color: var(--cyan); vertical-align: middle }
-.theme-toggle { display: inline-flex; align-items: center; gap: .4rem; align-self: center; padding: .15rem .6rem; border: 1px solid var(--line); border-radius: 2rem; background: none; color: var(--muted); font: 450 .85rem/1.5 inherit; font-family: inherit; white-space: nowrap; cursor: pointer }
+.theme-toggle { display: inline-flex; align-items: center; gap: .4rem; align-self: center; padding: .15rem .6rem; border: 1px solid var(--line); border-radius: var(--r); background: none; color: var(--muted); font: 450 .85rem/1.5 inherit; font-family: inherit; white-space: nowrap; cursor: pointer }
 .theme-toggle:hover { border-color: var(--cyan); color: var(--ink) }
 .theme-toggle::before { content: ""; width: .8rem; height: .8rem; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%) }
 body:has(#pause-scene:checked) { --scene: var(--scene-still) }
 /* Pictures drawn once for each theme */
 :root:not([data-theme="light"]) .only-light, :root[data-theme="light"] .only-dark { display: none }
 
-#request, .primary-link, .street button { display: inline-block; border: 1px solid var(--cyan); border-radius: .4rem; padding: .65rem 1rem; background: var(--cyan); color: var(--on-accent); font: inherit; font-weight: 650; text-decoration: none; cursor: pointer }
+#request, .primary-link, .street button { display: inline-block; border: 1px solid var(--cyan); border-radius: var(--r); padding: .65rem 1rem; background: var(--cyan); color: var(--on-accent); font: inherit; font-weight: 650; text-decoration: none; cursor: pointer }
 #request { padding: .8rem 1.3rem }
 #request:disabled { opacity: .65 }
 .street button:disabled { opacity: .6; cursor: wait }
 .street #cancel, .street #skip { color: var(--cyan); background: var(--tab); border-color: var(--line) }
 #offer { overflow-wrap: anywhere }
-#agent-app { --ns-primary: #205647; --ns-accent: #205647; background: #fff; color: #172c3d; border-radius: .45rem; overflow: hidden }
+#agent-app { --ns-primary: #205647; --ns-accent: #205647; background: #fff; color: #172c3d; border-radius: var(--r); overflow: hidden }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px }
 
 .solar-hero { display: grid; align-items: center; min-height: clamp(20rem, 47vh, 32rem); padding: 1.5rem 0 }
@@ -110,11 +120,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .compact .intro { max-width: 45ch }
 
 .numbers, .fields { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.2rem 0 }
-.numbers strong { display: block; font: 500 2.7rem/1 Georgia,serif }
+.numbers strong { display: block; font: 500 2.7rem/1 var(--serif); font-variant-numeric: lining-nums tabular-nums }
 .street .numbers strong { color: var(--bright); font-family: system-ui,sans-serif; font-variant-numeric: tabular-nums }
 .fields label { display: grid; gap: .3rem }
 .fields input, .fields select { width: 12rem; max-width: 100%; padding: .5rem; color: inherit; font: inherit }
-.street input:not([type=checkbox]), .street select { background: var(--field); color: var(--ink); border: 1px solid var(--field-edge); border-radius: .3rem }
+.street input:not([type=checkbox]), .street select { background: var(--field); color: var(--ink); border: 1px solid var(--field-edge); border-radius: var(--r) }
 .street pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem }
 .street details { margin: 1rem 0 }
 .street [hidden] { display: none }

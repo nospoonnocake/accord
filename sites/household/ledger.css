@@ -1,0 +1,896 @@
+/* The print direction, applied to the components the older stylesheets draw: loaded last on
+   every page. Text instead of chips, rules instead of boxes, one accent for what you can do,
+   and status shown by a mark and a word, not a filled badge. */
+
+/* ---- Progress: a line of words, the current one underlined ----------------------------------- */
+
+.rail { padding: 0; background: none; border: 0; backdrop-filter: none; gap: 0 }
+.rail li { display: flex; justify-content: center; align-items: baseline; gap: .35rem; padding: .35rem .2rem .45rem; border-bottom: 2px solid transparent; font-size: .8rem }
+.rail li + li::before, .rail li + li::after { display: none }
+.rail .n { width: auto; height: auto; border: 0; border-radius: 0; background: none !important; color: inherit !important; font: 600 .8rem/1 var(--sans); animation: none !important }
+.rail [data-state="current"] { border-bottom-color: var(--cyan); color: var(--ink) }
+.rail [data-state="done"] { color: var(--ink) }
+.rail [data-state="done"] .n { color: var(--green) !important }
+.walk .rail li { gap: .3rem; font-size: .8rem }
+.walk .rail .n { width: auto; height: auto; font-size: .8rem }
+
+/* The two views of each step: underlined tabs, not buttons. */
+.walk .street button.tab { padding: .35rem .1rem; margin-right: 1.1rem; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--muted); font: 600 .92rem/1.4 var(--sans) }
+.walk .street button.tab b { display: inline; width: auto; height: auto; border: 0; border-radius: 0; font: inherit; color: inherit }
+.walk .street button.tab b::after { content: "." }
+.walk .street button.tab[aria-pressed="true"] { background: none; border-bottom-color: var(--cyan); color: var(--ink) }
+.walk .street .guide-buttons button.tab { margin: 0 0 0 .9rem; padding: .3rem 0; border-bottom: 1px solid var(--line) }
+.walk .street .guide-buttons button.tab:hover { border-bottom-color: var(--ink); color: var(--ink) }
+.board-tabs { padding: .2rem 1rem 0; background: none }
+.guide-phase { border: 0; padding: 0; letter-spacing: .1em }
+/* One counter for the tour: the footer's. The note keeps only its words. */
+.xr-callout-count { display: none }
+
+/* ---- Marks instead of chips ------------------------------------------------------------------ */
+
+.xr-truth { padding: 0; border: 0 !important; border-radius: 0; background: none !important; font-size: 11.5px; font-weight: 650; letter-spacing: .03em }
+.xr-truth[data-truth="private"] { font-style: italic }
+.xr-stage-mark { border-radius: 0; border: 0; width: auto; height: auto; background: none !important; font: 500 15px/1.3 var(--serif); color: var(--muted) }
+.xr-stages > li[data-ok="1"] .xr-stage-mark { color: var(--green) }
+.xr-stages > li[data-ok="0"] .xr-stage-mark { color: var(--red) }
+
+/* ---- Notes beside the text, not tinted boxes ------------------------------------------------- */
+
+.watch { padding: .1rem 0 .1rem .9rem; border-left: 1px solid var(--ink); border-radius: 0; background: none; color: var(--muted); font-style: italic }
+.watch b { font-style: normal; color: var(--ink) }
+.kicker { color: var(--cyan) }
+
+/* ---- The verifier ------------------------------------------------------------------------------ */
+
+.solar-hero h1 { font-family: var(--serif); font-weight: 500; letter-spacing: -.03em; line-height: 1 }
+.verify .solar-hero { min-height: 0; padding: 2.6rem 0 1.4rem }
+.verify .solar-hero > div { width: min(100%, 44rem) }
+/* One filled button per part: the rest are quiet. */
+.verify .actions button:not(#create):not(#close) { background: transparent; color: var(--ink); border: 1px solid var(--ink) }
+.verify .actions button:not(#create):not(#close):hover { background: var(--ink); color: var(--page) }
+.part-nav { padding: .5rem 0; background: var(--page); border-bottom: 1px solid var(--line) }
+.part-nav ol { gap: 0 }
+.part-nav a { padding: .3rem .4rem .35rem 0; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none !important }
+.part-nav .n { width: auto; height: auto; border: 0; border-radius: 0; background: none !important; color: var(--muted) !important; font-weight: 600 }
+.part-nav a[aria-current="true"] { border-bottom-color: var(--cyan) }
+
+/* ---- The settlement chart: ink dots, a vermilion step, nothing tinted ----------------------------- */
+
+.scan { background: none; border: 0; border-top: 1px solid var(--line); padding: 1rem 0 .6rem }
+.scan[data-phase="verdict"][data-outcome="SETTLED"] .scan-caption { color: var(--ink) }
+.scan-region, .scan[data-phase="verdict"][data-outcome="SETTLED"] .scan-region, .scan[data-phase="verdict"][data-outcome="NO_DEAL"] .scan-region { fill: none; stroke: var(--ink); stroke-dasharray: 3 3; stroke-width: 1 }
+.scan[data-phase="verdict"][data-outcome="SETTLED"] .scan-corner { stroke: var(--ink) }
+.scan-dot, .scan-dot.is-in { fill: var(--muted); stroke: var(--muted) }
+.scan-dot.is-locked { fill: var(--ink); stroke: var(--ink) }
+.scan-dot.is-you, .scan-dot.is-you:not(.is-locked):not(.is-out-price):not(.is-out-size) { stroke: var(--cyan); fill: var(--cyan) }
+.scan-tag.is-you { fill: var(--cyan) }
+.scan-scrub { accent-color: var(--ink) }
+
+/* ---- The demo shop's badges ----------------------------------------------------------------------- */
+
+.site-head em { padding: .05rem .4rem; border: 1px solid currentColor; border-radius: 0; background: none }
+.group-badge { padding: 0; border-radius: 0; background: none; color: #7a4608; font-weight: 650 }
+.group-card { border-radius: 0 }
+.walk .site button.chat-launch { border-radius: 0 }
+.trail li { border-radius: 0 }
+
+/* ---- Home: offers, tags ------------------------------------------------------------------------- */
+
+.offer-head .offer-verified { padding: 0; border: 0 !important; color: #2c6a3b; text-transform: none; letter-spacing: 0; font-size: .88rem }
+.optional-tag { padding: 0; border: 0; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+/* Prices as ledger rows, not boxes. */
+.offer-tiers { gap: 0; grid-template-columns: 1fr; border-top: 1px solid #1d1b17 }
+.offer-tiers li, .offer-tiers li.is-best { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: .1rem 1rem; padding: .7rem 0; border: 0; border-bottom: 1px solid #d3ccbc; background: none; box-shadow: none }
+.offer-tiers .tier-saving { grid-column: 2 }
+.offer-tiers .is-best .tier-price { color: #b5401b }
+
+/* Offers found on the page follow the page's theme; inside the assistant's paper panel they stay paper. */
+.found-offers .offer-card { background: var(--card); color: var(--ink); border-color: var(--line); border-top-color: var(--ink) }
+.found-offers .offer-card :is(.offer-kicker, .offer-origin, .tier-when, .offer-facts dt, .offer-ref, .offer-note) { color: var(--muted) }
+.found-offers .offer-ref code { color: var(--ink) }
+.found-offers .offer-head .offer-verified, .found-offers .tier-saving { color: var(--green) }
+.found-offers .offer-tiers { border-top-color: var(--ink) }
+.found-offers .offer-tiers li { border-bottom-color: var(--line) }
+.found-offers .offer-tiers .is-best .tier-price { color: var(--cyan) }
+.found-offers .offer-action { border-top-color: var(--line) }
+.found-offers .offer-action a { background: var(--cyan); color: var(--on-accent) !important }
+.found-offers .offer-problem { background: none; color: var(--ink); border-color: var(--line); border-left-color: var(--red) }
+.found-offers .offer-problem h4 { color: var(--red) }
+
+/* The street graphic's toggle is a demonstration, not the page's main action. */
+#deal-join { background: transparent; color: var(--ink); border-color: var(--ink) }
+#deal-join:hover, #deal-join[aria-pressed="true"] { background: var(--ink); color: var(--page) }
+
+/* On a phone the comparison stacks: one block per supplier, each price labelled with its group size. */
+@media (max-width: 44rem) {
+  .offer-compare thead { display: none }
+  .offer-compare, .offer-compare tbody, .offer-compare tr { display: block; width: 100% }
+  .offer-compare tr { padding: .6rem 0; border-bottom: 1px solid var(--line) }
+  .offer-compare tbody tr:last-child { border-bottom: 2px solid var(--ink) }
+  .offer-compare tbody th { display: block; padding: 0 0 .3rem; border: 0 }
+  .offer-compare td { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .25rem 0; border: 0 !important }
+  .offer-compare td::before { content: attr(data-label); font: 400 .85rem/1.3 var(--sans); color: var(--muted) }
+  .offer-compare .compare-tag { display: inline; margin-left: .4rem }
+}
+
+/* ---- The tour's notes: margin notes on paper, joined by a hairline leader ------------------------ */
+
+.xr-callout { padding: .65rem .8rem .55rem; border: 1px solid var(--ink); border-radius: 0; box-shadow: none; font: italic 500 1.02rem/1.45 var(--serif) }
+.xr-callout::before { width: 14px; height: 1px; background: var(--ink); transform: none }
+.xr-callout[data-side="l"]::before { right: -15px; left: auto; top: var(--ay) }
+.xr-callout[data-side="r"]::before { left: -15px; top: var(--ay) }
+.xr-callout[data-side="t"]::before { width: 1px; height: 14px; bottom: -15px; top: auto; left: var(--ax) }
+.xr-callout[data-side="b"]::before { width: 1px; height: 14px; top: -15px; left: var(--ax) }
+.xr-callout .xr-truth { font-style: normal; font-family: var(--sans) }
+.walk .street .xr-continue { padding: .1rem 0; border-bottom: 1px solid var(--bubble-ink); border-radius: 0; background: none; color: var(--bubble-ink); font: 650 .86rem/1.5 var(--sans) }
+.xr-continue::after { display: none }
+.walk .street .xr-continue.is-waiting { background: none; color: var(--bubble-muted) }
+#guide-count { letter-spacing: .12em; font-size: .7rem; color: var(--muted) }
+
+/* ---- The public log: numbered entries in ink; yours in vermilion -------------------------------- */
+
+.xr-tick { border: 1px solid var(--hair-2); color: var(--muted); background: none !important; font-family: var(--sans) }
+.xr-tick[data-ok] { color: var(--ink); border-color: var(--ink) }
+.xr-tick[data-type="offer"], .xr-tick[data-type="offer"][data-ok] { background: var(--ink) !important; color: var(--page) }
+.xr-tick[data-mine], .xr-tick[data-mine][data-ok] { outline: 0; border: 1.5px solid var(--cyan); color: var(--cyan) }
+.xr-tick[data-gone] { border-color: var(--red); color: var(--red) }
+
+/* ---- The pictured website: the same ledger as the rest, no tinted panels, chips or icons ---------- */
+
+.site { font-family: var(--sans) }
+.site-head b { font-family: var(--display); color: var(--ink) }
+.site .stage.strip { background: none; border: 0; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); border-radius: 0; padding: .8rem 0 }
+.site .product-art, .chat-launch i, .site .lock { display: none !important }
+.site .trail { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; padding: 0; list-style: none }
+.site .trail li { padding: 0; border: 0 !important; background: none !important; font-size: .9rem }
+.group-card { padding: 1rem 0; border: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); background: none }
+.site .order { border: 0; border-top: 2px solid var(--ink); border-radius: 0; background: none }
+.site .order .is-private { background: none }
+.site .whatif { border: 0; border-left: 1px solid var(--ink); border-radius: 0; background: none }
+.site .tier-cards li { border-radius: 0 }
+.site .tier-cards .is-next { border-color: var(--cyan); box-shadow: inset 0 3px 0 var(--cyan) }
+.site :is(.tc-price, .pdp-price strong, .stage .numbers strong) { font-variant-numeric: lining-nums tabular-nums }
+:is(.tier-price, .deal-figure, .offer-compare td, .price-flip) { font-variant-numeric: lining-nums tabular-nums }
+.walk .site button.chat-launch { padding: .2rem 0; border: 0; border-bottom: 1px solid var(--ink); background: none; color: var(--ink) }
+.site-head em { color: var(--muted); font-size: .7rem }
+
+/* ---- The settlement chart, quieter: ink staircase, grey zones, vermilion only where it lands ------ */
+
+.scan-stairs { stroke: var(--ink); stroke-width: 2 }
+.scan-tier-label { fill: var(--ink) }
+.scan-tally-track { rx: 0; fill: var(--hair) }
+.scan-tally-fill, .scan-tally.is-enough .scan-tally-fill { rx: 0; fill: var(--ink) }
+.scan-tally-need { stroke: var(--cyan); stroke-width: 2 }
+.scan-corner, .scan[data-phase="verdict"][data-outcome="SETTLED"] .scan-corner { stroke: var(--cyan) }
+.scan-vline, .scan-hline { stroke: var(--muted) }
+.scan-claim-ring { stroke: var(--ink) !important; stroke-dasharray: 2 2 }
+.scan-claim-text { fill: var(--muted) !important }
+.scan-claim-line { stroke: var(--ink) !important }
+#lab-scan .scan-caption { display: none }
+.scan-claim.is-false .scan-claim-line { stroke: var(--red) !important }
+
+/* ---- Verifier: a measured column, choices as a ruled list, neutral evidence cards ----------------- */
+
+.verify main > section > p, .verify > section > p, .verify .watch, .verify .why { max-width: 66ch }
+.verify .actions.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 0 1.4rem; margin: 1.1rem 0; border-top: 1px solid var(--ink) }
+.verify .actions.choices button, .verify .actions.choices button:not(#create):not(#close) { padding: .6rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; color: var(--ink); font-weight: 600; text-align: left }
+.verify .actions.choices button:hover:not(:disabled) { background: none; color: var(--cyan) }
+.verify .actions.choices button[aria-pressed="true"] { border-bottom: 2px solid var(--cyan); color: var(--cyan) }
+.verify .actions.choices #restore { color: var(--muted) }
+.ev-card, .ev-card.relay { border: 1px solid var(--line); border-top: 2px solid var(--ink); border-radius: 0; background: none }
+.ev-card.relay { border-top-style: dashed }
+.scan-scrub { accent-color: var(--ink) }
+.verify button.secondary { border-radius: 0 }
+.verify button.ghost, .street button.ghost { border: 1px solid var(--ink); border-radius: 0; background: none; color: var(--ink) }
+
+/* ---- Phones: the current step and part keep their names; the price caption spans the width ------ */
+
+@media (max-width: 60rem) {
+  .walk .rail [data-state="current"] .l { display: inline }
+}
+@media (max-width: 44rem) {
+  .part-nav a[aria-current="true"] .l { display: inline }
+  .offer-compare caption { display: block; width: 100%; white-space: normal }
+  .offer-compare td { text-align: right }
+}
+.price-flip .new, .site .price-flip .new { color: var(--cyan) }
+
+/* ---- Round 4: one colour for action, ink for everything that merely checks out -------------------- */
+
+.verdict.pass { border-left-color: var(--ink) }
+.xr-region:is([data-region="proj"], [data-region="audit"]), .xr-region[data-region="bench"] { border-top-color: var(--ink) }
+.xr-region.is-off { opacity: 0 }
+.xr-slot { display: none }
+.found-offers .offer-card { padding: 1rem 0 0; border: 0; border-top: 1px solid var(--ink); background: none }
+.found-offers .offer-tiers { display: none }
+#lab-presets { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.verify .actions.choices button::after { content: "  →"; color: var(--muted) }
+.verify .actions.choices button[aria-pressed="true"]::after { content: "  ✓"; color: var(--cyan) }
+.how-steps li::before, .find-steps li::before { font-variant-numeric: lining-nums }
+.solar-hero h1 { font-family: var(--display) }
+/* Reading text in the serif; controls, labels and figures stay in the sans. */
+body.home, .verify { font-family: var(--serif); font-size: 1.04rem }
+:is(.home, .verify) :is(button, input, select, label, nav, header, .eyebrow, .kicker, .hero-note, .deal-key, .deal-count, .deal-tiers, .viz-label, table, code, .meta, .optional-tag, .checks) { font-family: var(--sans) }
+@media (max-width: 44rem) {
+  .offer-compare td { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem }
+  .offer-compare td::before { grid-row: 1 / span 2 }
+  .offer-compare .compare-tag { grid-column: 2; margin: 0; text-align: right }
+}
+
+/* Verifier choices: plainly buttons, in a tidy grid, the one last run marked. */
+.verify .actions.choices { gap: .5rem; border-top: 0 }
+.verify .actions.choices button, .verify .actions.choices button:not(#create):not(#close) { padding: .6rem .8rem; border: 1px solid var(--ink); background: var(--page) }
+.verify .actions.choices button:hover:not(:disabled) { background: var(--ink); color: var(--page) }
+.verify .actions.choices button[aria-pressed="true"] { border: 1px solid var(--cyan); box-shadow: inset 0 -3px 0 var(--cyan); color: var(--ink) }
+
+/* Home: one main action; the rest is grouped under "More to explore". */
+.more-label { margin: 4rem 0 -2rem; font: 650 .78rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--muted) }
+#find-offers { background: transparent; color: var(--ink); border-color: var(--ink) }
+#find-offers:hover:not(:disabled) { background: var(--ink); color: var(--page); filter: none }
+
+/* The demo on a phone: no pretend browser around the website, and a one-line guide bar. */
+@media (max-width: 44rem) {
+  .site-chrome { display: none }
+  .site { border-radius: 0; box-shadow: none }
+  .view-site { padding: 0 }
+  .walk main { padding: 0 }
+  .board { border: 0; border-radius: 0 }
+  .guide { gap: .2rem .6rem; padding: .45rem .7rem }
+  .guide-phase { display: none }
+  .guide-text { font-size: .9rem; line-height: 1.35 }
+  .walk .street #guide-next { padding: .45rem .9rem; font-size: .92rem }
+}
+:is(.home, .verify) :is(.primary-link, .ghost-link, .offer-action a, #deal-join, .more-label, .compare-tag, .find-steps b) { font-family: var(--sans) }
+@media (max-width: 44rem) {
+  .walk .site button.chat-launch { top: .75rem; right: 4.6rem }
+  .site-head b { max-width: 9rem }
+}
+
+/* ==== Round 5 ==================================================================================== */
+
+/* The pictured website as a plate: a rule and its address as a caption, not a browser window. */
+.site { border: 1px solid var(--ink); box-shadow: none }
+.site-chrome { padding: .35rem .9rem; background: var(--page); border-bottom: 1px solid var(--ink) }
+.site-chrome i { display: none }
+.site-url { max-width: none; margin: 0; padding: 0; background: none; border-radius: 0; text-align: left; font: 600 .72rem/1.6 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: #5e584d }
+.site #members .joined { color: #1d1b17 }
+.site #members > g:last-child.joined { color: #b5401b }
+
+/* Chart labels never sit on a line: a knockout in the page colour behind each. */
+.scan-svg text { paint-order: stroke; stroke: var(--page); stroke-width: 4px; stroke-linejoin: round }
+.verify tr.settles td { color: var(--ink); font-weight: 700 }
+.scan[data-phase="verdict"] .scan-caption { color: var(--ink) !important }
+
+/* Left rules only for verdicts; notes run in, italic. */
+.watch { padding: 0; border: 0 }
+.xr-rule { padding: 2px 0; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: none }
+
+/* The public log: a numbered list in ink, no chips. */
+.xr-tick, .xr-tick[data-ok] { border: 0 !important; width: 26px; margin: 1px }
+.xr-tick[data-type="approval"] { text-decoration: underline; text-underline-offset: 3px }
+.xr-tick[data-mine], .xr-tick[data-mine][data-ok] { border: 0 !important; font-weight: 800 }
+.xr-tick[data-type="offer"], .xr-tick[data-type="offer"][data-ok] { background: none !important; color: var(--ink); font-weight: 800 }
+
+/* Home details */
+.find-actions { display: grid; justify-items: start; gap: .6rem }
+@media (max-width: 44rem) {
+  /* The demo on a phone: the rail shrinks to the current step, the pictured site keeps only its content. */
+  .walk .rail li:not([data-state="current"]) { display: none }
+  .walk .rail [data-state="current"] .n::after { content: " / 6" }
+  .walk .rail { justify-content: start }
+  .site-head { padding: .4rem var(--pad) }
+  .site-chrome { display: none }
+  /* Verifier: parts as a labelled, scrolling rail; presets and tables stacked. */
+  .part-nav ol { display: flex; overflow-x: auto; gap: 1rem }
+  .part-nav li { flex: none }
+  .part-nav .l { display: inline !important }
+  #lab-presets, .verify .actions.choices { grid-template-columns: 1fr }
+}
+.rs-plain { margin: 0 0 10px; font: italic 500 15px/1.4 var(--serif); color: var(--ink) }
+.rs-plain:empty { display: none }
+.rs-tag { color: var(--muted) !important }
+
+/* ==== Round 6 ==================================================================================== */
+
+/* One rule for type: every control in the sans, all prose in the serif. */
+button, summary, select, input, .text-link { font-family: var(--sans) !important }
+.verify .checks { font-family: var(--serif) }
+
+/* Verdicts and receipts: a ledger entry between two rules, its mark in the margin. */
+.verdict, .receipt-result { position: relative; margin: 1.2rem 0; padding: .7rem 0 .7rem 2rem; border: 0 !important; border-top: 2px solid var(--ink) !important; border-bottom: 1px solid var(--line) !important }
+.verdict::before, .receipt-result::before { position: absolute; left: 0; top: .7rem; font: 700 1.3rem/1.35 var(--sans) }
+.verdict.pass::before, .receipt-result[data-outcome="in"]::before { content: "✓"; color: var(--ink) }
+.verdict.fail::before { content: "✗"; color: var(--red) }
+.verdict.info::before, .receipt-result[data-outcome="out"]::before, .receipt-result[data-outcome="none"]::before { content: "○"; color: var(--muted) }
+.verify .why:not(:empty) { padding: 0; border: 0; font-style: italic; color: var(--muted) }
+.verify .explain { max-width: 66ch; color: var(--muted); font-style: italic }
+.meta-fold summary { cursor: pointer; color: var(--muted); font-size: .9rem }
+
+/* Choices: a lettered list of actions, underlined like links; the one last run in vermilion. */
+.verify .actions.choices { display: grid; grid-template-columns: 1fr; gap: 0; counter-reset: choice; border-top: 0 }
+.verify .actions.choices button, .verify .actions.choices button:not(#create):not(#close) { counter-increment: choice; justify-self: start; padding: .3rem 0; border: 0; box-shadow: none; background: none; color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .25em }
+.verify .actions.choices button::before { content: counter(choice, lower-alpha) ".  "; display: inline-block; margin-right: .4rem; color: var(--muted); text-decoration: none }
+.verify .actions.choices button::after { content: none }
+.verify .actions.choices button:hover:not(:disabled) { background: none; color: var(--cyan); text-decoration-color: currentColor }
+.verify .actions.choices button[aria-pressed="true"] { border: 0; box-shadow: none; color: var(--cyan); text-decoration-color: currentColor }
+.verify .actions.choices button[aria-pressed="true"]::after { content: "  ✓" }
+
+/* The chart: the full column, readable labels. */
+.scan-svg { width: 100%; font-size: 13px }
+.scan-tier-label, .scan-tag, .scan-count, .scan-claim-text, .scan-note, .scan-axis-title { font-size: 12.5px !important }
+
+/* The public log's key: sample numbers styled as the entries are. */
+.xr-legend { gap: 2px 14px; font-size: 12px }
+.xr-legend .xr-tick { width: auto; height: auto; padding: 0 1px; font: 700 12px/1 var(--sans) }
+.xr-legend .xr-tick::before { content: "7" }
+.truth-title { margin-right: .3rem; font-size: 11.5px; font-weight: 650; color: var(--muted) }
+
+/* Home: the second way in is a text link; the street toggle a quiet underlined control. */
+.text-link { align-self: center; color: var(--ink) !important; font-weight: 600; text-underline-offset: .25em }
+#deal-join, #deal-join:hover, #deal-join[aria-pressed="true"] { padding: .2rem 0; border: 0; border-bottom: 1px solid var(--ink); background: none; color: var(--ink) }
+/* Preview pictures matted like prints, so a light one reads as deliberate on a dark page. */
+.tour-shot img { padding: 8px; background: #f3efe6; border: 1px solid var(--ink) }
+
+/* The pictured website: prices as a ruled table, room at the bottom of the frame. */
+.site-page { padding-bottom: 3.5rem }
+.site .tier-cards { gap: 0; border-top: 2px solid var(--ink) }
+.site .tier-cards li { padding: .7rem 1rem .7rem 0; border: 0 !important; border-bottom: 1px solid var(--line) !important; box-shadow: none !important; background: none }
+.site .tier-cards li + li { padding-left: 1rem; border-left: 1px solid var(--line) !important }
+.site .tier-cards .is-next .tc-price { color: var(--cyan) }
+
+@media (max-width: 44rem) {
+  .walk .rail [data-state="current"] { display: flex; flex-direction: row; gap: .35rem; white-space: nowrap }
+  .walk .rail [data-state="current"] .l { display: inline !important }
+  .offer-compare .compare-tag { grid-column: 2; grid-row: 2 }
+}
+@media (max-width: 44rem) {
+  .offer-compare td { display: block !important; text-align: right }
+  .offer-compare td::before { float: left }
+  .offer-compare .compare-tag { display: inline !important; margin-left: .45rem }
+}
+.xr-legend .xr-tick::before { content: none }
+.verdict + .checks, .receipt-result + * { border-top: 0 }
+.verify .checks { border-top: 0 }
+:root[data-theme="dark"] .tour-shot img { filter: brightness(.82) sepia(.15) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tour-shot img { filter: brightness(.82) sepia(.15) } }
+@media (max-width: 44rem) {
+  .walk .rail li[data-state="current"] { display: flex !important; flex-wrap: nowrap; align-items: baseline }
+  .walk .rail [data-state="current"] .n { display: inline; white-space: nowrap }
+  .site .actions.bar { background: #fbf9f4 }
+}
+.verify .actions.choices button[aria-pressed="true"]::after { content: none }
+.verify .actions.choices button[aria-pressed="true"] { font-weight: 800 }
+
+/* ==== Round 7: colour, real type, and a home page that answers "what" then "how" ================ */
+
+/* Inter reads; Fraunces speaks (headings, figures). */
+body.home, .verify { font-family: var(--sans); font-size: 1rem }
+.verify .checks { font-family: var(--sans) }
+h1, h2, h3, .deal-figure, .tier-price, .tc-price, .offer-compare td { font-family: var(--display); font-optical-sizing: auto }
+h1 { font-weight: 600; letter-spacing: -.025em }
+h2 { font-weight: 600; letter-spacing: -.015em }
+h3 { font-weight: 600 }
+
+/* Full-bleed bands: a background that runs to the window's edges while the content keeps its column. */
+.home header, .home .hero, .home .trust { box-shadow: 0 0 0 100vmax var(--bandbg); clip-path: inset(0 -100vmax); background: var(--bandbg) }
+
+/* Header and hero on the navy band */
+.home header { --bandbg: var(--band); border-bottom: 0; color: var(--band-ink) }
+.home header .brand, .home header span, .home header .motion-option { color: var(--band-ink) }
+.home header > span:not(.brand) { color: var(--band-muted) }
+.home header .theme-toggle, .home header .lang-select { border-color: color-mix(in srgb, var(--band-ink) 35%, transparent); color: var(--band-ink); background: transparent }
+.home header .lang-select option { color: #15171d }
+.home .hero { --bandbg: var(--band); padding: 3rem 0 3.6rem; color: var(--band-ink); grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center }
+.home .hero h1 { color: var(--band-ink); font-size: clamp(2.8rem, 5.2vw, 4.6rem); line-height: 1 }
+.home .hero .eyebrow { color: var(--sun) }
+.home .hero .intro { color: var(--band-muted); font-size: 1.15rem }
+.home .hero .hero-note { color: var(--band-muted) }
+.home .hero .text-link { color: var(--band-ink) !important }
+.home .primary-link { border-color: var(--cyan); background: var(--cyan); color: var(--on-accent); font-weight: 650 }
+:root:not([data-theme="light"]) .home .primary-link { color: #1a0a03 }
+
+/* The street at dusk */
+.street-art { display: block; width: 100%; height: auto }
+.street-art .sun { fill: var(--sun); opacity: .95 }
+.street-art .wall { fill: #f6efe2; stroke: var(--band); stroke-width: 1.5; stroke-linejoin: round }
+.street-art .pv { fill: #2f57b3; stroke: none }
+.street-art .win { fill: var(--sun) }
+.street-art .door { fill: var(--band) }
+.street-art .ground { stroke: #f6efe2; stroke-width: 2 }
+.street-art .you .wall { fill: none; stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 5 4 }
+.street-art .you :is(.pv, .win, .door) { opacity: 0 }
+.deal[data-joined="true"] .street-art .you .wall { fill: var(--cyan); stroke-dasharray: none }
+.deal[data-joined="true"] .street-art .you :is(.pv, .win, .door) { opacity: 1 }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(:has(#pause-scene:checked)) .street-art .you .wall { transition: fill .5s ease }
+  body:not(:has(#pause-scene:checked)) .street-art .you :is(.pv, .win, .door) { transition: opacity .5s ease .2s }
+}
+.home .deal-price { border-top-color: color-mix(in srgb, var(--band-ink) 25%, transparent) }
+.home .deal-count, .home .deal-tiers li, .home .deal-result { color: var(--band-muted) }
+.home .deal-count b, .home .deal-tiers b, .home .deal-tiers .is-reached span { color: var(--band-ink) }
+.home .deal-tiers li { border-color: color-mix(in srgb, var(--band-ink) 18%, transparent) !important }
+.home .deal-tiers #deal-top:not(.is-reached) span { color: var(--sun) }
+.home .deal-figure { color: var(--band-ink) }
+.home .deal[data-joined="true"] .deal-figure { color: var(--sun) }
+.home #deal-join, .home #deal-join:hover, .home #deal-join[aria-pressed="true"] { color: var(--band-ink); border-bottom-color: var(--sun) }
+
+/* How it works: three illustrated steps */
+.home .how { border-top: 0; padding-top: 3rem }
+.home .how h2, .home .trust h2 { font-size: clamp(1.9rem, 3vw, 2.5rem) }
+.how-steps li { border-top: 2px solid var(--ink); padding-top: 1.1rem }
+.how-steps li::before { content: none }
+.how-icon { display: block; width: 3.4rem; height: 3.4rem; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+.how-icon .mark { fill: var(--sun); stroke: var(--ink) }
+.how-icon .tick { stroke: var(--ink); stroke-width: 2.6 }
+.how-steps h3 { font-size: 1.3rem; margin: .8rem 0 .4rem }
+.how-steps p { font-size: 1rem; line-height: 1.6 }
+
+/* Why you can trust it: a sun-yellow band */
+.home .trust { --bandbg: var(--sun); margin-top: 3.5rem; padding: 2.4rem 0 2.6rem; border-top: 0; color: #15171d }
+.home .trust h2 { color: #15171d }
+.trust-points { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 1.4rem 0 0; padding: 0 }
+.trust-points li { padding-top: .8rem; border-top: 2px solid #15171d; font-size: 1.02rem; line-height: 1.55 }
+.trust-points b { display: block; margin-bottom: .3rem; font: 600 1.25rem/1.25 var(--display) }
+
+/* Not just solar */
+.home .beyond .hero-actions { margin-top: 1rem; gap: 1.6rem }
+.home .beyond .text-link { color: var(--cyan) !important }
+.home main > section.tour, .home main > section.beyond { border-top: 2px solid var(--ink) }
+
+@media (max-width: 60rem) {
+  .home .hero { grid-template-columns: 1fr }
+  .trust-points { grid-template-columns: 1fr; gap: 1.2rem }
+}
+.home main { padding-top: 0 }
+.home .hero { margin-top: 0 }
+
+/* The pictured website is the household site: the same navy header and orange accent as the home page. */
+.site-head { background: #13254d; border-bottom: 0 }
+.site-head b { color: #fbf8f1 }
+.site-head span { color: #c3cadc }
+.site-head em { color: #ffc53d; border-color: #ffc53d }
+.walk .site button.chat-launch { color: #fbf8f1; border-bottom-color: #ffc53d }
+.site #members .joined { color: #13254d }
+.site #members > g:last-child.joined { color: #d9480f }
+.site .stage.strip { border-top-color: #13254d }
+
+/* Every page opens under the same navy bar. */
+.walk header.bar, body:has(main.verify) > header { background: var(--band); border-bottom: 0; color: var(--band-ink) }
+body:has(main.verify) > header { box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax) }
+:is(.walk header.bar, body:has(main.verify) > header) :is(a, h1, span, .motion-option) { color: var(--band-ink) }
+:is(.walk header.bar, body:has(main.verify) > header) h1 { color: var(--band-muted) }
+:is(.walk header.bar, body:has(main.verify) > header) :is(.theme-toggle, .lang-select) { border-color: color-mix(in srgb, var(--band-ink) 35%, transparent); color: var(--band-ink); background: transparent }
+:is(.walk header.bar, body:has(main.verify) > header) .lang-select option { color: #15171d }
+.walk .rail li { color: var(--band-muted) }
+.walk .rail [data-state="current"], .walk .rail [data-state="done"] { color: var(--band-ink) }
+.walk .rail [data-state="current"] { border-bottom-color: var(--sun) }
+.walk .rail [data-state="done"] .n { color: var(--sun) !important }
+
+/* ==== Round 8 ==================================================================================== */
+
+/* The street at dusk, with depth: stars, a low sun, varied houses, a pavement and a road. */
+.street-art .star { fill: #fbf8f1; opacity: .7 }
+.street-art .win.dark { fill: #2a3b6b }
+.street-art .pavement { fill: #c3cadc; opacity: .35 }
+.street-art .road { fill: #0c1838 }
+.street-art .lane { stroke: #fbf8f1; stroke-width: 1.5; stroke-dasharray: 12 10; opacity: .55 }
+.street-art .tree path { stroke: #0c1838; stroke-width: 2 }
+.street-art .tree circle { fill: #2f6b4f }
+.street-art .pv { fill: #3d6be0 }
+.street-art .you .pv { opacity: 0 }
+
+/* How it works: big numerals carry the sequence. */
+.how-steps { counter-reset: how }
+.how-steps li { counter-increment: how }
+.how-steps li::before { content: counter(how) !important; display: block; font: 600 3.4rem/1 var(--display); color: var(--cyan); font-variant-numeric: lining-nums }
+.how-steps h3 { margin-top: .5rem }
+
+/* More to explore: each extra is a fold with a one-line note on how it relates. */
+.more-label { margin: 4rem 0 0 }
+.home main > .explore { margin: 0; padding: 0; border-top: 1px solid var(--line) }
+.home main > .explore:last-of-type { border-bottom: 1px solid var(--line) }
+.explore > summary { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; padding: 1.1rem 0; cursor: pointer; list-style: none }
+.explore > summary::-webkit-details-marker { display: none }
+.explore > summary::after { content: "+"; grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 400 1.8rem/1 var(--sans); color: var(--cyan) }
+.explore[open] > summary::after { content: "−" }
+.explore > summary h2 { margin: 0; font-size: 1.35rem }
+.explore-note { color: var(--muted); font-size: .95rem }
+.explore[open] { padding-bottom: 1.6rem }
+.home main > .explore.beyond { padding: 1.1rem 0 1.4rem }
+.explore.beyond h2 { font-size: 1.35rem }
+.explore.beyond .lede { font-size: .98rem }
+
+/* Dark mode: the hero band reads as a band; the trust band is ochre, not glare. */
+:root:not([data-theme="light"]) .home .trust { --bandbg: #c99a2e }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .home .trust { --bandbg: var(--sun) } }
+:root[data-theme="light"] .home .trust { --bandbg: var(--sun) }
+:root[data-theme="dark"] .tour-shot img, :root:not([data-theme="light"]) .tour-shot img { filter: none }
+
+/* The demo: decisions get the frame to themselves; the log is coloured tiles. */
+body:is([data-scene="review"], [data-scene="sending"], [data-scene="sent"], [data-scene="approved"], [data-scene="finish"], [data-scene="receipt"]) .site .stage.strip { display: none }
+.xr-tick, .xr-tick[data-ok] { width: 22px; height: 22px; margin: 3px; border: 1.5px solid var(--hair-2) !important; color: var(--muted); font-weight: 700; text-decoration: none !important }
+.xr-tick[data-type="pledge"][data-ok] { border-color: var(--violet) !important; color: var(--ink) }
+.xr-tick[data-type="approval"], .xr-tick[data-type="approval"][data-ok] { background: var(--violet) !important; border-color: var(--violet) !important; color: var(--page) }
+.xr-tick[data-type="offer"], .xr-tick[data-type="offer"][data-ok] { background: var(--sun) !important; border-color: var(--sun) !important; color: #15171d }
+.xr-tick[data-mine], .xr-tick[data-mine][data-ok] { background: var(--cyan) !important; border-color: var(--cyan) !important; color: var(--on-accent) }
+.xr-legend .xr-tick { width: 18px; height: 18px; margin: 0; font-size: 10px; display: inline-grid; place-items: center }
+.xr-board.boundary-off .xr-boundary { opacity: 0 }
+@media (max-width: 44rem) { .walk .rail { padding-left: .6rem } }
+
+/* Verifier: charts in Inter at a readable size, within the column; more scenarios folded. */
+.scan-svg, .scan-svg text { font-family: var(--sans) !important }
+.verify .scan-svg { max-width: 46rem }
+.more-scenarios { margin: 3rem 0 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line) }
+.more-scenarios > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; padding: 1.1rem 0; cursor: pointer; list-style: none }
+.more-scenarios > summary::-webkit-details-marker { display: none }
+.more-scenarios > summary span { font: 600 1.6rem/1.2 var(--display) }
+.more-scenarios > summary small { color: var(--muted); font-size: .95rem }
+.more-scenarios > summary::after { content: "+"; margin-left: auto; font-size: 1.8rem; color: var(--cyan) }
+.more-scenarios[open] > summary::after { content: "−" }
+.more-scenarios > section:first-of-type { border-top: 0 }
+.own-note strong { color: var(--cyan) }
+
+/* ==== Round 9 ==================================================================================== */
+.part-nav ol { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.verify #create { background: transparent; color: var(--ink); border: 1px solid var(--ink) }
+.verify #create:hover { background: var(--ink); color: var(--page) }
+/* The workbench: the terms you agree to stand out; the rest of the record steps back. */
+.rs-field:not(.is-terms) { opacity: .5; font-size: 12px }
+.rs-bytes { opacity: .5; font-size: 11.5px }
+
+/* Hero street, round 9: a dimmer back row for depth, your home labelled. */
+.street-art .back .wall { fill: #2a3f7a; stroke: none }
+.street-art .you-label { fill: var(--cyan); font: 700 13px var(--sans); text-anchor: middle }
+.deal[data-joined="true"] .street-art .you-label { fill: var(--sun) }
+@media (min-width: 60.01rem) { .home .hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) } }
+
+/* Dark mode: a band that is still a band, the trust band still sunny, no page seam. */
+body::before { content: none }
+:root:not([data-theme="light"]) .home .trust { --bandbg: var(--sun) }
+
+/* The demo stage: the log sits on the page, connector lines only while a record travels. */
+.xr-region[data-region="log"] { background: var(--stage-solid) }
+.xr-legend { flex-wrap: nowrap; gap: 2px 10px; font-size: 11.5px }
+.xr-board:not([data-token="flight"]):not([data-token="intake"]):not([data-ack="back"]) .xr-wire { opacity: 0 }
+.xr-stages > li { align-items: start }
+.xr-stage-mark { align-self: start; padding-top: 2px }
+/* The vault: a sun-tinted panel with ink text, not brown dashes. */
+.xr-region[data-region="vault"] { border: 2px solid var(--sun); background: var(--vault-bg) }
+.xr-region[data-region="vault"] :is(.xr-title, .xr-big, .xr-ceiling, .xr-facts) { color: var(--ink) }
+
+/* Verifier: the opening on the navy band, a weightier part list, and the climax as real buttons. */
+.verify .solar-hero { box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); background: var(--band); color: var(--band-ink); padding: 2.6rem 0 2.2rem; margin-bottom: 0 }
+.verify .solar-hero h1 { color: var(--band-ink) }
+.verify .solar-hero .intro { color: var(--band-muted) }
+.verify .solar-hero .kicker { color: var(--sun) }
+.part-nav a { font-weight: 600; color: var(--muted) }
+.part-nav a[aria-current="true"] { color: var(--ink); border-bottom-width: 3px }
+.part-nav .n { color: var(--cyan) !important }
+#tamper-section .actions.choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; counter-reset: none }
+#tamper-section .actions.choices button, #tamper-section .actions.choices button:not(#create):not(#close) { justify-self: stretch; padding: .8rem 1rem; border: 2px solid var(--ink); background: var(--page); text-decoration: none; text-align: left }
+#tamper-section .actions.choices button::before { content: none }
+#tamper-section .actions.choices button:hover:not(:disabled) { background: var(--ink); color: var(--page) }
+#tamper-section .actions.choices button[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); background: var(--page) }
+.verify .explain, .verify .why:not(:empty) { font-style: normal }
+.verify .more-scenarios > section > p, .verify .more-scenarios .why { max-width: 66ch }
+
+@media (max-width: 44rem) {
+  /* The phone: an opaque action bar with a rule; less chrome above the pictured site. */
+  .site .actions.bar { background: #fbf8f1; border-top: 1px solid #15171d; box-shadow: 0 -8px 16px #fbf8f1 }
+  .walk header.bar .motion-option { display: none }
+  .board-tabs { padding: .1rem .7rem 0 }
+  #tamper-section .actions.choices { grid-template-columns: 1fr }
+  .verify .scan-tally { display: none }
+}
+main.verify { padding-top: 0 }
+@media (min-width: 60.01rem) { .home .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } }
+.home .hero h1 { font-size: clamp(2.6rem, 4.6vw, 4.2rem) }
+
+/* Round 10: the hero street as ten semi-detached pairs */
+.street-art .wall { stroke: none }
+.street-art .wall.a { fill: #f6efe2 }
+.street-art .wall.b { fill: #f1dcc4 }
+.street-art .roof { fill: #26345f }
+.street-art .chimney { fill: #26345f }
+.street-art .party { stroke: var(--band); stroke-width: 1.5 }
+.street-art .pv { fill: #4c7cf0; opacity: 1 }
+.street-art .pv-line { stroke: #26345f; stroke-width: 1 }
+.street-art .win.dark { fill: #b9a98f }
+.street-art .you .wall { fill: var(--cyan); stroke: none; stroke-dasharray: none }
+.street-art .you :is(.win, .door) { opacity: 1 }
+.street-art .you .win { fill: #ffd9a8 }
+.street-art .you :is(.pv, .pv-line) { opacity: 0 }
+.deal[data-joined="true"] .street-art .you :is(.pv, .pv-line) { opacity: 1 }
+.street-art .you-flag .pole { stroke: var(--band-ink); stroke-width: 1.5 }
+.street-art .you-flag .flag { fill: var(--cyan) }
+.street-art .you-label { fill: #fff; font: 700 11px var(--sans); text-anchor: middle }
+.deal[data-joined="true"] .street-art .you-flag .flag { fill: var(--sun) }
+.deal[data-joined="true"] .street-art .you-label { fill: var(--band) }
+.street-art .win { fill: #f2a531 }
+.street-art .win.dark { fill: #3a4a78 }
+@media (max-width: 60rem) { .home .deal { max-width: 34rem } }
+
+/* Round 10: verifier band carries the four checks; verdicts get a coloured rule */
+.verify .solar-hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 3rem; align-items: end }
+.verify .solar-hero h1, .home .hero h1 { font-weight: 600; letter-spacing: -.02em }
+.verify-flow { list-style: none; counter-reset: vf; margin: 0 0 .4rem; padding: 0; display: grid; gap: 0 }
+.verify-flow li { counter-increment: vf; display: flex; gap: .9rem; align-items: baseline; padding: .7rem 0; border-top: 1px solid color-mix(in srgb, var(--band-ink) 22%, transparent); color: var(--band-ink); font: 500 1.02rem/1.35 var(--sans) }
+.verify-flow li:last-child { border-bottom: 1px solid color-mix(in srgb, var(--band-ink) 22%, transparent) }
+.verify-flow li::before { content: counter(vf); min-width: 1.4rem; color: var(--sun); font: 600 1.5rem/1 var(--display) }
+@media (max-width: 52rem) { .verify .solar-hero { grid-template-columns: 1fr; gap: 1.2rem } }
+:root { --pass: #1d6b47; --fail: #c4271b }
+:root[data-theme="dark"] { --pass: #5fd39a; --fail: #ff6b5b }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --pass: #5fd39a; --fail: #ff6b5b } }
+.verdict, .receipt-result { padding-left: 2.4rem !important }
+.verdict.pass, .receipt-result[data-outcome="in"] { box-shadow: inset 4px 0 0 var(--pass) }
+.verdict.fail { box-shadow: inset 4px 0 0 var(--fail) }
+.verdict.info { box-shadow: inset 4px 0 0 var(--muted) }
+.verdict::before, .receipt-result::before { left: .9rem !important }
+.verdict.pass::before, .receipt-result[data-outcome="in"]::before { color: var(--pass) !important }
+.verdict.fail::before { color: var(--fail) !important }
+.verdict.fail { color: var(--fail) }
+.checks li.pass .mark { color: var(--pass) }
+.checks li.fail .mark { color: var(--fail) }
+.verify :is(.why, .explain), .watch { font-style: normal }
+/* Scenario buttons: the active one is filled */
+.verify .actions.choices button[aria-pressed="true"] { color: var(--cyan) !important; font-weight: 800; text-decoration: underline 2px; text-underline-offset: .3em }
+/* Tour: callouts in the text face, upright; the chart's own controls hidden inside the board */
+.xr-callout { font: 500 .98rem/1.45 var(--sans) }
+.xr-truth[data-truth="private"] { font-style: normal }
+.xr-board .scan-controls { display: none }
+/* Dark mode: one navy family, a softer yellow band */
+:root[data-theme="dark"] { --page: #0a1726 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #0a1726 } }
+:root[data-theme="dark"] .home .trust { --bandbg: #d9a531 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .trust { --bandbg: #d9a531 } }
+/* Header: the motion toggle is a quiet control */
+header .motion-option input { accent-color: var(--band-muted) }
+@media (max-width: 40rem) { header .motion-option { display: none } }
+.how-after { max-width: 62ch; margin: 2.2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted) }
+.how-after strong { color: var(--ink) }
+.rs .rs-tag, .rs .rs-meta { display: none }
+@media (max-width: 40rem) {
+  .part-nav ol { display: grid; grid-template-columns: 1fr 1fr; gap: .2rem 1rem; overflow: visible }
+  .verify details table { display: block; overflow-x: auto; max-width: 100% }
+}
+/* Phones: the action bar sits in the flow after the content, buttons side by side */
+@media (max-width: 40rem) {
+  .site .actions.bar { position: static; display: flex; flex-wrap: wrap; gap: .5rem }
+  .site .actions.bar button { flex: 1 1 auto }
+}
+.rs-plain { font: 500 1.05rem/1.45 var(--sans) !important; font-style: normal !important }
+/* Round 11: dusk street, roofs lifted off the sky, an opaque pavement */
+.street-art .roof, .street-art .chimney { fill: #4a5f9c }
+.street-art .pv-line { stroke: #4a5f9c }
+.street-art .pavement { fill: #33457a; opacity: 1 }
+.street-art .sun { opacity: 1 }
+.street-art { overflow: hidden }
+/* Round 11 */
+.more-scenarios > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem }
+.more-scenarios > summary small { grid-column: 1 }
+.more-scenarios > summary::after { grid-column: 2; grid-row: 1 / span 2; align-self: center }
+.xr-region[data-region="vault"] { border: 1px solid var(--line); border-top: 4px solid var(--sun) }
+.xr-kind { font-family: var(--sans) !important; letter-spacing: 0 }
+/* The hero's checks read as a sequence, not a second numbered nav */
+.verify-flow li::before { content: "→"; font: 600 1.1rem/1 var(--sans) }
+/* Chart labels get a halo so lines never cut through them */
+.scan text { paint-order: stroke; stroke: var(--scan-bg, var(--page)); stroke-width: 4px; stroke-linejoin: round }
+.xr-board .scan { --scan-bg: var(--stage-solid, var(--panel-2)) }
+/* A pass is a plain line with a margin tick; only failures get the rule */
+.verdict.pass, .receipt-result[data-outcome="in"] { box-shadow: none; border-top-width: 1px !important }
+:root[data-theme="dark"] .home .trust { --bandbg: #f0b73e }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .trust { --bandbg: #f0b73e } }
+.checks-fold { margin: 0 0 1.4rem }
+.checks-fold > summary { cursor: pointer; padding: .4rem 0; color: var(--muted); font: 500 .95rem/1.4 var(--sans) }
+.checks-fold > summary:hover { color: var(--ink) }
+.how-after + .how-after { margin-top: .8rem; padding-top: 0; border-top: 0 }
+.verify-flow li { color: var(--band-muted); font-weight: 400 }
+/* Round 12: the street's roofs are dark slate, panels light, windows pale; your plot stays empty until you join */
+.street-art .roof, .street-art .chimney { fill: #0d1733 }
+.street-art .pv { fill: #7fb2ff }
+.street-art .pv-line { stroke: #0d1733 }
+.street-art .win { fill: #ffe3b0 }
+.street-art .win.dark { fill: #3a4a78 }
+.street-art .you .wall { fill: color-mix(in srgb, var(--cyan) 14%, transparent); stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 5 4 }
+.street-art .you :is(.win, .door) { opacity: 0 }
+.deal[data-joined="true"] .street-art .you .wall { fill: var(--cyan); stroke-dasharray: none }
+.deal[data-joined="true"] .street-art .you :is(.win, .door) { opacity: 1 }
+/* Demo: step eyebrows in ink, the public value in ink; mustard only marks the private budget */
+.site .kicker { color: var(--muted) }
+.order .is-public dd, #public-limit { color: var(--ink) !important; font-weight: 600 }
+.xr-board .scan-legend li:last-child:has(.scan-below) { display: none }
+/* Verifier: numbered steps again, and one left-aligned row of parts */
+.verify-flow li::before { content: counter(vf); font: 600 1.3rem/1 var(--display) }
+.part-nav ol { display: flex !important; flex-wrap: wrap; gap: .3rem 2rem !important; justify-content: flex-start }
+.part-nav a { font-size: .95rem }
+.verify-flow li::before { content: none } .verify-flow li { padding-left: 0 }
+
+/* Round 13: the original point-cloud street returns as the hero's picture, full width */
+.home header { --bandbg: #071b2b }
+.home .hero { --hero-pic: url("./solar-district.svg"); --bandbg: #071b2b; position: relative; isolation: isolate; min-height: clamp(34rem, 72vh, 42rem); align-items: end; padding: 4rem 0 3.4rem }
+.home .hero::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(7,27,43,.96) 0%, rgba(7,27,43,.9) 30%, rgba(7,27,43,.35) 52%, rgba(7,27,43,0) 64%),
+              linear-gradient(0deg, rgba(7,27,43,.92) 0%, rgba(7,27,43,.55) 30%, rgba(7,27,43,0) 52%),
+              linear-gradient(90deg, #061826, rgba(6,24,38,0)) calc(100% - max(80vw, 58rem)) 0 / 16vw 100% no-repeat,
+              var(--hero-pic) right top / max(80vw, 58rem) auto no-repeat, #061826;
+}
+body:has(#pause-scene:checked) .home .hero { --hero-pic: url("./solar-district-still.svg") }
+@media (prefers-reduced-motion: reduce) { .home .hero { --hero-pic: url("./solar-district-still.svg") } }
+.home .hero .deal { align-self: end }
+.home .hero .deal-price { padding: 1.1rem 1.3rem 1.2rem; background: rgba(7,27,43,.78); backdrop-filter: blur(3px); border-top: 2px solid var(--sun) }
+@media (max-width: 60rem) {
+  .home .hero { min-height: 0; padding-top: 15rem }
+  .home .hero::before {
+    background: linear-gradient(180deg, rgba(7,27,43,0) 0%, rgba(7,27,43,.2) 9rem, rgba(7,27,43,.97) 15rem, #071b2b 100%),
+                var(--hero-pic) 62% top / auto 20rem no-repeat, #071b2b;
+  }
+}
+body.home { overflow-x: clip }
+/* Demo product page: the package as a spec sheet, not a drawing */
+.pdp-spec { margin: 0; border-top: 3px solid var(--ink) }
+.pdp-spec > div { display: flex; flex-direction: column-reverse; padding: .9rem 0 .8rem; border-bottom: 1px solid var(--line) }
+.pdp-spec dt { color: var(--muted); font: 600 .75rem/1.3 var(--sans); letter-spacing: .09em; text-transform: uppercase }
+.pdp-spec dd { margin: 0 0 .15rem; color: var(--ink); font: 500 1.25rem/1 var(--sans) }
+.pdp-spec dd b { font: 600 3.4rem/1 var(--display); letter-spacing: -.02em; margin-right: .15rem }
+@media (max-width: 40rem) {
+  .pdp-spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem }
+  .pdp-spec dd b { font-size: 2.4rem }
+}
+/* Tier labels share one row; only narrow screens stack them */
+.tm-label { top: .4rem }
+.tm-labels { height: 1.8rem }
+@media (max-width: 40rem) {
+  .tm-label { top: calc(var(--row, 0) * 1.2rem + .4rem) }
+  .tm-labels { height: calc(var(--rows, 1) * 1.2rem + .6rem) }
+}
+/* The demo shop's header: name, tagline and links on one centred line */
+.site-head { align-items: center }
+.site-head > * { margin-block: 0 }
+.walk .site .site-head button.chat-launch { position: static; margin-left: auto; top: auto; right: auto }
+.site-head { flex-wrap: nowrap }
+.site-head button.chat-launch:not([hidden]) + em { margin-left: 1.2rem }
+/* Terms: both controls start on the same line at the same height, whatever the hint length */
+.site .fields { align-items: start }
+.site .fields label { align-content: start; grid-template-rows: auto auto auto }
+.site .fields :is(select, input) { box-sizing: border-box; height: 3rem; padding: 0 .8rem; font-size: 1.1rem }
+/* The action bar sits in the flow after the step's content at every width, so it never covers it */
+.site .actions.bar { position: static; margin-top: 1.4rem }
+/* Verifier hero: the four checks as one quiet caption line, not a second list */
+.verify-flow { display: flex; flex-wrap: wrap; gap: .3rem 0; align-self: end }
+.verify-flow li { padding: 0; border: 0 !important; color: var(--band-muted); font: 500 .95rem/1.5 var(--sans) }
+.verify-flow li + li::before { content: "→"; margin: 0 .6rem; color: var(--sun) }
+/* Round 14: panel headers in the demo board are not page headers */
+.xr-region > header { width: auto; margin: 0; padding: 4px 14px; align-items: center; font-weight: inherit; color: inherit; border-bottom: 1px solid var(--hair) }
+.xr-region[data-region="intake"] > header { padding-left: 190px }
+/* Spec sheet numbers line up at the top even when a label wraps */
+.pdp-spec > div { justify-content: flex-end }
+/* One hairline before the footer, not two */
+.home-foot { border-top: 0 !important }
+/* Hero prices use the display face everywhere */
+.price-flip :is(.old, .new) { font-family: var(--display); font-weight: 600 }
+/* Verifier hero: the caption line sits level with the end of the intro */
+.verify .solar-hero { align-items: end }
+/* Restore is an undo, not a fourth attack: a quiet text button below the grid */
+#tamper-section .actions.choices #restore { grid-column: 1 / -1; justify-self: start; padding: .3rem 0; border: 0; border-bottom: 1px solid var(--ink); background: none; box-shadow: none; font-weight: 600 }
+/* Part 3's summary reads like the other parts: eyebrow, then title */
+.more-scenarios > summary span { font: 600 1.6rem/1.2 var(--display) }
+.xr-callout { max-width: 16rem }
+.verify-flow li { white-space: nowrap }
+@media (max-width: 52rem) { .verify-flow { flex-direction: column } .verify-flow li + li::before { content: "↓"; margin: 0 .5rem 0 0 } }
+
+/* Round 15: alignment pass */
+/* Verifier hero: one vertical list, an arrow column on every row */
+.verify-flow { flex-direction: column !important; gap: .35rem !important; align-self: end }
+.verify-flow li { display: grid; grid-template-columns: 1.4rem auto; white-space: normal }
+.verify-flow li::before, .verify-flow li + li::before { content: "→" !important; margin: 0 !important; color: var(--sun) }
+/* Try to cheat: three attacks in one row, Restore underneath */
+#tamper-section .actions.choices { grid-template-columns: repeat(3, minmax(0, 1fr)) !important }
+@media (max-width: 40rem) { #tamper-section .actions.choices { grid-template-columns: 1fr !important } }
+/* Part 3 reads like the other parts: kicker, then a serif title */
+.more-scenarios > summary span { color: var(--cyan); font: 700 .8rem/1.4 var(--sans) !important; letter-spacing: .1em; text-transform: uppercase }
+.more-scenarios > summary small { color: var(--ink) !important; font: 600 1.6rem/1.2 var(--display) !important }
+/* Mobile part nav: a true two-column grid */
+@media (max-width: 40rem) { .part-nav ol { display: grid !important; grid-template-columns: 1fr 1fr; gap: .3rem 1rem !important } }
+/* Demo summary strip: let the package line wrap; Change sits at text size */
+.site .product #package { white-space: normal; overflow: visible }
+#ceiling-change { font-size: inherit !important }
+/* Vault: prose in the text face, only the id stays monospaced */
+.xr-facts { font: 14px/1.5 var(--sans) }
+/* The demo frame stops short of the caption bar */
+.site-page { padding-bottom: 1.2rem }
+/* Mobile home: card link and Not-just-solar links align left with everything else */
+@media (max-width: 60rem) { #deal-join { text-align: left; align-self: flex-start } .home .beyond p:last-child, .home .beyond .links { justify-content: flex-start; text-align: left } }
+#tamper-section .actions.choices { align-items: stretch !important }
+#tamper-section .actions.choices button { height: auto !important; min-height: 100%; display: flex; align-items: center }
+#tamper-section .actions.choices #restore { grid-column: 1 / -1; justify-self: start; min-height: 0; padding: .3rem 0 !important; border: 0 !important; border-bottom: 1px solid var(--ink) !important; background: none !important; box-shadow: none !important; font-weight: 600 }
+#tamper-section .actions.choices #restore { width: max-content !important; display: inline-block }
+
+/* Round 16: collisions, widths and spacing */
+.scan text.scan-tier-label, .scan text.scan-tag, .scan text.scan-claim-text, .scan text.scan-axis-title { paint-order: stroke !important; stroke: var(--scan-bg, var(--page)) !important; stroke-width: 5px !important; stroke-linejoin: round }
+.verify .scan-svg { max-width: 46rem }
+.verify :is(.scan-legend, .scan-controls, .scan-caption), .verify .scan + details, .verify details:has(> table) { max-width: 46rem }
+.verify table { table-layout: fixed; width: 100%; font-variant-numeric: tabular-nums }
+.part-nav a { justify-content: flex-start !important; text-align: left }
+@media (max-width: 60rem) {
+  .home .hero-actions { justify-content: flex-start; text-align: left }
+  .home .hero-actions .text-link { text-align: left }
+  .home .beyond a { text-align: left }
+}
+.rs-eq { margin-bottom: 1rem }
+.verify h2 + p { margin-top: .6rem }
+.more-scenarios > summary { margin-bottom: 1.5rem }
+/* One result treatment: a coloured top rule, no side bar */
+.verdict.fail, .verdict.info, .verdict.pass, .receipt-result { box-shadow: none !important }
+.verdict.fail { border-top-color: var(--fail) !important }
+.verdict.info { border-top-color: var(--muted) !important }
+/* Demo step rail: even gaps between labels */
+@media (min-width: 60.01rem) { .rail { grid-template-columns: repeat(6, auto); justify-content: start; column-gap: 2.2rem } }
+/* Evidence chain: room between rows and before the summary line */
+.evidence .ev-row { margin-bottom: 1.5rem }
+.evidence + p, .evidence ~ .explain:first-of-type { margin-top: 2rem }
+/* Demo on phones: the shop header stays on one line */
+@media (max-width: 40rem) { .site-head > span { display: none } .site-head b { max-width: none; font-size: .95rem } }
+/* Chart: the ×N count clears its box */
+.scan-count { transform: translateY(-6px) }
+
+/* Group listings: one row per group in fixed columns, so several can be compared at a glance */
+.site .group-table { width: 100%; margin: 0; border-collapse: collapse; table-layout: fixed; font-variant-numeric: lining-nums tabular-nums }
+.site .group-table :is(th, td) { padding: .85rem 1rem .9rem 0; border: 0; background: none; text-align: left; vertical-align: top }
+.site .group-table thead th { padding-top: 0; padding-bottom: .5rem; border-bottom: 2px solid var(--ink); color: var(--muted); font: 600 .72rem/1.3 var(--sans); letter-spacing: .09em; text-transform: uppercase }
+.site .group-table tbody tr { border-bottom: 1px solid var(--line) }
+.site .group-table thead th:first-child { width: 24% }
+.site .group-table thead th:last-child { width: 11.5rem; padding-right: 0 }
+.site .group-table tbody :is(th, td) b { display: block; color: var(--ink); font: 600 1.55rem/1.15 var(--display); letter-spacing: -.01em }
+.site .group-table tbody th b { font-size: 1.25rem; line-height: 1.35 }
+.site .group-table tbody :is(th, td) small { display: block; margin-top: .2rem; color: var(--muted); font: 400 .84rem/1.35 var(--sans) }
+.site .group-table #g-next b { color: var(--cyan) }
+.site .group-table #g-save b { color: #2f6b3a }
+.site .group-table .g-join { padding-right: 0; vertical-align: middle; text-align: right }
+.site .group-table .g-join button { width: 100% }
+.site .group-table.no-solo :is(thead th:nth-child(5), #g-save) { visibility: hidden }
+@media (max-width: 48rem) {
+  .site .group-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0) }
+  .site .group-table, .site .group-table tbody { display: block }
+  .site .group-table tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem 1rem; padding: 1rem 0 1.1rem; border-top: 2px solid var(--ink) }
+  .site .group-table tbody :is(th, td) { display: block; padding: 0 }
+  .site .group-table tbody th, .site .group-table .g-join { grid-column: 1 / -1 }
+  .site .group-table td[data-label]::before { content: attr(data-label); display: block; margin-bottom: .15rem; color: var(--muted); font: 600 .7rem/1.3 var(--sans); letter-spacing: .09em; text-transform: uppercase }
+  .site .group-table tbody td b { font-size: 1.35rem }
+  .site .group-table.no-solo #g-save { display: none }
+}
+/* The solo price sits first in the price row, plainly set apart from the group prices */
+.site .tier-cards .is-solo .tc-price { color: var(--muted) }
+.site .tier-cards .is-solo .tc-state { color: var(--muted) }
+/* Price cards: the status line sits on one baseline whatever the wording above it */
+.site .tier-cards li { display: flex; flex-direction: column; gap: .15rem }
+.site .tier-cards .tc-state { margin-top: auto; padding-top: .6rem }
+.site .group-table tbody :is(th, td) small + small { margin-top: 0 }
+@media (max-width: 48rem) {
+  .site .tier-cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr) }
+  .site .tier-cards li { padding: .6rem .6rem .7rem 0 }
+  .site .tier-cards li + li { padding-left: .6rem }
+  .site .tier-cards .tc-price { font-size: 1.3rem }
+  .site .tier-cards .tc-when { font-size: .82rem; line-height: 1.3 }
+  .site .tier-cards .tc-state { font-size: .66rem }
+}
+/* Reached reads as done (green), the next tier as pending (amber); orange stays for the action */
+.site .tier-cards .is-reached .tc-state { color: #2f6b3a }
+.site .group-table .g-join small { margin-top: .45rem; text-align: left; line-height: 1.3 }
+/* Product step, design round 18 */
+.pdp-spec dd b { font-size: 2.6rem }
+.site .pdp-price #pdp-terms { display: block; margin-top: .3rem }
+.site h3.groups-heading { margin: 2.6rem 0 .9rem; color: var(--ink); font: 600 1.3rem/1.3 var(--display); letter-spacing: 0; text-transform: none }
+.site .group-table #g-next b { color: var(--ink) }
+/* The listing's data columns start where the product column does */
+@media (min-width: 48.01rem) { .site .group-table thead th:first-child { width: 20% } .site .group-table thead th:last-child { width: 10.5rem } }
+@media (max-width: 48rem) {
+  .pdp-spec { gap: 0 !important; border-bottom: 1px solid var(--line) }
+  .pdp-spec > div { padding-right: .8rem; border-bottom: 0 }
+}
+@media (max-width: 40rem) { .pdp-spec dd b { font-size: 2.1rem } }
+/* Today's tier carries the emphasis; the next one is neutral with an amber status; orange is for the action */
+.site .tier-cards .is-next .tc-price { color: var(--ink) !important }
+.site .tier-cards .is-current { box-shadow: inset 0 3px 0 var(--ink) !important }
+.site .tier-cards .is-current .tc-state::before { content: "✓ " }
+@media (max-width: 48rem) { .site h3.groups-heading { margin-top: 1.8rem } }

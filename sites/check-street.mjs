@@ -52,7 +52,7 @@ export async function checkStreet({call, evaluate, until, publicSite, discovered
   await click('review');
   await visible('cancel');
   assert.equal(await text('private-limit'),'£9,137.42');
-  assert.equal(await text('public-limit'),'Accepts £8,500 at 20+');
+  assert.equal(await text('public-limit'),'Up to £8,500, in a group of 20+');
   await click('cancel');
   assert.equal(await text('count'),'19');
   assert.equal(await evaluate('window.bodies.length'),0);

@@ -84,7 +84,8 @@ const show = async (selector, offset = 12) => {
   await evaluate(`(() => { const e = document.querySelector(${JSON.stringify(selector)});
     const frame = e.closest('#home');
     if (frame) { frame.scrollTop += e.getBoundingClientRect().top - frame.getBoundingClientRect().top - 60; return; }
-    const top = e.getBoundingClientRect().top + scrollY - ${offset}; scrollTo(0, Math.max(0, top)); })()`);
+    // scrollIntoView honours scroll-margin-top, so a heading lands below the verifier's sticky part list.
+    e.scrollIntoView({block: 'start'}); })()`);
   await pause(1200);
 };
 const written = [];
@@ -142,8 +143,9 @@ try {
     await click("#ceiling-next");
     await site();
     await until(visible("choices"), "terms step");
-    await setValue("band", "850000");
-    await setValue("minimum", "20");
+    await pause(900);
+    await shot("02b-your-terms", size);
+    // The page's own default terms: the highest price the budget covers, any group the supplier serves.
     await click("#review");
     await until(visible("preview"), "pledge ready to confirm");
     await pause(900);
@@ -159,8 +161,6 @@ try {
 
     await click("#approve-next");
     await until(visible("choices"), "approval terms");
-    await setValue("band", "850000");
-    await setValue("minimum", "20");
     await click("#review");
     await until(visible("preview"), "approval ready to confirm");
     await click("#confirm");
@@ -177,10 +177,10 @@ try {
     await show("#receipt");
     await shot("07-signed-receipt", size);
 
-    // Verifier: all green, a tamper failing, and the deal-changes example.
-    await open(`${base}/verify`);
-    await until(`!!document.getElementById('create')`, "verify page");
-    await click("#create");
+    // Verifier, opened from the receipt as a household would: this street's own records all
+    // check out, then a tamper fails, then the deal-changes example.
+    const ownStreet = await evaluate(`document.getElementById('verify-link').href`);
+    await open(ownStreet);
     await until(`document.querySelector('#report .verdict.pass') && ${idle}`, "verified street");
     await show("#report-section");
     await shot("08-verify-all-checks-pass", size);
@@ -190,6 +190,7 @@ try {
     await show("#report-section");
     await shot("09-verify-tamper-fails", size);
 
+    await evaluate(`document.getElementById("more-scenarios").open = true`);
     await click("#sc-withdraw");
     await until(`document.querySelector('#sc-report .verdict') && ${idle}`, "withdrawal example");
     await show("#sc-heading");

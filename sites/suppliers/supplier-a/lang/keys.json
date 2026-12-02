@@ -1,0 +1,218 @@
+[
+ {
+  "key": "<1>Lumenfold Solar</1> is simulated: a supplier for the <2>Accord</2> demo. The other simulated supplier is <3>Sunmere Solar</3>.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "A simulated supplier for the Accord demo. Nothing here is for sale.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Accord demo",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Agents (AI assistants that can shop for someone) read this offer without scraping the page. A household’s assistant asks ours through a read-only action, after its own user allows the contact.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "For agents",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Household demo",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "In a group, from",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Language",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Loading agent settings…",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Lumenfold Solar · a simulated supplier in the Accord demo",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Lumenfold Solar is a simulated supplier in the Accord demo. It publishes a signed group offer for rooftop solar with battery storage that any agent can read and check.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "On your own",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Our group offer",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Panels and a battery for your home, for less when your street buys together. Our group price is a signed offer: your browser can check it came from us before you join.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Rooftop solar · Home batteries",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Rooftop solar, engineered for the whole street",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "See the group offer",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Simulated supplier",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Simulated terms, for the demo. Join takes you to a demo street on the Accord household site that already has 19 simulated pledges, where you choose your own limit. The counter below only counts real sign-ups on this site.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Source and protocol rules",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "The same action as an MCP tool",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "The signed offer record",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Try our assistant (needs your own AI provider key)",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "What our agent can do, and who may call it",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "You save up to",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Your messages go to the AI provider you choose. Keep your address and budget out of chat.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "4 kWp solar panels and a 5 kWh battery, installed",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Dark mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Light mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Lumenfold Solar (simulated)",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Sunmere Solar (simulated)",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Switch to dark mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Switch to light mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Choose your provider in AI model settings to ask about this offer.",
+  "where": [
+   "site.js"
+  ]
+ },
+ {
+  "key": "The assistant could not load.",
+  "where": [
+   "site.js"
+  ]
+ }
+]

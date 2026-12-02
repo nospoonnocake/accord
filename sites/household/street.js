@@ -168,8 +168,11 @@ function updateGuide() {
     const waiting = !last && index >= limit;
     // The note itself is on the stage, beside what it describes. The bar says how to move.
     text.textContent = waiting ? t('Waiting for the relay to answer…')
-      : last ? t('That’s all of it. Click anywhere to go back to the website.') : t('Click anywhere to continue, or press →.');
-    el('guide-count').textContent = count > 1 ? t('Step {step} of {total}', {step: index + 1, total: count}) : '';
+      : last ? t('That’s all of it. Click anywhere to go back to the website.') : (matchMedia('(pointer: coarse)').matches ? t('Tap anywhere to continue.') : t('Click anywhere to continue, or press →.'));
+    // One numbered counter on the page: the step rail. The tour shows its place as marks.
+    const counter = el('guide-count');
+    counter.textContent = count > 1 ? '■'.repeat(index + 1) + '□'.repeat(count - index - 1) : '';
+    counter.setAttribute('aria-label', count > 1 ? t('Step {step} of {total}', {step: index + 1, total: count}) : '');
     el('guide-back').disabled = index <= 0;
     el('guide-skip').hidden = last;
     el('guide-skip').disabled = waiting;
@@ -182,7 +185,8 @@ function updateGuide() {
   // The budget step has no way on until the visitor has set a figure themselves.
   const unset = scene === 'ceiling' && !(Number.isFinite(ceilingMinor()) && ceilingMinor() > 0);
   const cta = unset ? null : siteNext();
-  next.hidden = false;
+  // The website's own buttons drive the demo; the bar adds a button only to look behind the first page.
+  next.hidden = !offerPeek();
   next.replaceChildren(offerPeek() ? t('See behind the scenes') : cta ? t('Next: {action}', {action: cta.textContent.trim()}) : t('Next'),
     h('b', {class: 'go', 'aria-hidden': 'true', text: '→'}));
   next.disabled = !offerPeek() && !cta;
@@ -206,9 +210,12 @@ const SCENES = {
   offer: ['ch-offer'], ceiling: ['ch-ceiling'], terms: ['choices'], review: ['preview'],
   sending: ['preview'], sent: ['sent'], approved: ['finish'], finish: ['finish'], receipt: ['receipt'],
 };
-const RAIL_STEP = {offer: 0, ceiling: 1, sent: 3, approved: 4, finish: 4, receipt: 4};
+// After the pledge the rail stays on Pledge, as the step's own heading does, until approval starts.
+const RAIL_STEP = {offer: 0, ceiling: 1, sent: 2, approved: 4, finish: 4, receipt: 4};
 let scene = null;
 let reached = 0;
+const NARROW = matchMedia('(max-width: 44rem)');
+const STREET_ID = /^[A-Za-z0-9._-]{1,64}$/;
 
 /** Show one scene: its panels appear (with an entrance), every other panel hides. */
 function go(name, {focus = true} = {}) {
@@ -233,7 +240,16 @@ function go(name, {focus = true} = {}) {
   if (focus && first) {
     first.querySelector('[tabindex="-1"]')?.focus({preventScroll: true});
     // The website scrolls inside its own frame; a new step starts at the top of it.
-    el('home').scrollTop = 0;
+    const home = el('home');
+    home.scrollTop = 0;
+    // On a narrow screen the order strip fills most of the frame, so start at the step itself,
+    // or its decision bar would cover what you are deciding on.
+    // and on any screen where the step would not fit below the strip.
+    // The choices so far (budget, pledge) stay in view above the step when there are any.
+    const headBottom = home.querySelector('.site-head').getBoundingClientRect().bottom;
+    const fits = first.getBoundingClientRect().bottom <= home.getBoundingClientRect().bottom;
+    const anchor = el('trail').hidden ? first : el('trail');
+    if (NARROW.matches || !fits) home.scrollTop = Math.max(0, anchor.getBoundingClientRect().top - headBottom - 12);
   }
 }
 
@@ -327,24 +343,31 @@ function showProblem(error) {
 // ---- The street (stage) ------------------------------------------------------------
 
 const tiersByGroup = () => [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
+// What each simulated supplier charges one home buying alone. It is shop information, not part of the
+// signed offer (an offer only prices groups), so it is shown for comparison and never settled against.
+const SOLO_PRICE = {
+  'https://accord-supplier-a.pages.dev': 995000,
+  'https://accord-supplier-b.pages.dev': 965000,
+};
 
 function buildTierMeter() {
   const tiers = tiersByGroup();
   const scale = tiers.at(-1).min_group + 3;
-  // Labels hang from their cut, one row each, so neighbouring tiers never collide.
+  // Labels hang from their cut on one row; on narrow screens each tier gets its own row,
+  // so neighbouring tiers never collide (see .tm-label in ledger.css).
   const cuts = tiers.map((tier, i) => {
     const at = tier.min_group / scale * 100 + '%';
     const cut = h('i', {class: 'tm-cut'});
     const label = h('span', {class: 'tm-label'}, t('{n}+ homes', {n: tier.min_group}) + ' · ', h('b', {text: pounds(tier.price_minor)}));
     cut.style.left = at;
     label.style.right = (100 - tier.min_group / scale * 100) + '%';
-    label.style.top = (i * 1.2 + .4) + 'rem';
+    label.style.setProperty('--row', i);
     return {tier, cut, label};
   });
   const fill = h('div', {class: 'tm-fill'});
   const next = h('p', {class: 'tm-next'});
   const labels = h('div', {class: 'tm-labels', 'aria-hidden': 'true'}, ...cuts.map((c) => c.label));
-  labels.style.height = (cuts.length * 1.2 + .6) + 'rem';
+  labels.style.setProperty('--rows', cuts.length);
   el('tiers').replaceChildren(h('div', {class: 'tm-bar'}, fill, ...cuts.map((c) => c.cut)), labels, next);
   return {scale, cuts, fill, next};
 }
@@ -378,19 +401,22 @@ function showProjection(summary) {
   const graph = el('connections');
   const count = summary.pledges.count;
   const slots = coalition.pledges.simulated + 1;
-  if (count <= slots && slots === 20) {
+  // Two rows of houses, one per slot: up to 30 fit the drawing (a Sunmere street has 30).
+  if (count <= slots && slots >= 4 && slots <= 30) {
     if (!el('members').childElementCount) {
       const ns = 'http://www.w3.org/2000/svg';
+      const cols = Math.ceil(slots / 2);
+      const step = 387 / (cols - 1);
       for (let i = 0; i < slots; i++) {
-        const x = 24 + (i % 10) * 43;
-        const y = i < 10 ? 22 : 94;
+        const x = Math.round(24 + (i % cols) * step);
+        const y = i < cols ? 22 : 94;
         const node = document.createElementNS(ns, 'g');
         const house = document.createElementNS(ns, 'use');
         house.setAttribute('href', '#house-node');
         house.setAttribute('transform', 'translate(' + x + ' ' + y + ')');
         node.style.setProperty('--i', i);
         const link = document.createElementNS(ns, 'path');
-        link.setAttribute('d', 'M' + x + ' 59V' + (i < 10 ? y + 13 : y - 11));
+        link.setAttribute('d', 'M' + x + ' 59V' + (i < cols ? y + 13 : y - 11));
         link.setAttribute('pathLength', '1');
         node.append(link, house);
         el('members').append(node);
@@ -574,7 +600,21 @@ async function openStreet() {
   identity = await generateIdentity();
   const query = new URLSearchParams(location.search);
   const selected = query.get('offer');
-  coalition = await request('/demo-coalitions', 'POST', selected ? {offer_id: selected} : undefined);
+  // ?street=<id> joins a street someone shared, from this browser with its own key. Otherwise
+  // the relay opens a fresh one.
+  const shared = query.get('street');
+  if (shared !== null) {
+    if (!STREET_ID.test(shared)) throw new Error(t('That street link is not valid.'));
+    coalition = await request('/coalitions/' + encodeURIComponent(shared));
+    if (!coalition.demo) throw new Error(t('That link is not a demo street.'));
+    if (coalition.offers[0]?.status === 'settled') {
+      el('message').replaceChildren(...withLink(t('This street has already settled, so it can’t take new pledges. <1>Check its result on the verifier.</1>'),
+        './verify?coalition=' + encodeURIComponent(shared)));
+      return;
+    }
+  } else {
+    coalition = await request('/demo-coalitions', 'POST', selected ? {offer_id: selected} : undefined);
+  }
   offer = coalition.offers[0]?.offer;
   const hash = await checkJoinableOffer(offer);
   if (query.has('offer') || query.has('h')) {
@@ -592,6 +632,11 @@ async function openStreet() {
   Object.assign(tape, {signer: identity.id, keyExtractable: identity.privateKey.extractable, relaySigner: coalition.relay_signer, offer});
   latestSummary = coalition;
   rememberStreet({coalition_id: coalition.coalition_id, offer_id: offer.offer_id, signer: identity.id});
+  // The link that brings someone else onto this same street.
+  const invite = new URL(location.pathname, location.origin);
+  invite.searchParams.set('street', coalition.coalition_id);
+  el('invite-url').value = invite.href;
+  if (shared !== null) el('group-name').textContent = t('A street shared with you');
   // What is being bought stays on screen for the whole flow, straight from the signed offer.
   el('group-heading').textContent = data(offer.package.description);
   el('package').textContent = t('from {supplier} · priced per home, by how many homes buy together', {supplier: data(offer.supplier.name)});
@@ -612,25 +657,36 @@ async function openStreet() {
       : t('per home as the group stands · {price} if {n} more homes join', {price: pounds(upcoming.price_minor), n: more});
   el('offer-lede').textContent = t('{supplier} sells this package for less the more homes on a street buy it together. Join the group on your street: if enough neighbours join, every home in it pays the lower price.', {supplier: data(offer.supplier.name)});
   // The group this visitor can join. In the demo there is exactly one, opened a moment ago.
-  el('groups-heading').textContent = t('Groups open for this package · 1 found');
-  el('group-badge').textContent = !upcoming ? t('Lowest price reached')
-    : more === 1 ? t('{n} more home and everyone pays {price}', {n: more, price: pounds(upcoming.price_minor)})
-      : t('{n} more homes and everyone pays {price}', {n: more, price: pounds(upcoming.price_minor)});
-  const now = coalition.offers[0].projection;
-  if (now?.price_minor == null) {
-    el('group-facts').textContent = count === 1 ? t('{n} household pledged so far · no price yet', {n: count})
-      : t('{n} households pledged so far · no price yet', {n: count});
-  } else {
-    el('group-facts').textContent = count === 1 ? t('{n} household pledged so far · {price} each as it stands', {n: count, price: pounds(now.price_minor)})
-      : t('{n} households pledged so far · {price} each as it stands', {n: count, price: pounds(now.price_minor)});
-  }
+  el('groups-heading').textContent = t('Groups open for this package');
+  // One row per open group, in the same columns, so several listings can be compared at a glance.
+  const now = coalition.offers[0].projection?.price_minor ?? null;
+  const floor = now ?? tiers[0].price_minor;
+  const solo = SOLO_PRICE[offer.supplier.origin] ?? null;
+  const cell = (id, label, big, ...notes) => {
+    const td = el(id);
+    td.dataset.label = label;
+    td.replaceChildren(h('b', {text: big}), ...notes.map((note) => h('small', {text: note})));
+  };
+  cell('g-count', t('Homes pledged'), String(count), count >= tiers[0].min_group
+    ? t('over the {n} needed', {n: tiers[0].min_group})
+    : t('needs {n} to go ahead', {n: tiers[0].min_group}));
+  cell('g-min', t('Top price needed'), pounds(floor), now == null ? t('pledge at least this, if the group goes ahead') : t('pledge at least this to count today'));
+  cell('g-next', t('Next price'), upcoming ? pounds(upcoming.price_minor) : '—',
+    ...(upcoming ? [t('at {n} homes', {n: upcoming.min_group}), t('{more} more needed', {more})] : [t('lowest price reached')]));
+  if (solo === null) el('g-save').replaceChildren();
+  else cell('g-save', t('Saving today'), pounds(solo - floor), t('per home, vs. {price} bought alone', {price: pounds(solo)}));
+  el('group-table').classList.toggle('no-solo', solo === null);
   el('price-heading').textContent = t('Price per home · offer open until {date}', {date: closes()});
   el('finish-lede').textContent = t('A real group closes when the supplier’s offer expires, on {date}. In this demo you can close it now. The relay then finds the largest group whose members all accept its size and price, and signs the result.', {date: closes()});
-  el('tier-cards').replaceChildren(...tiers.map((tier) => {
+  el('tier-cards').replaceChildren(...(solo === null ? [] : [h('li', {class: 'is-solo'},
+    h('span', {class: 'tc-price', text: pounds(solo)}),
+    h('span', {class: 'tc-when', text: t('each, bought on its own')}),
+    h('span', {class: 'tc-state', text: t('No group')}))]), ...tiers.map((tier) => {
     const done = count >= tier.min_group;
-    return h('li', {class: done ? 'is-reached' : tier === upcoming ? 'is-next' : ''},
+    const current = tiers.filter((x) => count >= x.min_group).at(-1);
+    return h('li', {class: done ? (tier === current ? 'is-reached is-current' : 'is-reached') : tier === upcoming ? 'is-next' : ''},
       h('span', {class: 'tc-price', text: pounds(tier.price_minor)}),
-      h('span', {class: 'tc-when', text: t('each, at {n}+ households', {n: tier.min_group})}),
+      h('span', {class: 'tc-when', text: t('each, at {n}+ homes', {n: tier.min_group})}),
       h('span', {class: 'tc-state', text: done ? t('Reached') : tier === upcoming ? t('Needs {n} more', {n: tier.min_group - count}) : t('Not yet')}));
   }));
   ruler = createCeilingRuler(el('ceiling-ruler'), el('ceiling'), {tiers: offer.tiers, format: pounds, onChange: onCeiling});
@@ -685,11 +741,16 @@ async function review() {
   el('review-kicker').textContent = phase === 'pledge' ? t('Step 3 of 6 · Confirm') : t('Step 4 of 6 · Confirm');
   el('review-heading').textContent = phase === 'pledge' ? t('Confirm your pledge') : t('Confirm your approval');
   el('approval-offer-reference').parentElement.hidden = phase !== 'approval';
-  el('review-lede').textContent = t('Nothing has been sent. Check what you’re agreeing to, then confirm or cancel.');
+  // A price below the highest tier means waiting for a bigger group, even if the dearer price
+  // is within the budget. Say so where the choice is confirmed.
+  const needs = tiersByGroup().find((tier) => tier.price_minor <= maxPrice);
+  const dearer = Math.max(...offer.tiers.map((tier) => tier.price_minor)) > maxPrice;
+  el('review-lede').textContent = t('Nothing has been sent. Your budget stays in this browser and only limits which prices you can pick; the price you chose, {price}, is what gets signed and published.', {price: pounds(maxPrice)}) +
+    (needs && dearer ? ' ' + t('You’ll only be in the group if it reaches {n} homes, where the price is {price}. Below that you’re out, even where the price would be within your budget.', {n: Math.max(needs.min_group, minimum.valueAsNumber), price: pounds(needs.price_minor)}) : '');
   el('order-product').textContent = data(offer.package.description);
   el('order-supplier').textContent = data(offer.supplier.name);
   el('private-limit').textContent = pounds(Math.round(ceiling.valueAsNumber * 100));
-  el('public-limit').textContent = t('Accepts {price} at {group}+', {price: pounds(maxPrice), group: record.min_group});
+  el('public-limit').textContent = t('Up to {price}, in a group of {group}+', {price: pounds(maxPrice), group: record.min_group});
   // The approval wording is the protocol's own (rule R5), filled in from the record and the offer.
   el('terms').textContent = phase === 'pledge'
     ? t('This is a pledge. It tells the street you’d join on these terms, and commits you to nothing.')
@@ -768,7 +829,7 @@ async function submit() {
   timeline.setLimit(beats.length - 1);
   // The website moves on as soon as the relay has answered, as a real page would.
   showProjection(summary);
-  const terms = t('{price} if {group}+ · receipt #{seq}', {price: pounds(pending.band_max_minor ?? pending.max_price_minor), group: pending.min_group, seq: ack.seq});
+  const terms = t('{price} if {group}+ · acknowledgement #{seq}', {price: pounds(pending.band_max_minor ?? pending.max_price_minor), group: pending.min_group, seq: ack.seq});
   pending = null;
   lastAct = act;
   el('record').textContent = '';
@@ -788,7 +849,7 @@ async function submit() {
 
 function describePledgeEffect(before, after) {
   const dropped = before.price != null && after.price != null && after.price < before.price;
-  el('sent-heading').textContent = dropped ? t('Your pledge moved the whole street') : t('Your pledge is counted');
+  el('sent-heading').textContent = dropped ? t('Your pledge lowered the projected price') : t('Your pledge is counted');
   el('sent-lede').textContent = dropped
     ? t('With you, {n} households have pledged. That reaches the next tier, so the projected price fell by {saving} for every household, including your {neighbours} neighbours.',
       {n: after.count, saving: pounds(before.price - after.price), neighbours: after.count - 1})
@@ -870,11 +931,14 @@ async function verifySettlement() {
     return;
   }
   published = report;
+  el('verify').textContent = t('Check it again');
   status.textContent = report.computed.outcome === 'SETTLED'
     ? t('Verified from the published records. The same {n} households qualify at {price} each.', {n: report.computed.size, price: pounds(report.computed.price_minor)})
     : t('Verified from the published records. No group qualifies.');
   setRail(5, true);
   el('wi-dropped').hidden = report.receipt.status !== 'ok';
+  const leaving = walkawayCount(checkedLog.entries.filter((e) => e.record.type === 'accord.approval' && e.record.offer_id === offer.offer_id));
+  el('wi-walkaway').textContent = t('What if {n} neighbours walked away?', {n: leaving});
   el('breakit').hidden = false;
   showClosing(report);
 }
@@ -894,6 +958,12 @@ async function whatIf(kind) {
     claim = null;
     hypothetical = {title: t('Suppose one neighbour had never approved.'), note: t('one neighbour never approved')};
   }
+  if (kind === 'walkaway') {
+    // Just enough neighbours leave that the group falls below the supplier's minimum.
+    removed = approvals.filter((e) => e.record.signer !== identity.id).slice(0, walkawayCount(approvals));
+    claim = null;
+    hypothetical = {title: t('Suppose some neighbours had walked away before the group closed.'), note: t('{n} neighbours’ approvals taken out', {n: removed.length})};
+  }
   if (kind === 'dropped') {
     removed = mine;
     // What an honest-looking relay would then have published. Unsigned: only the relay can sign it.
@@ -905,7 +975,13 @@ async function whatIf(kind) {
     receipts: tape.receipts, signer: identity.id, format: pounds});
   playAudit(report);
   const status = el('wi-status');
-  if (kind === 'absent') {
+  if (kind === 'walkaway') {
+    const r = report.computed;
+    const left = approvals.length - removed.length;
+    status.textContent = r.outcome !== 'SETTLED'
+      ? t('With {n} neighbours gone, {left} households approved, below the supplier’s minimum of {minimum}: no deal, and nobody is committed, you included.', {n: removed.length, left, minimum: offer.min_group})
+      : t('Even with {n} neighbours gone, the rule gives {size} households at {price}.', {n: removed.length, size: r.size, price: pounds(r.price_minor)});
+  } else if (kind === 'absent') {
     const r = report.computed;
     const own = mine.at(-1)?.record;
     const inside = r.included?.includes(identity.id);
@@ -921,6 +997,10 @@ async function whatIf(kind) {
       : t('Caught at check {check} of 5. {reason}', {check: report.failed, reason: report.message});
   }
 }
+
+/** How many neighbours must leave for the approvals left to fall below the offer's smallest group. */
+const walkawayCount = (approvals) => Math.max(1, Math.min(approvals.filter((e) => e.record.signer !== identity.id).length,
+  approvals.length - offer.min_group + 1));
 
 async function restorePublished() {
   if (!published) return;
@@ -964,6 +1044,14 @@ el('ceiling-next').onclick = () => {
   }
   ceilingSet = true;
   setTrail('trail-ceiling', pounds(ruler.value()));
+  // Start from the terms a household would sensibly pick: the highest price the budget covers,
+  // in any group the supplier serves. Everyone pays the price the group reaches, so accepting
+  // a higher one never costs more; it only lets the deal go ahead with fewer homes.
+  if (phase === 'pledge') {
+    const covered = offer.tiers.filter((tier) => tier.price_minor <= ceilingMinor()).map((tier) => tier.price_minor);
+    if (covered.length) el('band').value = String(Math.max(...covered));
+    el('minimum').value = String(offer.min_group);
+  }
   go('terms');
   updateWhatif();
   // Where that budget stays, and what the page has actually sent.
@@ -976,6 +1064,15 @@ el('terms-cancel').onclick = () => {
   go(phase === 'pledge' ? 'offer' : 'sent');
   el('message').textContent = t('Cancelled. Nothing was sent.');
 };
+el('invite-copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(el('invite-url').value);
+    el('invite-copy').textContent = t('Copied');
+  } catch {
+    el('invite-url').select();
+    el('invite-copy').textContent = t('Select and copy the link');
+  }
+};
 el('approve-next').onclick = () => { go('terms'); updateWhatif(); };
 el('review').onclick = () => run(review);
 for (const id of ['band', 'minimum']) el(id).addEventListener('input', updateWhatif);
@@ -983,7 +1080,7 @@ el('confirm').onclick = () => run(submit);
 el('retry').onclick = () => run(retry);
 el('close').onclick = () => run(settle);
 el('verify').onclick = () => run(verifySettlement);
-for (const kind of ['hide', 'dropped', 'absent']) el('wi-' + kind).onclick = () => run(() => whatIf(kind));
+for (const kind of ['hide', 'dropped', 'absent', 'walkaway']) el('wi-' + kind).onclick = () => run(() => whatIf(kind));
 el('wi-restore').onclick = () => run(restorePublished);
 el('cancel').onclick = () => {
   pending = null;
@@ -1017,6 +1114,9 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-el('site-url').textContent = location.host + location.pathname;
+// The address bar of the pictured website. On a developer's machine it still shows the public
+// address, so local runs and screenshots read like the real site.
+const LOOPBACK_HOST = /^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/;
+el('site-url').textContent = (LOOPBACK_HOST.test(location.host) ? 'accord-household.pages.dev' : location.host) + location.pathname.replace(/\.html$/, '');
 setView('site');
 run(openStreet);

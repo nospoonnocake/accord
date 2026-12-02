@@ -7,7 +7,7 @@
 .note, .hint { color: var(--muted) }
 .hint { font-size: .82rem }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1.2rem 0 0 }
-kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: .25rem; color: var(--ink) }
+kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: var(--r); color: var(--ink) }
 .key-hint { color: var(--muted); font-size: .85rem }
 .street button.linkish { padding: 0 .2rem; background: none; border: 0; color: var(--cyan); font-weight: 600; text-decoration: underline; text-underline-offset: .2em }
 
@@ -15,7 +15,7 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 
 .tour-layout { display: grid; grid-template-columns: minmax(17rem, 22rem) minmax(0, 1fr); gap: 1.4rem; align-items: start }
 .tour .stage, .tour .chapter {
-  background: var(--card); border: 1px solid var(--line); border-radius: .6rem;
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--r);
   box-shadow: 0 14px 50px var(--shadow); padding: clamp(1rem, 3vw, 1.6rem) }
 .tour .stage { position: sticky; top: 1rem; padding: 1.1rem 1.2rem }
 .stage .viz-label { margin: 0 }
@@ -61,7 +61,7 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 /* ---- Progress rail ------------------------------------------------------------------- */
 
 .rail { list-style: none; padding: .7rem .4rem .6rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
-  background: var(--card-2); border: 1px solid var(--line); border-radius: .6rem; backdrop-filter: blur(6px) }
+  background: var(--card-2); border: 1px solid var(--line); border-radius: var(--r); backdrop-filter: blur(6px) }
 .rail li { position: relative; display: grid; justify-items: center; gap: .35rem; text-align: center; font-size: .78rem; color: var(--muted); line-height: 1.2 }
 .rail li + li::before, .rail li + li::after { content: ""; position: absolute; top: .82rem; right: 50%; width: 100%; height: 2px; margin-right: .95rem; width: calc(100% - 1.9rem) }
 .rail li + li::before { background: var(--line) }
@@ -79,7 +79,7 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 /* ---- Trail of choices ---------------------------------------------------------------- */
 
 .trail { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .45rem }
-.trail li { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: 2rem;
+.trail li { display: inline-flex; align-items: center; gap: .45rem; padding: .3rem .7rem; border: 1px solid var(--line); border-radius: var(--r);
   background: var(--well); font-size: .85rem; color: var(--muted) }
 .trail li strong { color: var(--ink) }
 .trail .tick { color: var(--green); font-weight: 800 }
@@ -91,10 +91,10 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 /* ---- Stage: tier meter ---------------------------------------------------------------- */
 
 .tier-meter { margin: .8rem 0 0 }
-.tm-bar { position: relative; height: 10px; border-radius: 5px; background: var(--track); overflow: visible }
-.tm-fill { position: absolute; inset: 0 auto 0 0; border-radius: 5px; background: linear-gradient(90deg, var(--cyan-deep), var(--cyan));
+.tm-bar { position: relative; height: 10px; border-radius: var(--r); background: var(--track); overflow: visible }
+.tm-fill { position: absolute; inset: 0 auto 0 0; border-radius: var(--r); background: linear-gradient(90deg, var(--cyan-deep), var(--cyan));
   box-shadow: 0 0 10px color-mix(in srgb, var(--cyan) 33.3%, transparent); transition: width var(--t-slow) var(--ease-out) }
-.tm-cut { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--muted); border-radius: 1px }
+.tm-cut { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--muted); border-radius: var(--r) }
 .tm-cut.is-reached { background: var(--amber) }
 .tm-cut.is-unlocking { animation: cut-flash 1.2s ease-out }
 @keyframes cut-flash { 0%, 40% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--amber) 40%, transparent); background: #fff } }
@@ -110,7 +110,7 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 /* ---- Step 1: tier cards ---------------------------------------------------------------- */
 
 .tier-cards { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .7rem }
-.tier-cards li { display: grid; gap: .1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel) }
+.tier-cards li { display: grid; gap: .1rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel) }
 .tc-price { font: 650 1.8rem/1.1 system-ui, sans-serif; color: var(--ink); font-variant-numeric: tabular-nums }
 .tc-when { color: var(--muted) }
 .tc-state { margin-top: .4rem; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted) }
@@ -125,10 +125,10 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 .street .ceiling-field input { width: 11rem; padding: .45rem .6rem; font: 650 1.5rem/1.2 system-ui, sans-serif; font-variant-numeric: tabular-nums; border-color: var(--amber) }
 
 .ruler { position: relative; margin: 1.2rem 0 .4rem; padding: 2.6rem .2rem 4.2rem; user-select: none; touch-action: none }
-.ruler-track { position: relative; height: 8px; border-radius: 4px; background: var(--track) }
-.ruler-afford { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: linear-gradient(90deg, color-mix(in srgb, var(--amber) 10.2%, transparent), color-mix(in srgb, var(--amber) 69%, transparent)); transition: width 110ms linear }
+.ruler-track { position: relative; height: 8px; border-radius: var(--r); background: var(--track) }
+.ruler-afford { position: absolute; inset: 0 auto 0 0; border-radius: var(--r); background: linear-gradient(90deg, color-mix(in srgb, var(--amber) 10.2%, transparent), color-mix(in srgb, var(--amber) 69%, transparent)); transition: width 110ms linear }
 .ruler-tier { position: absolute; top: -6px; transform: translateX(-50%); display: grid; justify-items: center; color: var(--slate); transition: color var(--t-base) }
-.ruler-tier .tick { width: 2px; height: 20px; background: currentColor; border-radius: 1px }
+.ruler-tier .tick { width: 2px; height: 20px; background: currentColor; border-radius: var(--r) }
 .ruler-tier .price { margin-top: .25rem; font-weight: 700; font-size: .95rem; white-space: nowrap; font-variant-numeric: tabular-nums }
 .ruler-tier .sub, .ruler-tier .state { font-size: .72rem; white-space: nowrap; color: var(--muted) }
 .ruler-tier .state { font-weight: 700; letter-spacing: .05em; text-transform: uppercase }
@@ -137,7 +137,7 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 .ruler-tier.is-over .price { text-decoration: line-through; text-decoration-thickness: 2px }
 .ruler-mark { position: absolute; top: -2.35rem; transform: translateX(-50%); display: grid; justify-items: center; pointer-events: none; transition: left 110ms linear }
 .ruler-mark::after { content: ""; width: 2px; height: 1.65rem; background: var(--amber); box-shadow: 0 0 8px color-mix(in srgb, var(--amber) 66.7%, transparent) }
-.ruler-badge { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .55rem; border-radius: 1rem; background: var(--amber); color: var(--on-amber); font-size: .85rem; white-space: nowrap; box-shadow: 0 4px 16px color-mix(in srgb, var(--amber) 20%, transparent) }
+.ruler-badge { display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .55rem; border-radius: var(--r); background: var(--amber); color: var(--on-amber); font-size: .85rem; white-space: nowrap; box-shadow: 0 4px 16px color-mix(in srgb, var(--amber) 20%, transparent) }
 .ruler-badge .lock, .ruler-badge .lock::before { border-color: var(--on-amber) }
 .ruler-mark.is-off-scale .ruler-badge { background: var(--amber-soft) }
 .ruler-range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize }
@@ -147,7 +147,7 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 @media (max-width: 30rem) { .ruler-tier .word { display: none } .ruler-tier .state { font-size: .9rem } }
 
 .pvp { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: 0 0 .9rem }
-.pvp > div { padding: .7rem .9rem; border-radius: .45rem; background: var(--panel) }
+.pvp > div { padding: .7rem .9rem; border-radius: var(--r); background: var(--panel) }
 .pvp p { margin: 0 }
 .pvp .viz-label { display: flex; align-items: center; gap: .45rem; margin-bottom: .25rem }
 .pvp-private { border: 1px dashed var(--amber) }
@@ -180,11 +180,11 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 
 /* ---- Receipt ------------------------------------------------------------------------------ */
 
-.receipt-result { margin: 0; padding: 1rem 1.1rem; border-radius: .5rem; border: 1px solid var(--line); background: var(--panel); font-size: 1.15rem; font-weight: 650 }
-.receipt-result[data-outcome="in"] { border-color: var(--green); background: var(--good-bg); color: var(--good-ink) }
-.receipt-result[data-outcome="out"], .receipt-result[data-outcome="none"] { border-color: var(--slate) }
-.chapter:not([hidden]) .receipt-result[data-outcome="in"] { animation: stamp-in 700ms var(--ease-snap) 200ms backwards }
-@keyframes stamp-in { from { opacity: 0; transform: scale(1.06); box-shadow: 0 0 0 8px color-mix(in srgb, var(--green) 20%, transparent) } }
+.receipt-result { margin: 0; padding: .15rem 0 .15rem 1rem; border-left: 4px solid var(--line); font: 500 1.3rem/1.35 var(--serif) }
+.receipt-result[data-outcome="in"] { border-left-color: var(--green) }
+.receipt-result[data-outcome="out"], .receipt-result[data-outcome="none"] { border-left-color: var(--slate) }
+.chapter:not([hidden]) .receipt-result[data-outcome="in"] { animation: stamp-in 600ms var(--ease-out) 200ms backwards }
+@keyframes stamp-in { from { opacity: 0; transform: translateX(-.4rem) } }
 .verify-step { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--line) }
 .verify-step h3 { margin: 0 0 .4rem; font-size: 1.3rem }
 .verify-step p { max-width: 62ch }
@@ -200,14 +200,14 @@ kbd { font: 600 .8rem var(--mono); padding: .05rem .4rem; border: 1px solid var(
 
 .part-nav { position: sticky; top: 0; z-index: 5; margin: 0 0 1rem; padding: .55rem 0; background: linear-gradient(rgba(var(--page-rgb),.95) 70%, rgba(var(--page-rgb),0)) }
 .part-nav ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .4rem }
-.part-nav a { display: flex; align-items: center; gap: .45rem; padding: .35rem .5rem; border-radius: .4rem; border: 1px solid var(--line);
+.part-nav a { display: flex; align-items: center; gap: .45rem; padding: .35rem .5rem; border-radius: var(--r); border: 1px solid var(--line);
   background: var(--well); color: var(--muted); font-size: .82rem; text-decoration: none; transition: border-color var(--t-base), color var(--t-base), background var(--t-base) }
 .part-nav .n { flex: none; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; border: 1.5px solid var(--line); font-size: .72rem; font-weight: 700 }
 .part-nav a[aria-current="true"] { border-color: var(--cyan); color: var(--ink); background: var(--well-2) }
 .part-nav a[aria-current="true"] .n { border-color: var(--cyan); background: var(--cyan); color: var(--on-accent) }
 .part-nav a.is-locked { opacity: .55 }
 .verify section { scroll-margin-top: 4rem }
-.watch { margin: .8rem 0 1rem; padding: .55rem .8rem; border-left: 3px solid var(--amber); background: color-mix(in srgb, var(--amber) 5.1%, transparent); border-radius: 0 .35rem .35rem 0; color: var(--ink); max-width: 70ch }
+.watch { margin: .8rem 0 1rem; padding: .55rem .8rem; border-left: 3px solid var(--amber); background: color-mix(in srgb, var(--amber) 5.1%, transparent); border-radius: 0 var(--r) var(--r) 0; color: var(--ink); max-width: 70ch }
 .watch b { color: var(--amber); margin-right: .35rem }
 @media (max-width: 44rem) {
   .part-nav .l { display: none }

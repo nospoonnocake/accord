@@ -107,7 +107,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     if (!model) return;
     measure();
     const narrow = W < 480;
-    const m = {l: narrow ? 60 : 76, r: 22, t: compact ? 34 : 50, b: 36};
+    const m = {l: narrow ? 60 : 76, r: 22, t: compact ? 34 : 66, b: 36};
     const [lo, hi] = model.xDomain;
     const x = (v) => m.l + (v - lo) / Math.max(1, hi - lo) * (W - m.l - m.r);
     const ys = model.yValues;
@@ -169,7 +169,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       const next = model.tiers[i + 1];
       const end = next ? x(next.min_group) : W - m.r;
       const roomy = end - x(tier.min_group) > 150;
-      return s('text', {x: roomy ? (x(tier.min_group) + end) / 2 : end, y: y(tier.price_minor) + (roomy ? -9 : 17),
+      return s('text', {x: roomy ? (x(tier.min_group) + end) / 2 : end, y: y(tier.price_minor) + (roomy ? -9 : 31),
         class: 'scan-tier-label' + (roomy ? '' : ' end'),
         text: compact ? tier.min_group + '+' : t('tier: {price} at {size}+', {price: model.format(tier.price_minor), size: tier.min_group})});
     }));
@@ -233,12 +233,14 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
         dot.el.setAttribute('r', member.signer === model.you ? r * 1.35 : r);
         Object.assign(dot, {member, x: px, y: py});
       });
-      const right = ax + radius + r + 6;
+      // Clear of the relay's claim ring (r 12) that can circle the settled point.
+      const right = ax + Math.max(radius + r, 12) + 7;
       if (members.length > 6) labels.push(s('text', {x: ax, y: ay - radius - r - 7, class: 'scan-count', text: '×' + members.length}));
       const you = members.find((mm) => mm.signer === model.you);
-      if (you) labels.push(s('text', {x: right, y: ay + 4, class: 'scan-tag is-you', text: t('You')}));
+      // Under the dots, centred: clear of the tier line and its label, which sit above and to the right.
+      if (you) labels.push(s('text', {x: ax, y: ay + radius + r + 16, class: 'scan-tag is-you', 'text-anchor': 'middle', text: t('You')}));
       const rejected = members.find((mm) => mm.kind === 'rejected');
-      if (rejected) labels.push(s('text', {x: right, y: ay + (you ? 18 : 4), class: 'scan-tag is-rejected', text: REASON[rejected.reason] || t('rejected')}));
+      if (rejected) labels.push(s('text', {x: right, y: ay + (you ? 14 : 4), class: 'scan-tag is-rejected', text: REASON[rejected.reason] || t('rejected')}));
       if (members.some((mm) => mm.kind === 'missing')) labels.push(s('text', {x: right, y: ay + 18, class: 'scan-tag is-missing', text: t('not in this copy')}));
     }
     labelLayer.replaceChildren(...labels);
@@ -269,7 +271,10 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       kinds.has('missing') ? ['is-missing', t('missing from this copy')] : null,
     ].filter(Boolean);
     legend.replaceChildren(...items.map(([cls, text]) => h('li', null,
-      s('svg', {viewBox: '-7 -7 14 14', width: 14, height: 14, 'aria-hidden': 'true'}, s('circle', {r: 4.5, class: 'scan-dot ' + cls})), text)));
+      s('svg', {viewBox: '-7 -7 14 14', width: 14, height: 14, 'aria-hidden': 'true'}, s('circle', {r: 4.5, class: 'scan-dot ' + cls})), text)),
+      // The hatched band is the group sizes below the supplier's smallest tier.
+      h('li', null, s('svg', {viewBox: '0 0 14 14', width: 14, height: 14, 'aria-hidden': 'true'},
+        s('rect', {width: 14, height: 14, fill: `url(#${idPrefix}-hatch)`, class: 'scan-below'})), t('too small for any tier')));
   }
 
   // ---- States ---------------------------------------------------------------------

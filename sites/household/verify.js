@@ -113,7 +113,7 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
     : t('{n} approvals have an invalid signature, so they cannot count', {n: badSignatures}));
   const unschematic = [offer, ...entries.map(e => e.record)].filter(r => !validateRecord(r).ok).length;
   add(unschematic === 0, unschematic === 0
-    ? t('Every record matches its closed schema, so no extra data rides inside a signature')
+    ? t('No record carries extra, hidden fields: each matches its fixed format')
     : unschematic === 1 ? t('{n} record does not match the schema', {n: unschematic}) : t('{n} records do not match the schema', {n: unschematic}));
   const late = entries.filter(e => !(Date.parse(e.received_at) <= Date.parse(offer.expires_at))).length;
   add(late === 0, late === 0 ? t('Every approval arrived before the offer expired')
@@ -151,6 +151,10 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
     ? (computed.size === 1 ? t('SETTLED · {n} household · {price}', {n: computed.size, price: price(computed.price_minor)})
       : t('SETTLED · {n} households · {price}', {n: computed.size, price: price(computed.price_minor)}))
     : computed.outcome === 'NO_DEAL' ? t('NO DEAL · nobody is committed') : computed.outcome;
+  // The same result in a sentence, for the verdict line (the stamp form above reads as a label).
+  const plain = computed.outcome !== 'SETTLED' ? outcome
+    : people ? t('{n} people at {price}', {n: computed.size, price: price(computed.price_minor)})
+    : t('{n} households at {price}', {n: computed.size, price: price(computed.price_minor)});
 
   let verdict;
   if (settlement) {
@@ -163,12 +167,18 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
       : people ? t('{n} people at {price}', {n: settlement.size, price: price(settlement.price_minor)})
       : t('{n} households at {price}', {n: settlement.size, price: price(settlement.price_minor)});
     verdict = checks.every(c => c.ok)
-      ? {ok: true, text: t('Verified. Recomputed {result}, which matches the published settlement.', {result: outcome})}
-      : {ok: false, text: t('Verification failed. The relay published “{claim}”; the records as checked give {result}.', {claim: claimed, result: outcome})};
+      ? {ok: true, text: t('Verified. Recomputed {result}, which matches the published settlement.', {result: plain})}
+      // A copy edited on purpose here is a cheat caught, not a fault: say so.
+      : {ok: false, text: mode !== 'published'
+        ? t('Tampering caught. The relay signed “{claim}”, but the edited records give {result}.', {claim: claimed, result: plain})
+        : t('Verification failed. The relay published “{claim}”; the records as checked give {result}.', {claim: claimed, result: plain})};
   } else {
     // No published settlement to compare with: show the outcome neutrally (a "no deal" is a
     // correct result, not a success or a failure), unless a check failed.
-    verdict = {ok: checks.every(c => c.ok) ? null : false, text: t('Settled in this browser: {result}.', {result: outcome})};
+    // A valid set of records can still give no deal; say that it is the rule, not a fault.
+    verdict = {ok: checks.every(c => c.ok) ? null : false, text: checks.every(c => c.ok) && computed.outcome === 'NO_DEAL'
+      ? t('Every record checks out, and the rule finds no group that all its members accept: no deal, and nobody is committed.')
+      : t('Settled in this browser: {result}.', {result: plain})};
   }
   // The picture must never contradict the checked result.
   const agrees = trace.result.outcome === computed.outcome && trace.result.size === computed.size &&
@@ -203,7 +213,7 @@ function render(target, report, extras = {}) {
   heading.textContent = t('How the group was found');
   const explain = document.createElement('p');
   explain.className = 'explain';
-  explain.textContent = t('Starting from everyone who approved, try each group size downwards. A size settles when at least that many approvals accept both the tier price for that size and the size itself.');
+  explain.textContent = t('Each dot is a household: up is the most it will pay, right is the smallest group it needs. A household accepts any tier below and to the right of its dot. Starting from everyone, the rule tries each group size downwards and settles at the first size where enough households accept that size and its price.');
   const table = document.createElement('table');
   // Built as elements, not markup, so a translation can only ever be text.
   const head = table.createTHead().insertRow();
@@ -244,7 +254,16 @@ function render(target, report, extras = {}) {
   details.append(summary, wrap);
   const scan = scans[target];
   if (extras.evidence) evidence.update(extras.evidence);
-  root.append(verdict, list, ...(extras.evidence ? [evidence.el] : []), heading, explain, ...(report.trace ? [scan.el] : []), details);
+  // When every check passes, the list folds under one line; a failure keeps it open.
+  let checks = list;
+  if (report.checks.every(c => c.ok)) {
+    checks = document.createElement('details');
+    checks.className = 'checks-fold';
+    const summary = document.createElement('summary');
+    summary.textContent = t('All {n} checks passed: show them', {n: report.checks.length});
+    checks.append(summary, list);
+  }
+  root.append(verdict, checks, ...(extras.evidence ? [evidence.el] : []), heading, explain, ...(report.trace ? [scan.el] : []), details);
   if (report.trace) {
     scan.update(scanModel({offer: report.offer, approvals: report.approvals, rejected: report.rejected,
       missing: extras.missing || [], claimed: extras.claimed || null, trace: report.trace, format: report.format}));
@@ -310,6 +329,7 @@ async function check() {
   el('report-section').hidden = false;
   el('tamper-section').hidden = false;
   el('status').textContent = '';
+  return report;
 }
 
 /** The evidence chain inputs: approval 1 against its ack, and the recomputed result against the signed one. */
@@ -343,7 +363,7 @@ const TAMPER = {
     const lowest = Math.min(...working.offer.tiers.map(tier => tier.price_minor));
     const before = target.record.max_price_minor;
     target.record.max_price_minor = Math.max(1, lowest - 10000);
-    return t('Changed approval 1’s highest accepted price from {before} to {after}, in this browser only. Its signature and the relay’s acknowledgement no longer match.',
+    return t('Edited a neighbour’s signed approval from {before} to {after}, in this browser only. Its signature no longer matches, so the approval is thrown out.',
       {before: money.format(before / 100), after: money.format(target.record.max_price_minor / 100)});
   },
   omit() {
@@ -368,10 +388,19 @@ async function tamper(kind) {
     settlement: published.settlement, relaySigner: published.relaySigner});
   mode = kind;
   el('tamper-note').textContent = TAMPER[kind]();
-  await check();
+  const report = await check();
+  // Why a changed approval shrinks the group, not just that it does.
+  const before = published.settlement, after = report?.computed;
+  if (kind === 'price' && before?.outcome === 'SETTLED' && after?.outcome === 'SETTLED' && after.size < before.size) {
+    const values = {before: before.size, after: after.size, price: money.format(after.price_minor / 100)};
+    el('tamper-note').textContent += ' ' + (perPerson(working.offer)
+      ? t('Without it the rule gives {after} people at {price}, not the {before} the relay signed: caught.', values)
+      : t('Without it the rule gives {after} households at {price}, not the {before} the relay signed: caught.', values));
+  }
 }
 
 async function createDemo() {
+  el('sample-note').hidden = true;
   el('status').textContent = t('Creating a fresh demo street with 19 simulated households…');
   const coalition = await request('/demo-coalitions', 'POST');
   const offerId = coalition.offers[0].offer.offer_id;
@@ -485,7 +514,7 @@ createLab({presets: el('lab-presets'), groups: el('lab-groups'), result: el('lab
   prices: [850000, 890000, 900000],
   format: minor => money.format(minor / 100),
   presets: [
-    {label: t('Published street (19)'), groups: [{count: 19, max_price_minor: 890000, min_group: 15}]},
+    {label: t('The 19 neighbours only'), groups: [{count: 19, max_price_minor: 890000, min_group: 15}]},
     {label: t('A 20th joins at £8,500'), groups: [{count: 19, max_price_minor: 890000, min_group: 15}, {count: 1, max_price_minor: 850000, min_group: 20}]},
     {label: t('Five hold out for £8,500'), groups: [{count: 14, max_price_minor: 890000, min_group: 15}, {count: 5, max_price_minor: 850000, min_group: 15}]},
     {label: t('Everyone waits for 20'), groups: [{count: 19, max_price_minor: 890000, min_group: 20}]},
@@ -495,11 +524,32 @@ createLab({presets: el('lab-presets'), groups: el('lab-groups'), result: el('lab
 });
 
 createPartNav(document.querySelector('.part-nav'));
+// A part inside "More scenarios" opens its fold when the part list points to it.
+for (const link of document.querySelectorAll('.part-nav a')) {
+  link.addEventListener('click', () => document.querySelector(link.hash)?.closest('details')?.setAttribute('open', ''));
+}
 
+// Scenario and tamper buttons are a list of choices: the one last run stays marked.
+document.addEventListener('click', (event) => {
+  const button = event.target.closest('.verify .choices button');
+  if (!button) return;
+  for (const other of button.parentElement.querySelectorAll('button')) other.setAttribute('aria-pressed', String(other === button));
+});
+
+// With no street named in the address, the page opens on one the relay settled earlier, so
+// there is something to check before any click. It is read, never written: a fresh street is
+// still one button away.
+const SAMPLE = 'demo-a94a1462-3e1c-4f8f-988a-38e2a40836a7';
 const requested = new URLSearchParams(location.search).get('coalition');
 if (requested && ID_PATTERN.test(requested)) {
+  // Opened from a household's receipt (it carries the approved offer's hash): say whose street this is.
+  el('own-note').hidden = !new URLSearchParams(location.search).has('h');
   el('status').textContent = t('Reading the published records…');
   run(() => load(requested), 'status');
 } else if (requested) {
   el('status').textContent = t('That coalition ID is not valid.');
+} else {
+  el('status').textContent = t('Reading a street the relay settled earlier…');
+  el('sample-note').hidden = false;
+  run(() => load(SAMPLE), 'status');
 }

@@ -166,6 +166,9 @@ export function createAssistant(mount, {facts}) {
   const launch = h('button', {type: 'button', class: 'chat-launch', 'aria-expanded': 'false', hidden: true},
     h('i', {'aria-hidden': 'true'}), t('Questions?'));
   mount.append(h('div', {class: 'chat fx'}, launch, panel));
+  // The launcher sits in the shop's own header bar, beside its Demo tag, when the page has one.
+  const head = document.querySelector('.site-head');
+  if (head) head.insertBefore(launch, head.querySelector('em'));
   const asked = new Set();
   let started = false;
   let turn = 0;

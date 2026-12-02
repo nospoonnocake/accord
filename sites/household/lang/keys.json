@@ -547,7 +547,7 @@
   ]
  },
  {
-  "key": "<1/> homes in · projected price per home",
+  "key": "<1/> homes pledged · projected price per home",
   "where": [
    "index.html"
   ]
@@ -597,7 +597,19 @@
   ]
  },
  {
-  "key": "<1>Accord Coalition Protocol.</1> A demo: the supplier and neighbours are simulated and nothing is bought.",
+  "key": "<1>Accord.</1> A demo: the suppliers and neighbours are simulated and nothing is bought.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "<1>After it settles.</1> Every household keeps a signed receipt, and the supplier gets one list: who is in, at one price. No money moves in this demo.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "<1>Anyone can check.</1> Your browser downloads the records and recomputes the result itself.",
   "where": [
    "index.html"
   ]
@@ -609,7 +621,25 @@
   ]
  },
  {
+  "key": "<1>Check</1> the signature against a supplier key this page already trusts.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "<1>Fetch</1> each offer from its supplier’s own website.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "<1>On the website</1> Find the group, set a private budget, pledge and approve.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "<1>Search</1> the public index for group solar adverts.",
   "where": [
    "index.html"
   ]
@@ -639,31 +669,49 @@
   ]
  },
  {
+  "key": "<1>The organiser can’t cheat.</1> The organiser runs the relay, the server that collects the signed records and runs the rule. It can’t alter a signed record, hide an approval or inflate the result without anyone’s browser catching it.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "<1>Why not just count sign-ups?</1> Say five neighbours only agreed to £8,500, the price for a group of 20. If someone else drops out, a counter still says “19 in” at £8,900, but those five never agreed to that. The rule checks every household’s own terms, finds no group that works, and nobody is committed.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "<1>Your budget stays private.</1> Only the price you accept is published, never the most you could pay.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "⚙ AI model settings",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "19 neighbours have pledged",
+  "key": "A few minutes, no account.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "A few minutes. No account and no AI key needed.",
+  "key": "A few minutes, no account. The supplier and your 19 neighbours are simulated, and nothing is bought.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "A few minutes. No account and no AI key needed. The supplier and your 19 neighbours are simulated, and nothing is bought.",
+  "key": "A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can quietly change it.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "A rule settles it, and you can re-run it",
+  "key": "A public rule settles it",
   "where": [
    "index.html"
   ]
@@ -675,19 +723,7 @@
   ]
  },
  {
-  "key": "A street in the demo",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "A supplier signs a group offer",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "A working demo of the Accord protocol",
+  "key": "A working demo<1> · group deals, checked by anyone</1>",
   "where": [
    "index.html"
   ]
@@ -699,7 +735,13 @@
   ]
  },
  {
-  "key": "Accord is an open protocol for group deals. Each household signs the highest price it will pay and the smallest group it will join. The deal settles only when every signed condition holds, and anyone can check the result.",
+  "key": "Accord lets households buy together, like solar panels for a whole street, without having to trust the organiser. Everyone signs their own terms, a public rule decides who is in, and anyone can check the result.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Add Accord to a seller’s site →",
   "where": [
    "index.html"
   ]
@@ -712,37 +754,31 @@
   ]
  },
  {
+  "key": "An open protocol for group buying",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Ask the supplier through an AI assistant",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "Behind the scenes: a vault holding the private budget and signing key, beside the pledge record’s fields, the bytes that get signed, the signature, its hash and the relay’s signed acknowledgement.",
+  "key": "Behind the scenes: a vault holding the private budget and signing key, beside the pledge in plain words and the signed fields it is made of.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "Check a settled street yourself",
+  "key": "Compare signed offers from two suppliers",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "Coalition Protocol<1> · household demo</1>",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "Compare group solar offers",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "Each household signs its own terms",
+  "key": "Each household signs its terms",
   "where": [
    "index.html"
   ]
@@ -754,13 +790,31 @@
   ]
  },
  {
+  "key": "Group deals your neighbours can trust",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Guided demo",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "How a group deal works here",
+  "key": "Hide the assistant",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "How a household finds offers to join: from a public directory, checked in your browser.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "How it works",
   "where": [
    "index.html"
   ]
@@ -787,13 +841,37 @@
   ]
  },
  {
+  "key": "Lumenfold (simulated)",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "More",
   "where": [
    "index.html"
   ]
  },
  {
+  "key": "More to explore",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "No offer requested yet.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Not just solar",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Offers are signed and machine-readable, so an AI assistant can fetch and check one for you. Needs your own AI provider key.",
   "where": [
    "index.html"
   ]
@@ -812,7 +890,7 @@
   ]
  },
  {
-  "key": "Optional · needs your own AI provider key",
+  "key": "or check a settled street yourself →",
   "where": [
    "index.html"
   ]
@@ -831,13 +909,19 @@
   ]
  },
  {
-  "key": "Search the NANDA Index and check the signed terms from trusted suppliers.",
+  "key": "See a venue booking a band →",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "See it happen, step by step",
+  "key": "See it for yourself",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Set up the assistant",
   "where": [
    "index.html"
   ]
@@ -849,14 +933,7 @@
   ]
  },
  {
-  "key": "Solar for your street",
-  "where": [
-   "index.html",
-   "street.html"
-  ]
- },
- {
-  "key": "Solar for your street · Accord Coalition Protocol",
+  "key": "Solar for your street · Accord",
   "where": [
    "index.html"
   ]
@@ -868,13 +945,13 @@
   ]
  },
  {
-  "key": "Start the guided demo",
+  "key": "Sunmere (simulated)",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "Supplier site (simulated)",
+  "key": "Suppliers advertise signed group offers in the NANDA Index, a public directory that agents (AI assistants that can shop for you) search. This page reads those adverts, fetches each offer from the supplier’s own website, and checks its signature before it shows a price.",
   "where": [
    "index.html"
   ]
@@ -892,25 +969,31 @@
   ]
  },
  {
-  "key": "The demo’s product page: a 4 kWp solar and battery package at £8,900 per home, £8,500 if one more home joins, with a Join this group button.",
+  "key": "The demo’s product page: a 4 kWp solar and battery package at £8,900 per home, £8,500 each at 20 homes, one more than the street has now.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "The highest advertised price it accepts and the smallest group it will join. Your exact budget stays in your browser.",
+  "key": "The price it accepts and the smallest group it will join. A free pledge first, to see the price move; then an approval, the real commitment. Its budget never leaves its own device.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "The price falls as more homes join. The offer carries the supplier’s signature, so a changed copy is rejected.",
+  "key": "The relay, a shared server, runs one rule: the largest group whose members all accept its size and price goes ahead. If all 20 accept £8,500, all 20 pay £8,500; if only 19 do, they pay £8,900. Anyone can re-run it, so nobody has to trust the relay.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "The relay picks the largest group whose members all accept its size and price. Your browser recomputes that from the signed records.",
+  "key": "The same rule works for any deal that only works at volume: a gig that needs 60 fans, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group basket to their own website with CrowdCheckout, Accord’s checkout widget.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "The supplier signs an offer",
   "where": [
    "index.html"
   ]
@@ -922,7 +1005,13 @@
   ]
  },
  {
-  "key": "Twenty homes on a street: nineteen neighbours who have pledged, and yours.",
+  "key": "Try the demo street",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Two simulated suppliers. No account and no AI key needed. Sunmere is cheaper below 20 homes and from 30; Lumenfold is cheaper from 20 to 29. The guided demo uses Lumenfold to show the price drop. Either card below opens a street for its own offer.",
   "where": [
    "index.html"
   ]
@@ -930,7 +1019,8 @@
  {
   "key": "Verifier",
   "where": [
-   "index.html"
+   "index.html",
+   "verify.html"
   ]
  },
  {
@@ -940,13 +1030,13 @@
   ]
  },
  {
-  "key": "Your assistant runs in this page. The supplier’s agent is loaded from the supplier’s website and also runs in your browser, on your AI provider key.",
+  "key": "Why you can trust the result",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "Your home",
+  "key": "Your assistant runs in this page. The supplier’s agent is loaded from the supplier’s website and also runs in your browser, on your AI provider key.",
   "where": [
    "index.html"
   ]
@@ -1284,6 +1374,13 @@
   ]
  },
  {
+  "key": "{n} homes",
+  "where": [
+   "offer-view.js",
+   "viz/stage.js"
+  ]
+ },
+ {
   "key": "{n} households",
   "where": [
    "offer-view.js",
@@ -1304,7 +1401,13 @@
   ]
  },
  {
-  "key": "At 19 homes: {before} per home. At 20: {after}.",
+  "key": "below its minimum",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "cheapest",
   "where": [
    "offer-view.js"
   ]
@@ -1329,12 +1432,6 @@
  },
  {
   "key": "Join a group for this offer",
-  "where": [
-   "offer-view.js"
-  ]
- },
- {
-  "key": "No eligible tier",
   "where": [
    "offer-view.js"
   ]
@@ -1388,6 +1485,12 @@
   ]
  },
  {
+  "key": "Price per home, by how many homes join",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
   "key": "Price per household",
   "where": [
    "offer-view.js"
@@ -1398,6 +1501,14 @@
   "where": [
    "offer-view.js",
    "viz/evidence.js",
+   "viz/stage.js"
+  ]
+ },
+ {
+  "key": "Supplier",
+  "where": [
+   "offer-view.js",
+   "street.html",
    "viz/stage.js"
   ]
  },
@@ -1440,7 +1551,7 @@
   ]
  },
  {
-  "key": "{supplier}’s offer is signed by the key this page has pinned for it.",
+  "key": "{supplier}’s offer is signed by the key this page has pinned for it, and its price never rises as the group grows.",
   "where": [
    "scenes.js"
   ]
@@ -1459,12 +1570,6 @@
  },
  {
   "key": "A value equal to your ceiling appears, because it matches a tier price you chose to publish.",
-  "where": [
-   "scenes.js"
-  ]
- },
- {
-  "key": "An agent can read this street through three read-only tools. It can’t sign. Only this page can, and only when you say so.",
   "where": [
    "scenes.js"
   ]
@@ -1494,7 +1599,7 @@
   ]
  },
  {
-  "key": "Checked here: all {n} signatures verify.",
+  "key": "Checked here: all {n} signatures verify: the offer, then a pledge and an approval from each of {neighbours} neighbours.",
   "where": [
    "scenes.js"
   ]
@@ -1537,6 +1642,12 @@
  },
  {
   "key": "Every check passes. You didn’t have to trust the relay.",
+  "where": [
+   "scenes.js"
+  ]
+ },
+ {
+  "key": "Every offer, pledge and approval on this street is a signed entry in a public log. The relay keeps the log: a server that stores the records and can’t change them without being caught. In these notes, ✓ marks what your browser checked itself and ○ what only the relay says.",
   "where": [
    "scenes.js"
   ]
@@ -1620,12 +1731,6 @@
   ]
  },
  {
-  "key": "Its price never rises as the group grows. The relay refuses an offer whose price does.",
-  "where": [
-   "scenes.js"
-  ]
- },
- {
   "key": "Last, your own record.",
   "where": [
    "scenes.js"
@@ -1662,12 +1767,6 @@
   ]
  },
  {
-  "key": "The private half can’t be exported.",
-  "where": [
-   "scenes.js"
-  ]
- },
- {
   "key": "The projection is the settlement rule run over everyone’s pledges.",
   "where": [
    "scenes.js"
@@ -1687,12 +1786,6 @@
  },
  {
   "key": "The relay had seen these exact bytes, so it returned the same acknowledgement. Nothing is counted twice.",
-  "where": [
-   "scenes.js"
-  ]
- },
- {
-  "key": "The relay made these neighbours’ keys itself, for the demo. A key proves who signed, not that a home exists.",
   "where": [
    "scenes.js"
   ]
@@ -1741,18 +1834,6 @@
  },
  {
   "key": "The same result, from the same inputs, as the relay signed.",
-  "where": [
-   "scenes.js"
-  ]
- },
- {
-  "key": "The settlement rule over the {n} pledges, computed here: {size} at {price}.",
-  "where": [
-   "scenes.js"
-  ]
- },
- {
-  "key": "The settlement rule over the {n} pledges, computed here: no deal.",
   "where": [
    "scenes.js"
   ]
@@ -1878,12 +1959,6 @@
   ]
  },
  {
-  "key": "Where data lives. Left of the dashed line is your browser: a private vault and a workbench. Right of it is public: the relay and its log.",
-  "where": [
-   "scenes.js"
-  ]
- },
- {
   "key": "With that neighbour missing, the rule gives {size} at {price}.",
   "where": [
    "scenes.js"
@@ -1963,12 +2038,6 @@
  },
  {
   "key": "Your browser downloads the whole log again: {n} records and {settlements} settlements.",
-  "where": [
-   "scenes.js"
-  ]
- },
- {
-  "key": "Your browser has made a signing key for this street.",
   "where": [
    "scenes.js"
   ]
@@ -2184,6 +2253,18 @@
   ]
  },
  {
+  "key": "<1/> kWh",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "<1/> kWp",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
   "key": "<1/> On the website",
   "where": [
    "street.html"
@@ -2202,13 +2283,19 @@
   ]
  },
  {
-  "key": "<1/> your ceiling",
+  "key": "<1/> your budget",
   "where": [
    "street.html"
   ]
  },
  {
-  "key": "A demo street: the neighbours are simulated and nothing is bought.",
+  "key": "<1>Bring someone onto this street.</1> Whoever opens this link joins the same street from their own browser, with their own key, and can pledge and approve before the group closes.",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "A demo: the neighbours are simulated and nothing is bought",
   "where": [
    "street.html"
   ]
@@ -2220,7 +2307,7 @@
   ]
  },
  {
-  "key": "A pledge commits you to nothing. To buy, each household <1>approves</1> the supplier’s signed offer, and only approvals count when the group settles.",
+  "key": "A pledge shows interest: it moves the projected price, and commits you to nothing. To buy, each household <1>approves</1> the supplier’s signed offer, and only approvals count when the group settles.",
   "where": [
    "street.html"
   ]
@@ -2274,13 +2361,19 @@
   ]
  },
  {
+  "key": "Battery",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
   "key": "Behind the scenes: what the browser and the relay do",
   "where": [
    "street.html"
   ]
  },
  {
-  "key": "Budget <1/> · private",
+  "key": "Budget <1/> · private, the seller never sees it",
   "where": [
    "street.html"
   ]
@@ -2317,6 +2410,12 @@
   ]
  },
  {
+  "key": "Closing the group settles it for everyone on this street, including anyone you invited.",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
   "key": "Confirm pledge",
   "where": [
    "street.html",
@@ -2344,6 +2443,12 @@
   ]
  },
  {
+  "key": "Copy link",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
   "key": "Demo",
   "where": [
    "street.html"
@@ -2357,7 +2462,7 @@
   ]
  },
  {
-  "key": "Each of these changes a copy in this browser and runs the same five checks on it. Nothing is sent.",
+  "key": "Each of these changes a copy in this browser and runs the same checks on it again. Nothing is sent.",
   "where": [
    "street.html"
   ]
@@ -2378,9 +2483,18 @@
   ]
  },
  {
+  "key": "Group",
+  "where": [
+   "street.html",
+   "street.js",
+   "viz/stage.js"
+  ]
+ },
+ {
   "key": "Groups open for this package",
   "where": [
-   "street.html"
+   "street.html",
+   "street.js"
   ]
  },
  {
@@ -2390,9 +2504,22 @@
   ]
  },
  {
+  "key": "Highest price you’ll accept<1/><2>Public. One of the supplier’s prices, at or below your budget. Everyone pays the price the group reaches, not the most they accept, so a higher figure never costs more.</2>",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
   "key": "Home solar · Group offers",
   "where": [
    "street.html"
+  ]
+ },
+ {
+  "key": "Homes pledged",
+  "where": [
+   "street.html",
+   "street.js"
   ]
  },
  {
@@ -2408,7 +2535,25 @@
   ]
  },
  {
+  "key": "Join",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
   "key": "Join this group",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "Key:",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "Link to this street",
   "where": [
    "street.html"
   ]
@@ -2426,12 +2571,6 @@
   ]
  },
  {
-  "key": "Most you’ll pay per home<1/><2>Public. It can’t be above your ceiling.</2>",
-  "where": [
-   "street.html"
-  ]
- },
- {
   "key": "Neigh­bours",
   "where": [
    "street.html"
@@ -2442,6 +2581,19 @@
   "where": [
    "street.html",
    "street.js"
+  ]
+ },
+ {
+  "key": "Next price",
+  "where": [
+   "street.html",
+   "street.js"
+  ]
+ },
+ {
+  "key": "Next you set your top price and smallest group. Nothing is charged.",
+  "where": [
+   "street.html"
   ]
  },
  {
@@ -2515,6 +2667,19 @@
   ]
  },
  {
+  "key": "Roof panels",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "Saving today",
+  "where": [
+   "street.html",
+   "street.js"
+  ]
+ },
+ {
   "key": "Set the most you’d really pay",
   "where": [
    "street.html"
@@ -2539,13 +2704,25 @@
   ]
  },
  {
-  "key": "Smallest group you’ll join<1/><2>Public. Try 21 and watch the plot.</2>",
+  "key": "Smallest group you’ll join<1/><2>Public. Try 21 and watch the answer below change.</2>",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "Solar array",
   "where": [
    "street.html"
   ]
  },
  {
   "key": "Solar for your home",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "Solar for your street",
   "where": [
    "street.html"
   ]
@@ -2571,7 +2748,7 @@
   ]
  },
  {
-  "key": "Step 3 of 6 · You’re in the group",
+  "key": "Step 3 of 6 · Pledged, not yet committed",
   "where": [
    "street.html"
   ]
@@ -2598,13 +2775,6 @@
   "key": "Stop here, don’t approve",
   "where": [
    "street.html"
-  ]
- },
- {
-  "key": "Supplier",
-  "where": [
-   "street.html",
-   "viz/stage.js"
   ]
  },
  {
@@ -2651,6 +2821,13 @@
   ]
  },
  {
+  "key": "Top price needed",
+  "where": [
+   "street.html",
+   "street.js"
+  ]
+ },
+ {
   "key": "Try more cheats on the verifier →",
   "where": [
    "street.html"
@@ -2694,6 +2871,12 @@
   ]
  },
  {
+  "key": "What if neighbours walked away?",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
   "key": "What if the relay had dropped you?",
   "where": [
    "street.html"
@@ -2706,7 +2889,7 @@
   ]
  },
  {
-  "key": "What your terms would do · worked out here, plotted on the right",
+  "key": "What your terms would do · worked out in this browser",
   "where": [
    "street.html"
   ]
@@ -2738,13 +2921,20 @@
   ]
  },
  {
-  "key": "Your budget",
+  "key": "your budget",
   "where": [
    "street.html"
   ]
  },
  {
-  "key": "your ceiling",
+  "key": "Your budget",
+  "where": [
+   "street.html",
+   "viz/stage.js"
+  ]
+ },
+ {
+  "key": "Your budget (£)",
   "where": [
    "street.html"
   ]
@@ -2762,7 +2952,7 @@
   ]
  },
  {
-  "key": "Your demo street · Accord Coalition Protocol",
+  "key": "Your demo street · Accord",
   "where": [
    "street.html"
   ]
@@ -2772,12 +2962,6 @@
   "where": [
    "street.html",
    "street.js"
-  ]
- },
- {
-  "key": "Your private ceiling (£)",
-  "where": [
-   "street.html"
   ]
  },
  {
@@ -2799,13 +2983,7 @@
   ]
  },
  {
-  "key": "{n} household pledged so far · {price} each as it stands",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "{n} household pledged so far · no price yet",
+  "key": "{more} more needed",
   "where": [
    "street.js"
   ]
@@ -2829,18 +3007,6 @@
   ]
  },
  {
-  "key": "{n} households pledged so far · {price} each as it stands",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "{n} households pledged so far · no price yet",
-  "where": [
-   "street.js"
-  ]
- },
- {
   "key": "{n} households settled at {price} each. Your household is included.",
   "where": [
    "street.js"
@@ -2853,18 +3019,6 @@
   ]
  },
  {
-  "key": "{n} more home and everyone pays {price}",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "{n} more homes and everyone pays {price}",
-  "where": [
-   "street.js"
-  ]
- },
- {
   "key": "{n} more household unlocks {price} each",
   "where": [
    "street.js"
@@ -2872,6 +3026,12 @@
  },
  {
   "key": "{n} more households unlock {price} each",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "{n} neighbours’ approvals taken out",
   "where": [
    "street.js"
   ]
@@ -2890,7 +3050,7 @@
   ]
  },
  {
-  "key": "{price} if {group}+ · receipt #{seq}",
+  "key": "{price} if {group}+ · acknowledgement #{seq}",
   "where": [
    "street.js"
   ]
@@ -2981,19 +3141,25 @@
   ]
  },
  {
+  "key": "A street shared with you",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "a tier price, never your ceiling",
   "where": [
    "street.js"
   ]
  },
  {
-  "key": "Accepts {price} at {group}+",
+  "key": "Approve the purchase",
   "where": [
    "street.js"
   ]
  },
  {
-  "key": "Approve the purchase",
+  "key": "at {n} homes",
   "where": [
    "street.js"
   ]
@@ -3029,6 +3195,12 @@
   ]
  },
  {
+  "key": "Check it again",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "Choose your terms. Try a group of 21 and watch the page’s answer change.",
   "where": [
    "street.js"
@@ -3053,6 +3225,12 @@
   ]
  },
  {
+  "key": "Copied",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "Could not verify this settlement. {reason}",
   "where": [
    "street.js"
@@ -3065,13 +3243,25 @@
   ]
  },
  {
-  "key": "each, at {n}+ households",
+  "key": "each, at {n}+ homes",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "each, bought on its own",
   "where": [
    "street.js"
   ]
  },
  {
   "key": "each, for all {n} households",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "Even with {n} neighbours gone, the rule gives {size} households at {price}.",
   "where": [
    "street.js"
   ]
@@ -3095,32 +3285,25 @@
   ]
  },
  {
-  "key": "Group",
-  "where": [
-   "street.js",
-   "viz/stage.js"
-  ]
- },
- {
-  "key": "Groups open for this package · 1 found",
-  "where": [
-   "street.js"
-  ]
- },
- {
   "key": "knows it",
   "where": [
    "street.js"
   ]
  },
  {
-  "key": "Lowest price reached",
+  "key": "lowest price reached",
   "where": [
    "street.js"
   ]
  },
  {
   "key": "Lowest price reached: {price} each",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "needs {n} to go ahead",
   "where": [
    "street.js"
   ]
@@ -3176,6 +3359,12 @@
   ]
  },
  {
+  "key": "No group",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "no tier fits this budget",
   "where": [
    "street.js"
@@ -3206,7 +3395,7 @@
   ]
  },
  {
-  "key": "Nothing has been sent. Check what you’re agreeing to, then confirm or cancel.",
+  "key": "Nothing has been sent. Your budget stays in this browser and only limits which prices you can pick; the price you chose, {price}, is what gets signed and published.",
   "where": [
    "street.js"
   ]
@@ -3248,6 +3437,12 @@
   ]
  },
  {
+  "key": "over the {n} needed",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "Pending",
   "where": [
    "street.js"
@@ -3267,6 +3462,24 @@
  },
  {
   "key": "per home as the group stands · {price} if {n} more homes join",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "per home, vs. {price} bought alone",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "pledge at least this to count today",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "pledge at least this, if the group goes ahead",
   "where": [
    "street.js"
   ]
@@ -3297,6 +3510,12 @@
  },
  {
   "key": "See behind the scenes",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "Select and copy the link",
   "where": [
    "street.js"
   ]
@@ -3386,13 +3605,37 @@
   ]
  },
  {
+  "key": "Suppose some neighbours had walked away before the group closed.",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "Suppose the relay had dropped your approval before settling.",
   "where": [
    "street.js"
   ]
  },
  {
+  "key": "Tap anywhere to continue.",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "That budget stays in this browser. Continue when you’re happy with it.",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "That link is not a demo street.",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "That street link is not valid.",
   "where": [
    "street.js"
   ]
@@ -3506,6 +3749,12 @@
   ]
  },
  {
+  "key": "This street has already settled, so it can’t take new pledges. <1>Check its result on the verifier.</1>",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "This supplier offer has expired, so the street can’t take new approvals. <1>The verifier’s examples</1> still run, entirely in your browser.",
   "where": [
    "street.js"
@@ -3525,6 +3774,12 @@
  },
  {
   "key": "up to {price} if {group}+",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "Up to {price}, in a group of {group}+",
   "where": [
    "street.js"
   ]
@@ -3561,6 +3816,18 @@
  },
  {
   "key": "was {field} · the signed offer’s id ✓",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "What if {n} neighbours walked away?",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "With {n} neighbours gone, {left} households approved, below the supplier’s minimum of {minimum}: no deal, and nobody is committed, you included.",
   "where": [
    "street.js"
   ]
@@ -3638,6 +3905,12 @@
   ]
  },
  {
+  "key": "You’ll only be in the group if it reaches {n} homes, where the price is {price}. Below that you’re out, even where the price would be within your budget.",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "You’re in the group, and the price moved for everyone. Continue to the approval, or stop here.",
   "where": [
    "street.js"
@@ -3668,7 +3941,7 @@
   ]
  },
  {
-  "key": "Your pledge moved the whole street",
+  "key": "Your pledge lowered the projected price",
   "where": [
    "street.js"
   ]
@@ -3734,7 +4007,7 @@
   ]
  },
  {
-  "key": "<1>Watch for</1>The search starts at the largest possible group and steps down. The first size where enough households accept both the price and the size is the result. All nine checks must pass.",
+  "key": "<1>An example street, not yours.</1> Its records are read from the relay, not written. Your own street’s receipt links here with its own records.",
   "where": [
    "verify.html"
   ]
@@ -3747,6 +4020,12 @@
  },
  {
   "key": "<1>Watch for</1>With 38 homes, every group size fails. Two more homes don’t just join: they make the whole group of 40 work at £28.",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "<1>Your street from the demo.</1> These are the records your receipt points to, checked below in this browser.",
   "where": [
    "verify.html"
   ]
@@ -3765,6 +4044,12 @@
  },
  {
   "key": "A fibre provider offers £33 a month per home if 25 join, and £28 if 40 join. The homes’ conditions conflict. This example signs every record in your browser and settles it with exactly the same code as the solar street.",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "A separate example, not your street. Twenty neighbours approve the same solar offer, but not on the same terms: 15 accept £8,900 in any group of 15 or more, and 5 joined only for £8,500 with all 20. Each case signs every record in your browser and settles it with the relay’s own code. Nothing is sent.",
   "where": [
    "verify.html"
   ]
@@ -3794,9 +4079,16 @@
   ]
  },
  {
-  "key": "Choose a settlement",
+  "key": "Check a settled street",
   "where": [
    "verify.html"
+  ]
+ },
+ {
+  "key": "Check every signature",
+  "where": [
+   "verify.html",
+   "viz/stage.js"
   ]
  },
  {
@@ -3806,27 +4098,22 @@
   ]
  },
  {
-  "key": "Coalition <1/> · relay key <2/> · <3>raw signed log</3>",
+  "key": "Compare with the relay’s result",
   "where": [
    "verify.html"
   ]
  },
  {
-  "key": "Create and settle a demo street",
+  "key": "Create and settle a fresh demo street",
   "where": [
    "verify.html"
   ]
  },
  {
-  "key": "Deal changes",
+  "key": "Download the log",
   "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Each change is made to a copy in this browser. Nothing is sent to the relay.",
-  "where": [
-   "verify.html"
+   "verify.html",
+   "viz/stage.js"
   ]
  },
  {
@@ -3848,7 +4135,7 @@
   ]
  },
  {
-  "key": "Lower one approval’s price",
+  "key": "More scenarios",
   "where": [
    "verify.html"
   ]
@@ -3860,43 +4147,37 @@
   ]
  },
  {
-  "key": "Part 1 of 6 · Recompute",
+  "key": "Part 1 · Recompute",
   "where": [
    "verify.html"
   ]
  },
  {
-  "key": "Part 2 of 6 · Try to cheat",
+  "key": "Part 2 · Try to cheat",
   "where": [
    "verify.html"
   ]
  },
  {
-  "key": "Part 3 of 6 · When the deal changes",
+  "key": "Part 3 · More scenarios",
   "where": [
    "verify.html"
   ]
  },
  {
-  "key": "Part 4 of 6 · Another deal",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Part 5 of 6 · Your own street",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Part 6 of 6 · Limits",
+  "key": "Part 4 · Limits",
   "where": [
    "verify.html"
   ]
  },
  {
   "key": "Parts of this page",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above should catch it. Nothing is sent to the relay.",
   "where": [
    "verify.html"
   ]
@@ -3914,19 +4195,26 @@
   ]
  },
  {
-  "key": "Recompute a group settlement in this browser from its signed records, then tamper with one record and watch verification fail.",
-  "where": [
-   "verify.html"
-  ]
- },
- {
   "key": "Restore published records",
   "where": [
    "verify.html"
   ]
  },
  {
+  "key": "Run the settlement rule",
+  "where": [
+   "verify.html",
+   "viz/stage.js"
+  ]
+ },
+ {
   "key": "Same rule, different deal: community broadband",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "Secretly edit a neighbour’s signed approval",
   "where": [
    "verify.html"
   ]
@@ -3938,7 +4226,31 @@
   ]
  },
  {
+  "key": "Street ID <1/> · relay key <2/> · <3>raw signed log</3>",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
   "key": "Supplier offer <1/> · offer hash, computed here <2/>",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "Technical details",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "The relay is the server that collects everyone’s signed records and announces the result. Recompute that result in this browser, then tamper with one record and watch verification fail.",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "This page opens on a street the relay settled earlier: 19 simulated neighbours and a simulated 20th home, all at £8,500. It is checked below, in this browser. You can also create a fresh street, or open this page from a street’s receipt to check that one.",
   "where": [
    "verify.html"
   ]
@@ -3950,31 +4262,13 @@
   ]
  },
  {
-  "key": "Twenty neighbours approve the same solar offer, but not on the same terms: 15 accept £8,900 in any group of 15 or more, and 5 joined only for £8,500 with all 20. Each case signs every record in your browser and settles it with the relay’s own code. Nothing is sent.",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Use a fresh demo street: the relay seeds 19 simulated households and settles it. Or open this page from a street’s receipt to check that street.",
-  "where": [
-   "verify.html"
-  ]
- },
- {
   "key": "Verification",
   "where": [
    "verify.html"
   ]
  },
  {
-  "key": "Verifier · 6 parts",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Verify a settlement · Accord Coalition Protocol",
+  "key": "Verify a settlement · Accord",
   "where": [
    "verify.html"
   ]
@@ -3987,6 +4281,24 @@
  },
  {
   "key": "What this proves, and what it doesn’t",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "When the deal changes",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "When the deal changes · another kind of deal · build your own street",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "Your browser re-checked every signature and re-ran the rule itself: nine checks, all of which must pass.",
   "where": [
    "verify.html"
   ]
@@ -4234,6 +4546,12 @@
   ]
  },
  {
+  "key": "All {n} checks passed: show them",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "At £33 only the 20 flexible homes qualify, short of 25. At £28 a group of 40 is needed, and there are only 38. No deal.",
   "where": [
    "verify.js"
@@ -4241,12 +4559,6 @@
  },
  {
   "key": "At 20 households the tier price is £8,500. Everyone accepts £8,500, and all 20 accept a group of 20, so all 20 settle.",
-  "where": [
-   "verify.js"
-  ]
- },
- {
-  "key": "Changed approval 1’s highest accepted price from {before} to {after}, in this browser only. Its signature and the relay’s acknowledgement no longer match.",
   "where": [
    "verify.js"
   ]
@@ -4288,13 +4600,25 @@
   ]
  },
  {
+  "key": "Each dot is a household: up is the most it will pay, right is the smallest group it needs. A household accepts any tier below and to the right of its dot. Starting from everyone, the rule tries each group size downwards and settles at the first size where enough households accept that size and its price.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "Edited a neighbour’s signed approval from {before} to {after}, in this browser only. Its signature no longer matches, so the approval is thrown out.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "Every approval arrived before the offer expired",
   "where": [
    "verify.js"
   ]
  },
  {
-  "key": "Every record matches its closed schema, so no extra data rides inside a signature",
+  "key": "Every record checks out, and the rule finds no group that all its members accept: no deal, and nobody is committed.",
   "where": [
    "verify.js"
   ]
@@ -4360,6 +4684,12 @@
   ]
  },
  {
+  "key": "No record carries extra, hidden fields: each matches its fixed format",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "One flexible neighbour withdraws. At 19 the price would be £8,900, but the five only accept £8,500 in a group of 20, so only 14 qualify, one short of the supplier’s minimum of 15. Nobody is committed. A simple group-buying counter would still show “19 in”.",
   "where": [
    "verify.js"
@@ -4378,7 +4708,7 @@
   ]
  },
  {
-  "key": "Published street (19)",
+  "key": "Reading a street the relay settled earlier…",
   "where": [
    "verify.js"
   ]
@@ -4469,12 +4799,6 @@
   ]
  },
  {
-  "key": "Starting from everyone who approved, try each group size downwards. A size settles when at least that many approvals accept both the tier price for that size and the size itself.",
-  "where": [
-   "verify.js"
-  ]
- },
- {
   "key": "Supplier offer is signed by an unexpected key",
   "where": [
    "verify.js"
@@ -4499,7 +4823,19 @@
   ]
  },
  {
+  "key": "Tampering caught. The relay signed “{claim}”, but the edited records give {result}.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "That coalition ID is not valid.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "The 19 neighbours only",
   "where": [
    "verify.js"
   ]
@@ -4577,6 +4913,18 @@
   ]
  },
  {
+  "key": "Without it the rule gives {after} households at {price}, not the {before} the relay signed: caught.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "Without it the rule gives {after} people at {price}, not the {before} the relay signed: caught.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "allowed",
   "where": [
    "viz/ceiling.js"
@@ -4619,6 +4967,12 @@
   ]
  },
  {
+  "key": "Approval {number} · log entry #{seq}",
+  "where": [
+   "viz/evidence.js"
+  ]
+ },
+ {
   "key": "Changing one number breaks that record’s signature and its acknowledged hash, and the recomputed group no longer matches the published one.",
   "where": [
    "viz/evidence.js"
@@ -4626,12 +4980,6 @@
  },
  {
   "key": "content hash",
-  "where": [
-   "viz/evidence.js"
-  ]
- },
- {
-  "key": "Content hash",
   "where": [
    "viz/evidence.js"
   ]
@@ -4686,6 +5034,12 @@
  },
  {
   "key": "Evidence chain · what you hold against what the relay signed",
+  "where": [
+   "viz/evidence.js"
+  ]
+ },
+ {
+  "key": "Fingerprint",
   "where": [
    "viz/evidence.js"
   ]
@@ -4887,13 +5241,13 @@
   ]
  },
  {
-  "key": "Bytes that get signed",
+  "key": "In plain words: you accept {price} for groups of {n} or more, sealed with a key that never leaves this tab.",
   "where": [
    "viz/record-card.js"
   ]
  },
  {
-  "key": "Fields",
+  "key": "Its fingerprint",
   "where": [
    "viz/record-card.js"
   ]
@@ -4917,19 +5271,7 @@
   ]
  },
  {
-  "key": "Record hash · SHA-256 of terms + signature",
-  "where": [
-   "viz/record-card.js"
-  ]
- },
- {
   "key": "same hash · checked here",
-  "where": [
-   "viz/record-card.js"
-  ]
- },
- {
-  "key": "Signature · ECDSA P-256",
   "where": [
    "viz/record-card.js"
   ]
@@ -4941,13 +5283,31 @@
   ]
  },
  {
-  "key": "The relay’s signed acknowledgement",
+  "key": "The exact bytes signed",
+  "where": [
+   "viz/record-card.js"
+  ]
+ },
+ {
+  "key": "The relay’s stamped acknowledgement",
+  "where": [
+   "viz/record-card.js"
+  ]
+ },
+ {
+  "key": "What you agree to",
   "where": [
    "viz/record-card.js"
   ]
  },
  {
   "key": "you’ll build one at step 3",
+  "where": [
+   "viz/record-card.js"
+  ]
+ },
+ {
+  "key": "Your signature",
   "where": [
    "viz/record-card.js"
   ]
@@ -5135,6 +5495,12 @@
  },
  {
   "key": "tier: {price} at {size}+",
+  "where": [
+   "viz/scan.js"
+  ]
+ },
+ {
+  "key": "too small for any tier",
   "where": [
    "viz/scan.js"
   ]
@@ -5374,6 +5740,12 @@
   ]
  },
  {
+  "key": "Approvals that count",
+  "where": [
+   "viz/stage.js"
+  ]
+ },
+ {
   "key": "At {n}+ homes",
   "where": [
    "viz/stage.js"
@@ -5404,7 +5776,7 @@
   ]
  },
  {
-  "key": "Check every signature",
+  "key": "can’t be copied out of this browser",
   "where": [
    "viz/stage.js"
   ]
@@ -5446,13 +5818,25 @@
   ]
  },
  {
-  "key": "Download the log",
+  "key": "Each dot is a home: up is the most it will pay, right is the smallest group it needs. A home accepts any tier below and to the right of its dot. The rule tries the largest group first and settles at the first one enough homes accept.",
   "where": [
    "viz/stage.js"
   ]
  },
  {
   "key": "empty",
+  "where": [
+   "viz/stage.js"
+  ]
+ },
+ {
+  "key": "Enough of them?",
+  "where": [
+   "viz/stage.js"
+  ]
+ },
+ {
+  "key": "Every offer, pledge and approval is a signed entry here, kept in order by the relay, a shared server.",
   "where": [
    "viz/stage.js"
   ]
@@ -5476,25 +5860,13 @@
   ]
  },
  {
-  "key": "for s = N down to {minimum}",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
-  "key": "for s = N down to the minimum",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
   "key": "Hypothetical · a local copy · {note}",
   "where": [
    "viz/stage.js"
   ]
  },
  {
-  "key": "if |Q| ≥ s: settle Q at p",
+  "key": "If no size works: no deal",
   "where": [
    "viz/stage.js"
   ]
@@ -5549,12 +5921,6 @@
  },
  {
   "key": "Match the acknowledgements",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
-  "key": "N = approvals that count",
   "where": [
    "viz/stage.js"
   ]
@@ -5644,19 +6010,7 @@
   ]
  },
  {
-  "key": "otherwise: no deal",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
   "key": "Outcome",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
-  "key": "p = tier price for a group of s",
   "where": [
    "viz/stage.js"
   ]
@@ -5680,13 +6034,13 @@
   ]
  },
  {
-  "key": "Price never rises as the group grows: {prices}.",
+  "key": "Price for that size",
   "where": [
    "viz/stage.js"
   ]
  },
  {
-  "key": "Private ceiling",
+  "key": "Price never rises as the group grows: {prices}.",
   "where": [
    "viz/stage.js"
   ]
@@ -5699,12 +6053,6 @@
  },
  {
   "key": "Public relay",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
-  "key": "Q = those with max ≥ p and min ≤ s",
   "where": [
    "viz/stage.js"
   ]
@@ -5729,12 +6077,6 @@
  },
  {
   "key": "record",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
-  "key": "Relay key {key}, first seen when this street was created. Not pinned.",
   "where": [
    "viz/stage.js"
   ]
@@ -5771,12 +6113,6 @@
  },
  {
   "key": "Run here with the same check the relay runs first. This draft is never signed or sent.",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
-  "key": "Run the settlement rule",
   "where": [
    "viz/stage.js"
   ]
@@ -5896,12 +6232,6 @@
   ]
  },
  {
-  "key": "The settlement rule, run in this page over the approvals in the log.",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
   "key": "The settlement rule, run in this page over the published terms.",
   "where": [
    "viz/stage.js"
@@ -5932,6 +6262,12 @@
   ]
  },
  {
+  "key": "Try a group of",
+  "where": [
+   "viz/stage.js"
+  ]
+ },
+ {
   "key": "Values equal to your ceiling",
   "where": [
    "viz/stage.js"
@@ -5957,6 +6293,12 @@
  },
  {
   "key": "What the schema check says",
+  "where": [
+   "viz/stage.js"
+  ]
+ },
+ {
+  "key": "Who accepts that price and size",
   "where": [
    "viz/stage.js"
   ]

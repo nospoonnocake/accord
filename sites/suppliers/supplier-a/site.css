@@ -1,54 +1,100 @@
-* { box-sizing: border-box }
-body { margin: 0; background: #f6f7f0; color: #193e34; font: 1rem/1.55 "DM Sans",system-ui,sans-serif }
-header,main { width: min(100% - 2rem, 54rem); margin: auto }
-header { padding: 1rem 0; border-bottom: 1px solid #bccbbd; font-weight: 750 }
-header span { font-weight: 450 }
-main { padding: 2.5rem 0 }
-h1 { font: 500 clamp(2.6rem,7vw,4.8rem)/1.08 Georgia,serif; margin: 0 }
-.intro { max-width: 42rem; font-size: 1.15rem }
-main > section { background: white; padding: clamp(1rem,4vw,2rem); margin: 1.6rem 0; border: 1px solid #cdd7ce; border-radius: .6rem }
-h2 { margin: 0; font-size: 1.4rem }
-#request { background: #205647; color: white; border: 0; border-radius: .4rem; padding: .8rem 1.3rem; font: inherit; cursor: pointer }
-#request:disabled { opacity: .65 }
-crowd-checkout { margin-top: 1rem; --cc-card: transparent; --cc-font: inherit }
-#agent-app { --ns-primary: #205647; --ns-accent: #205647 }
+/* Lumenfold Solar: an engineering firm's brand. White, black grotesk type, one electric blue,
+   square everything, and a plan drawing of the roof array instead of a picture. */
 
-:root { --ink: #eaf8ff; --muted: #c3d5e3; --line: #35576f; --cyan: #8beefa; --scene: url("./solar-district.svg") }
-body { position: relative; isolation: isolate; background: #08192e; color: var(--ink) }
-body::before {
-  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: linear-gradient(90deg, rgba(3,14,29,.92), rgba(3,14,29,.75) 28%, transparent 57%),
-              var(--scene) center top / cover no-repeat, #08192e;
+:root { --ink: #0b0d12; --muted: #555b66; --line: #d9dce2; --blue: #1f45ff; --blue-dark: #1230c8; --paper: #fff; --tint: #f3f5fa; --good: #0f7a3a }
+* { box-sizing: border-box }
+html[data-l10n="pending"] body { visibility: hidden }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 Bahnschrift, "DIN Alternate", "DIN Next", "Helvetica Neue", Arial, sans-serif; font-variant-numeric: lining-nums tabular-nums }
+.top, main, .foot { width: min(calc(100% - 2.5rem), 72rem); margin: auto }
+a { color: var(--blue) }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
+
+/* Header */
+.top { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; padding: 1.1rem 0; border-bottom: 2px solid var(--ink) }
+.brand { display: inline-flex; align-items: center; gap: .55rem; color: var(--ink); font-weight: 800; font-size: 1.1rem; letter-spacing: -.02em; text-decoration: none; text-transform: uppercase }
+.logo { width: 1.35rem; height: 1.35rem; background: linear-gradient(135deg, var(--blue) 0 50%, var(--ink) 50%) }
+.sim { padding: .05rem .45rem; border: 1.5px solid var(--ink); color: var(--ink); font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase }
+.top nav { display: flex; align-items: center; gap: 1.2rem; margin-left: auto; font-size: .9rem }
+.lang-select { padding: .3rem .5rem; border: 1.5px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font: inherit; font-size: .85rem }
+
+/* Hero */
+.solar-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 3rem; padding: 3.5rem 0 3rem }
+.eyebrow { margin: 0 0 1rem; color: var(--blue); font-size: .78rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase }
+h1 { margin: 0; font-weight: 700; font-size: clamp(2.6rem, 4.8vw, 4.2rem); line-height: .98; letter-spacing: -.035em; text-transform: uppercase }
+.intro { max-width: 40ch; margin: 1.3rem 0 1.5rem; color: var(--muted); font-size: 1.1rem }
+.hero-actions { margin: 0 }
+.cta { display: inline-block; padding: .8rem 1.3rem; background: var(--blue); color: #fff; font-weight: 700; text-decoration: none }
+.cta:hover { background: var(--blue-dark) }
+.note { margin: 1rem 0 0; color: var(--muted); font-size: .85rem }
+.array-art { width: 100%; height: auto; font: 600 12px Bahnschrift, "DIN Alternate", Arial, sans-serif }
+.array-art .roof { fill: var(--tint); stroke: var(--ink); stroke-width: 2 }
+.array-art .pv { fill: #10183a; stroke: var(--ink); stroke-width: 1 }
+.array-art .pv-line { stroke: #3a4a8f; stroke-width: 1 }
+.array-art .dim { stroke: var(--blue); stroke-width: 1.2; fill: none }
+.array-art text { fill: var(--blue); text-anchor: middle }
+.array-art .bat { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5 }
+.array-art .bat-line { stroke: var(--good); stroke-width: 3 }
+
+/* Sections */
+main { padding: 0 0 2rem }
+main > section { margin: 3rem 0 0; padding-top: 1.2rem; border-top: 2px solid var(--ink) }
+h2 { margin: 0; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -.03em; text-transform: uppercase }
+.lede { max-width: 66ch; margin: .5rem 0 0; color: var(--muted) }
+#offer { margin-top: 1.6rem; overflow-wrap: anywhere }
+
+/* The offer */
+.offer-card { display: grid; gap: 1.4rem }
+.offer-card :is(h3, p, dl, ol) { margin: 0 }
+.offer-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .6rem 1rem }
+.kicker { color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase }
+.offer-card h3 { margin-top: .3rem; font-size: 1.1rem; font-weight: 700; letter-spacing: .06em; line-height: 1.2; text-transform: uppercase }
+.seal { padding: .3rem .6rem; background: var(--ink); color: #fff; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap }
+.seal::before { content: "■ "; color: var(--blue) }
+/* The offer as a specification sheet */
+.spec { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: 1rem }
+.spec th, .spec td { padding: .75rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline }
+.spec th { width: 34%; padding-right: 1.5rem; color: var(--muted); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase }
+.spec .price b { margin-right: .3rem; font-size: 2.4rem; font-weight: 700; line-height: 1; letter-spacing: -.03em }
+.spec .price small { display: block; margin-top: .3rem; color: var(--blue); font-weight: 700 }
+.spec .price.is-best b { color: var(--blue) }
+.spec .mono td { font-family: ui-monospace, Consolas, monospace }
+code { font: .88rem/1.4 ui-monospace, Consolas, monospace; color: var(--ink) }
+.offer-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.2rem }
+.offer-cta span { flex: 1 1 20rem; color: var(--muted); font-size: .9rem }
+.record summary, .assistant-fold > summary { cursor: pointer; color: var(--ink); font-weight: 700 }
+.record pre { max-height: 22rem; overflow: auto; margin: .7rem 0 0; padding: .9rem 1rem; background: var(--tint); border-left: 3px solid var(--blue); font-size: .8rem }
+
+/* For agents */
+.endpoints { list-style: none; display: grid; margin: 1.2rem 0 1.4rem; padding: 0; border-top: 1px solid var(--ink) }
+.endpoints li { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; align-items: baseline; padding: .7rem 0; border-bottom: 1px solid var(--line) }
+.endpoints a { min-width: 13rem; font: 600 .95rem ui-monospace, Consolas, monospace }
+.endpoints span { color: var(--muted); font-size: .92rem }
+.assistant-fold { padding-top: .4rem }
+#agent-app { --ns-primary: #1f45ff; --ns-accent: #1f45ff; margin-top: .8rem; border: 1px solid var(--ink); background: #fff; color: var(--ink) }
+#status { color: var(--muted) }
+
+/* Footer */
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding: 1.2rem 0 2rem; border-top: 2px solid var(--ink); color: var(--muted); font-size: .9rem }
+.foot p { margin: 0 }
+.foot b { color: var(--ink) }
+
+@media (max-width: 52rem) {
+  .solar-hero { grid-template-columns: 1fr; padding-top: 2rem; gap: 1.5rem }
+  .array-art { max-width: 28rem }
+  .cta { width: 100%; text-align: center }
+  .tiers li + li { padding-left: 0; border-left: 0 }
 }
-header, main { width: min(calc(100% - 2.5rem), 70rem) }
-header { border-color: #54708b80; display: flex; align-items: baseline; gap: .55rem; color: #f0fbff }
-header span { color: var(--muted) }
-header a, main a { color: var(--cyan) }
-.motion-option { margin-left: auto; cursor: pointer; color: var(--muted); font-size: .85rem; font-weight: 450; white-space: nowrap }
-.motion-option input { accent-color: #8beefa; vertical-align: middle }
-body:has(#pause-scene:checked) { --scene: url("./solar-district-still.svg") }
-.solar-hero { display: grid; align-items: center; min-height: clamp(20rem, 47vh, 32rem); padding: 1.5rem 0 }
-.solar-hero > div { width: min(42%, 29rem) }
-.solar-hero h1 { font-family: "DM Sans",system-ui,sans-serif; font-weight: 620; font-size: clamp(3.25rem,5.7vw,5.2rem); line-height: .99; letter-spacing: -.055em; text-wrap: balance }
-.solar-hero .intro { max-width: 34ch; color: var(--muted) }
-.solar-hero a:not(.primary-link) { text-underline-offset: .3em }
-main > section { background: rgba(8,26,45,.96); border-color: var(--line); box-shadow: 0 14px 50px #01081438 }
-#request,.primary-link,.street button { background: #8beefa; border-color: #8beefa; color: #05202d; font-weight: 650 }
-#agent-app { background: #fff; color: #172c3d; border-radius: .45rem; overflow: hidden }
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible { outline: 3px solid #ffc885; outline-offset: 3px }
-@media (max-width: 44rem) {
-  body::before {
-    background: linear-gradient(180deg,rgba(3,14,29,.94) 0%,rgba(3,14,29,.85) 16%,transparent 39%,rgba(4,16,34,.1) 100%),
-                var(--scene) 77% 5.5rem / auto clamp(32rem,75vh,48rem) no-repeat,
-                linear-gradient(155deg,#06172a 38%,#1b1839 85%,#2b173b);
-  }
-  main { padding-top: .8rem }
-  .solar-hero { min-height: 0; padding: .7rem 0 clamp(9rem,25vh,15rem); align-items: start }
-  .solar-hero > div { width: 100% }
-  .solar-hero h1 { font-size: clamp(2.45rem,9vw,3.8rem) }
-  .solar-hero .intro { font-size: 1rem; margin: .7rem 0 1rem; max-width: 32ch }
-}
-@media (prefers-reduced-motion: reduce) {
-  :root { --scene: url("./solar-district-still.svg") }
-  .motion-option { display: none }
-}
+
+/* The offer is drawn by <crowd-checkout>; it takes the brand through its custom properties. */
+crowd-checkout { margin-top: 1.4rem; --cc-accent: #1f45ff; --cc-on-accent: #fff; --cc-ink: #0b0d12; --cc-muted: #555b66; --cc-line: #d9dce2; --cc-card: transparent; --cc-good: #0b0d12; --cc-radius: 0; --cc-font: Bahnschrift, "DIN Alternate", "Helvetica Neue", Arial, sans-serif }
+
+/* Bought alone vs. in a group, before the signed group offer */
+.solo-compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.6rem 0 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line) }
+.solo-compare > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: .9rem 1rem .9rem 0 }
+.solo-compare > div + div { padding-left: 1rem; border-left: 1px solid var(--line) }
+.solo-compare dt { color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase }
+.solo-compare dd { margin: 0 0 .2rem; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1 }
+.solo-compare > div:first-child dd { color: var(--muted) }
+.solo-compare .save dd { color: var(--blue) }
+.solo-note { margin: .6rem 0 0; color: var(--muted); font-size: .85rem }
+@media (max-width: 30rem) { .solo-compare > div { padding-right: .5rem } .solo-compare > div + div { padding-left: .6rem } .solo-compare dt { font-size: .66rem } }

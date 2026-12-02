@@ -56,20 +56,25 @@ export function createRecordSheet() {
     h('p', {class: 'rs-k'}, h('b', {text: n}), label), ...body);
   const sortedTag = h('span', {class: 'rs-tag', text: t('sorted · canonical JSON')});
   const rows = {
-    fields: step('fields', '1', h('span', null, t('Fields') + ' ', sortedTag), list),
-    bytes: step('bytes', '2', t('Bytes that get signed'), bytes, bytesMeta),
-    seal: step('seal', '3', t('Signature · ECDSA P-256'), h('div', {class: 'rs-line'}, h('i', {class: 'rs-seal'}), sig)),
-    hash: step('hash', '4', t('Record hash · SHA-256 of terms + signature'), h('div', {class: 'rs-line'}, h('i', {class: 'rs-hashmark', text: '#'}), hash)),
-    ack: step('ack', '5', t('The relay’s signed acknowledgement'), ackLine, h('div', {class: 'rs-line'}, h('i', {class: 'rs-hashmark', text: '#'}), ackHash)),
+    fields: step('fields', '1', h('span', null, t('What you agree to') + ' ', sortedTag), list),
+    bytes: step('bytes', '2', t('The exact bytes signed'), bytes, bytesMeta),
+    seal: step('seal', '3', t('Your signature'), h('div', {class: 'rs-line'}, h('i', {class: 'rs-seal'}), sig)),
+    hash: step('hash', '4', t('Its fingerprint'), h('div', {class: 'rs-line'}, h('i', {class: 'rs-hashmark', text: '#'}), hash)),
+    ack: step('ack', '5', t('The relay’s stamped acknowledgement'), ackLine, h('div', {class: 'rs-line'}, h('i', {class: 'rs-hashmark', text: '#'}), ackHash)),
   };
   const eq = h('div', {class: 'rs-eq', 'aria-hidden': 'true'}, h('b', {text: '='}), h('span', {text: t('same hash · checked here')}));
-  const el = h('div', {class: 'rs'}, rows.fields, rows.bytes, rows.seal, rows.hash, eq, rows.ack);
+  // The record in one plain sentence first; the technical rows follow for anyone who wants them.
+  const plain = h('p', {class: 'rs-plain'});
+  const el = h('div', {class: 'rs'}, plain, rows.fields, rows.bytes, rows.seal, rows.hash, eq, rows.ack);
   let format = String;
   let shown = null;   // { key, source, nodes }
 
   /** The parts below the fields: bytes, signature, hash. */
   function fill(act, fmt) {
     format = fmt;
+    const price = act ? act.record.band_max_minor ?? act.record.max_price_minor : null;
+    plain.textContent = act && price != null
+      ? t('In plain words: you accept {price} for groups of {n} or more, sealed with a key that never leaves this tab.', {price: (fmt || String)(price), n: act.record.min_group}) : '';
     bytes.textContent = act ? clip(act.signedBytes, 96, 0) : '';
     bytesMeta.textContent = act ? t('{n} bytes', {n: act.signedLength}) : '';
     sig.textContent = act ? clip(act.record.signature, 20, 6) : '';

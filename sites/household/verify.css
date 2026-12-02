@@ -8,14 +8,15 @@
 .verify h3 { margin: 1.6rem 0 .3rem; font-size: 1.1rem }
 .verify .explain { color: var(--muted); margin-top: 0; max-width: 60ch }
 
-.verdict { margin: 1rem 0; padding: .9rem 1.1rem; border-radius: .45rem; font-weight: 650; font-size: 1.1rem }
-.verdict.pass { background: var(--good-bg); border: 1px solid var(--green); color: var(--good-ink) }
-.verdict.fail { background: var(--bad-bg); border: 1px solid var(--red); color: var(--bad-ink) }
-.verdict.info { background: var(--info-bg); border: 1px solid var(--cyan); color: var(--ink) }
+/* The verdict reads like a line in a ledger: a rule in the outcome's colour, no filled box. */
+.verdict { margin: 1.3rem 0 1rem; padding: .15rem 0 .15rem 1rem; border-left: 4px solid var(--line); font: 500 clamp(1.2rem, 2vw, 1.45rem)/1.35 var(--serif); color: var(--ink) }
+.verdict.pass { border-left-color: var(--green) }
+.verdict.fail { border-left-color: var(--red) }
+.verdict.info { border-left-color: var(--cyan) }
 
-.checks { list-style: none; padding: 0; margin: 0; display: grid; gap: .35rem }
-.checks li { display: flex; gap: .6rem; align-items: baseline }
-.checks .mark { flex: none; width: 1.2rem; font-weight: 800 }
+.checks { list-style: none; padding: 0; margin: 0; display: grid; border-top: 1px solid var(--line) }
+.checks li { display: flex; gap: .7rem; align-items: baseline; padding: .45rem 0; border-bottom: 1px solid var(--hair) }
+.checks .mark { flex: none; width: 1.1rem; font-weight: 800 }
 .checks .pass .mark { color: var(--green) }
 .checks .fail { color: var(--bad-ink-2) }
 .checks .fail .mark { color: var(--red) }

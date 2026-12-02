@@ -123,11 +123,16 @@ try {
   await cdp("Page.navigate", { url: `${base}/verify` });
   check(Boolean(await until(`document.getElementById('create') && document.readyState === 'complete'`)), `verify page loads from ${base}`);
 
+  // 0. With no street in the address, a street the relay settled earlier verifies on its own.
+  const sample = await until(`(() => { const s = ${STATE("report")}; return s && !document.getElementById('create').disabled ? s : null; })()`);
+  check(sample?.pass === true && sample.checks === 9 && /Verified\. Recomputed 20 households at £8,500/.test(sample.verdict || ""),
+    "the example street verifies on load, before any click: 20 households at £8,500", sample);
+
   // 1. A fresh demo street, settled by the relay, verifies.
   const fresh = await clickAndRead("#create", "report");
   check(fresh?.pass === true && fresh.checks === 9 && fresh.failed.length === 0,
     "fresh demo street: all 9 checks pass", fresh);
-  check(/Verified\. Recomputed SETTLED · 19 households · £8,900/.test(fresh?.verdict || ""),
+  check(/Verified\. Recomputed 19 households at £8,900/.test(fresh?.verdict || ""),
     "recomputed result matches the relay: 19 households at £8,900", fresh?.verdict);
   const freshScan = await SCAN("report");
   check(freshScan?.outcome === "SETTLED" && freshScan.size === "19" && freshScan.locked === 19 && freshScan.links === "11",
@@ -182,28 +187,30 @@ try {
   check(await matchFor(expectedHash.slice(0, 12)) === "false", "a shortened hash is not accepted as a match");
 
   // 4. Second domain: broadband, signed and settled in the browser.
+  // Parts 3–5 sit in the "More scenarios" fold; open it as a reader would.
+  await evaluate(`document.getElementById("more-scenarios").open = true`);
   const bb38 = await clickAndRead("#bb-38", "bb-report");
-  check(/NO DEAL/.test(bb38?.verdict || "") && bb38.failed.length === 0, "broadband: 38 homes with conflicting conditions, no deal", bb38);
+  check(/no deal/i.test(bb38?.verdict || "") && bb38.failed.length === 0, "broadband: 38 homes with conflicting conditions, no deal", bb38);
   const bb40 = await clickAndRead("#bb-40", "bb-report");
-  check(/SETTLED · 40 households · £28\/month/.test(bb40?.verdict || "") && bb40.failed.length === 0,
+  check(/40 households at £28\/month/.test(bb40?.verdict || "") && bb40.failed.length === 0,
     "broadband: 40 homes settle at £28/month", bb40);
   const bbScan = await SCAN("bb-report");
   check(bbScan?.outcome === "SETTLED" && bbScan.locked === 40, "broadband scan: all 40 lock at £28", bbScan);
 
   // 5. What-if lab: the frozen worked example (5 of 19 only accept £8,500) is no deal.
   await evaluate(`[...document.querySelectorAll('#lab-presets button')].find((b) => b.textContent.startsWith('Five')).click()`);
-  const lab = await until(`/NO DEAL/.test(document.getElementById('lab-result').textContent) && document.getElementById('lab-result').textContent`);
+  const lab = await until(`/no deal/i.test(document.getElementById('lab-result').textContent) && document.getElementById('lab-result').textContent`);
   check(Boolean(lab), "what-if lab: five households holding out for £8,500 means no deal", lab);
 
   // 5. What happens when the deal changes: the same 20 neighbours, three situations.
   const all20 = await clickAndRead("#sc-all", "sc-report");
-  check(/SETTLED · 20 households · £8,500/.test(all20?.verdict || "") && all20.failed.length === 0,
+  check(/20 households at £8,500/.test(all20?.verdict || "") && all20.failed.length === 0,
     "deal changes: all 20 approve, 20 settle at £8,500", all20);
   const withdrawn = await clickAndRead("#sc-withdraw", "sc-report");
-  check(/NO DEAL/.test(withdrawn?.verdict || "") && withdrawn.failed.length === 0,
+  check(/no deal/i.test(withdrawn?.verdict || "") && withdrawn.failed.length === 0,
     "deal changes: one flexible neighbour withdraws, no deal", withdrawn);
   const revised = await clickAndRead("#sc-revise", "sc-report");
-  check(/SETTLED · 19 households · £8,900/.test(revised?.verdict || "") && revised.failed.length === 0,
+  check(/19 households at £8,900/.test(revised?.verdict || "") && revised.failed.length === 0,
     "deal changes: five re-approve at £8,900, 19 settle at £8,900 (latest approval counts)", revised);
 
   // 6. The fixed signed vectors, run by the browser copy of accord-core in this page.
