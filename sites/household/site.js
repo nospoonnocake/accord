@@ -27,7 +27,9 @@ searchButton.addEventListener('click', () => findOffers().catch(() => {}));
 // The assistant is optional and needs a key, so its panel stays folded until asked for: from
 // its own button, a link to #get-offer, or for a visitor who has already connected a provider.
 const fold = document.querySelector('#assistant-fold');
-const openFoldForHash = () => { if (location.hash === '#get-offer') fold.open = true; };
+// Opening the assistant also opens the "More to explore" entry around it.
+const openAssistant = () => { fold.open = true; fold.closest('details.explore')?.setAttribute('open', ''); };
+const openFoldForHash = () => { if (location.hash === '#get-offer') openAssistant(); };
 openFoldForHash();
 addEventListener('hashchange', openFoldForHash);
 const blocks = ['#step-connect', '#step-request', '#step-chat', '#step-offer'].map((id) => document.querySelector(id));
@@ -112,7 +114,7 @@ try {
   engine.onConsent = async (info) => {
     const answer = ask(info);
     // A permission card must never wait inside a folded panel.
-    fold.open = true;
+    openAssistant();
     // The chat is folded away until a provider is connected; a permission card must never be hidden.
     if (app.dataset.step === 'connect') progress('request');
     const card = [...app.querySelectorAll('#ns-msgs .ns-consent')].at(-1);
@@ -160,7 +162,7 @@ try {
     reword();
   }
   if (hasKey()) {
-    fold.open = true;
+    openAssistant();
     progress('request');
     status.textContent = t('Connected. The assistant uses your own AI provider key, saved in this browser.');
     if (badge && /awaiting verification/.test(badge.textContent)) badge.textContent = t('AI provider set');

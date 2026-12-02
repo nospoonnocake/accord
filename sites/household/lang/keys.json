@@ -603,6 +603,12 @@
   ]
  },
  {
+  "key": "<1>Anyone can check.</1> Your browser downloads the records and recomputes the result itself.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "<1>Behind the scenes</1> The record your browser signs, the relay’s checks, and the settlement rule run again in your browser.",
   "where": [
    "index.html"
@@ -657,55 +663,49 @@
   ]
  },
  {
+  "key": "<1>The organiser can’t cheat.</1> The relay, a shared server, collects the signed records and runs the rule. It can’t change a record or fake the result without anyone’s browser catching it.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "<1>Your budget stays private.</1> Only the price you accept is published, never the most you could pay.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "⚙ AI model settings",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "19 neighbours have pledged",
+  "key": "A few minutes, no account.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "A few minutes. No account and no AI key needed.",
+  "key": "A few minutes, no account. The supplier and your 19 neighbours are simulated, and nothing is bought.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "A few minutes. No account and no AI key needed. The supplier and your 19 neighbours are simulated, and nothing is bought.",
+  "key": "A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can quietly change it.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "A rule settles it, and you can re-run it",
+  "key": "A public rule settles it",
   "where": [
    "index.html"
   ]
  },
  {
   "key": "A second route to the same offer. An assistant that runs in this page asks Lumenfold Solar, a simulated supplier on another website, for its signed group offer. It asks you before it makes contact, and your browser checks the supplier’s signature before any price is shown.",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "A street in the demo",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "A street plan with twenty homes: nineteen have pledged, and number 20 is yours.",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "A supplier signs a group offer",
   "where": [
    "index.html"
   ]
@@ -729,10 +729,28 @@
   ]
  },
  {
+  "key": "Accord lets households buy together, like solar panels for a whole street, without having to trust the organiser. Everyone signs their own terms, a public rule decides who is in, and anyone can check the result.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Add Accord to a seller’s site →",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Add your home as the 20th",
   "where": [
    "index.html",
    "site.js"
+  ]
+ },
+ {
+  "key": "Ask the supplier through an AI assistant",
+  "where": [
+   "index.html"
   ]
  },
  {
@@ -742,19 +760,25 @@
   ]
  },
  {
-  "key": "Compare group solar offers",
+  "key": "Compare signed offers from two suppliers",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "Each household signs its own terms",
+  "key": "Each household signs its terms",
   "where": [
    "index.html"
   ]
  },
  {
   "key": "Find offers",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Group deals your neighbours can trust",
   "where": [
    "index.html"
   ]
@@ -772,19 +796,19 @@
   ]
  },
  {
-  "key": "How a group deal works here",
+  "key": "How a household finds offers to join: from a public directory, checked in your browser.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "How it works",
   "where": [
    "index.html"
   ]
  },
  {
   "key": "In the guided demo you join that street as the twentieth household. Each step shows the website a household would use, then what happened behind it.",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "It picks one of the supplier’s prices and the smallest group it will join. A free pledge first shows what the street could reach; an approval, given against the supplier’s signed offer, is the real commitment. Your budget never leaves your browser.",
   "where": [
    "index.html"
   ]
@@ -823,13 +847,13 @@
   ]
  },
  {
-  "key": "Neighbours who buy solar together pay less. Accord, an open protocol for group deals, lets every household check the deal was counted honestly, with no organiser to trust. Each signs the prices it accepts and the smallest group it will join; its budget stays on its own device.",
+  "key": "No offer requested yet.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "No offer requested yet.",
+  "key": "Not just solar",
   "where": [
    "index.html"
   ]
@@ -845,18 +869,6 @@
   "where": [
    "index.html",
    "site.js"
-  ]
- },
- {
-  "key": "Optional · needs your own AI provider key",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "Or ask the supplier through an AI assistant",
-  "where": [
-   "index.html"
   ]
  },
  {
@@ -879,7 +891,13 @@
   ]
  },
  {
-  "key": "See it happen, step by step",
+  "key": "See a venue booking a band →",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "See it for yourself",
   "where": [
    "index.html"
   ]
@@ -897,13 +915,6 @@
   ]
  },
  {
-  "key": "Solar for your street",
-  "where": [
-   "index.html",
-   "street.html"
-  ]
- },
- {
   "key": "Solar for your street · Accord",
   "where": [
    "index.html"
@@ -911,12 +922,6 @@
  },
  {
   "key": "Source and protocol rules",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "Start the guided demo",
   "where": [
    "index.html"
   ]
@@ -952,19 +957,49 @@
   ]
  },
  {
-  "key": "The price falls as more homes join. The offer carries the supplier’s signature, so a changed copy is rejected.",
+  "key": "The price it accepts and the smallest group it will join. A free pledge first, to see the price move; then an approval, the real commitment. Its budget never leaves its own device.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "The relay, a server that stores the signed records and can’t change them without being caught, picks the largest group whose members all accept its size and price. Your browser recomputes that from the records.",
+  "key": "The relay, a shared server, runs one rule: the largest group whose members all accept its size and price goes ahead. If all 20 accept £8,500, all 20 pay £8,500; if only 19 do, they pay £8,900. Anyone can re-run it.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "The same offer, fetched by an assistant in this page. Needs your own AI provider key.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "The same rule works for any deal that only works at volume: a gig that needs 60 fans, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group basket to their own website with CrowdCheckout, Accord’s checkout widget.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "The supplier signs an offer",
   "where": [
    "index.html"
   ]
  },
  {
   "key": "The supplier’s offer appears here once your browser has checked its signature. From there you can join a group for it.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Try the demo street",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Twenty homes on a street with solar panels on their roofs: nineteen neighbours have pledged, and number 20 is yours.",
   "where": [
    "index.html"
   ]
@@ -978,13 +1013,8 @@
  {
   "key": "Verifier",
   "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "Where offers come from",
-  "where": [
-   "index.html"
+   "index.html",
+   "verify.html"
   ]
  },
  {
@@ -994,19 +1024,21 @@
   ]
  },
  {
-  "key": "Why sign anything? So no website, supplier or server can quietly change your terms, leave you out, or claim a deal that didn’t happen.",
+  "key": "Why you can trust the result",
   "where": [
    "index.html"
+  ]
+ },
+ {
+  "key": "You",
+  "where": [
+   "index.html",
+   "street.html",
+   "viz/scan.js"
   ]
  },
  {
   "key": "Your assistant runs in this page. The supplier’s agent is loaded from the supplier’s website and also runs in your browser, on your AI provider key.",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "Your home",
   "where": [
    "index.html"
   ]
@@ -2620,6 +2652,12 @@
   ]
  },
  {
+  "key": "Solar for your street",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
   "key": "Step 2 of 6 · Your budget",
   "where": [
    "street.html"
@@ -2789,13 +2827,6 @@
   "key": "Why keep it private? If your real budget were public, a supplier could price up to it.",
   "where": [
    "street.html"
-  ]
- },
- {
-  "key": "You",
-  "where": [
-   "street.html",
-   "viz/scan.js"
   ]
  },
  {
@@ -3899,6 +3930,12 @@
   ]
  },
  {
+  "key": "<1>Your street from the demo.</1> These are the records your receipt points to, checked below in this browser.",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
   "key": "38 homes sign up",
   "where": [
    "verify.html"
@@ -3965,18 +4002,6 @@
   ]
  },
  {
-  "key": "Deal changes",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Each dot in the chart below is a household, placed at the most it will pay and the smallest group it will join. The rule tries the biggest group first and settles on the first size where enough households accept both. All nine checks must pass.",
-  "where": [
-   "verify.html"
-  ]
- },
- {
   "key": "Hide one approval",
   "where": [
    "verify.html"
@@ -3995,43 +4020,31 @@
   ]
  },
  {
+  "key": "More scenarios",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
   "key": "One neighbour withdraws",
   "where": [
    "verify.html"
   ]
  },
  {
-  "key": "Part 1 of 6 · Recompute",
+  "key": "Part 1 · Recompute",
   "where": [
    "verify.html"
   ]
  },
  {
-  "key": "Part 2 of 6 · Try to cheat",
+  "key": "Part 2 · Try to cheat",
   "where": [
    "verify.html"
   ]
  },
  {
-  "key": "Part 3 of 6 · When the deal changes",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Part 4 of 6 · Another deal",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Part 5 of 6 · Your own street",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Part 6 of 6 · Limits",
+  "key": "Part 4 · Limits",
   "where": [
    "verify.html"
   ]
@@ -4127,12 +4140,6 @@
   ]
  },
  {
-  "key": "Verifier · 6 parts",
-  "where": [
-   "verify.html"
-  ]
- },
- {
   "key": "Verify a settlement · Accord",
   "where": [
    "verify.html"
@@ -4146,6 +4153,24 @@
  },
  {
   "key": "What this proves, and what it doesn’t",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "When the deal changes",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "When the deal changes · another kind of deal · build your own street",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "Your browser re-checked every signature and re-ran the rule itself: nine checks, all of which must pass.",
   "where": [
    "verify.html"
   ]
@@ -4440,6 +4465,12 @@
   ]
  },
  {
+  "key": "Each dot is a household: up is the most it will pay, right is the smallest group it needs. Starting from everyone, the rule tries each group size downwards and settles at the first size where enough households accept that size and its price.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "Edited a neighbour’s signed approval from {before} to {after}, in this browser only. Its signature no longer matches, so the approval is thrown out.",
   "where": [
    "verify.js"
@@ -4628,12 +4659,6 @@
  },
  {
   "key": "Showing the records exactly as the relay published them.",
-  "where": [
-   "verify.js"
-  ]
- },
- {
-  "key": "Starting from everyone who approved, try each group size downwards. A size settles when at least that many approvals accept both the tier price for that size and the size itself.",
   "where": [
    "verify.js"
   ]
@@ -5646,6 +5671,12 @@
   ]
  },
  {
+  "key": "Each dot is a home: up is the most it will pay, right is the smallest group it needs. The rule tries the largest group first and settles at the first price that enough homes accept.",
+  "where": [
+   "viz/stage.js"
+  ]
+ },
+ {
   "key": "empty",
   "where": [
    "viz/stage.js"
@@ -6055,12 +6086,6 @@
  },
  {
   "key": "The settlement rule runs here",
-  "where": [
-   "viz/stage.js"
-  ]
- },
- {
-  "key": "The settlement rule, run in this page over the approvals in the log.",
   "where": [
    "viz/stage.js"
   ]

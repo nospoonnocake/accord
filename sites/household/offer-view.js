@@ -106,7 +106,7 @@ function comparisonTable(offers) {
     node('th', data(offer.supplier.name), {scope: 'row'}, row);
     sizes.forEach((size, i) => {
       const price = tierPrice(offer, size);
-      const cell = node('td', price === null ? t('below its minimum') : pounds.format(price / 100), undefined, row);
+      const cell = node('td', price === null ? t('below its minimum') : pounds(price), undefined, row);
       // On a phone the table stacks, and each price carries its group size as a label.
       cell.dataset.label = t('{n} homes', {n: size});
       if (price === null) cell.className = 'is-none';

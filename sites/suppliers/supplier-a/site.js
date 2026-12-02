@@ -1,4 +1,7 @@
 // The offer itself is shown by <crowd-checkout> (vendor/crowd-checkout), from offer.json.
+// Importing l10n.js also translates the page's own text.
+import {t} from './l10n.js';
+
 try {
   const {boot} = await import('./runtime/index.js');
   await boot('#agent-app');

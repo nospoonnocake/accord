@@ -73,8 +73,8 @@ body[data-view="back"] .guide-text { font-size: .95rem; font-weight: 500; color:
 /* ---- The website a household would use --------------------------------------------------- */
 
 .site {
-  --ink: #1d1b17; --muted: #5e584d; --line: #d3ccbc; --cyan: #b5401b; --amber: #6e5a3a; --green: #1d1b17; --red: #8a1538;
-  --panel: #fff; --panel-2: #f1ede4; --slate: #8a8273; --hair: #e2dccf; --hair-2: #cfc7b6; --page: #fbf9f4; --on-accent: #fff;
+  --ink: #15171d; --muted: #565a66; --line: #ddd5c4; --cyan: #d9480f; --amber: #8a5a00; --green: #15171d; --red: #8a1538;
+  --panel: #fff; --panel-2: #f5f0e6; --slate: #8a8578; --hair: #ebe4d6; --hair-2: #d6cdbb; --page: #fbf8f1; --on-accent: #fff;
   width: min(100%, 66rem); min-height: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--r) var(--r) 0 0;
   background: #fbf9f4; color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; box-shadow: var(--frame-shadow) }
 .site-chrome { display: flex; align-items: center; gap: .4rem; padding: .45rem .8rem; background: #ece7dc; border-bottom: 1px solid #d3ccbc }

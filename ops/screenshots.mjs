@@ -188,6 +188,7 @@ try {
     await show("#report-section");
     await shot("09-verify-tamper-fails", size);
 
+    await evaluate(`document.getElementById("more-scenarios").open = true`);
     await click("#sc-withdraw");
     await until(`document.querySelector('#sc-report .verdict') && ${idle}`, "withdrawal example");
     await show("#sc-heading");

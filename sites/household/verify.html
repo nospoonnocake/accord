@@ -14,6 +14,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./theme.js"></script>
   <script src="./lang.js"></script>
+  <link rel="stylesheet" href="./fonts/fonts.css">
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./verify.css">
   <link rel="stylesheet" href="./viz.css">
@@ -25,7 +26,7 @@
 <header><a href="./" translate="no">Accord</a> <span>/ Verifier</span><div class="prefs"><label class="motion-option"><input id="pause-scene" type="checkbox"> Pause motion</label><button translate="no" type="button" class="theme-toggle" id="theme-toggle">Light mode</button><select class="lang-select" id="lang-select" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="es">Español</option></select></div></header>
 <main class="street verify">
   <div class="solar-hero compact">
-    <div><p class="kicker">Verifier · 6 parts</p><h1>Don’t trust the relay. Check it.</h1>
+    <div><p class="kicker">Verifier</p><h1>Don’t trust the relay. Check it.</h1>
     <p class="intro">Recompute a group settlement in this browser from its signed records, then tamper with one record and watch verification fail.</p></div>
   </div>
 
@@ -33,17 +34,16 @@
     <ol>
       <li><a href="#part-recompute"><span class="n">1</span><span class="l">Recompute</span></a></li>
       <li><a href="#tamper-section"><span class="n">2</span><span class="l">Try to cheat</span></a></li>
-      <li><a href="#part-changes"><span class="n">3</span><span class="l">Deal changes</span></a></li>
-      <li><a href="#part-broadband"><span class="n">4</span><span class="l">Another deal</span></a></li>
-      <li><a href="#part-lab"><span class="n">5</span><span class="l">Your own street</span></a></li>
-      <li><a href="#part-limits"><span class="n">6</span><span class="l">Limits</span></a></li>
+      <li><a href="#more-scenarios"><span class="n">3</span><span class="l">More scenarios</span></a></li>
+      <li><a href="#part-limits"><span class="n">4</span><span class="l">Limits</span></a></li>
     </ol>
   </nav>
 
   <section id="part-recompute" aria-labelledby="start-heading">
-    <p class="kicker">Part 1 of 6 · Recompute</p>
+    <p class="kicker">Part 1 · Recompute</p>
     <h2 id="start-heading">Check a settled street</h2>
     <p>This page opens on a street the relay settled earlier: 19 simulated neighbours and a simulated 20th home, all at £8,500. It is checked below, in this browser. You can also create a fresh street, or open this page from a street’s receipt to check that one.</p>
+    <p class="note own-note" id="own-note" hidden><strong>Your street from the demo.</strong> These are the records your receipt points to, checked below in this browser.</p>
     <p class="note sample-note" id="sample-note" hidden><strong>An example street, not yours.</strong> Its records are read from the relay, not written. Your own street’s receipt links here with its own records.</p>
     <button id="create">Create and settle a fresh demo street</button>
     <div id="source" hidden>
@@ -61,13 +61,13 @@
 
   <section id="report-section" aria-labelledby="report-heading" hidden>
     <h2 id="report-heading">Verification</h2>
-    <p class="explain">Each dot in the chart below is a household, placed at the most it will pay and the smallest group it will join. The rule tries the biggest group first and settles on the first size where enough households accept both. All nine checks must pass.</p>
+    <p class="explain">Your browser re-checked every signature and re-ran the rule itself: nine checks, all of which must pass.</p>
     <p id="tamper-note" class="note"></p>
     <div id="report" aria-live="polite"></div>
   </section>
 
   <section id="tamper-section" aria-labelledby="tamper-heading" hidden>
-    <p class="kicker">Part 2 of 6 · Try to cheat</p>
+    <p class="kicker">Part 2 · Try to cheat</p>
     <h2 id="tamper-heading">Try to cheat</h2>
     <p>Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above should catch it. Nothing is sent to the relay.</p>
     <p class="watch"><b>Watch for</b>Which link in the evidence chain breaks. Editing a signed record breaks its hash. Hiding one changes the inputs. Faking the result breaks the relay’s signature.</p>
@@ -79,8 +79,9 @@
     </div>
   </section>
 
+  <details class="more-scenarios" id="more-scenarios"><summary><span>More scenarios</span> <small>When the deal changes · another kind of deal · build your own street</small></summary>
   <section id="part-changes" aria-labelledby="sc-heading">
-    <p class="kicker">Part 3 of 6 · When the deal changes</p>
+    <p class="kicker">When the deal changes</p>
     <h2 id="sc-heading">What happens when the deal changes?</h2>
     <p>A separate example, not your street. Twenty neighbours approve the same solar offer, but not on the same terms: 15 accept £8,900 in any group of 15 or more, and 5 joined only for £8,500 with all 20. Each case signs every record in your browser and settles it with the relay’s own code. Nothing is sent.</p>
     <div class="actions choices">
@@ -95,7 +96,7 @@
   </section>
 
   <section id="part-broadband" aria-labelledby="bb-heading">
-    <p class="kicker">Part 4 of 6 · Another deal</p>
+    <p class="kicker">Another deal</p>
     <h2 id="bb-heading">Same rule, different deal: community broadband</h2>
     <p>A fibre provider offers £33 a month per home if 25 join, and £28 if 40 join. The homes’ conditions conflict. This example signs every record in your browser and settles it with exactly the same code as the solar street.</p>
     <p class="watch"><b>Watch for</b>With 38 homes, every group size fails. Two more homes don’t just join: they make the whole group of 40 work at £28.</p>
@@ -110,7 +111,7 @@
   </section>
 
   <section id="part-lab" aria-labelledby="lab-heading" class="lab">
-    <p class="kicker">Part 5 of 6 · Your own street</p>
+    <p class="kicker">Your own street</p>
     <h2 id="lab-heading">Change the street yourself</h2>
     <p>Set up groups of households with conflicting conditions for the same solar offer (£8,900 each at 15 or more, £8,500 at 20 or more), and watch the settlement rule decide. This is an unsigned what-if: nothing is sent, and it runs the same settlement function as the relay.</p>
     <div class="actions choices" id="lab-presets"></div>
@@ -119,8 +120,10 @@
     <div id="lab-scan"></div>
   </section>
 
+  </details>
+
   <section id="part-limits" aria-labelledby="limits-heading">
-    <p class="kicker">Part 6 of 6 · Limits</p>
+    <p class="kicker">Part 4 · Limits</p>
     <h2 id="limits-heading">What this proves, and what it doesn’t</h2>
     <p>A valid signature shows which key signed a record and that it hasn’t changed since. Recomputing shows the published result follows from the published approvals. It can’t show that each key is a real, distinct household, or that the relay published every approval it received. A household whose approval was left out holds the relay’s signed acknowledgement as proof.</p>
   </section>

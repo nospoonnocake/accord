@@ -3,66 +3,68 @@
    one. Pages add their own stylesheets on top. */
 
 :root {
-  /* Type and shape. Square corners and hairlines: a ledger, not an app. */
-  --serif: "Iowan Old Style", Charter, "Sitka Text", "Sitka Small", Cambria, Georgia, serif;
-  --display: "Iowan Old Style", Charter, "Sitka Banner", "Sitka Heading", Cambria, Georgia, serif;
-  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  /* Type: Fraunces for headings and figures, Inter for reading text and controls (fonts/). */
+  --serif: "Fraunces", "Iowan Old Style", Charter, Cambria, Georgia, serif;
+  --display: "Fraunces", "Iowan Old Style", Charter, Cambria, Georgia, serif;
+  --sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
   --r: 2px;
-  /* Text, lines and accents. --cyan is the one accent (a warm vermilion); the name stays
-     because every stylesheet and drawing reads it. */
-  --ink: #ece6da; --muted: #aaa294; --line: #3b3832; --header-ink: #f3eee4;
-  --cyan: #d8572f; --amber: #d9c6a5; --violet: #cfc8ba; --green: #ece6da; --red: #ff8a66; --slate: #857e70;
-  --on-accent: #fff7ef; --on-amber: #1e1405; --on-red: #2a0808; --on-ink: #161513; --hi-ink: #fff;
-  --bright: #f3ede1; --bright-2: #fff; --bright-warm: #e9683f; --code: #e6dfd1; --intro: #d8d1c4;
+  /* Night: deep navy, warm white ink, solar orange for action, sun yellow for highlights.
+     --cyan is the accent's historic name; every stylesheet and drawing reads it. */
+  --ink: #f1ede4; --muted: #a9b0c0; --line: #2b3550; --header-ink: #f6f2ea;
+  --cyan: #ff7040; --amber: #ffcf5a; --violet: #c8cbe0; --green: #f1ede4; --red: #ff8a66; --slate: #7d859a;
+  --on-accent: #1a0a03; --on-amber: #1e1405; --on-red: #2a0808; --on-ink: #0e1424; --hi-ink: #fff;
+  --bright: #f6f2ea; --bright-2: #fff; --bright-warm: #ff7040; --code: #e6e2d8; --intro: #d6d9e3;
+  --band: #15285a; --band-ink: #f6f2ea; --band-muted: #c2cae0; --sun: #ffcf5a;
   /* Surfaces */
-  --page: #161513; --card: #1a1917; --card-2: #1a1917; --tile: #1e1d1a;
-  --panel: #201f1c; --panel-2: #1b1a17; --well: #191816; --well-2: #24221e;
-  --field: #1b1a17; --field-edge: #6f685c; --track: #2c2a26;
-  --hair: #2c2a26; --hair-2: #3b3832; --axis: #5c574e; --faint: #8a8376; --faint-2: #9a9385; --bus: #5c574e;
-  --shadow: #0000; --shadow-2: #0006; --head-edge: #3b3832; --ghost-bg: transparent;
-  --region: rgba(240,135,90,.08); --region-edge: rgba(240,135,90,.5);
+  --page: #0a0f1c; --card: #101829; --card-2: #121a2e; --tile: #141d33;
+  --panel: #152038; --panel-2: #121a2e; --well: #111a2d; --well-2: #1a2540;
+  --field: #121a2e; --field-edge: #6c7590; --track: #223050;
+  --hair: #1f2a45; --hair-2: #2b3550; --axis: #4d587a; --faint: #8891a8; --faint-2: #99a1b6; --bus: #4d587a;
+  --shadow: #0000; --shadow-2: #0007; --head-edge: #2b3550; --ghost-bg: transparent;
+  --region: rgba(255,112,64,.08); --region-edge: rgba(255,112,64,.5);
   /* States */
-  --good-bg: transparent; --good-ink: #ece6da; --bad-bg: #2e1a17; --bad-ink: #ffd9d2; --bad-ink-2: #ffbdb2;
-  --info-bg: #1f1e1b; --warm-ink: #f3c9a8; --nodeal: #f0a070; --rail-error: #ff9f8f;
-  --amber-soft: #b2ab9d; --amber-pale: #d9d1c2;
-  /* No backdrop illustration: plain paper (or, here, plain night) */
-  --scrim: 22,21,19; --scene-live: none; --scene-still: none;
-  --scene: var(--scene-live); --sky: #161513;
+  --good-bg: transparent; --good-ink: #f1ede4; --bad-bg: #2a1814; --bad-ink: #ffd9d2; --bad-ink-2: #ffbdb2;
+  --info-bg: #141d33; --warm-ink: #ffd3b8; --nodeal: #ff9d73; --rail-error: #ff9f8f;
+  --amber-soft: #c9b98f; --amber-pale: #f1dba8;
+  /* No backdrop illustration */
+  --scrim: 14,20,36; --scene-live: none; --scene-still: none;
+  --scene: var(--scene-live); --sky: #0e1424;
   /* The guided demo: its board, and the browser, relay and vault areas behind the scenes */
-  --page-rgb: 22,21,19; --veil: 22,21,19; --bar-bg: #161513f2; --bar-edge: #3b3832;
-  --stage: #181715; --stage-solid: #181715; --tabs-bg: #1c1b18; --tab: #22201d; --board-shadow: #0000;
-  --frame-shadow: 0 0 0 1px #3b3832; --cyan-deep: #c46a43;
-  --vault-bg: #1c1b18; --token-bg: #24221e;
-  --relay-bg: #1c1b18; --relay-bg-2: #1e1d1a; --relay-token-bg: #2a2825; --relay-edge: #5c574e; --relay-dash: #6f685c;
-  --relay-mid: #8a8376; --relay-mid-2: #9a9385; --relay-code-edge: #a8a194; --relay-ink: #e6dfd1; --relay-ink-2: #b2ab9d;
-  /* The note bubble is the opposite of the stage it sits on */
-  --bubble-bg: #201f1c; --bubble-ink: #ece6da; --bubble-btn-ink: #161513; --bubble-muted: #aaa294; --bubble-shadow: #0000;
-  --bubble-ok-bg: transparent; --bubble-ok-ink: #ece6da; --bubble-ok-edge: transparent; --bubble-violet: #cfc8ba;
+  --page-rgb: 14,20,36; --veil: 14,20,36; --bar-bg: #0e1424f2; --bar-edge: #2b3550;
+  --stage: #101830; --stage-solid: #101830; --tabs-bg: #121a2e; --tab: #152038; --board-shadow: #0000;
+  --frame-shadow: 0 0 0 1px #2b3550; --cyan-deep: #d9582e;
+  --vault-bg: #1c2440; --token-bg: #1a2540;
+  --relay-bg: #141d33; --relay-bg-2: #16203a; --relay-token-bg: #1f2b48; --relay-edge: #3a4566; --relay-dash: #4d587a;
+  --relay-mid: #8891a8; --relay-mid-2: #99a1b6; --relay-code-edge: #a9b0c0; --relay-ink: #e6e2d8; --relay-ink-2: #b7bfd3;
+  /* The note is paper on the stage */
+  --bubble-bg: #152038; --bubble-ink: #f1ede4; --bubble-btn-ink: #0e1424; --bubble-muted: #a9b0c0; --bubble-shadow: #0000;
+  --bubble-ok-bg: transparent; --bubble-ok-ink: #f1ede4; --bubble-ok-edge: transparent; --bubble-violet: #c8cbe0;
 }
 :root[data-theme="light"] {
-  --ink: #1d1b17; --muted: #5e584d; --line: #d3ccbc; --header-ink: #1d1b17;
-  --cyan: #b5401b; --amber: #6e5a3a; --violet: #3a3833; --green: #1d1b17; --red: #8f2a12; --slate: #8a8273;
-  --on-accent: #fff; --on-amber: #fff; --on-red: #fff; --on-ink: #fff; --hi-ink: #1d1b17;
-  --bright: #1d1b17; --bright-2: #000; --bright-warm: #b5401b; --code: #2b2924; --intro: #36322b;
-  --page: #f3efe6; --card: #f7f4ed; --card-2: #f7f4ed; --tile: #efeadf;
-  --panel: #fbf9f4; --panel-2: #f1ede4; --well: #efebe2; --well-2: #e8e2d5;
-  --field: #fff; --field-edge: #9b9383; --track: #e2dccf;
-  --hair: #e2dccf; --hair-2: #cfc7b6; --axis: #a39b8a; --faint: #756e61; --faint-2: #7f786b; --bus: #b3ab9b;
-  --shadow: #0000; --shadow-2: #1d1b1714; --head-edge: #d3ccbc; --ghost-bg: transparent;
-  --region: rgba(181,64,27,.06); --region-edge: rgba(181,64,27,.45);
-  --good-bg: transparent; --good-ink: #1d1b17; --bad-bg: #f7e4df; --bad-ink: #7a1d14; --bad-ink-2: #8d2419;
-  --info-bg: #ede8dc; --warm-ink: #7a3a12; --nodeal: #a04d1c; --rail-error: #8f2a12;
-  --amber-soft: #5e584d; --amber-pale: #4a4237;
-  --scrim: 243,239,230; --scene-live: none; --scene-still: none;
-  --sky: #f3efe6;
-  --page-rgb: 243,239,230; --veil: 243,239,230; --bar-bg: #f3efe6f2; --bar-edge: #d3ccbc;
-  --stage: #f7f4ed; --stage-solid: #f7f4ed; --tabs-bg: #ece7dc; --tab: #fbf9f4; --board-shadow: #0000;
-  --frame-shadow: 0 0 0 1px #cfc7b6; --cyan-deep: #d2694a;
-  --vault-bg: #f1ede4; --token-bg: #ece7dc;
-  --relay-bg: #efebe2; --relay-bg-2: #f1ede5; --relay-token-bg: #e6e1d6; --relay-edge: #b3ab9b; --relay-dash: #9b9383;
-  --relay-mid: #756e61; --relay-mid-2: #7f786b; --relay-code-edge: #756e61; --relay-ink: #2b2924; --relay-ink-2: #5e584d;
-  --bubble-bg: #fbf9f4; --bubble-ink: #1d1b17; --bubble-btn-ink: #fbf9f4; --bubble-muted: #5e584d; --bubble-shadow: #0000;
-  --bubble-ok-bg: transparent; --bubble-ok-ink: #1d1b17; --bubble-ok-edge: transparent; --bubble-violet: #3a3833;
+  --ink: #15171d; --muted: #565a66; --line: #ddd5c4; --header-ink: #15171d;
+  --cyan: #d9480f; --amber: #8a5a00; --violet: #2c3552; --green: #15171d; --red: #a61b2b; --slate: #8a8578;
+  --on-accent: #fff; --on-amber: #fff; --on-red: #fff; --on-ink: #fff; --hi-ink: #15171d;
+  --bright: #15171d; --bright-2: #000; --bright-warm: #d9480f; --code: #22252c; --intro: #2c2f37;
+  --band: #13254d; --band-ink: #fbf8f1; --band-muted: #c3cadc; --sun: #ffc53d;
+  --page: #fbf8f1; --card: #fffdf8; --card-2: #fffdf8; --tile: #f4efe4;
+  --panel: #fffdf8; --panel-2: #f5f0e6; --well: #f3eee3; --well-2: #ece5d6;
+  --field: #fff; --field-edge: #9a9383; --track: #ebe4d6;
+  --hair: #ebe4d6; --hair-2: #d6cdbb; --axis: #a39b8a; --faint: #706a5e; --faint-2: #7b7568; --bus: #b3ab9b;
+  --shadow: #0000; --shadow-2: #15171d14; --head-edge: #ddd5c4; --ghost-bg: transparent;
+  --region: rgba(217,72,15,.06); --region-edge: rgba(217,72,15,.45);
+  --good-bg: transparent; --good-ink: #15171d; --bad-bg: #f9e4e1; --bad-ink: #7a1520; --bad-ink-2: #8d1a26;
+  --info-bg: #f3eee3; --warm-ink: #7a3a12; --nodeal: #a04d1c; --rail-error: #a61b2b;
+  --amber-soft: #6e5a3a; --amber-pale: #4a4237;
+  --scrim: 251,248,241; --scene-live: none; --scene-still: none;
+  --sky: #fbf8f1;
+  --page-rgb: 251,248,241; --veil: 251,248,241; --bar-bg: #fbf8f1f2; --bar-edge: #ddd5c4;
+  --stage: #fffdf8; --stage-solid: #fffdf8; --tabs-bg: #f5f0e6; --tab: #fffdf8; --board-shadow: #0000;
+  --frame-shadow: 0 0 0 1px #d6cdbb; --cyan-deep: #e86a3a;
+  --vault-bg: #fff4d4; --token-bg: #f3eee3;
+  --relay-bg: #eef0f6; --relay-bg-2: #f2f3f8; --relay-token-bg: #e3e7f0; --relay-edge: #b7bfd3; --relay-dash: #9aa3ba;
+  --relay-mid: #5d6680; --relay-mid-2: #6a7390; --relay-code-edge: #5d6680; --relay-ink: #13254d; --relay-ink-2: #3d4766;
+  --bubble-bg: #fffdf8; --bubble-ink: #15171d; --bubble-btn-ink: #fffdf8; --bubble-muted: #565a66; --bubble-shadow: #0000;
+  --bubble-ok-bg: transparent; --bubble-ok-ink: #15171d; --bubble-ok-edge: transparent; --bubble-violet: #13254d;
 }
 
 * { box-sizing: border-box }

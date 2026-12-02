@@ -187,6 +187,8 @@ try {
   check(await matchFor(expectedHash.slice(0, 12)) === "false", "a shortened hash is not accepted as a match");
 
   // 4. Second domain: broadband, signed and settled in the browser.
+  // Parts 3–5 sit in the "More scenarios" fold; open it as a reader would.
+  await evaluate(`document.getElementById("more-scenarios").open = true`);
   const bb38 = await clickAndRead("#bb-38", "bb-report");
   check(/no deal/i.test(bb38?.verdict || "") && bb38.failed.length === 0, "broadband: 38 homes with conflicting conditions, no deal", bb38);
   const bb40 = await clickAndRead("#bb-40", "bb-report");

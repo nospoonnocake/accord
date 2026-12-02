@@ -156,7 +156,6 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       h('li', null, h('i', {class: 'xr-tick', 'data-type': 'offer', text: '1'}), t('offer')),
       h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', text: '2'}), t('pledge')),
       h('li', null, h('i', {class: 'xr-tick', 'data-type': 'approval', text: '3'}), t('approval')),
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1', text: '4'}), t('checked here')),
       h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1', 'data-mine': '1', text: '40'}), t('yours'))));
   tickBox.style.left = TICK.left + 'px';
   tickBox.style.top = TICK.top + 'px';
@@ -568,7 +567,7 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       if (street && st.proj === 'street') scan.update(street.model);
       if (audited && report && (st.audit || 0) >= 4) fullScan?.update(report.model);
     }
-    projNote.textContent = audited ? t('The settlement rule, run in this page over the approvals in the log.')
+    projNote.textContent = audited ? t('Each dot is a home: up is the most it will pay, right is the smallest group it needs. The rule tries the largest group first and settles at the first price that enough homes accept.')
       : t('The settlement rule, run in this page over the published terms.');
     const rows = [];
     const agree = (ok) => [ok ? '=' : '≠', ok ? t('they agree') : t('they differ'), ok ? 'checked' : 'bad'];

@@ -360,3 +360,228 @@ button, summary, select, input, .text-link { font-family: var(--sans) !important
 }
 .verify .actions.choices button[aria-pressed="true"]::after { content: none }
 .verify .actions.choices button[aria-pressed="true"] { font-weight: 800 }
+
+/* ==== Round 7: colour, real type, and a home page that answers "what" then "how" ================ */
+
+/* Inter reads; Fraunces speaks (headings, figures). */
+body.home, .verify { font-family: var(--sans); font-size: 1rem }
+.verify .checks { font-family: var(--sans) }
+h1, h2, h3, .deal-figure, .tier-price, .tc-price, .offer-compare td { font-family: var(--display); font-optical-sizing: auto }
+h1 { font-weight: 600; letter-spacing: -.025em }
+h2 { font-weight: 600; letter-spacing: -.015em }
+h3 { font-weight: 600 }
+
+/* Full-bleed bands: a background that runs to the window's edges while the content keeps its column. */
+.home header, .home .hero, .home .trust { box-shadow: 0 0 0 100vmax var(--bandbg); clip-path: inset(0 -100vmax); background: var(--bandbg) }
+
+/* Header and hero on the navy band */
+.home header { --bandbg: var(--band); border-bottom: 0; color: var(--band-ink) }
+.home header .brand, .home header span, .home header .motion-option { color: var(--band-ink) }
+.home header > span:not(.brand) { color: var(--band-muted) }
+.home header .theme-toggle, .home header .lang-select { border-color: color-mix(in srgb, var(--band-ink) 35%, transparent); color: var(--band-ink); background: transparent }
+.home header .lang-select option { color: #15171d }
+.home .hero { --bandbg: var(--band); padding: 3rem 0 3.6rem; color: var(--band-ink); grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center }
+.home .hero h1 { color: var(--band-ink); font-size: clamp(2.8rem, 5.2vw, 4.6rem); line-height: 1 }
+.home .hero .eyebrow { color: var(--sun) }
+.home .hero .intro { color: var(--band-muted); font-size: 1.15rem }
+.home .hero .hero-note { color: var(--band-muted) }
+.home .hero .text-link { color: var(--band-ink) !important }
+.home .primary-link { border-color: var(--cyan); background: var(--cyan); color: var(--on-accent); font-weight: 650 }
+:root:not([data-theme="light"]) .home .primary-link { color: #1a0a03 }
+
+/* The street at dusk */
+.street-art { display: block; width: 100%; height: auto }
+.street-art .sun { fill: var(--sun); opacity: .95 }
+.street-art .wall { fill: #f6efe2; stroke: var(--band); stroke-width: 1.5; stroke-linejoin: round }
+.street-art .pv { fill: #2f57b3; stroke: none }
+.street-art .win { fill: var(--sun) }
+.street-art .door { fill: var(--band) }
+.street-art .ground { stroke: #f6efe2; stroke-width: 2 }
+.street-art .you .wall { fill: none; stroke: var(--cyan); stroke-width: 2; stroke-dasharray: 5 4 }
+.street-art .you :is(.pv, .win, .door) { opacity: 0 }
+.deal[data-joined="true"] .street-art .you .wall { fill: var(--cyan); stroke-dasharray: none }
+.deal[data-joined="true"] .street-art .you :is(.pv, .win, .door) { opacity: 1 }
+@media (prefers-reduced-motion: no-preference) {
+  body:not(:has(#pause-scene:checked)) .street-art .you .wall { transition: fill .5s ease }
+  body:not(:has(#pause-scene:checked)) .street-art .you :is(.pv, .win, .door) { transition: opacity .5s ease .2s }
+}
+.home .deal-price { border-top-color: color-mix(in srgb, var(--band-ink) 25%, transparent) }
+.home .deal-count, .home .deal-tiers li, .home .deal-result { color: var(--band-muted) }
+.home .deal-count b, .home .deal-tiers b, .home .deal-tiers .is-reached span { color: var(--band-ink) }
+.home .deal-tiers li { border-color: color-mix(in srgb, var(--band-ink) 18%, transparent) !important }
+.home .deal-tiers #deal-top:not(.is-reached) span { color: var(--sun) }
+.home .deal-figure { color: var(--band-ink) }
+.home .deal[data-joined="true"] .deal-figure { color: var(--sun) }
+.home #deal-join, .home #deal-join:hover, .home #deal-join[aria-pressed="true"] { color: var(--band-ink); border-bottom-color: var(--sun) }
+
+/* How it works: three illustrated steps */
+.home .how { border-top: 0; padding-top: 3rem }
+.home .how h2, .home .trust h2 { font-size: clamp(1.9rem, 3vw, 2.5rem) }
+.how-steps li { border-top: 2px solid var(--ink); padding-top: 1.1rem }
+.how-steps li::before { content: none }
+.how-icon { display: block; width: 3.4rem; height: 3.4rem; fill: none; stroke: var(--ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+.how-icon .mark { fill: var(--sun); stroke: var(--ink) }
+.how-icon .tick { stroke: var(--ink); stroke-width: 2.6 }
+.how-steps h3 { font-size: 1.3rem; margin: .8rem 0 .4rem }
+.how-steps p { font-size: 1rem; line-height: 1.6 }
+
+/* Why you can trust it: a sun-yellow band */
+.home .trust { --bandbg: var(--sun); margin-top: 3.5rem; padding: 2.4rem 0 2.6rem; border-top: 0; color: #15171d }
+.home .trust h2 { color: #15171d }
+.trust-points { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 1.4rem 0 0; padding: 0 }
+.trust-points li { padding-top: .8rem; border-top: 2px solid #15171d; font-size: 1.02rem; line-height: 1.55 }
+.trust-points b { display: block; margin-bottom: .3rem; font: 600 1.25rem/1.25 var(--display) }
+
+/* Not just solar */
+.home .beyond .hero-actions { margin-top: 1rem; gap: 1.6rem }
+.home .beyond .text-link { color: var(--cyan) !important }
+.home main > section.tour, .home main > section.beyond { border-top: 2px solid var(--ink) }
+
+@media (max-width: 60rem) {
+  .home .hero { grid-template-columns: 1fr }
+  .trust-points { grid-template-columns: 1fr; gap: 1.2rem }
+}
+.home main { padding-top: 0 }
+.home .hero { margin-top: 0 }
+
+/* The pictured website is the household site: the same navy header and orange accent as the home page. */
+.site-head { background: #13254d; border-bottom: 0 }
+.site-head b { color: #fbf8f1 }
+.site-head span { color: #c3cadc }
+.site-head em { color: #ffc53d; border-color: #ffc53d }
+.walk .site button.chat-launch { color: #fbf8f1; border-bottom-color: #ffc53d }
+.site #members .joined { color: #13254d }
+.site #members > g:last-child.joined { color: #d9480f }
+.site .stage.strip { border-top-color: #13254d }
+
+/* Every page opens under the same navy bar. */
+.walk header.bar, body:has(main.verify) > header { background: var(--band); border-bottom: 0; color: var(--band-ink) }
+body:has(main.verify) > header { box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax) }
+:is(.walk header.bar, body:has(main.verify) > header) :is(a, h1, span, .motion-option) { color: var(--band-ink) }
+:is(.walk header.bar, body:has(main.verify) > header) h1 { color: var(--band-muted) }
+:is(.walk header.bar, body:has(main.verify) > header) :is(.theme-toggle, .lang-select) { border-color: color-mix(in srgb, var(--band-ink) 35%, transparent); color: var(--band-ink); background: transparent }
+:is(.walk header.bar, body:has(main.verify) > header) .lang-select option { color: #15171d }
+.walk .rail li { color: var(--band-muted) }
+.walk .rail [data-state="current"], .walk .rail [data-state="done"] { color: var(--band-ink) }
+.walk .rail [data-state="current"] { border-bottom-color: var(--sun) }
+.walk .rail [data-state="done"] .n { color: var(--sun) !important }
+
+/* ==== Round 8 ==================================================================================== */
+
+/* The street at dusk, with depth: stars, a low sun, varied houses, a pavement and a road. */
+.street-art .star { fill: #fbf8f1; opacity: .7 }
+.street-art .win.dark { fill: #2a3b6b }
+.street-art .pavement { fill: #c3cadc; opacity: .35 }
+.street-art .road { fill: #0c1838 }
+.street-art .lane { stroke: #fbf8f1; stroke-width: 1.5; stroke-dasharray: 12 10; opacity: .55 }
+.street-art .tree path { stroke: #0c1838; stroke-width: 2 }
+.street-art .tree circle { fill: #2f6b4f }
+.street-art .pv { fill: #3d6be0 }
+.street-art .you .pv { opacity: 0 }
+
+/* How it works: big numerals carry the sequence. */
+.how-steps { counter-reset: how }
+.how-steps li { counter-increment: how }
+.how-steps li::before { content: counter(how) !important; display: block; font: 600 3.4rem/1 var(--display); color: var(--cyan); font-variant-numeric: lining-nums }
+.how-steps h3 { margin-top: .5rem }
+
+/* More to explore: each extra is a fold with a one-line note on how it relates. */
+.more-label { margin: 4rem 0 0 }
+.home main > .explore { margin: 0; padding: 0; border-top: 1px solid var(--line) }
+.home main > .explore:last-of-type { border-bottom: 1px solid var(--line) }
+.explore > summary { display: grid; grid-template-columns: 1fr auto; gap: .2rem 1rem; padding: 1.1rem 0; cursor: pointer; list-style: none }
+.explore > summary::-webkit-details-marker { display: none }
+.explore > summary::after { content: "+"; grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 400 1.8rem/1 var(--sans); color: var(--cyan) }
+.explore[open] > summary::after { content: "−" }
+.explore > summary h2 { margin: 0; font-size: 1.35rem }
+.explore-note { color: var(--muted); font-size: .95rem }
+.explore[open] { padding-bottom: 1.6rem }
+.home main > .explore.beyond { padding: 1.1rem 0 1.4rem }
+.explore.beyond h2 { font-size: 1.35rem }
+.explore.beyond .lede { font-size: .98rem }
+
+/* Dark mode: the hero band reads as a band; the trust band is ochre, not glare. */
+:root:not([data-theme="light"]) .home .trust { --bandbg: #c99a2e }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .home .trust { --bandbg: var(--sun) } }
+:root[data-theme="light"] .home .trust { --bandbg: var(--sun) }
+:root[data-theme="dark"] .tour-shot img, :root:not([data-theme="light"]) .tour-shot img { filter: none }
+
+/* The demo: decisions get the frame to themselves; the log is coloured tiles. */
+body:is([data-scene="review"], [data-scene="sending"], [data-scene="sent"], [data-scene="approved"], [data-scene="finish"], [data-scene="receipt"]) .site .stage.strip { display: none }
+.xr-tick, .xr-tick[data-ok] { width: 22px; height: 22px; margin: 3px; border: 1.5px solid var(--hair-2) !important; color: var(--muted); font-weight: 700; text-decoration: none !important }
+.xr-tick[data-type="pledge"][data-ok] { border-color: var(--violet) !important; color: var(--ink) }
+.xr-tick[data-type="approval"], .xr-tick[data-type="approval"][data-ok] { background: var(--violet) !important; border-color: var(--violet) !important; color: var(--page) }
+.xr-tick[data-type="offer"], .xr-tick[data-type="offer"][data-ok] { background: var(--sun) !important; border-color: var(--sun) !important; color: #15171d }
+.xr-tick[data-mine], .xr-tick[data-mine][data-ok] { background: var(--cyan) !important; border-color: var(--cyan) !important; color: var(--on-accent) }
+.xr-legend .xr-tick { width: 18px; height: 18px; margin: 0; font-size: 10px; display: inline-grid; place-items: center }
+.xr-board.boundary-off .xr-boundary { opacity: 0 }
+@media (max-width: 44rem) { .walk .rail { padding-left: .6rem } }
+
+/* Verifier: charts in Inter at a readable size, within the column; more scenarios folded. */
+.scan-svg, .scan-svg text { font-family: var(--sans) !important }
+.verify .scan-svg { max-width: 46rem }
+.more-scenarios { margin: 3rem 0 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line) }
+.more-scenarios > summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; padding: 1.1rem 0; cursor: pointer; list-style: none }
+.more-scenarios > summary::-webkit-details-marker { display: none }
+.more-scenarios > summary span { font: 600 1.6rem/1.2 var(--display) }
+.more-scenarios > summary small { color: var(--muted); font-size: .95rem }
+.more-scenarios > summary::after { content: "+"; margin-left: auto; font-size: 1.8rem; color: var(--cyan) }
+.more-scenarios[open] > summary::after { content: "−" }
+.more-scenarios > section:first-of-type { border-top: 0 }
+.own-note strong { color: var(--cyan) }
+
+/* ==== Round 9 ==================================================================================== */
+.part-nav ol { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.verify #create { background: transparent; color: var(--ink); border: 1px solid var(--ink) }
+.verify #create:hover { background: var(--ink); color: var(--page) }
+/* The workbench: the terms you agree to stand out; the rest of the record steps back. */
+.rs-field:not(.is-terms) { opacity: .5; font-size: 12px }
+.rs-bytes { opacity: .5; font-size: 11.5px }
+
+/* Hero street, round 9: a dimmer back row for depth, your home labelled. */
+.street-art .back .wall { fill: #2a3f7a; stroke: none }
+.street-art .you-label { fill: var(--cyan); font: 700 13px var(--sans); text-anchor: middle }
+.deal[data-joined="true"] .street-art .you-label { fill: var(--sun) }
+.home .hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) }
+
+/* Dark mode: a band that is still a band, the trust band still sunny, no page seam. */
+body::before { content: none }
+:root:not([data-theme="light"]) .home .trust { --bandbg: var(--sun) }
+
+/* The demo stage: the log sits on the page, connector lines only while a record travels. */
+.xr-region[data-region="log"] { background: var(--stage-solid) }
+.xr-legend { flex-wrap: nowrap; gap: 2px 10px; font-size: 11.5px }
+.xr-board:not([data-token="flight"]):not([data-token="intake"]):not([data-ack="back"]) .xr-wire { opacity: 0 }
+.xr-stages > li { align-items: start }
+.xr-stage-mark { align-self: start; padding-top: 2px }
+/* The vault: a sun-tinted panel with ink text, not brown dashes. */
+.xr-region[data-region="vault"] { border: 2px solid var(--sun); background: var(--vault-bg) }
+.xr-region[data-region="vault"] :is(.xr-title, .xr-big, .xr-ceiling, .xr-facts) { color: var(--ink) }
+
+/* Verifier: the opening on the navy band, a weightier part list, and the climax as real buttons. */
+.verify .solar-hero { box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); background: var(--band); color: var(--band-ink); padding: 2.6rem 0 2.2rem; margin-bottom: 0 }
+.verify .solar-hero h1 { color: var(--band-ink) }
+.verify .solar-hero .intro { color: var(--band-muted) }
+.verify .solar-hero .kicker { color: var(--sun) }
+.part-nav a { font-weight: 600; color: var(--muted) }
+.part-nav a[aria-current="true"] { color: var(--ink); border-bottom-width: 3px }
+.part-nav .n { color: var(--cyan) !important }
+#tamper-section .actions.choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; counter-reset: none }
+#tamper-section .actions.choices button, #tamper-section .actions.choices button:not(#create):not(#close) { justify-self: stretch; padding: .8rem 1rem; border: 2px solid var(--ink); background: var(--page); text-decoration: none; text-align: left }
+#tamper-section .actions.choices button::before { content: none }
+#tamper-section .actions.choices button:hover:not(:disabled) { background: var(--ink); color: var(--page) }
+#tamper-section .actions.choices button[aria-pressed="true"] { border-color: var(--cyan); color: var(--cyan); background: var(--page) }
+.verify .explain, .verify .why:not(:empty) { font-style: normal }
+.verify .more-scenarios > section > p, .verify .more-scenarios .why { max-width: 66ch }
+
+@media (max-width: 44rem) {
+  /* The phone: an opaque action bar with a rule; less chrome above the pictured site. */
+  .site .actions.bar { background: #fbf8f1; border-top: 1px solid #15171d; box-shadow: 0 -8px 16px #fbf8f1 }
+  .walk header.bar .motion-option { display: none }
+  .board-tabs { padding: .1rem .7rem 0 }
+  #tamper-section .actions.choices { grid-template-columns: 1fr }
+  .verify .scan-tally { display: none }
+}
+main.verify { padding-top: 0 }
+.home .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) }
+.home .hero h1 { font-size: clamp(2.6rem, 4.6vw, 4.2rem) }

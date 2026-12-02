@@ -212,7 +212,7 @@ function render(target, report, extras = {}) {
   heading.textContent = t('How the group was found');
   const explain = document.createElement('p');
   explain.className = 'explain';
-  explain.textContent = t('Starting from everyone who approved, try each group size downwards. A size settles when at least that many approvals accept both the tier price for that size and the size itself.');
+  explain.textContent = t('Each dot is a household: up is the most it will pay, right is the smallest group it needs. Starting from everyone, the rule tries each group size downwards and settles at the first size where enough households accept that size and its price.');
   const table = document.createElement('table');
   // Built as elements, not markup, so a translation can only ever be text.
   const head = table.createTHead().insertRow();
@@ -511,6 +511,10 @@ createLab({presets: el('lab-presets'), groups: el('lab-groups'), result: el('lab
 });
 
 createPartNav(document.querySelector('.part-nav'));
+// A part inside "More scenarios" opens its fold when the part list points to it.
+for (const link of document.querySelectorAll('.part-nav a')) {
+  link.addEventListener('click', () => document.querySelector(link.hash)?.closest('details')?.setAttribute('open', ''));
+}
 
 // Scenario and tamper buttons are a list of choices: the one last run stays marked.
 document.addEventListener('click', (event) => {
@@ -525,6 +529,8 @@ document.addEventListener('click', (event) => {
 const SAMPLE = 'demo-a94a1462-3e1c-4f8f-988a-38e2a40836a7';
 const requested = new URLSearchParams(location.search).get('coalition');
 if (requested && ID_PATTERN.test(requested)) {
+  // Opened from a household's receipt (it carries the approved offer's hash): say whose street this is.
+  el('own-note').hidden = !new URLSearchParams(location.search).has('h');
   el('status').textContent = t('Reading the published records…');
   run(() => load(requested), 'status');
 } else if (requested) {

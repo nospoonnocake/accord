@@ -1,7 +1,7 @@
 /* Sunmere Solar: a friendly neighbourhood brand. Warm white, a round geometric sans, sun yellow
    with navy ink, and flat colour blocks. Nothing like the household site's paper and serif. */
 
-:root { --ink: #14213d; --muted: #4f5b75; --line: #e4e1d8; --sun: #ffc21a; --sun-deep: #f0a500; --navy: #14213d; --white: #fffdf8; --cream: #fff4d6; --good: #1d7a46 }
+:root { --ink: #2a2140; --muted: #5f5670; --line: #e6dfd6; --sun: #f6a91b; --sun-deep: #d98c00; --navy: #2a2140; --white: #fffdf8; --cream: #fff4d6; --good: #1d7a46 }
 * { box-sizing: border-box }
 html[data-l10n="pending"] body { visibility: hidden }
 body { margin: 0; background: var(--white); color: var(--ink); font: 1.02rem/1.6 "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", system-ui, sans-serif }
@@ -142,4 +142,4 @@ code { font: .88rem/1.4 ui-monospace, Consolas, monospace; color: var(--ink) }
 @media (max-width: 48rem) { .tiers li + li { border-left: 0 !important; border-top: 2px solid var(--ink) } }
 
 /* The offer is drawn by <crowd-checkout>; it takes the brand through its custom properties. */
-crowd-checkout { margin-top: 1.4rem; --cc-accent: #14213d; --cc-on-accent: #ffc21a; --cc-ink: #14213d; --cc-muted: #4f5b75; --cc-line: #e4e1d8; --cc-card: #fff4d6; --cc-good: #14213d; --cc-radius: 0; --cc-font: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif }
+crowd-checkout { margin-top: 1.4rem; --cc-accent: #2a2140; --cc-on-accent: #f6a91b; --cc-ink: #2a2140; --cc-muted: #5f5670; --cc-line: #e4e1d8; --cc-card: #fff4d6; --cc-good: #14213d; --cc-radius: 0; --cc-font: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif }
