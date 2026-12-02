@@ -42,6 +42,12 @@
   ]
  },
  {
+  "key": "In a group, from",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Language",
   "where": [
    "index.html"
@@ -66,6 +72,12 @@
   ]
  },
  {
+  "key": "On your own",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "One square per home on the street",
   "where": [
    "index.html"
@@ -73,6 +85,12 @@
  },
  {
   "key": "Our group offer",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.",
   "where": [
    "index.html"
   ]
@@ -133,6 +151,12 @@
  },
  {
   "key": "Yes. Agents (AI assistants that can shop for someone) read our signed offer straight from <1>offer.json</1>, and ask our own assistant through one read-only action described in <2>agent-manifest.json</2> and <3>agent-mcp.json</3>. They only make contact after their own user allows it.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "You save up to",
   "where": [
    "index.html"
   ]

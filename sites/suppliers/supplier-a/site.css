@@ -87,3 +87,14 @@ code { font: .88rem/1.4 ui-monospace, Consolas, monospace; color: var(--ink) }
 
 /* The offer is drawn by <crowd-checkout>; it takes the brand through its custom properties. */
 crowd-checkout { margin-top: 1.4rem; --cc-accent: #1f45ff; --cc-on-accent: #fff; --cc-ink: #0b0d12; --cc-muted: #555b66; --cc-line: #d9dce2; --cc-card: transparent; --cc-good: #0b0d12; --cc-radius: 0; --cc-font: Bahnschrift, "DIN Alternate", "Helvetica Neue", Arial, sans-serif }
+
+/* Bought alone vs. in a group, before the signed group offer */
+.solo-compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 1.6rem 0 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line) }
+.solo-compare > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: .9rem 1rem .9rem 0 }
+.solo-compare > div + div { padding-left: 1rem; border-left: 1px solid var(--line) }
+.solo-compare dt { color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase }
+.solo-compare dd { margin: 0 0 .2rem; font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.1 }
+.solo-compare > div:first-child dd { color: var(--muted) }
+.solo-compare .save dd { color: var(--blue) }
+.solo-note { margin: .6rem 0 0; color: var(--muted); font-size: .85rem }
+@media (max-width: 30rem) { .solo-compare > div { padding-right: .5rem } .solo-compare > div + div { padding-left: .6rem } .solo-compare dt { font-size: .66rem } }

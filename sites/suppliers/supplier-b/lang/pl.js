@@ -32,5 +32,9 @@ export default {
   "Can an AI assistant read this offer?": "Czy asystent AI może przeczytać tę ofertę?",
   "Yes. Agents (AI assistants that can shop for someone) read our signed offer straight from <1>offer.json</1>, and ask our own assistant through one read-only action described in <2>agent-manifest.json</2> and <3>agent-mcp.json</3>. They only make contact after their own user allows it.": "Tak. Agenci (asystenci AI, którzy mogą robić zakupy za kogoś) czytają naszą podpisaną ofertę wprost z <1>offer.json</1> i pytają naszego asystenta przez jedną akcję tylko do odczytu, opisaną w <2>agent-manifest.json</2> i <3>agent-mcp.json</3>. Kontaktują się dopiero, gdy ich użytkownik na to pozwoli.",
   "Simulated terms, for the demo. Join takes you to a demo street on the Accord household site that already has 19 simulated pledges, where you choose your own limit. The counter below only counts real sign-ups on this site.": "Warunki symulowane, na potrzeby demo. Dołącz przenosi cię na ulicę demonstracyjną na stronie gospodarstw Accord, która ma już 19 symulowanych deklaracji i gdzie wybierasz własny limit. Licznik poniżej liczy tylko prawdziwe zapisy na tej stronie.",
-  "One square per home on the street": "Jeden kwadrat na każdy dom na ulicy"
+  "One square per home on the street": "Jeden kwadrat na każdy dom na ulicy",
+  "On your own": "Samodzielnie",
+  "In a group, from": "W grupie, od",
+  "You save up to": "Oszczędzasz do",
+  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Za dom, z montażem. Zakup samodzielny to nasza cena sklepowa; podpisana oferta poniżej wycenia tylko grupy."
 };

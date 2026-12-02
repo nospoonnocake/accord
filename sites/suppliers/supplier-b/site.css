@@ -148,3 +148,13 @@ crowd-checkout { margin-top: 1.4rem; --cc-accent: #0f3b33; --cc-on-accent: #bfe3
 .tally-hero .tally-key { flex-wrap: wrap; gap: .4rem 2rem }
 .tally-hero .tally-label { margin: 0 0 .7rem; font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase }
 .assistant-fold { margin-top: 1rem }
+
+/* Bought alone vs. in a group, before the signed group offer */
+.solo-compare { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 1.6rem 0 0 }
+.solo-compare > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; padding: .9rem 1.1rem; border-radius: 14px; background: var(--cream) }
+.solo-compare .save { background: var(--sun) }
+.solo-compare dt { color: var(--muted); font-size: .85rem; font-weight: 600 }
+.solo-compare dd { margin: 0 0 .1rem; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.15 }
+.solo-compare > div:first-child dd { color: var(--muted) }
+.solo-note { margin: .6rem 0 0; color: var(--muted); font-size: .88rem }
+@media (max-width: 30rem) { .solo-compare { gap: .4rem } .solo-compare > div { padding: .7rem .7rem } .solo-compare dt { font-size: .74rem } }

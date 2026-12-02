@@ -36,6 +36,12 @@
   ]
  },
  {
+  "key": "In a group, from",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Language",
   "where": [
    "index.html"
@@ -60,6 +66,12 @@
   ]
  },
  {
+  "key": "On your own",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Our group offer",
   "where": [
    "index.html"
@@ -67,6 +79,12 @@
  },
  {
   "key": "Panels and a battery for your home, for less when your street buys together. Our group price is a signed offer: your browser can check it came from us before you join.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.",
   "where": [
    "index.html"
   ]
@@ -127,6 +145,12 @@
  },
  {
   "key": "What our agent can do, and who may call it",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "You save up to",
   "where": [
    "index.html"
   ]
