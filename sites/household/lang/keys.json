@@ -2295,7 +2295,7 @@
   ]
  },
  {
-  "key": "A demo street: the neighbours are simulated and nothing is bought.",
+  "key": "A demo: the neighbours are simulated and nothing is bought",
   "where": [
    "street.html"
   ]
@@ -2356,6 +2356,12 @@
  },
  {
   "key": "Back to the published records",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "Battery",
   "where": [
    "street.html"
   ]
@@ -2477,9 +2483,18 @@
   ]
  },
  {
+  "key": "Group",
+  "where": [
+   "street.html",
+   "street.js",
+   "viz/stage.js"
+  ]
+ },
+ {
   "key": "Groups open for this package",
   "where": [
-   "street.html"
+   "street.html",
+   "street.js"
   ]
  },
  {
@@ -2495,15 +2510,16 @@
   ]
  },
  {
-  "key": "Home battery",
+  "key": "Home solar · Group offers",
   "where": [
    "street.html"
   ]
  },
  {
-  "key": "Home solar · Group offers",
+  "key": "Homes pledged",
   "where": [
-   "street.html"
+   "street.html",
+   "street.js"
   ]
  },
  {
@@ -2514,6 +2530,12 @@
  },
  {
   "key": "If a relay leaves a record out, only the household holding its acknowledgement can show it.",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "Join",
   "where": [
    "street.html"
   ]
@@ -2562,6 +2584,19 @@
   ]
  },
  {
+  "key": "Next price",
+  "where": [
+   "street.html",
+   "street.js"
+  ]
+ },
+ {
+  "key": "Next you set your top price and smallest group. Nothing is charged.",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
   "key": "Not set",
   "where": [
    "street.html"
@@ -2569,12 +2604,6 @@
  },
  {
   "key": "On the website: what a household sees and does",
-  "where": [
-   "street.html"
-  ]
- },
- {
-  "key": "Panels on the roof",
   "where": [
    "street.html"
   ]
@@ -2632,6 +2661,19 @@
  },
  {
   "key": "Review pledge",
+  "where": [
+   "street.html",
+   "street.js"
+  ]
+ },
+ {
+  "key": "Roof panels",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "Saving today",
   "where": [
    "street.html",
    "street.js"
@@ -2776,6 +2818,13 @@
   "key": "This page learned the relay’s key from the relay when the street was created. It wasn’t pinned.",
   "where": [
    "street.html"
+  ]
+ },
+ {
+  "key": "Top price needed",
+  "where": [
+   "street.html",
+   "street.js"
   ]
  },
  {
@@ -2934,13 +2983,7 @@
   ]
  },
  {
-  "key": "{n} household pledged so far · {price} each as it stands",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "{n} household pledged so far · no price yet",
+  "key": "{more} more needed",
   "where": [
    "street.js"
   ]
@@ -2964,18 +3007,6 @@
   ]
  },
  {
-  "key": "{n} households pledged so far · {price} each as it stands",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "{n} households pledged so far · no price yet",
-  "where": [
-   "street.js"
-  ]
- },
- {
   "key": "{n} households settled at {price} each. Your household is included.",
   "where": [
    "street.js"
@@ -2983,18 +3014,6 @@
  },
  {
   "key": "{n} households settled at {price} each. Your household is outside the settled group.",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "{n} more home and everyone pays {price}",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "{n} more homes and everyone pays {price}",
   "where": [
    "street.js"
   ]
@@ -3140,6 +3159,12 @@
   ]
  },
  {
+  "key": "at {n} homes",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "Back to the published records: every check passes.",
   "where": [
    "street.js"
@@ -3218,7 +3243,13 @@
   ]
  },
  {
-  "key": "each, at {n}+ households",
+  "key": "each, at {n}+ homes",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "each, bought on its own",
   "where": [
    "street.js"
   ]
@@ -3254,32 +3285,25 @@
   ]
  },
  {
-  "key": "Group",
-  "where": [
-   "street.js",
-   "viz/stage.js"
-  ]
- },
- {
-  "key": "Groups open for this package · 1 found",
-  "where": [
-   "street.js"
-  ]
- },
- {
   "key": "knows it",
   "where": [
    "street.js"
   ]
  },
  {
-  "key": "Lowest price reached",
+  "key": "lowest price reached",
   "where": [
    "street.js"
   ]
  },
  {
   "key": "Lowest price reached: {price} each",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "needs {n} to go ahead",
   "where": [
    "street.js"
   ]
@@ -3330,6 +3354,12 @@
  },
  {
   "key": "No deal. No households are committed.",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "No group",
   "where": [
    "street.js"
   ]
@@ -3407,6 +3437,12 @@
   ]
  },
  {
+  "key": "over the {n} needed",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "Pending",
   "where": [
    "street.js"
@@ -3426,6 +3462,24 @@
  },
  {
   "key": "per home as the group stands · {price} if {n} more homes join",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "per home, vs. {price} bought alone",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "pledge at least this to count today",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "pledge at least this, if the group goes ahead",
   "where": [
    "street.js"
   ]

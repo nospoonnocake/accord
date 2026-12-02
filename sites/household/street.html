@@ -94,8 +94,8 @@
           <div class="pdp">
             <dl class="pdp-spec">
               <div><dt>Solar array</dt><dd><b>4</b> kWp</dd></div>
-              <div><dt>Panels on the roof</dt><dd><b>10</b></dd></div>
-              <div><dt>Home battery</dt><dd><b>5</b> kWh</dd></div>
+              <div><dt>Roof panels</dt><dd><b>10</b></dd></div>
+              <div><dt>Battery</dt><dd><b>5</b> kWh</dd></div>
             </dl>
             <div class="pdp-info">
               <p class="crumbs">Home solar · Group offers</p>
@@ -107,15 +107,22 @@
               <ol class="tier-cards" id="tier-cards"></ol>
             </div>
           </div>
-          <h3 class="sub" id="groups-heading">Groups open for this package</h3>
-          <div class="group-card" id="group-card">
-            <div class="group-what">
-              <div class="group-top"><b id="group-name">Your street</b><span class="group-badge" id="group-badge"></span></div>
-              <p id="group-facts"></p>
-              <p class="group-demo">A demo street: the neighbours are simulated and nothing is bought.</p>
-            </div>
-            <button id="tour-start" data-next>Join this group</button>
-          </div>
+          <h3 class="sub groups-heading" id="groups-heading">Groups open for this package</h3>
+          <table class="group-table" id="group-table">
+            <thead>
+              <tr><th scope="col">Group</th><th scope="col">Homes pledged</th><th scope="col">Top price needed</th><th scope="col">Next price</th><th scope="col">Saving today</th><th scope="col"><span class="sr-only">Join</span></th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><b id="group-name">Your street</b><small>A demo: the neighbours are simulated and nothing is bought</small></th>
+                <td id="g-count"></td>
+                <td id="g-min"></td>
+                <td id="g-next"></td>
+                <td id="g-save"></td>
+                <td class="g-join"><button id="tour-start" data-next>Join this group</button><small>Next you set your top price and smallest group. Nothing is charged.</small></td>
+              </tr>
+            </tbody>
+          </table>
         </section>
 
         <section id="ch-ceiling" class="chapter fx" aria-labelledby="ceiling-heading" hidden>

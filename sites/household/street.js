@@ -343,6 +343,12 @@ function showProblem(error) {
 // ---- The street (stage) ------------------------------------------------------------
 
 const tiersByGroup = () => [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
+// What each simulated supplier charges one home buying alone. It is shop information, not part of the
+// signed offer (an offer only prices groups), so it is shown for comparison and never settled against.
+const SOLO_PRICE = {
+  'https://accord-supplier-a.pages.dev': 995000,
+  'https://accord-supplier-b.pages.dev': 965000,
+};
 
 function buildTierMeter() {
   const tiers = tiersByGroup();
@@ -651,25 +657,36 @@ async function openStreet() {
       : t('per home as the group stands · {price} if {n} more homes join', {price: pounds(upcoming.price_minor), n: more});
   el('offer-lede').textContent = t('{supplier} sells this package for less the more homes on a street buy it together. Join the group on your street: if enough neighbours join, every home in it pays the lower price.', {supplier: data(offer.supplier.name)});
   // The group this visitor can join. In the demo there is exactly one, opened a moment ago.
-  el('groups-heading').textContent = t('Groups open for this package · 1 found');
-  el('group-badge').textContent = !upcoming ? t('Lowest price reached')
-    : more === 1 ? t('{n} more home and everyone pays {price}', {n: more, price: pounds(upcoming.price_minor)})
-      : t('{n} more homes and everyone pays {price}', {n: more, price: pounds(upcoming.price_minor)});
-  const now = coalition.offers[0].projection;
-  if (now?.price_minor == null) {
-    el('group-facts').textContent = count === 1 ? t('{n} household pledged so far · no price yet', {n: count})
-      : t('{n} households pledged so far · no price yet', {n: count});
-  } else {
-    el('group-facts').textContent = count === 1 ? t('{n} household pledged so far · {price} each as it stands', {n: count, price: pounds(now.price_minor)})
-      : t('{n} households pledged so far · {price} each as it stands', {n: count, price: pounds(now.price_minor)});
-  }
+  el('groups-heading').textContent = t('Groups open for this package');
+  // One row per open group, in the same columns, so several listings can be compared at a glance.
+  const now = coalition.offers[0].projection?.price_minor ?? null;
+  const floor = now ?? tiers[0].price_minor;
+  const solo = SOLO_PRICE[offer.supplier.origin] ?? null;
+  const cell = (id, label, big, ...notes) => {
+    const td = el(id);
+    td.dataset.label = label;
+    td.replaceChildren(h('b', {text: big}), ...notes.map((note) => h('small', {text: note})));
+  };
+  cell('g-count', t('Homes pledged'), String(count), count >= tiers[0].min_group
+    ? t('over the {n} needed', {n: tiers[0].min_group})
+    : t('needs {n} to go ahead', {n: tiers[0].min_group}));
+  cell('g-min', t('Top price needed'), pounds(floor), now == null ? t('pledge at least this, if the group goes ahead') : t('pledge at least this to count today'));
+  cell('g-next', t('Next price'), upcoming ? pounds(upcoming.price_minor) : '—',
+    ...(upcoming ? [t('at {n} homes', {n: upcoming.min_group}), t('{more} more needed', {more})] : [t('lowest price reached')]));
+  if (solo === null) el('g-save').replaceChildren();
+  else cell('g-save', t('Saving today'), pounds(solo - floor), t('per home, vs. {price} bought alone', {price: pounds(solo)}));
+  el('group-table').classList.toggle('no-solo', solo === null);
   el('price-heading').textContent = t('Price per home · offer open until {date}', {date: closes()});
   el('finish-lede').textContent = t('A real group closes when the supplier’s offer expires, on {date}. In this demo you can close it now. The relay then finds the largest group whose members all accept its size and price, and signs the result.', {date: closes()});
-  el('tier-cards').replaceChildren(...tiers.map((tier) => {
+  el('tier-cards').replaceChildren(...(solo === null ? [] : [h('li', {class: 'is-solo'},
+    h('span', {class: 'tc-price', text: pounds(solo)}),
+    h('span', {class: 'tc-when', text: t('each, bought on its own')}),
+    h('span', {class: 'tc-state', text: t('No group')}))]), ...tiers.map((tier) => {
     const done = count >= tier.min_group;
-    return h('li', {class: done ? 'is-reached' : tier === upcoming ? 'is-next' : ''},
+    const current = tiers.filter((x) => count >= x.min_group).at(-1);
+    return h('li', {class: done ? (tier === current ? 'is-reached is-current' : 'is-reached') : tier === upcoming ? 'is-next' : ''},
       h('span', {class: 'tc-price', text: pounds(tier.price_minor)}),
-      h('span', {class: 'tc-when', text: t('each, at {n}+ households', {n: tier.min_group})}),
+      h('span', {class: 'tc-when', text: t('each, at {n}+ homes', {n: tier.min_group})}),
       h('span', {class: 'tc-state', text: done ? t('Reached') : tier === upcoming ? t('Needs {n} more', {n: tier.min_group - count}) : t('Not yet')}));
   }));
   ruler = createCeilingRuler(el('ceiling-ruler'), el('ceiling'), {tiers: offer.tiers, format: pounds, onChange: onCeiling});
