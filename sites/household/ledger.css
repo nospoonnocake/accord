@@ -703,3 +703,4 @@ header .motion-option input { accent-color: var(--band-muted) }
 .verify-flow li::before { content: counter(vf); font: 600 1.3rem/1 var(--display) }
 .part-nav ol { display: flex !important; flex-wrap: wrap; gap: .3rem 2rem !important; justify-content: flex-start }
 .part-nav a { font-size: .95rem }
+.verify-flow li::before { content: none } .verify-flow li { padding-left: 0 }
