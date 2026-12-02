@@ -826,3 +826,10 @@ body.home { overflow-x: clip }
 .verdict.info { border-top-color: var(--muted) !important }
 /* Demo step rail: even gaps between labels */
 @media (min-width: 60.01rem) { .rail { grid-template-columns: repeat(6, auto); justify-content: start; column-gap: 2.2rem } }
+/* Evidence chain: room between rows and before the summary line */
+.evidence .ev-row { margin-bottom: 1.5rem }
+.evidence + p, .evidence ~ .explain:first-of-type { margin-top: 2rem }
+/* Demo on phones: the shop header stays on one line */
+@media (max-width: 40rem) { .site-head > span { display: none } .site-head b { max-width: none; font-size: .95rem } }
+/* Chart: the ×N count clears its box */
+.scan-count { transform: translateY(-6px) }

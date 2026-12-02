@@ -2489,6 +2489,12 @@
   ]
  },
  {
+  "key": "Highest price you’ll accept<1/><2>Public. One of the supplier’s prices, at or below your budget. Everyone pays the price the group reaches, not the most they accept, so a higher figure never costs more.</2>",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
   "key": "Home battery",
   "where": [
    "street.html"
@@ -2538,12 +2544,6 @@
  },
  {
   "key": "Made public",
-  "where": [
-   "street.html"
-  ]
- },
- {
-  "key": "Most you’ll pay per home<1/><2>Public. One of the supplier’s prices, at or below your budget. Everyone pays the price the group reaches, not the most they accept, so a higher figure never costs more.</2>",
   "where": [
    "street.html"
   ]
@@ -2706,7 +2706,7 @@
   ]
  },
  {
-  "key": "Step 3 of 6 · You’re in the group",
+  "key": "Step 3 of 6 · Pledged, not yet committed",
   "where": [
    "street.html"
   ]

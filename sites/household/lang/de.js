@@ -319,7 +319,6 @@ export default {
   "Step 2 of 6 · Your budget": "Schritt 2 von 6 · Ihr Budget",
   "Step 3 of 6 · Confirm": "Schritt 3 von 6 · Bestätigen",
   "Step 3 of 6 · Pledge": "Schritt 3 von 6 · Vormerken",
-  "Step 3 of 6 · You’re in the group": "Schritt 3 von 6 · Sie sind in der Gruppe",
   "Step 5 of 6 · Settle": "Schritt 5 von 6 · Abschluss",
   "Step 5 of 6 · Settled": "Schritt 5 von 6 · Abgeschlossen",
   "Step 6 of 6 · Verify": "Schritt 6 von 6 · Prüfen",
@@ -945,7 +944,6 @@ export default {
   "Try a group of": "Gruppe versuchen mit",
   "Who accepts that price and size": "Wer diesen Preis und diese Größe akzeptiert",
   "More to explore": "Mehr entdecken",
-  "Most you’ll pay per home<1/><2>Public. One of the supplier’s prices, at or below your budget. Everyone pays the price the group reaches, not the most they accept, so a higher figure never costs more.</2>": "Höchstpreis pro Haus<1/><2>Öffentlich. Einer der Preise des Anbieters, höchstens Ihr Budget. Alle zahlen den Preis, den die Gruppe erreicht, nicht ihren Höchstpreis; ein höherer Wert kostet also nie mehr.</2>",
   "{price} if {group}+ · acknowledgement #{seq}": "{price} ab {group} · Empfangsbestätigung Nr. {seq}",
   "<1>Accord.</1> A demo: the suppliers and neighbours are simulated and nothing is bought.": "<1>Accord.</1> Eine Demo: Anbieter und Nachbarn sind simuliert, und es wird nichts gekauft.",
   "Lumenfold (simulated)": "Lumenfold (simuliert)",
@@ -1039,5 +1037,7 @@ export default {
   "An open protocol for group buying": "Ein offenes Protokoll für Sammelkäufe",
   "<1/> homes pledged · projected price per home": "<1/> Häuser haben Interesse bekundet · voraussichtlicher Preis pro Haus",
   "<1>Why not just count sign-ups?</1> Say five neighbours only agreed to £8,500, the price for a group of 20. If someone else drops out, a counter still says “19 in” at £8,900, but those five never agreed to that. The rule checks every household’s own terms, finds no group that works, and nobody is committed.": "<1>Warum nicht einfach Anmeldungen zählen?</1> Angenommen, fünf Nachbarn haben nur £8,500 zugestimmt, dem Preis für eine Gruppe von 20. Steigt jemand anderes aus, zeigt ein Zähler immer noch „19 dabei“ zu £8,900, doch diese fünf haben dem nie zugestimmt. Die Regel prüft die Bedingungen jedes Haushalts, findet keine Gruppe, die funktioniert, und niemand ist gebunden.",
-  "<1>The organiser can’t cheat.</1> The organiser runs the relay, the server that collects the signed records and runs the rule. It can’t alter a signed record, hide an approval or inflate the result without anyone’s browser catching it.": "<1>Der Organisator kann nicht betrügen.</1> Der Organisator betreibt das Relay, den Server, der die signierten Datensätze sammelt und die Regel anwendet. Er kann keinen signierten Datensatz verändern, keine Zustimmung verstecken und kein Ergebnis aufblähen, ohne dass es der Browser von jemandem bemerkt."
+  "<1>The organiser can’t cheat.</1> The organiser runs the relay, the server that collects the signed records and runs the rule. It can’t alter a signed record, hide an approval or inflate the result without anyone’s browser catching it.": "<1>Der Organisator kann nicht betrügen.</1> Der Organisator betreibt das Relay, den Server, der die signierten Datensätze sammelt und die Regel anwendet. Er kann keinen signierten Datensatz verändern, keine Zustimmung verstecken und kein Ergebnis aufblähen, ohne dass es der Browser von jemandem bemerkt.",
+  "Highest price you’ll accept<1/><2>Public. One of the supplier’s prices, at or below your budget. Everyone pays the price the group reaches, not the most they accept, so a higher figure never costs more.</2>": "Höchster Preis, den Sie akzeptieren<1/><2>Öffentlich. Einer der Preise des Anbieters, höchstens Ihr Budget. Alle zahlen den Preis, den die Gruppe erreicht, nicht ihren Höchstpreis; ein höherer Wert kostet also nie mehr.</2>",
+  "Step 3 of 6 · Pledged, not yet committed": "Schritt 3 von 6 · Interesse bekundet, noch nicht gebunden"
 };
