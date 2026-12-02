@@ -193,8 +193,12 @@ try {
   }
   ok(`joining sent only the tier price (£120); the private limit (£${LIMIT}) is in none of ${chrome.requests.length} requests`);
 
+  // The page refreshes the group after joining; its buttons are live again once that is done.
+  await chrome.until("!document.getElementById('close').hidden && !document.getElementById('close').disabled", "the close button");
   await chrome.evaluate("document.getElementById('close').click()");
-  await chrome.until("!document.getElementById('result').hidden", "the demo group to settle");
+  await chrome.until("!document.getElementById('result').hidden", "the demo group to settle").catch(async (error) => {
+    throw new Error(`${error.message} (page status: ${await chrome.evaluate(text("status"))})`);
+  });
   assert.match(await chrome.evaluate(text("result-text")), /60 people at £95 each\. You are in it\./);
   const verifier = await chrome.evaluate("document.getElementById('verify-link').href");
   await chrome.go(verifier);
