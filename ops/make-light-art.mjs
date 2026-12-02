@@ -48,6 +48,11 @@ const LIGHT = {
   "#5badde": "#3f8fc0", "#bf7ee8": "#9a55c8", "#4ce5ff": "#0a9fb5",
   // Product picture: the plot under the house
   "#061a2b": "#e3eef4",
+  // Product picture, flat print style: labels, ground line and dimension marks change; the
+  // house, roof, battery and panel colours read on both themes and stay as they are.
+  "#b9b2a3": "#5e584d", "#e8e2d4": "#15171d", "#ff7040": "#d9480f",
+  "#f6efe2": "#f6efe2", "#13254d": "#13254d", "#ead9c0": "#ead9c0", "#4a5f9c": "#4a5f9c",
+  "#4c7cf0": "#4c7cf0", "#2f4682": "#2f4682", "#f2a531": "#f2a531", "#7fa0ff": "#7fa0ff",
 };
 
 const check = process.argv.includes("--check");
