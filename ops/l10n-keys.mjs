@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import { waitForDevToolsPort } from "./chrome-port.mjs";
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "sites", "household");
-const PAGES = ["index.html", "street.html", "verify.html"];
+const PAGES = ["index.html", "street.html", "verify.html", "join.html"];
 const LANGUAGES = ["fr", "de", "pl", "es"];
 const check = process.argv.includes("--check");
 const problems = [];

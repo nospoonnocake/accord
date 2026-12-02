@@ -2,7 +2,10 @@
 // Usage: node relay/test/smoke.mjs [base URL]   (default http://127.0.0.1:8787)
 
 import assert from "node:assert/strict";
-import { generateIdentity, signRecord, validateRecord, verifyAndSettle, verifyRecord } from "../../packages/accord-core/src/index.js";
+import { generateIdentity, offerHash, signRecord, validateRecord, verifyAndSettle, verifyRecord } from "../../packages/accord-core/src/index.js";
+import { readFileSync } from "node:fs";
+
+const venueOffer = JSON.parse(readFileSync(new URL("../../protocol/examples/offer-venue.signed.json", import.meta.url), "utf8"));
 
 const BASE = (process.argv[2] || "http://127.0.0.1:8787").replace(/\/$/, "");
 const ORIGIN = "http://127.0.0.1:8081";
@@ -132,6 +135,55 @@ const unknownOffer = await call("POST", "/v0/demo-coalitions", { offer_id: "offe
 assert.equal(unknownOffer.status, 400);
 assert.equal(unknownOffer.data.error, "unknown_offer");
 ok("a demo street can be created for the second supplier's signed offer; an unknown offer is refused");
+
+// ---- CrowdCheckout baskets: one public group per vendor offer --------------------------
+
+const basketId = `basket-${await offerHash(venueOffer)}`;
+const opened = await call("POST", "/v0/baskets", { offer: venueOffer });
+assert.ok([200, 201].includes(opened.status), JSON.stringify(opened.data));
+assert.equal(opened.data.coalition_id, basketId);
+assert.equal(opened.data.demo, false);
+assert.equal(opened.data.offers[0].offer.offer_id, venueOffer.offer_id);
+const again = await call("POST", "/v0/baskets", { offer: venueOffer });
+assert.equal(again.status, 200);
+assert.equal(again.data.coalition_id, basketId);
+const read = await call("GET", `/v0/coalitions/${basketId}`, undefined, "https://example.org");
+assert.equal(read.status, 200);
+assert.equal(read.headers.get("access-control-allow-origin"), "*");
+ok("a vendor's basket opens under its offer hash, reopening returns the same one, anyone can read it");
+
+const { signature: _s, signer: _r, signer_key: _k, ...unsignedVenue } = venueOffer;
+const selfMade = await signRecord(unsignedVenue, await generateIdentity());
+const unknownVendor = await call("POST", "/v0/baskets", { offer: selfMade });
+assert.equal(unknownVendor.status, 403);
+assert.equal(unknownVendor.data.error, "unknown_supplier");
+const tampered = await call("POST", "/v0/baskets", { offer: { ...venueOffer, tiers: [{ min_group: 2, price_minor: 100 }] } });
+assert.equal(tampered.status, 400);
+assert.equal(tampered.data.error, "bad_signature");
+const noOffer = await call("POST", "/v0/baskets", {});
+assert.equal(noOffer.status, 400);
+assert.equal(noOffer.data.error, "offer_required");
+ok("baskets refuse an unknown vendor, a tampered offer and a missing offer");
+
+const venue = await call("POST", "/v0/demo-coalitions", { offer_id: venueOffer.offer_id });
+assert.equal(venue.status, 201, JSON.stringify(venue.data));
+assert.equal(venue.data.pledges.simulated, 59);
+assert.equal(venue.data.offers[0].projection.price_minor, 12000);
+const fan = await generateIdentity();
+const venueTerms = { version: "0.1", coalition_id: venue.data.coalition_id, min_group: 40 };
+for (const record of [
+  { ...venueTerms, type: "accord.pledge", package_id: venueOffer.package.id, band_max_minor: 9500 },
+  { ...venueTerms, type: "accord.approval", offer_id: venueOffer.offer_id, expires_at: venueOffer.expires_at, max_price_minor: 9500 },
+]) {
+  const sent = await call("POST", `/v0/coalitions/${venue.data.coalition_id}/records`, { record: await signRecord(record, fan) });
+  assert.equal(sent.status, 201, JSON.stringify(sent.data));
+}
+const gig = await call("POST", `/v0/coalitions/${venue.data.coalition_id}/demo-close/${venueOffer.offer_id}`);
+assert.equal(gig.data.outcome, "SETTLED");
+assert.equal(gig.data.size, 60);
+assert.equal(gig.data.price_minor, 9500);
+assert.ok(gig.data.included.includes(fan.id));
+ok("venue demo: 59 simulated members, the visitor is the 60th, everyone settles at £95");
 
 const stranger = await call("POST", `/v0/coalitions/${id}/records`, { record: pledge }, "https://evil.example");
 assert.equal(stranger.headers.get("access-control-allow-origin"), null);

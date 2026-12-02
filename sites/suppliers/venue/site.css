@@ -1,0 +1,21 @@
+:root { --ink: #24160f; --muted: #6a5245; --line: #e2cfc1; --page: #fbf4ec; --card: #fff; --accent: #a23b2a; --on-accent: #fff }
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #f6e9df; --muted: #cdb4a5; --line: #4d362c; --page: #1b110d; --card: #261813; --accent: #ff9a7a; --on-accent: #2a0d06 }
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.6 system-ui, sans-serif }
+header, main, footer { width: min(100% - 2rem, 46rem); margin: auto }
+header { display: flex; flex-wrap: wrap; gap: .2rem .8rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--line) }
+header span, footer, .aside { color: var(--muted); font-size: .9rem }
+main { padding: 2rem 0 }
+.hero h1 { margin: 0; font: 600 clamp(2.4rem, 8vw, 3.8rem)/1.02 Georgia, serif; letter-spacing: -.02em }
+.intro { font-size: 1.15rem; max-width: 38rem }
+crowd-checkout { margin: 1.5rem 0 .5rem; --cc-accent: var(--accent); --cc-on-accent: var(--on-accent); --cc-ink: var(--ink);
+  --cc-muted: var(--muted); --cc-line: var(--line); --cc-card: var(--card) }
+.how { margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line) }
+.how h2 { font: 600 1.5rem/1.2 Georgia, serif }
+pre { overflow-x: auto; padding: .9rem 1rem; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; font-size: .85rem }
+.how ul { padding-left: 1.2rem; display: grid; gap: .5rem }
+a { color: var(--accent) }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px }
+footer { padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line) }

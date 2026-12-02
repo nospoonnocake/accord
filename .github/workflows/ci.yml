@@ -40,14 +40,21 @@ jobs:
         working-directory: packages/accord-core
         run: npm test
 
+      - name: crowd-checkout tests (basket state, offer checks, join links)
+        working-directory: packages/crowd-checkout
+        run: npm test
+
       - name: Published JSON Schemas match accord-core
         run: node packages/accord-core/scripts/export-schemas.mjs --check
 
-      - name: Vendored accord-core is up to date
+      - name: Vendored accord-core and crowd-checkout are up to date
         run: |
           for site in sites/household sites/suppliers/*/; do
             if [ -d "$site/vendor/accord-core" ]; then
               node ops/sync-core.mjs "$site" --check
+            fi
+            if [ -d "$site/vendor/crowd-checkout" ]; then
+              node ops/sync-checkout.mjs "$site" --check
             fi
           done
 
@@ -110,6 +117,11 @@ jobs:
       - name: Signed-offer chain, this checkout's supplier offer to receipt (live relay, one demo street)
         run: node ops/check-offer-chain.mjs --local
 
+      - name: CrowdCheckout end to end, venue basket to join page to verifier (live relay, one demo group)
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          node ops/check-crowd-checkout.mjs
+
       - name: Two-origin browser test, street flow and street status over MCP (scripted model, live relay)
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
@@ -162,7 +174,7 @@ jobs:
       - name: Offer discovery through the NANDA Index (live index, supplier sites and relay; creates two demo coalitions)
         run: node ops/check-discovery.mjs
 
-      - name: Relay smoke test (14 checks, creates two demo coalitions)
+      - name: Relay smoke test (17 checks, creates three demo coalitions and opens the venue basket)
         run: node relay/test/smoke.mjs https://accord-relay.accord-relay.workers.dev
 
       - name: Deployed verifier page, checks from its deployed commit (creates one demo coalition)

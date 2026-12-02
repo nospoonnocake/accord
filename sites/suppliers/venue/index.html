@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simulated venue using CrowdCheckout: book a private gig together, priced by how many people join.">
+  <title>Larkspur Hall · a CrowdCheckout example</title>
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="vendor/crowd-checkout/crowd-checkout.js"></script>
+</head>
+<body>
+<header><b>Larkspur Hall</b> <span>Simulated venue · a CrowdCheckout example</span></header>
+<main>
+  <section class="hero">
+    <h1>Book the band together</h1>
+    <p class="intro">A private evening gig costs the venue the same whether 40 or 60 people come. So split it: once 40 people join it’s £120 each, and at 60 everyone pays £95.</p>
+  </section>
+
+  <crowd-checkout offer="offer.json" signer="dR20fPQguwC21tvO6FQAj7oTAjjZTq9nHnJcXLS2ZOc" demo chart></crowd-checkout>
+  <p class="aside">This demo starts a group of 59 simulated fans, so you can be the 60th. Nothing is bought and nobody pays.</p>
+
+  <section class="how" aria-labelledby="how-heading">
+    <h2 id="how-heading">How this page sells to a group</h2>
+    <p>The basket above is two lines of HTML, added to an ordinary page:</p>
+    <pre><code>&lt;script type="module" src="vendor/crowd-checkout/crowd-checkout.js"&gt;&lt;/script&gt;
+&lt;crowd-checkout offer="offer.json" signer="dR20fPQ…"&gt;&lt;/crowd-checkout&gt;</code></pre>
+    <ul>
+      <li><b>The offer is signed.</b> The venue signs its price tiers with a key that never leaves its own machine, and publishes the result as <code>offer.json</code>. Your browser checks the signature before showing anything.</li>
+      <li><b>The group is public.</b> The Accord relay keeps the signed record of who joined. Anyone can recompute the result from it.</li>
+      <li><b>Your limit stays yours.</b> Join opens a page you control, not this one. You choose the most you’d pay there; only a tier price is sent.</li>
+      <li><b>Agents can join too.</b> The offer can be listed in the NANDA Index, and an agent joins through the relay the same way.</li>
+    </ul>
+    <p>No agent, account or payment system on this site. <a href="https://github.com/nospoonnocake/accord/tree/main/packages/crowd-checkout">CrowdCheckout on GitHub</a></p>
+  </section>
+</main>
+<footer>Larkspur Hall is fictional. No real venue, band or ticket is involved.</footer>
+</body>
+</html>

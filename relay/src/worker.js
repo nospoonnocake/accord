@@ -3,18 +3,20 @@
 
 import offerA from "../../protocol/examples/offer-supplier-a.signed.json";
 import offerB from "../../protocol/examples/offer-supplier-b.signed.json";
+import offerVenue from "../../protocol/examples/offer-venue.signed.json";
 
-// Signed offers a demo street can be created for. The first is the default, so a request
+// Signed offers a demo group can be created for. The first is the default, so a request
 // with no body keeps working as before.
-const DEMO_OFFERS = new Map([offerA, offerB].map((offer) => [offer.offer_id, offer]));
+const DEMO_OFFERS = new Map([offerA, offerB, offerVenue].map((offer) => [offer.offer_id, offer]));
 const DEFAULT_DEMO_OFFER = offerA.offer_id;
-import { sha256 } from "../../packages/accord-core/src/index.js";
+import { offerHash, sha256 } from "../../packages/accord-core/src/index.js";
 import { handleMcp } from "./mcp.js";
 
 export { Coalition, Limiter } from "./coalition.js";
 
 const MAX_BODY = 8 * 1024;
-const ID_PATTERN = /^[A-Za-z0-9-]{8,64}$/;
+// Coalition IDs. Baskets are named after their offer's hash (base64url), hence "_".
+const ID_PATTERN = /^[A-Za-z0-9_-]{8,64}$/;
 
 function corsHeaders(request, env, publicRead) {
   const origin = request.headers.get("Origin");
@@ -64,7 +66,7 @@ export default {
         return json({
           service: "accord-relay",
           version: "0.1.0",
-          docs: "Read-only MCP at POST /mcp. Signed records at POST /v0/coalitions/:id/records. Public log at GET /v0/coalitions/:id/log.",
+          docs: "Read-only MCP at POST /mcp. Signed records at POST /v0/coalitions/:id/records. Public log at GET /v0/coalitions/:id/log. Open a vendor's basket at POST /v0/baskets.",
         }, 200, cors);
       }
 
@@ -106,6 +108,29 @@ export default {
         if (!offer) return json({ error: "unknown_offer", details: { offers: [...DEMO_OFFERS.keys()] } }, 400, cors);
         const id = `demo-${crypto.randomUUID()}`;
         return json(await coalition(id).initDemo(id, offer), 201, cors);
+      }
+
+      // POST /v0/baskets {offer}: open the public group (a CrowdCheckout basket) for one signed
+      // offer from a vendor the relay knows. Named after the offer's hash, so anyone holding
+      // the offer can find its basket, and opening it twice returns the same one.
+      if (parts[1] === "baskets" && parts.length === 2 && request.method === "POST") {
+        const ip = request.headers.get("CF-Connecting-IP") || "local";
+        const limiter = env.LIMITER.get(env.LIMITER.idFromName(await sha256(`basket:${ip}`)));
+        if (!(await limiter.hit(Number(env.DEMO_CREATES_PER_HOUR || 30), 3600_000))) {
+          return json({ error: "rate_limited" }, 429, cors);
+        }
+        const { offer } = await readJson(request);
+        if (!offer || typeof offer !== "object" || offer.type !== "accord.offer") return json({ error: "offer_required" }, 400, cors);
+        let hash;
+        try {
+          hash = await offerHash(offer);
+        } catch {
+          return json({ error: "malformed" }, 400, cors);
+        }
+        const id = `basket-${hash}`;
+        const result = await coalition(id).initBasket(id, offer);
+        if (result.error) return json({ error: result.error, details: result.details }, result.status || 400, cors);
+        return json(result.summary, result.existed ? 200 : 201, cors);
       }
 
       // /v0/coalitions/:id[/...]

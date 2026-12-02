@@ -10,7 +10,7 @@ main > section { background: white; padding: clamp(1rem,4vw,2rem); margin: 1.6re
 h2 { margin: 0; font-size: 1.4rem }
 #request { background: #205647; color: white; border: 0; border-radius: .4rem; padding: .8rem 1.3rem; font: inherit; cursor: pointer }
 #request:disabled { opacity: .65 }
-#offer { overflow-wrap: anywhere }
+crowd-checkout { margin-top: 1rem; --cc-card: transparent; --cc-font: inherit }
 #agent-app { --ns-primary: #205647; --ns-accent: #205647 }
 
 :root { --ink: #eaf8ff; --muted: #c3d5e3; --line: #35576f; --cyan: #8beefa; --scene: url("./solar-district.svg") }

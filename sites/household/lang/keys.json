@@ -775,6 +775,7 @@
   "key": "Language",
   "where": [
    "index.html",
+   "join.html",
    "street.html",
    "verify.html"
   ]
@@ -948,6 +949,278 @@
   "key": "Your home",
   "where": [
    "index.html"
+  ]
+ },
+ {
+  "key": "/ Join a group",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "A vendor’s site sent you here. You choose the most you’d pay on this page, in your own browser. The vendor’s site never sees it.",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Check the group again",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Check this result yourself in the verifier",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Checking the offer…",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Close the group now (demo)",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "CrowdCheckout · your side",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Join a group offer",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Join a group offer · Accord Coalition Protocol",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Join a vendor's group offer from your own page: you choose the most you'd pay here, and only a tier price is sent.",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Only if at least this many join <1/>",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Sign and join",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "The most you’d pay each <1>private, stays in this browser</1><2/>",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "You’re in the group",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Your terms",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "{limit} is below every price in this offer, so there is nothing to join at that limit.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "{n} joined so far: {price} each if the group closed now.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "{n} joined so far. Nobody pays unless at least {min} join.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "{n} joined. The group has closed.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "{n} people",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Could not complete this step. {reason}",
+  "where": [
+   "join.js",
+   "street.js",
+   "verify.js"
+  ]
+ },
+ {
+  "key": "Demo group · {n} simulated members",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "each at {n}+",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Enter the most you’d pay. It stays in this browser.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "from {vendor}",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Group offer · closes {date}",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Needs {n} more",
+  "where": [
+   "join.js",
+   "street.js"
+  ]
+ },
+ {
+  "key": "No deal. Nobody is committed.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Offer {id} · hash {hash}… · checked in this browser",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Offer checked in this browser: signed by {vendor}.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Opening a demo group with simulated members…",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Reached",
+  "where": [
+   "join.js",
+   "site.js",
+   "street.js"
+  ]
+ },
+ {
+  "key": "Receipt #{seq} from the relay · your key for this group {key}…",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Relay returned HTTP {status}",
+  "where": [
+   "join.js",
+   "street.js",
+   "verify.js"
+  ]
+ },
+ {
+  "key": "Sent to the relay, signed: up to {price} each, only if at least {n} join by {date}. Kept here: your limit of {limit}.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "The demo relay is busy. Please try again in a few minutes.",
+  "where": [
+   "join.js",
+   "verify.js"
+  ]
+ },
+ {
+  "key": "The group settled: {n} people at {price} each, without you: that size or price is outside your terms.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "The group settled: {n} people at {price} each. You are in it.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "The group settles on {date}. Come back to this page to see the result.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "The relay did not return an offer.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "This group does not match the offer you opened. Return to the vendor’s site to check its terms.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "This group isn’t open yet. The vendor opens it when the offer starts.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "This link is incomplete. Open the offer again from the vendor’s site.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "You agreed to pay up to {price} each if at least {n} join. Your limit never left this browser.",
+  "where": [
+   "join.js"
   ]
  },
  {
@@ -1794,13 +2067,6 @@
   "key": "Permission request",
   "where": [
    "site.js"
-  ]
- },
- {
-  "key": "Reached",
-  "where": [
-   "site.js",
-   "street.js"
   ]
  },
  {
@@ -2775,13 +3041,6 @@
   ]
  },
  {
-  "key": "Could not complete this step. {reason}",
-  "where": [
-   "street.js",
-   "verify.js"
-  ]
- },
- {
   "key": "Could not verify this settlement. {reason}",
   "where": [
    "street.js"
@@ -2850,12 +3109,6 @@
  },
  {
   "key": "Lowest price reached: {price} each",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "Needs {n} more",
   "where": [
    "street.js"
   ]
@@ -3016,13 +3269,6 @@
   "key": "Reading the published records and checking them…",
   "where": [
    "street.js"
-  ]
- },
- {
-  "key": "Relay returned HTTP {status}",
-  "where": [
-   "street.js",
-   "verify.js"
   ]
  },
  {
@@ -3453,6 +3699,12 @@
  },
  {
   "key": "The supplier offer does not match this solar package.",
+  "where": [
+   "trusted-offer.js"
+  ]
+ },
+ {
+  "key": "This offer is not from a vendor this site knows.",
   "where": [
    "trusted-offer.js"
   ]
@@ -4187,12 +4439,6 @@
  },
  {
   "key": "That coalition ID is not valid.",
-  "where": [
-   "verify.js"
-  ]
- },
- {
-  "key": "The demo relay is busy. Please try again in a few minutes.",
   "where": [
    "verify.js"
   ]

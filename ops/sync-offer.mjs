@@ -19,6 +19,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OFFERS = [
   { source: "protocol/examples/offer-supplier-a.signed.json", site: "sites/suppliers/supplier-a" },
   { source: "protocol/examples/offer-supplier-b.signed.json", site: "sites/suppliers/supplier-b" },
+  { source: "protocol/examples/offer-venue.signed.json", site: "sites/suppliers/venue" },
 ];
 
 const check = process.argv.includes("--check");

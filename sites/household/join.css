@@ -1,0 +1,13 @@
+/* Join a group offer (join.html): the buyer's side of a CrowdCheckout basket. */
+.join .tiers { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .4rem; max-width: 34rem }
+.join .tiers li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: .4rem }
+.join .tiers li.reached { border-color: var(--green) }
+.join .tiers .state { color: var(--muted); font-size: .9rem }
+.join .tiers li.reached .state { color: var(--green); font-weight: 650 }
+.join .private { color: var(--muted); font-size: .85rem; font-weight: 450 }
+.join .money { display: flex; align-items: center; gap: .4rem }
+.join .money input { width: 9rem }
+.join .preview:not(:empty) { border-left: 3px solid var(--cyan); padding: .3rem 0 .3rem .8rem; max-width: 62ch }
+.join #group-now { font-weight: 650 }
+/* Not a street: no solar scene behind this page. */
+body:has(main.join) { --scene: none; --scene-live: none; --scene-still: none }

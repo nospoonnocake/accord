@@ -1,0 +1,25 @@
+{
+  "name": "crowd-checkout",
+  "version": "0.1.0",
+  "description": "A drop-in group basket for vendors' websites, built on the Accord Coalition Protocol: signed offers, price tiers by group size, private buyer limits and settlement anyone can check.",
+  "keywords": ["accord", "group-buying", "checkout", "web-component", "agentic-web"],
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nospoonnocake/accord.git",
+    "directory": "packages/crowd-checkout"
+  },
+  "type": "module",
+  "exports": {
+    ".": "./src/basket.js",
+    "./element": "./src/crowd-checkout.js"
+  },
+  "bin": { "crowd-checkout": "./bin/crowd-checkout.mjs" },
+  "private": true,
+  "scripts": {
+    "test": "node --test \"test/*.test.js\""
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

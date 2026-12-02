@@ -1,11 +1,11 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumenfold Solar · Accord Coalition Protocol</title><link rel="stylesheet" href="site.css"><script type="module" src="site.js"></script></head>
+<title>Lumenfold Solar · Accord Coalition Protocol</title><link rel="stylesheet" href="site.css"><script type="module" src="vendor/crowd-checkout/crowd-checkout.js"></script><script type="module" src="site.js"></script></head>
 <body><header>Accord <span>/ Simulated supplier</span><label class="motion-option"><input id="pause-scene" type="checkbox"> Pause motion</label></header>
 <main><div class="solar-hero">
   <div><h1>Lumenfold Solar</h1><p class="intro">Group pricing for rooftop solar panels and home battery storage.</p><a href="#offer-heading">View supplier terms ↓</a></div>
 </div>
-<section aria-labelledby="offer-heading"><h2 id="offer-heading">Supplier offer</h2><p role="status" id="offer-status">Loading published terms…</p><div id="offer"></div></section>
+<section aria-labelledby="offer-heading"><h2 id="offer-heading">Supplier offer</h2><p>Simulated terms, for the demo. Join opens a demo street of 19 simulated households on the Accord household site, where you choose your own limit.</p><crowd-checkout offer="offer.json" signer="MlGN3JTP71Vbjva4BNu83Ftwg1I607Hb8HaAoK4arK4" join="https://accord-household.pages.dev/street" demo chart one="household" many="households" theme="dark"></crowd-checkout></section>
 <section aria-labelledby="assistant-heading"><h2 id="assistant-heading">Agent assistant</h2>
 <p>Your messages go to your selected AI provider. Keep your address and budget out of chat.</p><p id="status" role="status">Loading agent settings…</p>
 <div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div><div data-ns-slot="settings"></div></div></section></main></body></html>
