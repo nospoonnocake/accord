@@ -639,8 +639,8 @@ main.verify { padding-top: 0 }
 .xr-truth[data-truth="private"] { font-style: normal }
 .xr-board .scan-controls { display: none }
 /* Dark mode: one navy family, a softer yellow band */
-:root[data-theme="dark"] { --page: #0b1430 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #0b1430 } }
+:root[data-theme="dark"] { --page: #0a1726 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #0a1726 } }
 :root[data-theme="dark"] .home .trust { --bandbg: #d9a531 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .trust { --bandbg: #d9a531 } }
 /* Header: the motion toggle is a quiet control */
@@ -704,3 +704,55 @@ header .motion-option input { accent-color: var(--band-muted) }
 .part-nav ol { display: flex !important; flex-wrap: wrap; gap: .3rem 2rem !important; justify-content: flex-start }
 .part-nav a { font-size: .95rem }
 .verify-flow li::before { content: none } .verify-flow li { padding-left: 0 }
+
+/* Round 13: the original point-cloud street returns as the hero's picture, full width */
+.home header { --bandbg: #071b2b }
+.home .hero { --hero-pic: url("./solar-district.svg"); --bandbg: #071b2b; position: relative; isolation: isolate; min-height: clamp(34rem, 72vh, 42rem); align-items: end; padding: 4rem 0 3.4rem }
+.home .hero::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%);
+  background: linear-gradient(90deg, rgba(7,27,43,.96) 0%, rgba(7,27,43,.9) 30%, rgba(7,27,43,.35) 52%, rgba(7,27,43,0) 64%),
+              linear-gradient(0deg, rgba(7,27,43,.92) 0%, rgba(7,27,43,.55) 30%, rgba(7,27,43,0) 52%),
+              linear-gradient(90deg, #061826, rgba(6,24,38,0)) calc(100% - max(80vw, 58rem)) 0 / 16vw 100% no-repeat,
+              var(--hero-pic) right top / max(80vw, 58rem) auto no-repeat, #061826;
+}
+body:has(#pause-scene:checked) .home .hero { --hero-pic: url("./solar-district-still.svg") }
+@media (prefers-reduced-motion: reduce) { .home .hero { --hero-pic: url("./solar-district-still.svg") } }
+.home .hero .deal { align-self: end }
+.home .hero .deal-price { padding: 1.1rem 1.3rem 1.2rem; background: rgba(7,27,43,.78); backdrop-filter: blur(3px); border-top: 2px solid var(--sun) }
+@media (max-width: 60rem) {
+  .home .hero { min-height: 0; padding-top: 15rem }
+  .home .hero::before {
+    background: linear-gradient(180deg, rgba(7,27,43,0) 0%, rgba(7,27,43,.2) 9rem, rgba(7,27,43,.97) 15rem, #071b2b 100%),
+                var(--hero-pic) 62% top / auto 20rem no-repeat, #071b2b;
+  }
+}
+body.home { overflow-x: clip }
+/* Demo product page: the package as a spec sheet, not a drawing */
+.pdp-spec { margin: 0; border-top: 3px solid var(--ink) }
+.pdp-spec > div { display: flex; flex-direction: column-reverse; padding: .9rem 0 .8rem; border-bottom: 1px solid var(--line) }
+.pdp-spec dt { color: var(--muted); font: 600 .75rem/1.3 var(--sans); letter-spacing: .09em; text-transform: uppercase }
+.pdp-spec dd { margin: 0 0 .15rem; color: var(--ink); font: 500 1.25rem/1 var(--sans) }
+.pdp-spec dd b { font: 600 3.4rem/1 var(--display); letter-spacing: -.02em; margin-right: .15rem }
+@media (max-width: 40rem) {
+  .pdp-spec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem }
+  .pdp-spec dd b { font-size: 2.4rem }
+}
+/* Tier labels share one row; only narrow screens stack them */
+.tm-label { top: .4rem }
+.tm-labels { height: 1.8rem }
+@media (max-width: 40rem) {
+  .tm-label { top: calc(var(--row, 0) * 1.2rem + .4rem) }
+  .tm-labels { height: calc(var(--rows, 1) * 1.2rem + .6rem) }
+}
+/* The demo shop's header: name, tagline and links on one centred line */
+.site-head { align-items: center }
+.site-head > * { margin-block: 0 }
+.walk .site .site-head button.chat-launch { position: static; margin-left: auto; top: auto; right: auto }
+.site-head { flex-wrap: nowrap }
+.site-head button.chat-launch:not([hidden]) + em { margin-left: 1.2rem }
+/* Terms: both controls start on the same line at the same height, whatever the hint length */
+.site .fields { align-items: start }
+.site .fields label { align-content: start; grid-template-rows: auto auto auto }
+.site .fields :is(select, input) { box-sizing: border-box; height: 3rem; padding: 0 .8rem; font-size: 1.1rem }
+/* The action bar sits in the flow after the step's content at every width, so it never covers it */
+.site .actions.bar { position: static; margin-top: 1.4rem }

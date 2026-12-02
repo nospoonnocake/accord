@@ -994,7 +994,6 @@ export default {
   "See it for yourself": "Zobacz sam",
   "The supplier signs an offer": "Dostawca podpisuje ofertę",
   "Try the demo street": "Wypróbuj ulicę demonstracyjną",
-  "Twenty homes on a street with solar panels on their roofs: nineteen neighbours have pledged, and number 20 is yours.": "Dwadzieścia domów na ulicy z panelami na dachach: dziewiętnastu sąsiadów zadeklarowało udział, a numer 20 jest twój.",
   "Why you can trust the result": "Dlaczego możesz ufać wynikowi",
   "Ask the supplier through an AI assistant": "Zapytaj dostawcę przez asystenta AI",
   "Compare signed offers from two suppliers": "Porównaj podpisane oferty dwóch dostawców",
@@ -1035,5 +1034,10 @@ export default {
   "Nothing has been sent. Your budget stays in this browser and only limits which prices you can pick; the price you chose, {price}, is what gets signed and published.": "Nic nie zostało wysłane. Twój budżet zostaje w tej przeglądarce i tylko ogranicza, które ceny możesz wybrać; podpisana i opublikowana zostaje wybrana cena, {price}.",
   "An open protocol for group buying · working demo": "Otwarty protokół zakupów grupowych · działające demo",
   "<1>Why not just count sign-ups?</1> If one neighbour drops out, a counter still says “19 in”. The rule checks every household’s own terms, and can find that no group works, so nobody is committed to a deal they didn’t accept.": "<1>Czemu nie po prostu liczyć zapisów?</1> Gdy jeden sąsiad się wycofa, licznik wciąż pokazuje „19 zapisanych”. Reguła sprawdza własne warunki każdego gospodarstwa i może ustalić, że żadna grupa nie działa, więc nikt nie zostaje związany umową, której nie zaakceptował.",
-  "The relay is the server that collects everyone’s signed records and announces the result. Recompute that result in this browser, then tamper with one record and watch verification fail.": "Przekaźnik to serwer, który zbiera podpisane rekordy wszystkich i ogłasza wynik. Przelicz ten wynik w tej przeglądarce, a potem zmień jeden rekord i zobacz, jak weryfikacja się nie udaje."
+  "The relay is the server that collects everyone’s signed records and announces the result. Recompute that result in this browser, then tamper with one record and watch verification fail.": "Przekaźnik to serwer, który zbiera podpisane rekordy wszystkich i ogłasza wynik. Przelicz ten wynik w tej przeglądarce, a potem zmień jeden rekord i zobacz, jak weryfikacja się nie udaje.",
+  "<1/> kWh": "<1/> kWh",
+  "<1/> kWp": "<1/> kWp",
+  "Home battery": "Bateria domowa",
+  "Panels on the roof": "Panele na dachu",
+  "Solar array": "Instalacja fotowoltaiczna"
 };

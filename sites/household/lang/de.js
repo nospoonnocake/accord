@@ -994,7 +994,6 @@ export default {
   "See it for yourself": "Sehen Sie selbst",
   "The supplier signs an offer": "Der Anbieter signiert ein Angebot",
   "Try the demo street": "Die Demo-Straße ausprobieren",
-  "Twenty homes on a street with solar panels on their roofs: nineteen neighbours have pledged, and number 20 is yours.": "Zwanzig Häuser in einer Straße mit Solarmodulen auf den Dächern: neunzehn Nachbarn haben Interesse bekundet, und Nummer 20 ist Ihres.",
   "Why you can trust the result": "Warum Sie dem Ergebnis vertrauen können",
   "Ask the supplier through an AI assistant": "Den Anbieter über einen KI-Assistenten fragen",
   "Compare signed offers from two suppliers": "Signierte Angebote zweier Anbieter vergleichen",
@@ -1035,5 +1034,10 @@ export default {
   "Nothing has been sent. Your budget stays in this browser and only limits which prices you can pick; the price you chose, {price}, is what gets signed and published.": "Es wurde nichts gesendet. Ihr Budget bleibt in diesem Browser und begrenzt nur, welche Preise Sie wählen können; der gewählte Preis, {price}, wird signiert und veröffentlicht.",
   "An open protocol for group buying · working demo": "Ein offenes Protokoll für Sammelkäufe · funktionierende Demo",
   "<1>Why not just count sign-ups?</1> If one neighbour drops out, a counter still says “19 in”. The rule checks every household’s own terms, and can find that no group works, so nobody is committed to a deal they didn’t accept.": "<1>Warum nicht einfach Anmeldungen zählen?</1> Steigt ein Nachbar aus, zeigt ein Zähler immer noch „19 dabei“. Die Regel prüft die eigenen Bedingungen jedes Haushalts und kann feststellen, dass keine Gruppe funktioniert, sodass niemand an einen Kauf gebunden ist, dem er nicht zugestimmt hat.",
-  "The relay is the server that collects everyone’s signed records and announces the result. Recompute that result in this browser, then tamper with one record and watch verification fail.": "Das Relay ist der Server, der die signierten Datensätze aller sammelt und das Ergebnis verkündet. Rechnen Sie dieses Ergebnis in diesem Browser nach, verfälschen Sie dann einen Datensatz und sehen Sie, wie die Prüfung scheitert."
+  "The relay is the server that collects everyone’s signed records and announces the result. Recompute that result in this browser, then tamper with one record and watch verification fail.": "Das Relay ist der Server, der die signierten Datensätze aller sammelt und das Ergebnis verkündet. Rechnen Sie dieses Ergebnis in diesem Browser nach, verfälschen Sie dann einen Datensatz und sehen Sie, wie die Prüfung scheitert.",
+  "<1/> kWh": "<1/> kWh",
+  "<1/> kWp": "<1/> kWp",
+  "Home battery": "Heimspeicher",
+  "Panels on the roof": "Module auf dem Dach",
+  "Solar array": "Solaranlage"
 };

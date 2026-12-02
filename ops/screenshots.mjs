@@ -143,6 +143,8 @@ try {
     await click("#ceiling-next");
     await site();
     await until(visible("choices"), "terms step");
+    await pause(900);
+    await shot("02b-your-terms", size);
     // The page's own default terms: the highest price the budget covers, any group the supplier serves.
     await click("#review");
     await until(visible("preview"), "pledge ready to confirm");

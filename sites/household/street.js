@@ -347,20 +347,21 @@ const tiersByGroup = () => [...offer.tiers].sort((a, b) => a.min_group - b.min_g
 function buildTierMeter() {
   const tiers = tiersByGroup();
   const scale = tiers.at(-1).min_group + 3;
-  // Labels hang from their cut, one row each, so neighbouring tiers never collide.
+  // Labels hang from their cut on one row; on narrow screens each tier gets its own row,
+  // so neighbouring tiers never collide (see .tm-label in ledger.css).
   const cuts = tiers.map((tier, i) => {
     const at = tier.min_group / scale * 100 + '%';
     const cut = h('i', {class: 'tm-cut'});
     const label = h('span', {class: 'tm-label'}, t('{n}+ homes', {n: tier.min_group}) + ' · ', h('b', {text: pounds(tier.price_minor)}));
     cut.style.left = at;
     label.style.right = (100 - tier.min_group / scale * 100) + '%';
-    label.style.top = (i * 1.2 + .4) + 'rem';
+    label.style.setProperty('--row', i);
     return {tier, cut, label};
   });
   const fill = h('div', {class: 'tm-fill'});
   const next = h('p', {class: 'tm-next'});
   const labels = h('div', {class: 'tm-labels', 'aria-hidden': 'true'}, ...cuts.map((c) => c.label));
-  labels.style.height = (cuts.length * 1.2 + .6) + 'rem';
+  labels.style.setProperty('--rows', cuts.length);
   el('tiers').replaceChildren(h('div', {class: 'tm-bar'}, fill, ...cuts.map((c) => c.cut)), labels, next);
   return {scale, cuts, fill, next};
 }

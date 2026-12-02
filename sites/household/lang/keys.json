@@ -1011,12 +1011,6 @@
   ]
  },
  {
-  "key": "Twenty homes on a street with solar panels on their roofs: nineteen neighbours have pledged, and number 20 is yours.",
-  "where": [
-   "index.html"
-  ]
- },
- {
   "key": "Two simulated suppliers. No account and no AI key needed. Sunmere is cheaper below 20 homes and from 30; Lumenfold is cheaper from 20 to 29. The guided demo uses Lumenfold to show the price drop. Either card below opens a street for its own offer.",
   "where": [
    "index.html"
@@ -1039,14 +1033,6 @@
   "key": "Why you can trust the result",
   "where": [
    "index.html"
-  ]
- },
- {
-  "key": "You",
-  "where": [
-   "index.html",
-   "street.html",
-   "viz/scan.js"
   ]
  },
  {
@@ -2267,6 +2253,18 @@
   ]
  },
  {
+  "key": "<1/> kWh",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "<1/> kWp",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
   "key": "<1/> On the website",
   "where": [
    "street.html"
@@ -2491,6 +2489,12 @@
   ]
  },
  {
+  "key": "Home battery",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
   "key": "Home solar · Group offers",
   "where": [
    "street.html"
@@ -2565,6 +2569,12 @@
  },
  {
   "key": "On the website: what a household sees and does",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "Panels on the roof",
   "where": [
    "street.html"
   ]
@@ -2653,6 +2663,12 @@
  },
  {
   "key": "Smallest group you’ll join<1/><2>Public. Try 21 and watch the plot.</2>",
+  "where": [
+   "street.html"
+  ]
+ },
+ {
+  "key": "Solar array",
   "where": [
    "street.html"
   ]
@@ -2839,6 +2855,13 @@
   "key": "Why keep it private? If your real budget were public, a supplier could price up to it.",
   "where": [
    "street.html"
+  ]
+ },
+ {
+  "key": "You",
+  "where": [
+   "street.html",
+   "viz/scan.js"
   ]
  },
  {
