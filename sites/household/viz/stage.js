@@ -569,7 +569,7 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       if (street && st.proj === 'street') scan.update(street.model);
       if (audited && report && (st.audit || 0) >= 4) fullScan?.update(report.model);
     }
-    projNote.textContent = audited ? t('Each dot is a home: up is the most it will pay, right is the smallest group it needs. The rule tries the largest group first and settles at the first price that enough homes accept.')
+    projNote.textContent = audited ? t('Each dot is a home: up is the most it will pay, right is the smallest group it needs. A home accepts any tier below and to the right of its dot. The rule tries the largest group first and settles at the first one enough homes accept.')
       : t('The settlement rule, run in this page over the published terms.');
     const rows = [];
     const agree = (ok) => [ok ? '=' : '≠', ok ? t('they agree') : t('they differ'), ok ? 'checked' : 'bad'];

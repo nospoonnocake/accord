@@ -145,4 +145,4 @@ code { font: .88rem/1.4 ui-monospace, Consolas, monospace; color: var(--ink) }
 crowd-checkout { margin-top: 1.4rem; --cc-accent: #0f3b33; --cc-on-accent: #bfe3cf; --cc-ink: #0f3b33; --cc-muted: #4c6660; --cc-line: #d5e4dc; --cc-card: #e8f4ed; --cc-good: #0f8a6a; --cc-radius: 0; --cc-font: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif }
 
 .tally-hero text { fill: var(--sun) }
-.tally-hero .tally-key span { white-space: nowrap }
+.tally-hero .tally-key { flex-wrap: wrap; gap: .4rem 2rem }

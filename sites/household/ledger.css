@@ -633,7 +633,7 @@ main.verify { padding-top: 0 }
 .checks li.fail .mark { color: var(--fail) }
 .verify :is(.why, .explain), .watch { font-style: normal }
 /* Scenario buttons: the active one is filled */
-.verify .actions.choices button[aria-pressed="true"] { background: var(--ink); color: var(--page) !important; border-color: var(--ink) }
+.verify .actions.choices button[aria-pressed="true"] { color: var(--cyan) !important; font-weight: 800; text-decoration: underline 2px; text-underline-offset: .3em }
 /* Tour: callouts in the text face, upright; the chart's own controls hidden inside the board */
 .xr-callout { font: 500 .98rem/1.45 var(--sans) }
 .xr-truth[data-truth="private"] { font-style: normal }
@@ -659,3 +659,27 @@ header .motion-option input { accent-color: var(--band-muted) }
   .site .actions.bar button { flex: 1 1 auto }
 }
 .rs-plain { font: 500 1.05rem/1.45 var(--sans) !important; font-style: normal !important }
+/* Round 11: dusk street, roofs lifted off the sky, an opaque pavement */
+.street-art .roof, .street-art .chimney { fill: #4a5f9c }
+.street-art .pv-line { stroke: #4a5f9c }
+.street-art .pavement { fill: #33457a; opacity: 1 }
+.street-art .sun { opacity: 1 }
+.street-art { overflow: hidden }
+/* Round 11 */
+.more-scenarios > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem }
+.more-scenarios > summary small { grid-column: 1 }
+.more-scenarios > summary::after { grid-column: 2; grid-row: 1 / span 2; align-self: center }
+.xr-region[data-region="vault"] { border: 1px solid var(--line); border-top: 4px solid var(--sun) }
+.xr-kind { font-family: var(--sans) !important; letter-spacing: 0 }
+/* The hero's checks read as a sequence, not a second numbered nav */
+.verify-flow li::before { content: "→"; font: 600 1.1rem/1 var(--sans) }
+/* Chart labels get a halo so lines never cut through them */
+.scan text { paint-order: stroke; stroke: var(--scan-bg, var(--page)); stroke-width: 4px; stroke-linejoin: round }
+.xr-board .scan { --scan-bg: var(--stage-solid, var(--panel-2)) }
+/* A pass is a plain line with a margin tick; only failures get the rule */
+.verdict.pass, .receipt-result[data-outcome="in"] { box-shadow: none; border-top-width: 1px !important }
+:root[data-theme="dark"] .home .trust { --bandbg: #f0b73e }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .trust { --bandbg: #f0b73e } }
+.checks-fold { margin: 0 0 1.4rem }
+.checks-fold > summary { cursor: pointer; padding: .4rem 0; color: var(--muted); font: 500 .95rem/1.4 var(--sans) }
+.checks-fold > summary:hover { color: var(--ink) }

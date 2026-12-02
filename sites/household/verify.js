@@ -212,7 +212,7 @@ function render(target, report, extras = {}) {
   heading.textContent = t('How the group was found');
   const explain = document.createElement('p');
   explain.className = 'explain';
-  explain.textContent = t('Each dot is a household: up is the most it will pay, right is the smallest group it needs. Starting from everyone, the rule tries each group size downwards and settles at the first size where enough households accept that size and its price.');
+  explain.textContent = t('Each dot is a household: up is the most it will pay, right is the smallest group it needs. A household accepts any tier below and to the right of its dot. Starting from everyone, the rule tries each group size downwards and settles at the first size where enough households accept that size and its price.');
   const table = document.createElement('table');
   // Built as elements, not markup, so a translation can only ever be text.
   const head = table.createTHead().insertRow();
@@ -253,7 +253,16 @@ function render(target, report, extras = {}) {
   details.append(summary, wrap);
   const scan = scans[target];
   if (extras.evidence) evidence.update(extras.evidence);
-  root.append(verdict, list, ...(extras.evidence ? [evidence.el] : []), heading, explain, ...(report.trace ? [scan.el] : []), details);
+  // When every check passes, the list folds under one line; a failure keeps it open.
+  let checks = list;
+  if (report.checks.every(c => c.ok)) {
+    checks = document.createElement('details');
+    checks.className = 'checks-fold';
+    const summary = document.createElement('summary');
+    summary.textContent = t('All {n} checks passed: show them', {n: report.checks.length});
+    checks.append(summary, list);
+  }
+  root.append(verdict, checks, ...(extras.evidence ? [evidence.el] : []), heading, explain, ...(report.trace ? [scan.el] : []), details);
   if (report.trace) {
     scan.update(scanModel({offer: report.offer, approvals: report.approvals, rejected: report.rejected,
       missing: extras.missing || [], claimed: extras.claimed || null, trace: report.trace, format: report.format}));

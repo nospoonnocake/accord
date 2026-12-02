@@ -168,7 +168,7 @@ function updateGuide() {
     const waiting = !last && index >= limit;
     // The note itself is on the stage, beside what it describes. The bar says how to move.
     text.textContent = waiting ? t('Waiting for the relay to answer…')
-      : last ? t('That’s all of it. Click anywhere to go back to the website.') : t('Click anywhere to continue, or press →.');
+      : last ? t('That’s all of it. Click anywhere to go back to the website.') : (matchMedia('(pointer: coarse)').matches ? t('Tap anywhere to continue.') : t('Click anywhere to continue, or press →.'));
     // One numbered counter on the page: the step rail. The tour shows its place as marks.
     const counter = el('guide-count');
     counter.textContent = count > 1 ? '■'.repeat(index + 1) + '□'.repeat(count - index - 1) : '';

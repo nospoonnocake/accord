@@ -1,37 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360">
 <style>
-text{font:600 12px "Segoe UI",system-ui,sans-serif;fill:#5e584d}
-.bg{fill:none}.ink{fill:none;stroke:#1d1b17;stroke-width:1.6;stroke-linejoin:round}.fine{fill:none;stroke:#1d1b17;stroke-width:1}
-.pv{fill:url(#pv);stroke:#1d1b17;stroke-width:1}.bat{fill:url(#bat);stroke:#1d1b17;stroke-width:1.6}
-.dim{fill:none;stroke:#b5401b;stroke-width:1}.dimt{fill:#b5401b}.ground{stroke:#1d1b17;stroke-width:1.6}.earth{fill:url(#earth)}
+text{font:600 12px "Inter","Segoe UI",system-ui,sans-serif;fill:#5e584d}
+.wall{fill:#f6efe2;stroke:#13254d;stroke-width:2}.side{fill:#ead9c0}.roof{fill:#4a5f9c}.pv{fill:#4c7cf0}.pvl{fill:none;stroke:#2f4682;stroke-width:1}
+.win{fill:#f2a531}.frame{fill:none;stroke:#13254d;stroke-width:2}.door{fill:#13254d}.chim{fill:#4a5f9c}
+.bat{fill:#13254d}.batl{fill:none;stroke:#7fa0ff;stroke-width:2}.ground{stroke:#15171d;stroke-width:2}
+.dim{fill:none;stroke:#d9480f;stroke-width:1}.dimt{fill:#d9480f}
 </style>
-<defs>
-<pattern id="pv" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#dfe3ea"/><path d="M0 0V6" stroke="#24405e" stroke-width="2"/></pattern>
-<pattern id="bat" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#fbf9f4"/><path d="M0 2.5H5" stroke="#1d1b17" stroke-width="1.2"/></pattern>
-<pattern id="earth" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0V8" stroke="#8a8273" stroke-width="1"/></pattern>
-</defs>
-<rect class="bg" width="480" height="360"/>
-<rect class="earth" x="36" y="286" width="408" height="14"/>
 <path class="ground" d="M36 286H444"/>
-<path class="ink" d="M112 286V186H352V286"/>
-<path class="ink" d="M100 186 168 104H296L364 186Z"/>
-<path class="pv" d="M170.0 116H191.6L176.7 146H145.2Z"/>
-<path class="pv" d="M195.6 116H217.2L212.2 146H180.7Z"/>
-<path class="pv" d="M221.2 116H242.8L247.8 146H216.2Z"/>
-<path class="pv" d="M246.8 116H268.4L283.3 146H251.8Z"/>
-<path class="pv" d="M272.4 116H294.0L318.8 146H287.3Z"/>
-<path class="pv" d="M140.2 152H173.7L159.8 180H117.0Z"/>
-<path class="pv" d="M177.7 152H211.2L206.6 180H163.8Z"/>
-<path class="pv" d="M215.2 152H248.8L253.4 180H210.6Z"/>
-<path class="pv" d="M252.8 152H286.3L300.2 180H257.4Z"/>
-<path class="pv" d="M290.3 152H323.8L347.0 180H304.2Z"/>
-<rect class="fine" x="140" y="200" width="40" height="44"/><path class="fine" d="M160 200v44M140 222h40"/>
-<rect class="fine" x="284" y="200" width="40" height="44"/><path class="fine" d="M304 200v44M284 222h40"/>
-<path class="ink" d="M214 286V236h36v50"/>
-<rect class="bat" x="368" y="214" width="34" height="72"/>
-<path class="dim" d="M352 250h16" stroke-dasharray="3 3"/>
-<path class="dim" d="M112 310H352M112 304v12M352 304v12"/>
-<text class="dimt" x="232" y="330" text-anchor="middle">4 kWp array · 10 panels</text>
-<path class="dim" d="M414 214V286M408 214h12M408 286h12"/>
-<text class="dimt" x="424" y="254">5 kWh</text>
+<rect class="chim" x="276" y="80" width="18" height="34"/>
+<rect class="wall" x="112" y="186" width="240" height="100"/>
+<path class="roof" d="M100 186 168 104H296L364 186Z"/>
+<path class="pv" d="M173.5 116H194.5L180.6 144H150.3Z"/><path class="pv" d="M197.5 116H218.5L213.9 144H183.6Z"/><path class="pv" d="M221.5 116H242.5L247.1 144H216.9Z"/><path class="pv" d="M245.5 116H266.5L280.4 144H250.1Z"/><path class="pv" d="M269.5 116H290.5L313.7 144H283.4Z"/><path class="pv" d="M145.4 150H177.6L163.7 178H122.1Z"/><path class="pv" d="M180.6 150H212.9L208.2 178H166.7Z"/><path class="pv" d="M215.9 150H248.1L252.8 178H211.2Z"/><path class="pv" d="M251.1 150H283.4L297.3 178H255.8Z"/><path class="pv" d="M286.4 150H318.6L341.9 178H300.3Z"/>
+<rect class="win" x="140" y="206" width="44" height="36"/><path class="frame" d="M140 206h44v36h-44zM162 206v36M140 224h44"/>
+<rect class="win" x="280" y="206" width="44" height="36"/><path class="frame" d="M280 206h44v36h-44zM302 206v36M280 224h44"/>
+<rect class="door" x="214" y="226" width="36" height="60"/>
+<rect class="bat" x="366" y="226" width="30" height="60"/><path class="batl" d="M373 240h16M373 250h16M373 260h16"/>
+<path class="dim" d="M406 226V286M402 226h8M402 286h8"/><text class="dimt" x="414" y="260">5 kWh</text>
+<path class="dim" d="M168 304H296M168 300v8M296 300v8"/><text class="dimt" x="232" y="322" text-anchor="middle">4 kWp array · 10 panels</text>
 </svg>

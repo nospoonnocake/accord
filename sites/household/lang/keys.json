@@ -603,7 +603,7 @@
   ]
  },
  {
-  "key": "<1>After it settles.</1> Every household keeps a signed receipt, and the supplier gets one list: who is in, at one price. In this version an approval is a signed, conditional commitment, not a payment; taking a card hold that is charged only if the group closes is the next step.",
+  "key": "<1>After it settles.</1> Every household keeps a signed receipt, and the supplier gets one list: who is in, at one price. No money moves in this demo.",
   "where": [
    "index.html"
   ]
@@ -975,7 +975,7 @@
   ]
  },
  {
-  "key": "The relay, a shared server, runs one rule: the largest group whose members all accept its size and price goes ahead. If all 20 accept £8,500, all 20 pay £8,500; if only 19 do, they pay £8,900. Anyone can re-run it.",
+  "key": "The relay, a shared server, runs one rule: the largest group whose members all accept its size and price goes ahead. If all 20 accept £8,500, all 20 pay £8,500; if only 19 do, they pay £8,900. Anyone can re-run it, so nobody has to trust the relay.",
   "where": [
    "index.html"
   ]
@@ -2303,7 +2303,7 @@
   ]
  },
  {
-  "key": "A pledge commits you to nothing. To buy, each household <1>approves</1> the supplier’s signed offer, and only approvals count when the group settles.",
+  "key": "A pledge shows interest: it moves the projected price, and commits you to nothing. To buy, each household <1>approves</1> the supplier’s signed offer, and only approvals count when the group settles.",
   "where": [
    "street.html"
   ]
@@ -3534,6 +3534,12 @@
   ]
  },
  {
+  "key": "Tap anywhere to continue.",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "That budget stays in this browser. Continue when you’re happy with it.",
   "where": [
    "street.js"
@@ -4456,6 +4462,12 @@
   ]
  },
  {
+  "key": "All {n} checks passed: show them",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "At £33 only the 20 flexible homes qualify, short of 25. At £28 a group of 40 is needed, and there are only 38. No deal.",
   "where": [
    "verify.js"
@@ -4504,7 +4516,7 @@
   ]
  },
  {
-  "key": "Each dot is a household: up is the most it will pay, right is the smallest group it needs. Starting from everyone, the rule tries each group size downwards and settles at the first size where enough households accept that size and its price.",
+  "key": "Each dot is a household: up is the most it will pay, right is the smallest group it needs. A household accepts any tier below and to the right of its dot. Starting from everyone, the rule tries each group size downwards and settles at the first size where enough households accept that size and its price.",
   "where": [
    "verify.js"
   ]
@@ -5710,7 +5722,7 @@
   ]
  },
  {
-  "key": "Each dot is a home: up is the most it will pay, right is the smallest group it needs. The rule tries the largest group first and settles at the first price that enough homes accept.",
+  "key": "Each dot is a home: up is the most it will pay, right is the smallest group it needs. A home accepts any tier below and to the right of its dot. The rule tries the largest group first and settles at the first one enough homes accept.",
   "where": [
    "viz/stage.js"
   ]
