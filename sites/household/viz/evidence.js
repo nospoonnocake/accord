@@ -44,14 +44,14 @@ export function createEvidence() {
       ? row(t('Highest price'), h('span', null, h('s', {text: f(before)}), ' → ', h('strong', {text: f(entry.record.max_price_minor)})), {bad: true, extra: h('span', {class: 'ev-tag', text: t('altered')})})
       : row(t('Highest price'), priceText);
 
-    const recordCard = card(t('Approval {number} · held here', {number: index + 1}), 'home',
+    const recordCard = card(ack ? t('Approval {number} · log entry #{seq}', {number: index + 1, seq: ack.seq}) : t('Approval {number} · held here', {number: index + 1}), 'home',
       row(t('Signer'), clip(entry.record.signer, 8, 4), {mono: true}),
       priceRow,
       row(t('Smallest group'), String(entry.record.min_group)),
       row(t('Signature'), tick(recordSigOk, t('household key'), t('does not verify')), {bad: !recordSigOk}));
     const ackCard = card(ack ? t('Relay acknowledgement #{seq}', {seq: ack.seq}) : t('Relay acknowledgement'), 'relay',
       row(t('Received'), ack ? ack.received_at.replace('T', ' ').replace(/\.\d+Z|Z$/, ' UTC') : '—'),
-      row(t('Content hash'), clip(ack?.record_hash || '—', 10, 0), {mono: true}),
+      row(t('Fingerprint'), clip(ack?.record_hash || '—', 10, 0), {mono: true}),
       row(t('Signature'), tick(ackSigOk, t('relay key'), t('does not verify'))));
     const computedCard = card(t('Recomputed here'), 'home',
       row(t('Result'), h('strong', {text: result(computed, f)}), {bad: !sameResult}),

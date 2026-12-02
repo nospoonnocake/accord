@@ -235,36 +235,23 @@ export function sceneBeats({tape, format, ceilingHits}, name) {
   const still = rest(tape);
 
   if (name === 'offer') {
+    // The first look is kept to the public log: what it is, what is in it, and that this
+    // browser checked it. The vault and the workbench wait until there is something in them.
     const S = tape.street;
     const beats = [
-      B({id: 'map', frame: 'map', focus: CORE, m: 'vault', set: {...still, sigs: !S, offer: 0, proj: S ? 'street' : 'live'}, at: 'map',
-        say: t('Where data lives. Left of the dashed line is your browser: a private vault and a workbench. Right of it is public: the relay and its log.')}),
-      B({id: 'key', frame: 'home', focus: ['vault'], at: 'key', truth: 'checked',
-        say: (tape) => t('Your browser has made a signing key for this street.') + (tape.keyExtractable === false ? ' ' + t('The private half can’t be exported.') : '')}),
+      B({id: 'map', frame: 'map', focus: ['log'], m: 'log', set: {...still, sigs: !S, offer: 0, proj: S ? 'street' : 'live'}, at: 'map',
+        say: t('Every offer, pledge and approval on this street is a signed entry in a public log. The relay keeps the log: a server that stores the records and can’t change them without being caught. In these notes, ✓ marks what your browser checked itself and ○ what only the relay says.')}),
     ];
     if (S) beats.push(
-      B({id: 'log', frame: 'send', focus: ['log'], at: 'log', truth: 'relay',
+      B({id: 'log', frame: 'log', focus: ['log'], at: 'log', truth: 'relay',
         say: () => S.total === 1
           ? t('It asked the relay for a fresh street. The log holds {n} record: the supplier’s offer, then a pledge and an approval from each of {neighbours} neighbours.', {n: S.total, neighbours: S.neighbours})
           : t('It asked the relay for a fresh street. The log holds {n} records: the supplier’s offer, then a pledge and an approval from each of {neighbours} neighbours.', {n: S.total, neighbours: S.neighbours})}),
       B({id: 'sigs', set: {sigs: true}, at: 'log', truth: 'checked', motion: 1800,
-        say: () => S.ok === S.total ? t('Checked here: all {n} signatures verify.', {n: S.total}) : t('Checked here: {count} of {total} signatures verify.', {count: S.ok, total: S.total})}),
-      B({id: 'keys', at: 'log', truth: 'code',
-        say: t('The relay made these neighbours’ keys itself, for the demo. A key proves who signed, not that a home exists.')}));
+        say: () => S.ok === S.total ? t('Checked here: all {n} signatures verify: the offer, then a pledge and an approval from each of {neighbours} neighbours.', {n: S.total, neighbours: S.neighbours}) : t('Checked here: {count} of {total} signatures verify.', {count: S.ok, total: S.total})}));
     beats.push(
-      B({id: 'offer', frame: 'deal', focus: ['offer'], set: {offer: 1, sigs: true}, at: 'offerSeal', truth: 'checked', motion: 1500,
-        say: (tape) => t('{supplier}’s offer is signed by the key this page has pinned for it.', {supplier: data(tape.offer.supplier.name)})}),
-      B({id: 'tiers', set: {offer: 2}, at: 'offerRule', truth: 'checked',
-        say: t('Its price never rises as the group grows. The relay refuses an offer whose price does.')}));
-    if (S) beats.push(
-      B({id: 'street', focus: ['proj'], at: 'compare',
-        say: () => (settled(S.computed)
-          ? t('The settlement rule over the {n} pledges, computed here: {size} at {price}.', {n: S.pledges, size: S.computed.size, price: format(S.computed.price_minor)})
-          : t('The settlement rule over the {n} pledges, computed here: no deal.', {n: S.pledges})) +
-          (S.agrees ? ' ' + t('The relay’s summary says the same.') : ' ' + t('The relay’s summary says otherwise.'))}));
-    beats.push(
-      B({id: 'agent', frame: 'send', focus: ['log'], at: 'log', truth: 'code',
-        say: t('An agent can read this street through three read-only tools. It can’t sign. Only this page can, and only when you say so.')}));
+      B({id: 'offer', frame: 'deal', focus: ['offer'], set: {offer: 2, sigs: true}, at: 'offerSeal', truth: 'checked', motion: 1500,
+        say: (tape) => t('{supplier}’s offer is signed by the key this page has pinned for it, and its price never rises as the group grows.', {supplier: data(tape.offer.supplier.name)})}));
     return beats;
   }
 

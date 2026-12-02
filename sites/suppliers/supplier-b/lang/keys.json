@@ -1,0 +1,284 @@
+[
+ {
+  "key": "<1/> each from 12 homes",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "<1/> each from 30 homes",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "<1>Sunmere Solar</1> is simulated: a supplier for the <2>Accord</2> demo. The other simulated supplier is <3>Lumenfold Solar</3>.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "A simulated supplier for the Accord demo. Nothing here is for sale.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Accord demo",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Can an AI assistant read this offer?",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Household demo",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Language",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Loading agent settings…",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Loading published terms…",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Neighbourhood solar · Home batteries",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Neighbours sign up with the price they’ll accept. Nobody pays a penny unless the group closes at a price every member agreed to.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Our group offer",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "See the group offer",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Simulated supplier",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Source and protocol rules",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone, and the bigger the group, the bigger the saving.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Sunmere Solar · a simulated supplier in the Accord demo",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Sunmere Solar is a simulated supplier in the Accord demo. It publishes a signed group offer for rooftop solar with battery storage that any agent can read and check.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Sunshine, shared by the street",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Try our assistant (needs your own AI provider key)",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Yes. Agents (AI assistants that can shop for someone) read our signed offer straight from <1>offer.json</1>, and ask our own assistant through one read-only action described in <2>agent-manifest.json</2> and <3>agent-mcp.json</3>. They only make contact after their own user allows it.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Your messages go to the AI provider you choose. Keep your address and budget out of chat.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "4 kWp solar panels and a 5 kWh battery, installed",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Dark mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Light mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Lumenfold Solar (simulated)",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Sunmere Solar (simulated)",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Switch to dark mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Switch to light mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "{n} homes",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "{saving} less each than with {n}",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Group offer · {id}",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Join a group for this offer",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Offer closes",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Offer hash",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Opens the Accord household demo on a simulated street. It checks this exact signed record, by its hash, before you can join. Nothing is bought.",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "per home when {n} or more homes join",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Published at {place}. Any site can check the signature against our key.",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Signed by {supplier}",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Signing key",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Smallest group",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "The signed record, as agents read it",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "The supplier returned an unrecognised offer.",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Unsigned",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Choose your provider in AI model settings to ask about this offer.",
+  "where": [
+   "site.js"
+  ]
+ },
+ {
+  "key": "The assistant could not load.",
+  "where": [
+   "site.js"
+  ]
+ }
+]

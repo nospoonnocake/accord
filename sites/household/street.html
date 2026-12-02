@@ -4,7 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://accord-relay.accord-relay.workers.dev; form-action 'none'; base-uri 'none'">
-  <title>Your demo street · Accord Coalition Protocol</title>
+  <title>Your demo street · Accord</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your demo street · Accord">
+  <meta property="og:description" content="Join a simulated street as the twentieth household: set a private budget, sign your terms, and check the settlement yourself.">
+  <meta property="og:image" content="https://accord-household.pages.dev/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./theme.js"></script>
   <script src="./lang.js"></script>
   <link rel="stylesheet" href="./site.css">
@@ -12,6 +18,7 @@
   <link rel="stylesheet" href="./tour.css">
   <link rel="stylesheet" href="./walk.css">
   <link rel="stylesheet" href="./board.css">
+  <link rel="stylesheet" href="./ledger.css">
   <script type="module" src="./street.js"></script>
 </head>
 <body class="walk">
@@ -32,7 +39,7 @@
     <div class="board-tabs">
       <button id="view-site" type="button" class="tab" aria-pressed="true"><b>1</b> On the website</button>
       <button id="view-back" type="button" class="tab" aria-pressed="false" disabled><b>2</b> Behind the scenes</button>
-      <span class="truth-key" aria-label="How to read what happens behind the scenes">
+      <span class="truth-key" aria-label="How to read what happens behind the scenes"><span class="truth-title">Key:</span>
         <span class="xr-truth" data-truth="checked">checked here</span>
         <span class="xr-truth" data-truth="relay">relay says</span>
         <span class="xr-truth" data-truth="code">published code</span>
@@ -64,7 +71,7 @@
               <div class="price-cell"><strong id="price">—</strong> projected per home</div>
             </div>
             <svg id="connections" viewBox="0 0 440 118" aria-hidden="true" hidden>
-              <defs><g id="house-node"><path d="m-13 0 13-11 13 11M-10-2v14h20V-2M-3 12V4h6v8"/></g></defs>
+              <defs><g id="house-node"><rect x="-10" y="-9" width="20" height="18"/><path d="M-10 0 -1 -9M-10 9 8 -9M-1 9 10 -2"/></g></defs>
               <path class="network-bus" d="M24 59H414"/>
               <g id="members"></g>
             </svg>
@@ -116,14 +123,14 @@
             <p class="lede">This is your private ceiling. It stays in this browser and only acts as a safety catch: the page won’t let you sign a price above it.</p>
           </div>
           <div class="ceiling-field">
-            <label for="ceiling">Your private ceiling (£)</label>
+            <label for="ceiling">Your budget (£)</label>
             <input id="ceiling" type="number" min="0.01" step="0.01" inputmode="decimal" autocomplete="off" placeholder="Not set" required>
             <span class="hint">Any made-up figure will do for the demo. Type one, drag the ruler, or <button id="ceiling-example" type="button" class="linkish">use an example</button>.</span>
           </div>
           <div id="ceiling-ruler"></div>
           <p id="ceiling-says" class="says"></p>
           <div class="pvp">
-            <div class="pvp-private"><p class="viz-label"><span class="lock" aria-hidden="true"></span> Stays in this browser</p><p><strong id="pvp-ceiling"></strong> your ceiling</p></div>
+            <div class="pvp-private"><p class="viz-label"><span class="lock" aria-hidden="true"></span> Stays in this browser</p><p><strong id="pvp-ceiling"></strong> your budget</p></div>
             <div class="pvp-public"><p class="viz-label">Published, if you confirm</p><p><strong id="pvp-public"></strong> <span id="pvp-public-note"></span></p></div>
           </div>
           <p class="note">Why keep it private? If your real budget were public, a supplier could price up to it.</p>
@@ -140,7 +147,7 @@
             <p class="lede" id="instructions"></p>
           </div>
           <div class="fields">
-            <label>Most you’ll pay per home<select id="band"></select><span class="hint">Public. It can’t be above your ceiling.</span></label>
+            <label>Most you’ll pay per home<select id="band"></select><span class="hint">Public. One of the supplier’s prices, at or below your budget. Everyone pays the price the group reaches, not the most they accept, so a higher figure never costs more.</span></label>
             <label>Smallest group you’ll join<input id="minimum" type="number" min="1" step="1" value="20" required><span class="hint">Public. Try 21 and watch the plot.</span></label>
           </div>
           <div id="whatif-wrap" class="whatif fx" hidden>
@@ -160,13 +167,13 @@
             <p hidden>Supplier offer <code id="approval-offer-reference"></code></p>
             <p class="lede" id="review-lede"></p>
           </div>
-          <p id="terms" class="order-kind"></p>
           <dl class="order">
             <div><dt>You’re buying</dt><dd id="order-product"></dd></div>
             <div><dt>From</dt><dd id="order-supplier"></dd></div>
             <div class="is-public"><dt>Made public</dt><dd id="public-limit"></dd></div>
-            <div class="is-private"><dt><span class="lock" aria-hidden="true"></span> Kept private</dt><dd><span id="private-limit"></span> <small>your ceiling</small></dd></div>
+            <div class="is-private"><dt><span class="lock" aria-hidden="true"></span> Kept private</dt><dd><span id="private-limit"></span> <small>your budget</small></dd></div>
           </dl>
+          <p id="terms" class="order-kind"></p>
           <details><summary>The exact signed record that would be sent</summary><pre id="record"></pre></details>
           <div id="review-actions" class="actions bar" hidden><button id="confirm">Confirm pledge</button> <button id="cancel" class="quiet">Cancel</button></div>
         </section>
@@ -177,8 +184,12 @@
             <h2 id="sent-heading" tabindex="-1">Your pledge is counted</h2>
             <p class="lede" id="sent-lede"></p>
           </div>
-          <p id="price-flip" class="price-flip" aria-hidden="true" hidden><span class="old"></span><span class="arrow">→</span><span class="new"></span><span class="for"></span></p>
           <p>A pledge commits you to nothing. To buy, each household <strong>approves</strong> the supplier’s signed offer, and only approvals count when the group settles.</p>
+          <p id="price-flip" class="price-flip" aria-hidden="true" hidden><span class="old"></span><span class="arrow">→</span><span class="new"></span><span class="for"></span></p>
+          <div class="invite" id="invite">
+            <p><strong>Bring someone onto this street.</strong> Whoever opens this link joins the same street from their own browser, with their own key, and can pledge and approve before the group closes.</p>
+            <p class="invite-row"><input id="invite-url" type="url" readonly aria-label="Link to this street"> <button id="invite-copy" type="button" class="quiet">Copy link</button></p>
+          </div>
           <div class="actions bar"><button id="approve-next" data-next>Continue to approval</button> <button id="skip" class="quiet">Stop here, don’t approve</button></div>
         </section>
 
@@ -186,6 +197,7 @@
           <div class="ch-head">
             <p class="kicker">Step 5 of 6 · Settle</p>
             <h2 id="finish-heading" tabindex="-1">Wait for the group to close</h2>
+            <p class="note" id="finish-shared">Closing the group settles it for everyone on this street, including anyone you invited.</p>
             <p class="lede" id="finish-lede">A real group closes when the supplier’s offer expires. In this demo you can close it now. The relay then finds the largest group whose members all accept its size and price, and signs the result.</p>
           </div>
           <div class="actions bar"><button id="close">Close the group now</button></div>
@@ -207,11 +219,12 @@
             <p id="verification" role="status"></p>
             <div id="breakit" class="breakit" hidden>
               <p class="kicker">Then break it</p>
-              <p>Each of these changes a copy in this browser and runs the same five checks on it. Nothing is sent.</p>
+              <p>Each of these changes a copy in this browser and runs the same checks on it again. Nothing is sent.</p>
               <div class="actions">
                 <button id="wi-hide" class="quiet">Hide a neighbour’s approval</button>
                 <button id="wi-dropped" class="quiet">What if the relay had dropped you?</button>
                 <button id="wi-absent" class="quiet">What if a neighbour hadn’t approved?</button>
+                <button id="wi-walkaway" class="quiet">What if neighbours walked away?</button>
                 <button id="wi-restore" class="quiet">Back to the published records</button>
               </div>
               <p id="wi-status" role="status"></p>
@@ -229,7 +242,7 @@
                 <li>This page learned the relay’s key from the relay when the street was created. It wasn’t pinned.</li>
               </ul>
             </section>
-            <p class="next-links"><a id="log">View this street’s signed log</a> · <a id="verify-link">Try more cheats on the verifier →</a> · <a href="./">Ask your agent about this street →</a></p>
+            <p class="next-links"><a id="log">View this street’s signed log</a> · <a id="verify-link">Try more cheats on the verifier →</a> · <a href="./#get-offer">Ask your agent about this street →</a></p>
           </div>
         </section>
 

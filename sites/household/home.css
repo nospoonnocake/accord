@@ -1,78 +1,141 @@
 /* The main page only. site.css is shared with the street and verifier pages, so what is
-   specific to this page lives here. The page is dark; the assistant panel is light, like the
-   product page in the guided demo. */
+   specific to this page lives here. One sheet of paper: chapters under heavy rules, figures
+   drawn like a plan, and the one accent kept for what you can do. */
 
-/* ---- Hero ------------------------------------------------------------------------------------ */
+/* ---- Header ----------------------------------------------------------------------------------- */
 
-body.home::before {
-  background: linear-gradient(90deg, rgba(var(--scrim),.95), rgba(var(--scrim),.88) 36%, rgba(var(--scrim),.35) 54%, transparent 66%),
-              var(--scene) center top / cover no-repeat, var(--page);
-}
-.home .solar-hero { min-height: clamp(25rem, 58vh, 35rem) }
-.home .solar-hero > div { width: min(45%, 31rem) }
-.eyebrow { margin: 0 0 .8rem; font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--amber) }
-.home .solar-hero h1 { font-size: clamp(3rem, 5.2vw, 4.6rem) }
-.home .solar-hero .intro { max-width: 47ch; margin: 1.1rem 0 1.4rem; font-size: 1.08rem; color: var(--intro) }
+.home header { align-items: center; padding: 1.1rem 0 .9rem; border-bottom: 1px solid var(--line) }
+.home header .brand { font: 600 1.35rem/1 var(--serif); letter-spacing: -.01em }
+
+/* ---- Hero: what this is, and the street it is about ------------------------------------------- */
+
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.5rem 4rem; align-items: start; padding: 3.2rem 0 1rem }
+.eyebrow { margin: 0 0 1rem; font-size: .78rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan) }
+.hero h1 { font-size: clamp(3rem, 5.4vw, 4.9rem); line-height: .98; letter-spacing: -.03em }
+.hero .intro { max-width: 44ch; margin: 1.3rem 0 1.6rem; font-size: 1.12rem; line-height: 1.6; color: var(--intro) }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 0 }
-.home .ghost-link { display: inline-block; padding: .65rem 1rem; border: 1px solid color-mix(in srgb, var(--cyan) 60%, transparent); border-radius: .4rem; background: var(--ghost-bg); color: var(--cyan); font-weight: 600; text-decoration: none }
-.home .ghost-link:hover { border-color: var(--cyan) }
-.hero-note { max-width: 47ch; margin: .95rem 0 0; font-size: .9rem; color: var(--muted) }
+.home .primary-link { padding: .8rem 1.25rem; border-radius: var(--r) }
+.home .ghost-link { display: inline-block; padding: .8rem 1.1rem; border: 1px solid var(--ink); border-radius: var(--r); color: var(--ink); font-weight: 600; text-decoration: none }
+.home .ghost-link:hover { background: var(--ink); color: var(--page) }
+.hero-note { max-width: 46ch; margin: 1rem 0 0; font-size: .9rem; color: var(--muted) }
 
-/* ---- How a group deal works ----------------------------------------------------------------- */
+/* The street, drawn as a plan: plots on both sides of a road, numbered like a real street.
+   Hatched footprints have pledged; number 20, dashed, is yours. */
+.deal { margin: .4rem 0 0; padding: 0 }
+.deal-label { margin: 0 0 .6rem; font-size: .78rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; color: var(--muted) }
+.plan { display: block; width: 100%; height: auto; color: var(--ink); font: 600 11px var(--sans) }
+.plan .road { fill: var(--track) }
+.plan .road-line { stroke: var(--page); stroke-width: 1.5; stroke-dasharray: 10 8 }
+.plan .lot { fill: none; stroke: var(--hair-2); stroke-width: 1 }
+.plan .home { fill: url(#plan-hatch); stroke: currentColor; stroke-width: 1.3 }
+.plan .hatch { stroke: currentColor; stroke-width: 1.1; opacity: .55 }
+.plan .hatch-you { stroke: var(--cyan); stroke-width: 1.4 }
+.plan text { fill: var(--muted); text-anchor: middle; font-variant-numeric: tabular-nums }
+.plan .you .lot { stroke: var(--cyan); stroke-dasharray: 4 3; stroke-width: 1.4 }
+.plan .you .home { fill: none; stroke: var(--cyan); stroke-dasharray: 4 3 }
+.plan .you text { fill: var(--cyan); font-weight: 750 }
+.deal[data-joined="true"] .plan .you .home { fill: url(#plan-hatch-you); stroke-dasharray: none }
+.deal[data-joined="true"] .plan .you .lot { stroke-dasharray: none }
+.deal-key { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; margin: .7rem 0 0; font-size: .86rem; color: var(--muted) }
+.deal-key span::before { content: ""; display: inline-block; width: .9rem; height: .65rem; margin-right: .45rem; vertical-align: -.05rem; border: 1.2px solid var(--ink);
+  background: repeating-linear-gradient(45deg, color-mix(in srgb, var(--ink) 55%, transparent) 0 1px, transparent 1px 4px) }
+.deal-key .deal-key-you::before { border: 1.2px dashed var(--cyan); background: none }
+.deal[data-joined="true"] .deal-key-you::before { border-style: solid; background: repeating-linear-gradient(45deg, var(--cyan) 0 1px, transparent 1px 4px) }
 
-.home main > section > h2 { font-size: 1.5rem; line-height: 1.25 }
-.how-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.1rem 0 0; padding: 0 }
-.how-steps li { padding: 1rem 1.1rem 1.1rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--tile) }
-.how-n { display: grid; place-items: center; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--cyan); color: var(--on-accent); font-size: .9rem; font-weight: 700 }
-.how-steps h3 { margin: .7rem 0 .35rem; font-size: 1.08rem; line-height: 1.3 }
-.how-steps p { margin: 0; font-size: .95rem; color: var(--muted) }
-
-/* The street graphic: 19 homes in, and what the twentieth does to the price. */
-.deal { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.2rem 2.2rem; align-items: center; margin-top: 1.1rem; padding: 1.2rem 1.3rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--tile) }
-.deal p { margin: 0 }
-.deal-label { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
-.deal-houses { display: block; width: 100%; max-width: 34rem; margin: .7rem 0 .6rem; color: var(--cyan); --wall: color-mix(in srgb, var(--cyan) 14.9%, transparent) }
-.deal-wall { fill: var(--wall); stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round }
-.deal-panel { fill: currentColor; stroke: none }
-.deal-door { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round }
-.deal-houses .you { color: var(--amber); --wall: transparent; stroke-dasharray: 3 3 }
-.deal[data-joined="true"] .deal-houses .you { --wall: color-mix(in srgb, var(--amber) 25.1%, transparent); stroke-dasharray: none }
-.deal-key { display: flex; flex-wrap: wrap; gap: .3rem 1.3rem; font-size: .88rem; color: var(--muted) }
-.deal-key span::before { content: ""; display: inline-block; width: .7rem; height: .7rem; margin-right: .45rem; border: 1.5px solid var(--cyan); border-radius: .15rem; background: color-mix(in srgb, var(--cyan) 14.9%, transparent) }
-.deal-key .deal-key-you::before { border: 1.5px dashed var(--amber); background: none }
-.deal[data-joined="true"] .deal-key-you::before { border-style: solid; background: color-mix(in srgb, var(--amber) 25.1%, transparent) }
-.deal-count { font-size: .95rem; color: var(--muted) }
-.deal-count b { color: var(--ink) }
-.deal-figure { font-size: clamp(2.6rem, 5vw, 3.4rem); font-weight: 650; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--bright) }
-.deal[data-joined="true"] .deal-figure { color: var(--bright-warm) }
-.deal-tiers { list-style: none; display: grid; gap: .35rem; margin: .7rem 0 .9rem; padding: 0 }
-.deal-tiers li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .5rem; padding: .4rem .7rem; border: 1px solid var(--line); border-radius: .4rem; font-size: .92rem; color: var(--muted) }
+.deal-price { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .2rem 1.6rem; align-items: end; margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--line) }
+.deal-price p { margin: 0 }
+.deal-count { grid-column: 1 / -1; font-size: .9rem; color: var(--muted) }
+.deal-count b { color: var(--ink); font-variant-numeric: tabular-nums }
+.deal-figure { font: 500 clamp(2.8rem, 5vw, 3.6rem)/1 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--bright) }
+.deal[data-joined="true"] .deal-figure { color: var(--cyan) }
+.deal-tiers { list-style: none; display: grid; gap: 0; margin: 0; padding: 0; align-self: end }
+.deal-tiers li { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .55rem; padding: .35rem 0; border-bottom: 1px solid var(--hair); font-size: .9rem; color: var(--muted) }
+.deal-tiers li:first-child { border-top: 1px solid var(--hair) }
 .deal-tiers b { font-variant-numeric: tabular-nums; color: var(--ink) }
-.deal-tiers span { margin-left: auto; font-size: .74rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--amber) }
-.deal-tiers .is-reached { border-color: color-mix(in srgb, var(--cyan) 50.2%, transparent) }
-.deal-tiers .is-reached span { color: var(--cyan) }
-#deal-join { padding: .65rem 1.1rem; border: 1px solid var(--cyan); border-radius: .4rem; background: var(--cyan); color: var(--on-accent); font: inherit; font-weight: 650; cursor: pointer }
+.deal-tiers span { margin-left: auto; font-size: .74rem; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.deal-tiers .is-reached span { color: var(--ink) }
+.deal-tiers #deal-top:not(.is-reached) span { color: var(--cyan) }
+#deal-join { grid-column: 1 / -1; justify-self: start; margin-top: 1rem; padding: .7rem 1.1rem; border: 1px solid var(--cyan); border-radius: var(--r); background: var(--cyan); color: var(--on-accent); font: inherit; font-weight: 650; cursor: pointer }
 #deal-join[aria-pressed="true"] { background: transparent; color: var(--cyan) }
-.deal-result { margin-top: .7rem !important; font-size: .95rem; color: var(--ink) }
+.deal-result { grid-column: 1 / -1; margin-top: .6rem !important; font-size: .95rem; color: var(--ink) }
 @media (prefers-reduced-motion: no-preference) {
-  body:not(:has(#pause-scene:checked)) :is(.deal-wall, .deal-figure) { transition: fill .5s ease, color .4s ease }
-  body:not(:has(#pause-scene:checked)) .deal[data-joined="true"] .deal-houses .you { animation: deal-join .6s ease-out }
+  body:not(:has(#pause-scene:checked)) .deal-figure { transition: color .4s ease }
+  body:not(:has(#pause-scene:checked)) .deal[data-joined="true"] .plan .you .home { animation: deal-join .6s ease-out }
 }
-@keyframes deal-join { from { opacity: .3 } }
+@keyframes deal-join { from { opacity: .2 } }
+
+/* ---- Chapters --------------------------------------------------------------------------------- */
+
+.home main > section > h2 { font-size: clamp(1.7rem, 2.6vw, 2.1rem) }
+.lede { max-width: 64ch; margin: .6rem 0 0; color: var(--muted); font-size: 1.02rem }
+
+/* How it works: three numbered columns under hairlines, no boxes. */
+.how-steps { list-style: none; counter-reset: how; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin: 1.6rem 0 0; padding: 0 }
+.how-steps li { counter-increment: how; padding-top: .9rem; border-top: 1px solid var(--line) }
+.how-steps li::before { content: counter(how, decimal-leading-zero); display: block; font: 500 2.2rem/1 var(--serif); color: var(--cyan); font-variant-numeric: tabular-nums }
+.how-steps h3 { margin: .7rem 0 .4rem; font-size: 1.2rem; line-height: 1.3 }
+.how-steps p { margin: 0; font-size: .97rem; color: var(--muted) }
 
 /* ---- A look at the guided demo --------------------------------------------------------------- */
 
-.tour-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin: 1.2rem 0 }
-.home main a.tour-shot { display: grid; align-content: start; gap: .7rem; color: var(--muted); font-size: .95rem; text-decoration: none }
-.tour-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: .5rem; box-shadow: 0 10px 34px var(--shadow-2) }
-.tour-shot:hover img { border-color: var(--cyan) }
-.tour-shot b { display: block; color: var(--ink) }
+.tour-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; margin: 1.6rem 0 }
+.home main a.tour-shot { display: grid; align-content: start; gap: .8rem; color: var(--muted); font-size: .95rem; text-decoration: none }
+.tour-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--ink) }
+.tour-shot:hover img { outline: 2px solid var(--cyan); outline-offset: 3px }
+.tour-shot b { display: block; font: 600 1.05rem/1.3 var(--serif); color: var(--ink) }
 .tour-actions { align-items: center }
 .tour-actions .hero-note { margin: 0 }
 
-/* ---- Ask the supplier: the steps ------------------------------------------------------------- */
+/* ---- Compare offers found in the index -------------------------------------------------------- */
 
-.optional-tag { display: inline-block; margin: 0 0 .7rem; padding: .2rem .7rem; border: 1px solid color-mix(in srgb, var(--amber) 50.2%, transparent); border-radius: 999px; font-size: .8rem; font-weight: 650; color: var(--amber) }
+.find .eyebrow { margin-bottom: .5rem }
+.find-steps { list-style: none; counter-reset: find; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; margin: 1.4rem 0 1.6rem; padding: 0 }
+.find-steps li { counter-increment: find; position: relative; padding: .8rem 0 0 2.2rem; border-top: 1px solid var(--line); font-size: .95rem; color: var(--muted) }
+.find-steps li::before { content: counter(find); position: absolute; left: 0; top: .62rem; font: 500 1.35rem/1 var(--serif); color: var(--cyan) }
+.find-steps b { color: var(--ink) }
+.find-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 0 }
+.find-actions .hero-note { margin: 0 }
+#find-offers { padding: .65rem 1.3rem; border: 1px solid var(--cyan); border-radius: var(--r); background: var(--cyan); color: var(--on-accent); font: inherit; font-weight: 650; cursor: pointer }
+#find-offers:hover:not(:disabled) { filter: brightness(1.1) }
+#find-offers:disabled { opacity: .6; cursor: progress }
+#find-status:empty { display: none }
+#find-status { margin: .9rem 0 0; color: var(--muted) }
+.found-offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.6rem; margin-top: 1.8rem }
+.found-offers:empty { display: none }
+.found-offers .offer-card { align-content: start }
+#offer-compare:empty, .offer-compare:empty { display: none }
+#offer-compare { overflow-x: auto }
+.offer-compare { width: 100%; margin-top: 1.6rem; border-collapse: collapse; font-size: .95rem }
+.offer-compare caption { padding: 0 0 .6rem; text-align: left; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted) }
+.offer-compare :is(th, td) { padding: .65rem .8rem .65rem 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top }
+.offer-compare tbody tr:last-child :is(th, td) { border-bottom: 2px solid var(--ink) }
+.offer-compare thead th { border-top: 2px solid var(--ink); color: var(--muted); font-size: .8rem; font-weight: 650; letter-spacing: .04em }
+.offer-compare tbody th { font-weight: 650; color: var(--ink) }
+.offer-compare td { font: 500 1.15rem/1.2 var(--serif); font-variant-numeric: tabular-nums; color: var(--ink) }
+.offer-compare td.is-none { font: 400 .85rem/1.3 var(--sans); color: var(--muted) }
+.offer-compare td.is-best { color: var(--cyan) }
+.compare-tag { display: block; margin-top: .15rem; font: 650 .7rem/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase }
+@media (max-width: 44rem) { .offer-compare { font-size: .85rem } .offer-compare :is(th, td) { padding: .5rem .45rem } }
+/* Two cards side by side are narrow: the signature badge goes under the name, not beside it. */
+.found-offers .offer-head { grid-template-columns: 1fr }
+.found-offers .offer-head .offer-verified { grid-column: 1; grid-row: auto; justify-self: start; margin: .45rem 0 .2rem }
+.found-offers .offer-head .offer-product { font-weight: 650 }
+.offer-action a { display: inline-block; padding: .7rem 1.2rem; border-radius: var(--r); background: #b5401b; color: #fff !important; font-weight: 650; text-decoration: none }
+.offer-action a:hover { background: #8f3214 }
+
+/* ---- Ask the supplier: the fold and the steps ------------------------------------------------ */
+
+.assistant-fold { margin-top: 1.1rem }
+.assistant-fold > summary { display: inline-flex; align-items: center; gap: .5rem; padding: .6rem 1.1rem; border: 1px solid color-mix(in srgb, var(--cyan) 60%, transparent); border-radius: var(--r); background: var(--ghost-bg); color: var(--cyan); font-weight: 650; cursor: pointer; list-style: none }
+.assistant-fold > summary::-webkit-details-marker { display: none }
+.assistant-fold > summary::after { content: "▾"; font-size: .85em }
+.assistant-fold[open] > summary::after { content: "▴" }
+.assistant-fold > summary:hover { border-color: var(--cyan) }
+.assistant-fold .fold-close, .assistant-fold[open] .fold-open { display: none }
+.assistant-fold[open] .fold-close { display: inline }
+
+
+.optional-tag { display: inline-block; margin: 0 0 .7rem; padding: .2rem .7rem; border: 1px solid color-mix(in srgb, var(--amber) 50.2%, transparent); border-radius: var(--r); font-size: .8rem; font-weight: 650; color: var(--amber) }
 .lede { max-width: 66ch; margin: .5rem 0 0; color: var(--muted) }
 .steps { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.4rem; margin: 1.2rem 0 1.1rem; padding: 0 }
 .steps li { display: flex; align-items: center; gap: .5rem; font-size: .92rem; color: var(--muted) }
@@ -86,47 +149,47 @@ body.home::before {
 
 /* ---- The light panel that holds the steps and the assistant ---------------------------------- */
 
-#agent-app { --ns-muted: #5b6f67; --ns-border: #d3dcd3; --ns-fg: #17332b; --ns-msgbg: #f2f5ee; --ns-panelbg: #fbfcf8;
-  display: grid; gap: 1.3rem; padding: clamp(1rem, 3vw, 1.6rem); border-radius: .6rem; overflow: visible; background: #fbfcf8; color: #17332b }
+#agent-app { --ns-muted: #5e584d; --ns-border: #d3ccbc; --ns-fg: #1d1b17; --ns-msgbg: #efeadf; --ns-panelbg: #fbf9f4;
+  display: grid; gap: 1.3rem; padding: clamp(1rem, 3vw, 1.6rem); border-radius: var(--r); overflow: visible; background: #fbf9f4; color: #1d1b17 }
 /* On the light page the panel needs an edge to stand apart from the card it sits in. */
-:root[data-theme="light"] #agent-app { border: 1px solid #d3dcd3 }
-#agent-app a { color: #17685a }
-#agent-app :is(a, button, input, select, summary, [tabindex]):focus-visible { outline: 3px solid #9a5b12; outline-offset: 2px }
+:root[data-theme="light"] #agent-app { border: 1px solid #d3ccbc }
+#agent-app a { color: #b5401b }
+#agent-app :is(a, button, input, select, summary, [tabindex]):focus-visible { outline: 3px solid #8a5507; outline-offset: 2px }
 #agent-app .step-block { min-width: 0; scroll-margin-top: 1.5rem }
-#agent-app .step-block + .step-block { padding-top: 1.3rem; border-top: 1px solid #e3e9e1 }
+#agent-app .step-block + .step-block { padding-top: 1.3rem; border-top: 1px solid #e8e2d5 }
 #agent-app .step-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem }
 #agent-app .step-title { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .65rem; margin: 0; font-size: 1.12rem; line-height: 1.3 }
-#agent-app .step-title span { padding: .12rem .55rem; border: 1px solid #c3cfc5; border-radius: 999px; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: #4a5f56 }
+#agent-app .step-title span { padding: .12rem .55rem; border: 1px solid #c9c1b1; border-radius: var(--r); font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; color: #5e584d }
 /* Where the visitor is: the current step is filled, finished ones are ticked, later ones are quiet. */
-#agent-app .step-block[data-state="current"] .step-title span { border-color: #205647; background: #205647; color: #fff }
+#agent-app .step-block[data-state="current"] .step-title span { border-color: #b5401b; background: #b5401b; color: #fff }
 #agent-app .step-block[data-state="error"] .step-title span { border-color: #b42318; background: #b42318; color: #fff }
-#agent-app .step-block[data-state="done"] .step-title span { border-color: #1a7a4b; color: #14633c }
+#agent-app .step-block[data-state="done"] .step-title span { border-color: #2c6a3b; color: #2c6a3b }
 #agent-app .step-block[data-state="done"] .step-title span::before { content: "✓ " }
-#agent-app .step-block[data-state="todo"] .step-title { color: #4a5f56 }
+#agent-app .step-block[data-state="todo"] .step-title { color: #5e584d }
 #agent-app .step-later { display: none }
 /* Until a provider is connected, the later steps fold down to what they will hold. */
 #agent-app[data-step="connect"] #step-request .block-note,
 #agent-app[data-step="connect"] #step-chat .block-note:not(.step-later),
 #agent-app[data-step="connect"] #step-chat [data-ns-slot="chat"] { display: none }
 #agent-app[data-step="connect"] .step-later { display: block }
-#agent-app[data-step="connect"] #request { border-color: #9fb3a6; background: #fff; color: #205647 }
-#agent-app[data-step="connect"] #request:hover { background: #eef3ec }
-#agent-app[data-step="connect"] #offer-status { font-weight: 400; color: #3d5249 }
-#agent-app .block-note { max-width: 70ch; margin: .45rem 0 0; font-size: .95rem; color: #3d5249 }
-#agent-app #status, #agent-app #offer-status { margin: .6rem 0 0; color: #23382f }
+#agent-app[data-step="connect"] #request { border-color: #b3ab9b; background: #fff; color: #b5401b }
+#agent-app[data-step="connect"] #request:hover { background: #efeadf }
+#agent-app[data-step="connect"] #offer-status { font-weight: 400; color: #5e584d }
+#agent-app .block-note { max-width: 70ch; margin: .45rem 0 0; font-size: .95rem; color: #5e584d }
+#agent-app #status, #agent-app #offer-status { margin: .6rem 0 0; color: #1d1b17 }
 #agent-app #offer-status { font-weight: 600 }
-#agent-app #step-connect.is-nudged { outline: 3px solid #9a5b12; outline-offset: .55rem; border-radius: .3rem }
-#agent-app #request { min-height: 2.9rem; margin-top: .9rem; padding: .75rem 1.4rem; border: 1px solid #205647; background: #205647; color: #fff; font-weight: 650 }
-#agent-app #request:hover:not(:disabled) { background: #17463a }
-#agent-app #request:disabled { opacity: 1; border-color: #c9d4cc; background: #c9d4cc; color: #33483f; cursor: progress }
+#agent-app #step-connect.is-nudged { outline: 3px solid #8a5507; outline-offset: .55rem; border-radius: var(--r) }
+#agent-app #request { min-height: 2.9rem; margin-top: .9rem; padding: .75rem 1.4rem; border: 1px solid #b5401b; background: #b5401b; color: #fff; font-weight: 650 }
+#agent-app #request:hover:not(:disabled) { background: #8f3214 }
+#agent-app #request:disabled { opacity: 1; border-color: #d3ccbc; background: #d3ccbc; color: #5e584d; cursor: progress }
 
 /* The runtime's own pieces. Its stylesheet is added after this one, so these carry the id. */
 #agent-app .ns-header { padding: 0; border-bottom: 0 }
 #agent-app .ns-title { display: none }
 #agent-app .ns-llmbadge { margin-left: 0; font-size: .8rem }
 #agent-app:not([data-dev="true"]) .ns-action-status { display: none }
-#ai-settings { margin-top: .7rem; border: 1px solid #d3dcd3; border-radius: .5rem; background: #fff; font-size: .9rem }
-#ai-settings > summary { padding: .65rem .9rem; font-weight: 650; color: #17332b; cursor: pointer }
+#ai-settings { margin-top: .7rem; border: 1px solid #d3ccbc; border-radius: var(--r); background: #fff; font-size: .9rem }
+#ai-settings > summary { padding: .65rem .9rem; font-weight: 650; color: #1d1b17; cursor: pointer }
 #agent-app .ns-settings-body { gap: .55rem; padding: .2rem .9rem .9rem; font-size: .88rem }
 #agent-app .ns-settings-body :is(input, select) { padding: .5rem .6rem; font-size: .9rem }
 #agent-app .ns-settings-body button { padding: .55rem .95rem; font-size: .9rem; font-weight: 600 }
@@ -136,11 +199,11 @@ body.home::before {
 #agent-app [data-ns-slot="chat"] > .ns-chat { height: auto; min-height: 0; background: #fff }
 #agent-app .ns-msgs { min-height: 4.5rem; max-height: min(28rem, 60vh) }
 #agent-app .ns-msg { font-size: .95rem }
-#agent-app .ns-consent { box-sizing: border-box; width: 100%; max-width: 100%; padding: 1rem 1.1rem; border: 2px solid #9a5b12; background: #fff8e6; scroll-margin: 6rem }
-#agent-app .ns-consent:has(.ns-consent-actions) { box-shadow: 0 0 0 4px #ffc88580 }
+#agent-app .ns-consent { box-sizing: border-box; width: 100%; max-width: 100%; padding: 1rem 1.1rem; border: 2px solid #8a5507; background: #fbf1dc; scroll-margin: 6rem }
+#agent-app .ns-consent:has(.ns-consent-actions) { box-shadow: 0 0 0 4px #e3b05c66 }
 #agent-app .ns-consent-title { margin-bottom: .2rem; font-size: 1.02rem }
 #agent-app :is(.ns-consent-sub, .ns-consent-req) { font-size: .85rem }
-#agent-app .ns-consent-req { color: #3d4a44 }
+#agent-app .ns-consent-req { color: #5e584d }
 #agent-app .ns-consent-actions { flex-wrap: wrap; gap: .6rem; margin-top: .7rem }
 #agent-app .ns-consent-actions button { min-height: 2.75rem; padding: .6rem 1.4rem; font-size: .95rem }
 /* peer.js asks on every request, so an "always" answer would promise something this page does not do. */
@@ -159,44 +222,44 @@ body.home::before {
 #offer:empty { display: none }
 #step-offer:has(#offer:not(:empty)) :is(.offer-waiting, .offer-ghost) { display: none }
 /* An outline of the offer card, so the empty step shows what it will hold. */
-.offer-ghost { display: grid; gap: .8rem; max-width: 34rem; margin-top: .9rem; padding: 1rem 1.1rem; border: 1.5px dashed #b9c6bb; border-radius: .6rem }
+.offer-ghost { display: grid; gap: .8rem; max-width: 34rem; margin-top: .9rem; padding: 1rem 1.1rem; border: 1.5px dashed #c9c1b1; border-radius: var(--r) }
 .offer-ghost i { display: block; font-style: normal }
 .ghost-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem }
-.ghost-bar { width: 55%; height: .8rem; border-radius: .3rem; background: #dfe6dd }
+.ghost-bar { width: 55%; height: .8rem; border-radius: var(--r); background: #e2dccf }
 .ghost-head .ghost-bar { width: 40%; height: 1.1rem }
 .ghost-bar:last-of-type { width: 35% }
-.ghost-pill { padding: .2rem .7rem; border: 1px dashed #9fb3a6; border-radius: 999px; font-size: .78rem; font-weight: 650; white-space: nowrap; color: #4a5f56 }
+.ghost-pill { padding: .2rem .7rem; border: 1px dashed #b3ab9b; border-radius: var(--r); font-size: .78rem; font-weight: 650; white-space: nowrap; color: #5e584d }
 .ghost-tiers { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem }
-.ghost-tiers i { height: 3.4rem; border: 1px solid #dfe6dd; border-radius: .5rem; background: #f1f4ee }
-.ghost-button { width: 12rem; max-width: 70%; height: 2.5rem; border-radius: .45rem; background: #dfe6dd }
+.ghost-tiers i { height: 3.4rem; border: 1px solid #e2dccf; border-radius: var(--r); background: #efeadf }
+.ghost-button { width: 12rem; max-width: 70%; height: 2.5rem; border-radius: var(--r); background: #e2dccf }
 @media (prefers-reduced-motion: no-preference) {
   body:not(:has(#pause-scene:checked)) #agent-app[data-step="offer"] .offer-ghost { animation: ghost-wait 1.3s ease-in-out infinite alternate }
 }
 @keyframes ghost-wait { to { opacity: .45 } }
 #offer { margin-top: .8rem }
-.offer-card { display: grid; gap: 1rem; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #d3dcd3; border-radius: .6rem; background: #fff; color: #17332b }
+.offer-card { display: grid; gap: 1rem; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid #d3ccbc; border-top: 4px solid #1d1b17; border-radius: 0; background: #fbf9f4; color: #1d1b17 }
 .offer-card :is(h4, p, dl, ol) { margin: 0 }
 .offer-head { display: grid; grid-template-columns: 1fr auto; gap: .1rem 1rem; align-items: start }
 .offer-head > * { grid-column: 1 }
 .offer-card h4 { font-size: 1.35rem; line-height: 1.25 }
 .offer-card h4:focus { outline: none }
-:is(.offer-kicker, .offer-origin, .tier-when, .offer-facts dt, .offer-ref, .offer-note) { font-size: .88rem; color: #4f635a }
+:is(.offer-kicker, .offer-origin, .tier-when, .offer-facts dt, .offer-ref, .offer-note) { font-size: .88rem; color: #5e584d }
 .offer-origin { overflow-wrap: anywhere }
-.offer-head .offer-verified { grid-column: 2; grid-row: 1 / span 3; padding: .3rem .75rem; border: 1px solid #1a7a4b66; border-radius: 999px; background: #e7f4ec; color: #14633c; font-size: .82rem; font-weight: 650; white-space: nowrap }
+.offer-head .offer-verified { grid-column: 2; grid-row: 1 / span 3; padding: .3rem .75rem; border: 1px solid #2c6a3b66; border-radius: var(--r); background: #e6efe3; color: #2c6a3b; font-size: .82rem; font-weight: 650; white-space: nowrap }
 .offer-product { font-size: 1.05rem }
 .offer-tiers { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .7rem; padding: 0 }
-.offer-tiers li { display: grid; align-content: start; gap: .15rem; padding: .85rem 1rem; border: 1px solid #d3dcd3; border-radius: .5rem; background: #fbfcf8 }
-.offer-tiers .is-best { border-color: #17685a; box-shadow: 0 0 0 1px #17685a }
-.tier-price { font: 600 1.7rem/1.1 Georgia, serif; font-variant-numeric: tabular-nums }
-.tier-saving { margin-top: .2rem; font-size: .88rem; font-weight: 650; color: #14633c }
+.offer-tiers li { display: grid; align-content: start; gap: .15rem; padding: .85rem 1rem; border: 1px solid #d3ccbc; border-radius: var(--r); background: #fbf9f4 }
+.offer-tiers .is-best { border-color: #b5401b; box-shadow: 0 0 0 1px #b5401b }
+.tier-price { font: 500 1.7rem/1.1 var(--serif); font-variant-numeric: lining-nums tabular-nums }
+.tier-saving { margin-top: .2rem; font-size: .88rem; font-weight: 650; color: #2c6a3b }
 .offer-facts { display: flex; flex-wrap: wrap; gap: .5rem 2.2rem }
 .offer-facts dd { margin: 0; font-weight: 650 }
-.offer-ref code { overflow-wrap: anywhere; color: #17332b }
-.offer-action { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding-top: 1rem; border-top: 1px solid #e3e9e1 }
-#agent-app #join-offer { display: inline-block; padding: .75rem 1.25rem; border-radius: .45rem; background: #205647; color: #fff; font-weight: 650; text-decoration: none }
-#agent-app #join-offer:hover { background: #17463a }
+.offer-ref code { overflow-wrap: anywhere; color: #1d1b17 }
+.offer-action { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; padding-top: 1rem; border-top: 1px solid #e8e2d5 }
+#agent-app #join-offer { display: inline-block; padding: .75rem 1.25rem; border-radius: var(--r); background: #b5401b; color: #fff; font-weight: 650; text-decoration: none }
+#agent-app #join-offer:hover { background: #8f3214 }
 .offer-note { flex: 1 1 16rem }
-.offer-problem { padding: 1rem 1.1rem; border: 1px solid #f1b8b0; border-left: 4px solid #b42318; border-radius: .5rem; background: #fff5f3; color: #17332b }
+.offer-problem { padding: 1rem 1.1rem; border: 1px solid #f1b8b0; border-left: 4px solid #b42318; border-radius: var(--r); background: #fff5f3; color: #1d1b17 }
 .offer-problem h4 { margin: 0 0 .4rem; font-size: 1.1rem; color: #b42318 }
 .offer-problem h4:focus { outline: none }
 .offer-problem p { margin: .3rem 0 0 }
@@ -210,28 +273,32 @@ body.home::before {
 .home-foot nav { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem }
 
 @media (max-width: 60rem) {
-  .how-steps { grid-template-columns: 1fr }
-  .deal { grid-template-columns: 1fr }
-  .home .solar-hero > div { width: min(62%, 34rem) }
+  .hero { grid-template-columns: 1fr; padding-top: 2rem }
+  .how-steps { grid-template-columns: 1fr; gap: 1.2rem }
 }
 @media (max-width: 44rem) {
-  body.home::before {
-    background: linear-gradient(180deg, rgba(var(--scrim),.96) 0%, rgba(var(--scrim),.9) 58%, rgba(var(--scrim),.5) 78%, rgba(var(--scrim),.15) 100%),
-                var(--scene) 77% 46vh / auto clamp(26rem, 60vh, 38rem) no-repeat,
-                var(--sky);
-  }
   .home header .wide { display: none }
-  .home .solar-hero { min-height: 0; padding: .9rem 0 2rem }
-  .home .solar-hero > div { width: 100% }
-  .home .solar-hero h1 { font-size: clamp(2.45rem, 9vw, 3.8rem) }
-  .home .solar-hero .intro { max-width: none; margin: .8rem 0 1.1rem; font-size: 1rem }
+  .hero h1 { font-size: clamp(2.6rem, 11vw, 3.6rem) }
+  .hero .intro { margin: 1rem 0 1.2rem; font-size: 1.02rem }
   .hero-actions > a { flex: 1 1 100%; text-align: center }
+  .deal-price { grid-template-columns: 1fr }
   .tour-shots { grid-template-columns: 1fr }
-  .deal { padding: 1rem }
   #deal-join { width: 100% }
   .steps { display: grid; grid-template-columns: 1fr 1fr }
+  .find-steps { grid-template-columns: 1fr }
+  #find-offers { flex: 1 1 100% }
   .offer-head { grid-template-columns: 1fr }
-  .offer-head .offer-verified { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .5rem; border-radius: .5rem; white-space: normal }
+  .offer-head .offer-verified { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .5rem; white-space: normal }
   #agent-app #join-offer { flex: 1 1 100%; text-align: center }
   #agent-app #request { width: 100% }
 }
+
+/* ---- Offer slips: printed, stamped ------------------------------------------------------------ */
+
+.offer-card h4 { font-family: var(--serif); font-weight: 600; letter-spacing: -.005em }
+.offer-head .offer-verified { padding: .2rem .55rem; border: 1.5px solid #2c6a3b; border-radius: 0; background: none; color: #2c6a3b; font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase }
+.offer-tiers li { border-radius: 0; background: #fff }
+.offer-tiers .is-best { border-color: #b5401b; box-shadow: inset 0 3px 0 #b5401b }
+.optional-tag { border-radius: 0; border-color: currentColor }
+.assistant-fold > summary { border-color: var(--ink); color: var(--ink) }
+.assistant-fold > summary:hover { background: var(--ink); color: var(--page) }

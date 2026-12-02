@@ -39,6 +39,10 @@ const FRAMES = {
 const TOKEN = {w: 164, h: 34};
 const TICK = {cols: 13, size: 28, left: 16, top: 108};
 const SLOT_Y = 8;
+/** How far, in board units, a region must reach into the frame to count as on camera. */
+const IN_FRAME = 40;
+/** Room left under a region for the note docked along the bottom on a narrow screen, in pixels. */
+const DOCK_H = 140;
 
 const gatesFor = (kind) => [
   [t('Seen these exact bytes before?'), t('if so, return the same ack')],
@@ -106,7 +110,7 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
   const tray = h('div', {class: 'xr-tray'});
   const trayBlock = h('div', {class: 'xr-block'}, h('p', {class: 'xr-k', text: t('Receipts kept')}), tray);
   const vault = region('vault', heading(t('Vault')), truth('private', t('never leaves this browser')), t('Vault'),
-    h('div', {class: 'xr-block'}, h('p', {class: 'xr-k', text: t('Private ceiling')}), ceilingValue,
+    h('div', {class: 'xr-block'}, h('p', {class: 'xr-k', text: t('Your budget')}), ceilingValue,
       fine(t('Checked in this page against the tier you pick. No record has a field for it.'))), keyBlock, trayBlock);
 
   // Workbench: the record being built, or the ledger, a draft, or a settlement that came back
@@ -148,11 +152,12 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
   const tickBox = h('div', {class: 'xr-ticks'});
   const log = region('log', heading(t('Public log')), logCount, t('Public log'), relayKey, tickBox,
     h('ul', {class: 'xr-legend'},
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'offer'}), t('offer')),
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge'}), t('pledge')),
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'approval'}), t('approval')),
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1'}), t('checked here')),
-      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1', 'data-mine': '1'}), t('yours'))));
+      // Each entry is a log number; the key shows how each kind of entry is set.
+      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'offer', text: '1'}), t('offer')),
+      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', text: '2'}), t('pledge')),
+      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'approval', text: '3'}), t('approval')),
+      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1', text: '4'}), t('checked here')),
+      h('li', null, h('i', {class: 'xr-tick', 'data-type': 'pledge', 'data-ok': '1', 'data-mine': '1', text: '40'}), t('yours'))));
   tickBox.style.left = TICK.left + 'px';
   tickBox.style.top = TICK.top + 'px';
 
@@ -169,12 +174,12 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
   ];
   const ruleLine = (code) => { const value = h('em'); return {el: h('div', null, h('code', {text: code}), value), value}; };
   const rule = {
-    n: ruleLine(t('N = approvals that count')),
-    s: ruleLine(t('for s = N down to the minimum')),
-    p: ruleLine('  ' + t('p = tier price for a group of s')),
-    q: ruleLine('  ' + t('Q = those with max ≥ p and min ≤ s')),
-    ok: ruleLine('  ' + t('if |Q| ≥ s: settle Q at p')),
-    none: ruleLine(t('otherwise: no deal')),
+    n: ruleLine(t('Approvals that count')),
+    s: ruleLine(t('Try a group of')),
+    p: ruleLine('  ' + t('Price for that size')),
+    q: ruleLine('  ' + t('Who accepts that price and size')),
+    ok: ruleLine('  ' + t('Enough of them?')),
+    none: ruleLine(t('If no size works: no deal')),
   };
   const ruleBox = h('div', {class: 'xr-rule'}, ...Object.values(rule).map((line) => line.el));
   const auditCompare = h('dl', {class: 'xr-compare'});
@@ -280,22 +285,32 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     receipt: () => beside(R.audit, stages[4].li, 'l', 20),
   };
 
+  const frameRect = (name) => FRAMES[name] || {x: R[name].x - 10, y: R[name].y - 34, w: R[name].w + 20, h: R[name].h + 44};
   function setCamera(name) {
-    const rect = FRAMES[name] || {x: R[name].x - 10, y: R[name].y - 34, w: R[name].w + 20, h: R[name].h + 44};
+    const rect = frameRect(name);
     const vw = view.clientWidth, vh = view.clientHeight;
     if (!vw || !vh) return false;
-    const sc = Math.min(vw / rect.w, vh / rect.h, 1.3);
+    // A single region may be drawn larger than a multi-region frame, so it fills the stage.
+    const sc = Math.min(vw / rect.w, vh / rect.h, FRAMES[name] ? 1.3 : 1.7);
     // Stacked under the household view, a region sits at the top of its window, not floating mid-way.
-    const top = narrow() ? 8 : Math.max(0, (vh - rect.h * sc) / 2);
+    // The note docks along the bottom there, so centre the region in the space above it.
+    // A single region framed on its own starts at the top; a multi-region frame is centred.
+    const top = narrow() ? Math.max(8, (vh - DOCK_H - rect.h * sc) / 3) : Math.max(0, (vh - rect.h * sc) / 2);
     const next = {s: sc, tx: (vw - rect.w * sc) / 2 - rect.x * sc, ty: top - rect.y * sc};
     const moved = Math.abs(next.s - cam.s) > .001 || Math.abs(next.tx - cam.tx) > .5 || Math.abs(next.ty - cam.ty) > .5;
-    cam = next;
+    cam = {...next, frame: name};
     board.style.transform = `translate(${cam.tx.toFixed(1)}px, ${cam.ty.toFixed(1)}px) scale(${cam.s.toFixed(4)})`;
     board.dataset.lod = name === 'map' ? 'overview' : 'detail';
-    // Regions the camera isn't on can't take focus, so tabbing never drags the stage sideways.
+    // The boundary's label only reads whole when the frame has room either side of the line.
+    board.classList.toggle('boundary-off', !(rect.x + 30 < BOUNDARY && rect.x + rect.w - 30 > BOUNDARY));
+    // Regions the camera isn't on can't take focus, so tabbing never drags the stage sideways,
+    // and they fade out, so a neighbour cut off at the frame's edge never reads as broken.
     for (const [key, node] of Object.entries(regions)) {
       const r = R[key];
-      node.inert = !(r.x < rect.x + rect.w && r.x + r.w > rect.x && r.y < rect.y + rect.h && r.y + r.h > rect.y);
+      const overlap = Math.min(r.x + r.w, rect.x + rect.w) - Math.max(r.x, rect.x) > IN_FRAME
+        && Math.min(r.y + r.h, rect.y + rect.h) - Math.max(r.y, rect.y) > IN_FRAME;
+      node.inert = !overlap;
+      node.classList.toggle('is-off', !overlap);
     }
     return moved;
   }
@@ -312,8 +327,13 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
       chip.dataset.truth = st.truth || '';
       chip.textContent = {checked: t('checked here'), relay: t('relay says'), code: t('published code')}[st.truth] || '';
       if (narrow()) {
+        // Under the region the camera is on, so the note sits with what it describes instead
+        // of across a gap at the bottom of the window.
         callout.classList.add('is-docked');
-        callout.style.transform = '';
+        const rect = cam.frame && frameRect(cam.frame);
+        const below = rect ? (rect.y + rect.h) * cam.s + cam.ty + 10 : Infinity;
+        const room = view.clientHeight - callout.offsetHeight - 8;
+        callout.style.transform = below < room ? `translateY(${(below - room).toFixed(1)}px)` : '';
       } else {
         callout.classList.remove('is-docked');
         const a = typeof st.at === 'function' ? st.at(ANCHOR) : ANCHOR[st.at || 'map']();
@@ -482,7 +502,7 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
     const present = shown.filter((t) => !t.gone).length;
     logCount.textContent = shown.length ? t('{n} records', {n: present}) : t('loading');
     relayKey.textContent = tape?.relaySigner
-      ? t('Relay key {key}, first seen when this street was created. Not pinned.', {key: clip(tape.relaySigner, 6, 4)}) : '';
+      ? t('Relay key {key}: the ID of the relay, the shared server that stores everyone’s signed records.', {key: clip(tape.relaySigner, 6, 4)}) : '';
     const at = shown.findIndex((t) => t.seq === mine);
     return tickPos(at >= 0 ? at : shown.length);
   }
@@ -569,12 +589,11 @@ export function createStage(mount, {scan, fullScan, ceiling, ledger, draft, sour
   function drawRule() {
     const report = tape?.audit;
     const step = ruleStep;
-    rule.n.value.textContent = report ? 'N = ' + report.counted : '';
-    const least = tape?.offer?.min_group;
-    rule.s.el.firstChild.textContent = least != null ? t('for s = N down to {minimum}', {minimum: least}) : t('for s = N down to the minimum');
-    rule.s.value.textContent = step ? 's = ' + step.size : '';
-    rule.p.value.textContent = step ? 'p = ' + format(step.price_minor) : '';
-    rule.q.value.textContent = step ? '|Q| = ' + step.qualifying.length : '';
+    // The rule in words, biggest group first: each line's value is the step the plot shows.
+    rule.n.value.textContent = report ? String(report.counted) : '';
+    rule.s.value.textContent = step ? t('{n} homes', {n: step.size}) : '';
+    rule.p.value.textContent = step ? format(step.price_minor) : '';
+    rule.q.value.textContent = step ? String(step.qualifying.length) : '';
     rule.ok.value.textContent = !step ? '' : step.settles ? t('{count} ≥ {size} · settles', {count: step.qualifying.length, size: step.size})
       : t('{count} < {size} · try smaller', {count: step.qualifying.length, size: step.size});
     rule.ok.el.dataset.ok = step ? (step.settles ? '1' : '0') : '';

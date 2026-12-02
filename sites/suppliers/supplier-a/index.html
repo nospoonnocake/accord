@@ -1,11 +1,34 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumenfold Solar · Accord Coalition Protocol</title><link rel="stylesheet" href="site.css"><script type="module" src="site.js"></script></head>
-<body><header>Accord <span>/ Simulated supplier</span><label class="motion-option"><input id="pause-scene" type="checkbox"> Pause motion</label></header>
-<main><div class="solar-hero">
-  <div><h1>Lumenfold Solar</h1><p class="intro">Group pricing for rooftop solar panels and home battery storage.</p><a href="#offer-heading">View supplier terms ↓</a></div>
+<title>Lumenfold Solar · a simulated supplier in the Accord demo</title>
+<meta name="description" content="Lumenfold Solar is a simulated supplier in the Accord demo. It publishes a signed group offer for rooftop solar with battery storage that any agent can read and check.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><script src="lang.js"></script><link rel="stylesheet" href="site.css"><script type="module" src="site.js"></script></head>
+<body>
+<header class="top"><a class="brand" href="./" translate="no"><span class="logo" aria-hidden="true"></span>Lumenfold Solar</a><span class="sim">Simulated supplier</span>
+  <nav aria-label="Accord demo"><a href="https://accord-household.pages.dev/">Household demo</a><select class="lang-select" id="lang-select" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="es">Español</option></select></nav></header>
+<main>
+<div class="solar-hero">
+  <div><p class="eyebrow">Rooftop solar · Home batteries</p><h1>Rooftop solar, engineered for the whole street</h1>
+  <p class="intro">Panels and a battery for your home, for less when your street buys together. Our group price is a signed offer: your browser can check it came from us before you join.</p>
+  <p class="hero-actions"><a class="cta" href="#offer-heading">See the group offer</a></p>
+  <p class="note">A simulated supplier for the Accord demo. Nothing here is for sale.</p></div>
+  <svg class="array-art" viewBox="0 0 470 400" aria-hidden="true"><rect class="roof" x="40" y="40" width="388" height="316"/><rect class="pv" x="60" y="60" width="52" height="86"/><rect class="pv" x="118" y="60" width="52" height="86"/><rect class="pv" x="176" y="60" width="52" height="86"/><rect class="pv" x="234" y="60" width="52" height="86"/><rect class="pv" x="292" y="60" width="52" height="86"/><rect class="pv" x="350" y="60" width="52" height="86"/><rect class="pv" x="60" y="152" width="52" height="86"/><rect class="pv" x="118" y="152" width="52" height="86"/><rect class="pv" x="176" y="152" width="52" height="86"/><rect class="pv" x="234" y="152" width="52" height="86"/><rect class="pv" x="292" y="152" width="52" height="86"/><rect class="pv" x="350" y="152" width="52" height="86"/><rect class="pv" x="60" y="244" width="52" height="86"/><rect class="pv" x="118" y="244" width="52" height="86"/><rect class="pv" x="176" y="244" width="52" height="86"/><rect class="pv" x="234" y="244" width="52" height="86"/><rect class="pv" x="292" y="244" width="52" height="86"/><rect class="pv" x="350" y="244" width="52" height="86"/><path class="dim" d="M60 380H402M60 372v16M402 372v16"/><text x="231" y="396">6 × 1.0 m</text><path class="dim" d="M446 60V330M438 60h16M438 330h16"/><text x="458" y="200" transform="rotate(90 458 200)">3 × 1.7 m</text><rect class="bat" x="12" y="300" width="20" height="44"/><path class="bat-line" d="M16 334h12M16 324h12M16 314h12"/></svg>
 </div>
-<section aria-labelledby="offer-heading"><h2 id="offer-heading">Supplier offer</h2><p role="status" id="offer-status">Loading published terms…</p><div id="offer"></div></section>
-<section aria-labelledby="assistant-heading"><h2 id="assistant-heading">Agent assistant</h2>
-<p>Your messages go to your selected AI provider. Keep your address and budget out of chat.</p><p id="status" role="status">Loading agent settings…</p>
-<div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div><div data-ns-slot="settings"></div></div></section></main></body></html>
+
+<section aria-labelledby="offer-heading"><h2 id="offer-heading">Our group offer</h2>
+<p role="status" id="offer-status" class="lede">Loading published terms…</p><div id="offer"></div></section>
+
+<section aria-labelledby="agents-heading"><h2 id="agents-heading">For agents</h2>
+<p class="lede">Agents (AI assistants that can shop for someone) read this offer without scraping the page. A household’s assistant asks ours through a read-only action, after its own user allows the contact.</p>
+<ul class="endpoints">
+  <li><a href="./offer.json" translate="no">offer.json</a><span>The signed offer record</span></li>
+  <li><a href="./agent-manifest.json" translate="no">agent-manifest.json</a><span>What our agent can do, and who may call it</span></li>
+  <li><a href="./agent-mcp.json" translate="no">agent-mcp.json</a><span>The same action as an MCP tool</span></li>
+</ul>
+<details class="assistant-fold"><summary>Try our assistant (needs your own AI provider key)</summary>
+<p class="lede">Your messages go to the AI provider you choose. Keep your address and budget out of chat.</p><p id="status" role="status">Loading agent settings…</p>
+<div id="agent-app"><div data-ns-slot="header"></div><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div><div data-ns-slot="settings"></div></div></details></section>
+</main>
+<footer class="foot"><p><b>Lumenfold Solar</b> is simulated: a supplier for the <a href="https://accord-household.pages.dev/">Accord</a> demo. The other simulated supplier is <a href="https://accord-supplier-b.pages.dev/">Sunmere Solar</a>.</p>
+<p><a href="https://github.com/nospoonnocake/accord">Source and protocol rules</a></p></footer>
+</body></html>

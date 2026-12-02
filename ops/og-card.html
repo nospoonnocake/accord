@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- The household site's link preview (sites/household/og-image.png), 1200×630. Re-render with:
+     chrome --headless --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 --screenshot=sites/household/og-image.png ops/og-card.html -->
+<html lang="en-GB"><head><meta charset="utf-8"><title>Accord link preview</title>
+<style>
+  * { box-sizing: border-box }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden }
+  body { position: relative; background: #f3efe6; color: #1d1b17; font-family: "Segoe UI", system-ui, sans-serif }
+  .sheet { position: absolute; inset: 56px 72px 48px; display: grid; grid-template-rows: auto 1fr auto; border-top: 3px solid #1d1b17 }
+  .mast { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0 0; font-size: 20px; color: #5e584d }
+  .mast b { font: 600 30px/1 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; color: #1d1b17; letter-spacing: -.01em }
+  .body { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center }
+  h1 { margin: 0; font: 500 74px/.98 "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; letter-spacing: -.03em }
+  h1 em { font-style: italic; color: #b5401b }
+  .plan { width: 100% }
+  .price { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; padding-top: 10px; border-top: 1px solid #d3ccbc }
+  .price s { font: 500 40px/1 "Iowan Old Style", Palatino, Georgia, serif; color: #8a8273; text-decoration-color: #b5401b; text-decoration-thickness: 3px }
+  .price b { font: 500 56px/1 "Iowan Old Style", Palatino, Georgia, serif; color: #b5401b }
+  .price span { font-size: 20px; color: #5e584d; white-space: nowrap }
+  .foot { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid #d3ccbc; font-size: 19px; color: #5e584d }
+</style></head>
+<body>
+<div class="sheet">
+  <div class="mast"><b>Accord</b><span>An open protocol for group deals</span></div>
+  <div class="body">
+    <h1>One more home, and <em>every</em> home pays less.</h1>
+    <div>
+      <svg class="plan" viewBox="0 0 536 230" id="plan"></svg>
+      <div class="price"><span>19 homes</span><s>£8,900</s></div><div class="price"><span>20 homes</span><b>£8,500</b></div>
+    </div>
+  </div>
+  <div class="foot"><span>Each household signs its own terms. A rule anyone can re-run settles the deal.</span><span>accord-household.pages.dev</span></div>
+</div>
+<script>
+  const lots = [];
+  for (let c = 0; c < 10; c++) {
+    const x = 12 + c * 52;
+    for (const top of [true, false]) {
+      const n = top ? 2 * c + 1 : 2 * c + 2, you = n === 20;
+      const ly = top ? 10 : 138, hy = top ? 46 : 146, ty = top ? 32 : 208;
+      const ink = you ? '#b5401b' : '#1d1b17';
+      lots.push(`<rect x="${x}" y="${ly}" width="46" height="82" fill="none" stroke="${you ? '#b5401b' : '#cfc7b6'}" stroke-width="${you ? 1.6 : 1}"/>`,
+        `<rect x="${x + 7}" y="${hy}" width="32" height="38" fill="url(#${you ? 'hy' : 'h'})" stroke="${ink}" stroke-width="1.4"/>`,
+        `<text x="${x + 23}" y="${ty}" text-anchor="middle" font-size="12" font-weight="${you ? 750 : 600}" fill="${you ? '#b5401b' : '#5e584d'}">${n}</text>`);
+    }
+  }
+  document.getElementById('plan').innerHTML = `<defs><pattern id="h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#1d1b17" stroke-width="1.1" opacity=".55"/></pattern><pattern id="hy" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V5" stroke="#b5401b" stroke-width="1.4"/></pattern></defs>
+    <rect x="0" y="100" width="536" height="30" fill="#e2dccf"/><path d="M6 115H530" stroke="#f3efe6" stroke-width="1.5" stroke-dasharray="10 8"/>` + lots.join('');
+</script>
+</body></html>

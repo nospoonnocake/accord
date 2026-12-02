@@ -9,6 +9,8 @@
 //
 // Usage (repo root, Node 22, Chrome; set CHROME_PATH outside Windows):
 //   node ops/l10n-keys.mjs            write sites/household/lang/keys.json
+//   node ops/l10n-keys.mjs --site sites/suppliers/supplier-a
+//                                     the same for another site (its index.html only)
 //   node ops/l10n-keys.mjs --check    fail if keys.json is stale, or if a language file is
 //                                     missing a string, has one the site no longer uses, or
 //                                     has a translation whose {values} or <1>tags</1> differ
@@ -25,8 +27,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { waitForDevToolsPort } from "./chrome-port.mjs";
 
-const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "sites", "household");
-const PAGES = ["index.html", "street.html", "verify.html"];
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const siteArg = process.argv.includes("--site") ? process.argv[process.argv.indexOf("--site") + 1] : "sites/household";
+const SITE = path.resolve(ROOT, siteArg);
+const SITE_NAME = path.relative(ROOT, SITE).split(path.sep).join("/");
+const PAGES = SITE_NAME === "sites/household" ? ["index.html", "street.html", "verify.html"] : ["index.html"];
 const LANGUAGES = ["fr", "de", "pl", "es"];
 const check = process.argv.includes("--check");
 const problems = [];
@@ -129,7 +134,7 @@ const marks = (text) => [...String(text).matchAll(/\{\w+\}|<\/?\d+\/?>/g)].map((
 if (!check) {
   if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
   await writeFile(target, listing);
-  console.log(`Wrote sites/household/lang/keys.json: ${keys.length} strings`);
+  console.log(`Wrote ${SITE_NAME}/lang/keys.json: ${keys.length} strings`);
 } else {
   const current = await readFile(target, "utf8").catch(() => "");
   if (current.replace(/\r\n/g, "\n") !== listing) problems.push("lang/keys.json is out of date. Run: node ops/l10n-keys.mjs");
@@ -151,5 +156,5 @@ if (!check) {
     }
   }
   if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
-  console.log(`OK: ${keys.length} strings, translated into ${LANGUAGES.join(", ")}.`);
+  console.log(`OK: ${SITE_NAME}: ${keys.length} strings, translated into ${LANGUAGES.join(", ")}.`);
 }

@@ -3,64 +3,70 @@
    one. Pages add their own stylesheets on top. */
 
 :root {
-  /* Text, lines and accents */
-  --ink: #eaf8ff; --muted: #c3d5e3; --line: #35576f; --header-ink: #f0fbff;
-  --cyan: #8beefa; --amber: #ffc885; --violet: #b9a2ff; --green: #5fd69b; --red: #ff8a8a; --slate: #628295;
-  --on-accent: #05202d; --on-amber: #2a1a05; --on-red: #2a0808; --on-ink: #05202d; --hi-ink: #fff;
-  --bright: #9ff0ff; --bright-2: #d6fbff; --bright-warm: #ffd9a8; --code: #cfeaf7; --intro: #dbe8f1;
+  /* Type and shape. Square corners and hairlines: a ledger, not an app. */
+  --serif: "Iowan Old Style", Charter, "Sitka Text", "Sitka Small", Cambria, Georgia, serif;
+  --display: "Iowan Old Style", Charter, "Sitka Banner", "Sitka Heading", Cambria, Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", sans-serif;
+  --r: 2px;
+  /* Text, lines and accents. --cyan is the one accent (a warm vermilion); the name stays
+     because every stylesheet and drawing reads it. */
+  --ink: #ece6da; --muted: #aaa294; --line: #3b3832; --header-ink: #f3eee4;
+  --cyan: #d8572f; --amber: #d9c6a5; --violet: #cfc8ba; --green: #ece6da; --red: #ff8a66; --slate: #857e70;
+  --on-accent: #fff7ef; --on-amber: #1e1405; --on-red: #2a0808; --on-ink: #161513; --hi-ink: #fff;
+  --bright: #f3ede1; --bright-2: #fff; --bright-warm: #e9683f; --code: #e6dfd1; --intro: #d8d1c4;
   /* Surfaces */
-  --page: #08192e; --card: rgba(8,26,45,.96); --card-2: rgba(8,26,45,.9); --tile: #0d2438;
-  --panel: #122d40; --panel-2: #0c2032; --well: #0b1d2e; --well-2: #10293d;
-  --field: #0c2032; --field-edge: #7291a5; --track: #1a3447;
-  --hair: #24445a; --hair-2: #2f5a72; --axis: #4b6b82; --faint: #6f8ea3; --faint-2: #8aa4b6; --bus: #58859a;
-  --shadow: #01081438; --shadow-2: #01081466; --head-edge: #54708b80; --ghost-bg: #08192eb3;
-  --region: rgba(139,238,250,.10); --region-edge: rgba(139,238,250,.55);
+  --page: #161513; --card: #1a1917; --card-2: #1a1917; --tile: #1e1d1a;
+  --panel: #201f1c; --panel-2: #1b1a17; --well: #191816; --well-2: #24221e;
+  --field: #1b1a17; --field-edge: #6f685c; --track: #2c2a26;
+  --hair: #2c2a26; --hair-2: #3b3832; --axis: #5c574e; --faint: #8a8376; --faint-2: #9a9385; --bus: #5c574e;
+  --shadow: #0000; --shadow-2: #0006; --head-edge: #3b3832; --ghost-bg: transparent;
+  --region: rgba(240,135,90,.08); --region-edge: rgba(240,135,90,.5);
   /* States */
-  --good-bg: #0f3b2e; --good-ink: #d9ffe9; --bad-bg: #45141c; --bad-ink: #ffe3e3; --bad-ink-2: #ffc2c2;
-  --info-bg: #0d2a3d; --warm-ink: #ffd9c2; --nodeal: #ffb48a; --rail-error: #ffb4a8;
-  --amber-soft: #e9c79b; --amber-pale: #ffe2bd;
-  /* The page backdrop: the illustration under a scrim of the page colour */
-  --scrim: 3,14,29; --scene-live: url("./solar-district.svg"); --scene-still: url("./solar-district-still.svg");
-  --scene: var(--scene-live); --sky: linear-gradient(155deg, #06172a 38%, #1b1839 85%, #2b173b);
+  --good-bg: transparent; --good-ink: #ece6da; --bad-bg: #2e1a17; --bad-ink: #ffd9d2; --bad-ink-2: #ffbdb2;
+  --info-bg: #1f1e1b; --warm-ink: #f3c9a8; --nodeal: #f0a070; --rail-error: #ff9f8f;
+  --amber-soft: #b2ab9d; --amber-pale: #d9d1c2;
+  /* No backdrop illustration: plain paper (or, here, plain night) */
+  --scrim: 22,21,19; --scene-live: none; --scene-still: none;
+  --scene: var(--scene-live); --sky: #161513;
   /* The guided demo: its board, and the browser, relay and vault areas behind the scenes */
-  --page-rgb: 8,25,46; --veil: 4,16,31; --bar-bg: #061526e0; --bar-edge: #54708b55;
-  --stage: #071829f7; --stage-solid: #071829; --tabs-bg: #0a2034; --tab: #112c41; --board-shadow: #01081450;
-  --frame-shadow: 0 18px 60px #000a, 0 0 0 1px #ffffff1f; --cyan-deep: #4bb8c9;
-  --vault-bg: #1f180d; --token-bg: #0e2a3d;
-  --relay-bg: #131233; --relay-bg-2: #17163a; --relay-token-bg: #1c1a45; --relay-edge: #4a3f86; --relay-dash: #5b4fa8;
-  --relay-mid: #7d6fd0; --relay-mid-2: #8f7fe0; --relay-code-edge: #9d8ee6; --relay-ink: #cfc2ff; --relay-ink-2: #9d92d6;
+  --page-rgb: 22,21,19; --veil: 22,21,19; --bar-bg: #161513f2; --bar-edge: #3b3832;
+  --stage: #181715; --stage-solid: #181715; --tabs-bg: #1c1b18; --tab: #22201d; --board-shadow: #0000;
+  --frame-shadow: 0 0 0 1px #3b3832; --cyan-deep: #c46a43;
+  --vault-bg: #1c1b18; --token-bg: #24221e;
+  --relay-bg: #1c1b18; --relay-bg-2: #1e1d1a; --relay-token-bg: #2a2825; --relay-edge: #5c574e; --relay-dash: #6f685c;
+  --relay-mid: #8a8376; --relay-mid-2: #9a9385; --relay-code-edge: #a8a194; --relay-ink: #e6dfd1; --relay-ink-2: #b2ab9d;
   /* The note bubble is the opposite of the stage it sits on */
-  --bubble-bg: #f3fbff; --bubble-ink: #0b2233; --bubble-btn-ink: #fff; --bubble-muted: #5d7482; --bubble-shadow: #010814c0;
-  --bubble-ok-bg: #d9f3e4; --bubble-ok-ink: #11663f; --bubble-ok-edge: #7cc9a0; --bubble-violet: #5a45c8;
+  --bubble-bg: #201f1c; --bubble-ink: #ece6da; --bubble-btn-ink: #161513; --bubble-muted: #aaa294; --bubble-shadow: #0000;
+  --bubble-ok-bg: transparent; --bubble-ok-ink: #ece6da; --bubble-ok-edge: transparent; --bubble-violet: #cfc8ba;
 }
 :root[data-theme="light"] {
-  --ink: #0f2a3d; --muted: #4a6072; --line: #c3d1db; --header-ink: #0f2a3d;
-  --cyan: #0a6c84; --amber: #8f520c; --violet: #5540bf; --green: #17703f; --red: #b3261e; --slate: #6f8796;
-  --on-accent: #fff; --on-amber: #fff; --on-red: #fff; --on-ink: #fff; --hi-ink: #0f2a3d;
-  --bright: #0a6c84; --bright-2: #064a5c; --bright-warm: #8f520c; --code: #1d4257; --intro: #24404f;
-  --page: #eef3f6; --card: rgba(255,255,255,.96); --card-2: rgba(255,255,255,.92); --tile: #f4f8fa;
-  --panel: #fff; --panel-2: #f3f7f9; --well: #f1f5f8; --well-2: #e1f0f4;
-  --field: #fff; --field-edge: #93a8b6; --track: #dbe5eb;
-  --hair: #d5e0e7; --hair-2: #b9cbd6; --axis: #8ea5b3; --faint: #5f7888; --faint-2: #6f8796; --bus: #9fb4c1;
-  --shadow: #0f2a3d1f; --shadow-2: #0f2a3d33; --head-edge: #c3d1db; --ghost-bg: #ffffffcc;
-  --region: rgba(10,108,132,.08); --region-edge: rgba(10,108,132,.5);
-  --good-bg: #e4f4ea; --good-ink: #124d31; --bad-bg: #fdecea; --bad-ink: #7a1a14; --bad-ink-2: #8f1f18;
-  --info-bg: #e6f2f6; --warm-ink: #7a3a10; --nodeal: #a8501a; --rail-error: #b3261e;
-  --amber-soft: #7a5a2a; --amber-pale: #6b3f0a;
-  --scrim: 238,243,246; --scene-live: url("./solar-district-light.svg"); --scene-still: url("./solar-district-still-light.svg");
-  --sky: linear-gradient(155deg, #eef5f9 38%, #efeaf7 85%, #f6e9f1);
-  --page-rgb: 238,243,246; --veil: 238,243,246; --bar-bg: #ffffffe6; --bar-edge: #c3d1db;
-  --stage: #f7fafcf7; --stage-solid: #f7fafc; --tabs-bg: #e9eff3; --tab: #fff; --board-shadow: #0f2a3d26;
-  --frame-shadow: 0 16px 44px #0f2a3d2e, 0 0 0 1px #0f2a3d24; --cyan-deep: #3d9db3;
-  --vault-bg: #fff6e6; --token-bg: #e6f2f6;
-  --relay-bg: #f4f1ff; --relay-bg-2: #f7f5ff; --relay-token-bg: #ece8ff; --relay-edge: #c9bff0; --relay-dash: #b3a8ea;
-  --relay-mid: #7a68d8; --relay-mid-2: #8573dc; --relay-code-edge: #8573dc; --relay-ink: #4a36b0; --relay-ink-2: #6a5cc0;
-  --bubble-bg: #0f2a3d; --bubble-ink: #f3fbff; --bubble-btn-ink: #0f2a3d; --bubble-muted: #a9bfcc; --bubble-shadow: #0f2a3d59;
-  --bubble-ok-bg: #1d4a37; --bubble-ok-ink: #9be7c0; --bubble-ok-edge: #3f9c6d; --bubble-violet: #cfc2ff;
+  --ink: #1d1b17; --muted: #5e584d; --line: #d3ccbc; --header-ink: #1d1b17;
+  --cyan: #b5401b; --amber: #6e5a3a; --violet: #3a3833; --green: #1d1b17; --red: #8f2a12; --slate: #8a8273;
+  --on-accent: #fff; --on-amber: #fff; --on-red: #fff; --on-ink: #fff; --hi-ink: #1d1b17;
+  --bright: #1d1b17; --bright-2: #000; --bright-warm: #b5401b; --code: #2b2924; --intro: #36322b;
+  --page: #f3efe6; --card: #f7f4ed; --card-2: #f7f4ed; --tile: #efeadf;
+  --panel: #fbf9f4; --panel-2: #f1ede4; --well: #efebe2; --well-2: #e8e2d5;
+  --field: #fff; --field-edge: #9b9383; --track: #e2dccf;
+  --hair: #e2dccf; --hair-2: #cfc7b6; --axis: #a39b8a; --faint: #756e61; --faint-2: #7f786b; --bus: #b3ab9b;
+  --shadow: #0000; --shadow-2: #1d1b1714; --head-edge: #d3ccbc; --ghost-bg: transparent;
+  --region: rgba(181,64,27,.06); --region-edge: rgba(181,64,27,.45);
+  --good-bg: transparent; --good-ink: #1d1b17; --bad-bg: #f7e4df; --bad-ink: #7a1d14; --bad-ink-2: #8d2419;
+  --info-bg: #ede8dc; --warm-ink: #7a3a12; --nodeal: #a04d1c; --rail-error: #8f2a12;
+  --amber-soft: #5e584d; --amber-pale: #4a4237;
+  --scrim: 243,239,230; --scene-live: none; --scene-still: none;
+  --sky: #f3efe6;
+  --page-rgb: 243,239,230; --veil: 243,239,230; --bar-bg: #f3efe6f2; --bar-edge: #d3ccbc;
+  --stage: #f7f4ed; --stage-solid: #f7f4ed; --tabs-bg: #ece7dc; --tab: #fbf9f4; --board-shadow: #0000;
+  --frame-shadow: 0 0 0 1px #cfc7b6; --cyan-deep: #d2694a;
+  --vault-bg: #f1ede4; --token-bg: #ece7dc;
+  --relay-bg: #efebe2; --relay-bg-2: #f1ede5; --relay-token-bg: #e6e1d6; --relay-edge: #b3ab9b; --relay-dash: #9b9383;
+  --relay-mid: #756e61; --relay-mid-2: #7f786b; --relay-code-edge: #756e61; --relay-ink: #2b2924; --relay-ink-2: #5e584d;
+  --bubble-bg: #fbf9f4; --bubble-ink: #1d1b17; --bubble-btn-ink: #fbf9f4; --bubble-muted: #5e584d; --bubble-shadow: #0000;
+  --bubble-ok-bg: transparent; --bubble-ok-ink: #1d1b17; --bubble-ok-edge: transparent; --bubble-violet: #3a3833;
 }
 
 * { box-sizing: border-box }
-body { position: relative; isolation: isolate; margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.55 "DM Sans",system-ui,sans-serif }
+body { position: relative; isolation: isolate; margin: 0; background: var(--page); color: var(--ink); font: 1rem/1.6 var(--sans) }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(90deg, rgba(var(--scrim),.92), rgba(var(--scrim),.75) 28%, transparent 57%),
@@ -71,34 +77,36 @@ header { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .55re
 header span { font-weight: 450; color: var(--muted) }
 header a, main a { color: var(--cyan) }
 main { padding: 2.5rem 0 }
-h1 { font: 500 clamp(2.6rem,7vw,4.8rem)/1.08 Georgia,serif; margin: 0 }
-h2 { margin: 0; font-size: 1.4rem }
+h1 { font: 500 clamp(2.6rem,7vw,4.8rem)/1.04 var(--display); letter-spacing: -.015em; margin: 0 }
+h2 { margin: 0; font: 500 1.65rem/1.2 var(--serif); letter-spacing: -.005em }
+h3 { font-family: var(--serif); font-weight: 600 }
 .intro { max-width: 42rem; font-size: 1.15rem }
-main > section { margin: 1.6rem 0; padding: clamp(1rem,4vw,2rem); background: var(--card); border: 1px solid var(--line); border-radius: .6rem; box-shadow: 0 14px 50px var(--shadow) }
+/* Sections are chapters on one sheet: a heavy rule above, no box around. */
+main > section { margin: 3.2rem 0 0; padding: 1.4rem 0 0; border-top: 2px solid var(--ink) }
 
 /* The header's switches: motion, theme and language */
 .prefs { display: flex; align-items: center; gap: .55rem; margin-left: auto }
 header .brand { font-weight: 750; color: var(--header-ink) }
-.lang-select { padding: .15rem .35rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--page); color: var(--muted); font: 450 .85rem/1.5 inherit; font-family: inherit; cursor: pointer }
+.lang-select { padding: .15rem .35rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--page); color: var(--muted); font: 450 .85rem/1.5 inherit; font-family: inherit; cursor: pointer }
 .lang-select:hover { border-color: var(--cyan); color: var(--ink) }
 /* In another language the page waits, unseen, for its words (see lang.js). */
 html[data-l10n="pending"] body { visibility: hidden }
 .motion-option { cursor: pointer; color: var(--muted); font-size: .85rem; font-weight: 450; white-space: nowrap }
 .motion-option input { accent-color: var(--cyan); vertical-align: middle }
-.theme-toggle { display: inline-flex; align-items: center; gap: .4rem; align-self: center; padding: .15rem .6rem; border: 1px solid var(--line); border-radius: 2rem; background: none; color: var(--muted); font: 450 .85rem/1.5 inherit; font-family: inherit; white-space: nowrap; cursor: pointer }
+.theme-toggle { display: inline-flex; align-items: center; gap: .4rem; align-self: center; padding: .15rem .6rem; border: 1px solid var(--line); border-radius: var(--r); background: none; color: var(--muted); font: 450 .85rem/1.5 inherit; font-family: inherit; white-space: nowrap; cursor: pointer }
 .theme-toggle:hover { border-color: var(--cyan); color: var(--ink) }
 .theme-toggle::before { content: ""; width: .8rem; height: .8rem; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%) }
 body:has(#pause-scene:checked) { --scene: var(--scene-still) }
 /* Pictures drawn once for each theme */
 :root:not([data-theme="light"]) .only-light, :root[data-theme="light"] .only-dark { display: none }
 
-#request, .primary-link, .street button { display: inline-block; border: 1px solid var(--cyan); border-radius: .4rem; padding: .65rem 1rem; background: var(--cyan); color: var(--on-accent); font: inherit; font-weight: 650; text-decoration: none; cursor: pointer }
+#request, .primary-link, .street button { display: inline-block; border: 1px solid var(--cyan); border-radius: var(--r); padding: .65rem 1rem; background: var(--cyan); color: var(--on-accent); font: inherit; font-weight: 650; text-decoration: none; cursor: pointer }
 #request { padding: .8rem 1.3rem }
 #request:disabled { opacity: .65 }
 .street button:disabled { opacity: .6; cursor: wait }
 .street #cancel, .street #skip { color: var(--cyan); background: var(--tab); border-color: var(--line) }
 #offer { overflow-wrap: anywhere }
-#agent-app { --ns-primary: #205647; --ns-accent: #205647; background: #fff; color: #172c3d; border-radius: .45rem; overflow: hidden }
+#agent-app { --ns-primary: #205647; --ns-accent: #205647; background: #fff; color: #172c3d; border-radius: var(--r); overflow: hidden }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px }
 
 .solar-hero { display: grid; align-items: center; min-height: clamp(20rem, 47vh, 32rem); padding: 1.5rem 0 }
@@ -110,11 +118,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .compact .intro { max-width: 45ch }
 
 .numbers, .fields { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.2rem 0 }
-.numbers strong { display: block; font: 500 2.7rem/1 Georgia,serif }
+.numbers strong { display: block; font: 500 2.7rem/1 var(--serif); font-variant-numeric: lining-nums tabular-nums }
 .street .numbers strong { color: var(--bright); font-family: system-ui,sans-serif; font-variant-numeric: tabular-nums }
 .fields label { display: grid; gap: .3rem }
 .fields input, .fields select { width: 12rem; max-width: 100%; padding: .5rem; color: inherit; font: inherit }
-.street input:not([type=checkbox]), .street select { background: var(--field); color: var(--ink); border: 1px solid var(--field-edge); border-radius: .3rem }
+.street input:not([type=checkbox]), .street select { background: var(--field); color: var(--ink); border: 1px solid var(--field-edge); border-radius: var(--r) }
 .street pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9rem }
 .street details { margin: 1rem 0 }
 .street [hidden] { display: none }

@@ -5,13 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://accord-relay.accord-relay.workers.dev; form-action 'none'; base-uri 'none'">
   <meta name="description" content="Re-check an Accord group settlement in your browser: every signature, the relay's acknowledgements, and the settlement rule itself.">
-  <title>Verify a settlement · Accord Coalition Protocol</title>
+  <title>Verify a settlement · Accord</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Verify a settlement · Accord">
+  <meta property="og:description" content="Re-check an Accord group settlement in your browser: every signature, the relay's acknowledgements, and the settlement rule itself.">
+  <meta property="og:image" content="https://accord-household.pages.dev/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <script src="./theme.js"></script>
   <script src="./lang.js"></script>
   <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./verify.css">
   <link rel="stylesheet" href="./viz.css">
   <link rel="stylesheet" href="./tour.css">
+  <link rel="stylesheet" href="./ledger.css">
   <script type="module" src="./verify.js"></script>
 </head>
 <body>
@@ -35,14 +42,14 @@
 
   <section id="part-recompute" aria-labelledby="start-heading">
     <p class="kicker">Part 1 of 6 · Recompute</p>
-    <h2 id="start-heading">Choose a settlement</h2>
-    <p>Use a fresh demo street: the relay seeds 19 simulated households and settles it. Or open this page from a street’s receipt to check that street.</p>
-    <p class="watch"><b>Watch for</b>The search starts at the largest possible group and steps down. The first size where enough households accept both the price and the size is the result. All nine checks must pass.</p>
-    <button id="create">Create and settle a demo street</button>
+    <h2 id="start-heading">Check a settled street</h2>
+    <p>This page opens on a street the relay settled earlier: 19 simulated neighbours and a simulated 20th home, all at £8,500. It is checked below, in this browser. You can also create a fresh street, or open this page from a street’s receipt to check that one.</p>
+    <p class="note sample-note" id="sample-note" hidden><strong>An example street, not yours.</strong> Its records are read from the relay, not written. Your own street’s receipt links here with its own records.</p>
+    <button id="create">Create and settle a fresh demo street</button>
     <div id="source" hidden>
-      <p class="meta">Coalition <code id="coalition"></code> · relay key <code id="relay-key"></code> · <a id="raw-log" rel="noopener">raw signed log</a></p>
+      <details class="meta-fold"><summary>Technical details</summary><p class="meta">Street ID <code id="coalition"></code> · relay key <code id="relay-key"></code> · <a id="raw-log" rel="noopener">raw signed log</a></p>
       <p class="meta">Supplier offer <code id="offer-ref"></code> · offer hash, computed here <code id="offer-hash"></code></p>
-      <p class="meta" id="offer-match" hidden></p>
+      <p class="meta" id="offer-match" hidden></p></details>
     </div>
     <div id="pending" hidden>
       <p id="pending-text"></p>
@@ -54,6 +61,7 @@
 
   <section id="report-section" aria-labelledby="report-heading" hidden>
     <h2 id="report-heading">Verification</h2>
+    <p class="explain">Each dot in the chart below is a household, placed at the most it will pay and the smallest group it will join. The rule tries the biggest group first and settles on the first size where enough households accept both. All nine checks must pass.</p>
     <p id="tamper-note" class="note"></p>
     <div id="report" aria-live="polite"></div>
   </section>
@@ -61,10 +69,10 @@
   <section id="tamper-section" aria-labelledby="tamper-heading" hidden>
     <p class="kicker">Part 2 of 6 · Try to cheat</p>
     <h2 id="tamper-heading">Try to cheat</h2>
-    <p>Each change is made to a copy in this browser. Nothing is sent to the relay.</p>
+    <p>Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above should catch it. Nothing is sent to the relay.</p>
     <p class="watch"><b>Watch for</b>Which link in the evidence chain breaks. Editing a signed record breaks its hash. Hiding one changes the inputs. Faking the result breaks the relay’s signature.</p>
-    <div class="actions">
-      <button data-tamper="price">Lower one approval’s price</button>
+    <div class="actions choices">
+      <button data-tamper="price">Secretly edit a neighbour’s signed approval</button>
       <button data-tamper="settlement">Inflate the published result</button>
       <button data-tamper="omit">Hide one approval</button>
       <button id="restore" class="secondary">Restore published records</button>
@@ -74,8 +82,8 @@
   <section id="part-changes" aria-labelledby="sc-heading">
     <p class="kicker">Part 3 of 6 · When the deal changes</p>
     <h2 id="sc-heading">What happens when the deal changes?</h2>
-    <p>Twenty neighbours approve the same solar offer, but not on the same terms: 15 accept £8,900 in any group of 15 or more, and 5 joined only for £8,500 with all 20. Each case signs every record in your browser and settles it with the relay’s own code. Nothing is sent.</p>
-    <div class="actions">
+    <p>A separate example, not your street. Twenty neighbours approve the same solar offer, but not on the same terms: 15 accept £8,900 in any group of 15 or more, and 5 joined only for £8,500 with all 20. Each case signs every record in your browser and settles it with the relay’s own code. Nothing is sent.</p>
+    <div class="actions choices">
       <button id="sc-all">All 20 approve</button>
       <button id="sc-withdraw">One neighbour withdraws</button>
       <button id="sc-revise">…then five change their approval</button>
@@ -91,7 +99,7 @@
     <h2 id="bb-heading">Same rule, different deal: community broadband</h2>
     <p>A fibre provider offers £33 a month per home if 25 join, and £28 if 40 join. The homes’ conditions conflict. This example signs every record in your browser and settles it with exactly the same code as the solar street.</p>
     <p class="watch"><b>Watch for</b>With 38 homes, every group size fails. Two more homes don’t just join: they make the whole group of 40 work at £28.</p>
-    <div class="actions">
+    <div class="actions choices">
       <button id="bb-38">38 homes sign up</button>
       <button id="bb-40">40 homes sign up</button>
     </div>
@@ -105,7 +113,7 @@
     <p class="kicker">Part 5 of 6 · Your own street</p>
     <h2 id="lab-heading">Change the street yourself</h2>
     <p>Set up groups of households with conflicting conditions for the same solar offer (£8,900 each at 15 or more, £8,500 at 20 or more), and watch the settlement rule decide. This is an unsigned what-if: nothing is sent, and it runs the same settlement function as the relay.</p>
-    <div class="actions" id="lab-presets"></div>
+    <div class="actions choices" id="lab-presets"></div>
     <div id="lab-groups"></div>
     <p role="status" id="lab-result"></p>
     <div id="lab-scan"></div>

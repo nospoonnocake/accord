@@ -16,10 +16,10 @@ import {
   verifyAndSettle,
   verifyRecord,
 } from "../../packages/accord-core/src/index.js";
+import { demoNeighbours } from "./demo.js";
 
 const VERSION = "0.1";
 const MAX_ENTRIES = 300;
-const SIMULATED_HOUSEHOLDS = 19;
 const isPosInt = (n) => Number.isSafeInteger(n) && n > 0;
 
 export class Coalition extends DurableObject {
@@ -45,8 +45,9 @@ export class Coalition extends DurableObject {
   // ---- Creation ------------------------------------------------------------------
 
   /**
-   * Create a demo coalition: the given signed offer plus 19 simulated households, each with
-   * its own throwaway key, a signed pledge and a signed approval, all labelled simulated.
+   * Create a demo coalition: the given signed offer plus simulated households, one fewer than
+   * its best price needs (demo.js), each with its own throwaway key, a signed pledge and a
+   * signed approval, all labelled simulated.
    */
   async initDemo(coalitionId, offer) {
     if (await this.meta()) throw new Error("coalition already exists");
@@ -59,23 +60,22 @@ export class Coalition extends DurableObject {
     await this.ctx.storage.put("meta", meta);
     await this.ctx.storage.put("seq", 0);
     await this.append(offer);
-    for (let i = 1; i <= SIMULATED_HOUSEHOLDS; i++) {
+    const plan = demoNeighbours(offer);
+    for (let i = 1; i <= plan.count; i++) {
       const household = await generateIdentity();
       const common = { version: VERSION, coalition_id: coalitionId, simulated: true, label: `Simulated household ${i}` };
       await this.append(await signRecord({
         ...common,
         type: "accord.pledge",
         package_id: meta.package_id,
-        band_max_minor: 900000,
-        min_group: 15,
+        ...plan.pledge,
       }, household));
       await this.append(await signRecord({
         ...common,
         type: "accord.approval",
         offer_id: offer.offer_id,
         expires_at: offer.expires_at,
-        max_price_minor: 890000,
-        min_group: 15,
+        ...plan.approval,
       }, household));
     }
     await this.scheduleAlarm();
