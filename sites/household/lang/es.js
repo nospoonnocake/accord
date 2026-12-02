@@ -91,7 +91,6 @@ export default {
   "The relay acknowledged your approval as #{seq}, but the published log does not contain it.": "El relé acusó recibo de tu aprobación como #{seq}, pero el historial publicado no la contiene.",
   "The relay acknowledged your pledge as #{seq}, but the published log does not contain it.": "El relé acusó recibo de tu preinscripción como #{seq}, pero el historial publicado no la contiene.",
   "The settlement’s signature does not verify.": "La firma de la resolución no es válida.",
-  "<1/> homes in · projected price per home": "<1/> viviendas dentro · precio previsto por vivienda",
   "<1/> Pause motion": "<1/> Pausar animación",
   "<1/> with 15 or more <2>Reached</2>": "<1/> con 15 o más <2>Alcanzado</2>",
   "<1/> with 20 or more <2>Needs 1 more</2>": "<1/> con 20 o más <2>Falta 1</2>",
@@ -1029,7 +1028,6 @@ export default {
   "The relay, a shared server, runs one rule: the largest group whose members all accept its size and price goes ahead. If all 20 accept £8,500, all 20 pay £8,500; if only 19 do, they pay £8,900. Anyone can re-run it, so nobody has to trust the relay.": "El relé, un servidor compartido, aplica una regla: sale adelante el grupo más grande cuyos miembros aceptan su tamaño y precio. Si los 20 aceptan £8,500, los 20 pagan £8,500; si solo 19 lo hacen, pagan £8,900. Cualquiera puede repetirlo, así que nadie tiene que confiar en el relé.",
   "<1>After it settles.</1> Every household keeps a signed receipt, and the supplier gets one list: who is in, at one price. No money moves in this demo.": "<1>Cuando se liquida.</1> Cada hogar guarda un recibo firmado y el proveedor recibe una sola lista: quién entra, a un solo precio. En esta demo no se mueve dinero.",
   "Nothing has been sent. Your budget stays in this browser and only limits which prices you can pick; the price you chose, {price}, is what gets signed and published.": "No se ha enviado nada. Su presupuesto se queda en este navegador y solo limita qué precios puede elegir; lo que se firma y publica es el precio elegido, {price}.",
-  "An open protocol for group buying · working demo": "Un protocolo abierto para compras en grupo · demo funcional",
   "<1>Why not just count sign-ups?</1> If one neighbour drops out, a counter still says “19 in”. The rule checks every household’s own terms, and can find that no group works, so nobody is committed to a deal they didn’t accept.": "<1>¿Por qué no contar sin más las inscripciones?</1> Si un vecino se retira, un contador sigue diciendo «19 dentro». La regla comprueba las condiciones de cada hogar y puede concluir que ningún grupo funciona, así que nadie queda comprometido con un trato que no aceptó.",
   "The relay is the server that collects everyone’s signed records and announces the result. Recompute that result in this browser, then tamper with one record and watch verification fail.": "El relé es el servidor que reúne los registros firmados de todos y anuncia el resultado. Recalcule ese resultado en este navegador, luego altere un registro y vea cómo falla la verificación.",
   "<1/> kWh": "<1/> kWh",
@@ -1039,5 +1037,7 @@ export default {
   "Solar array": "Instalación solar",
   "<1>The organiser can’t cheat.</1> The organiser runs the relay, the server that collects the signed records and runs the rule. It can’t change a record or fake the result without anyone’s browser catching it.": "<1>El organizador no puede hacer trampa.</1> El organizador gestiona el relé, el servidor que reúne los registros firmados y aplica la regla. No puede cambiar un registro ni falsear el resultado sin que el navegador de alguien lo detecte.",
   "Smallest group you’ll join<1/><2>Public. Try 21 and watch the answer below change.</2>": "El grupo más pequeño al que te unirás<1/><2>Público. Prueba 21 y mira cómo cambia la respuesta de abajo.</2>",
-  "What your terms would do · worked out in this browser": "Lo que harían sus condiciones · calculado en este navegador"
+  "What your terms would do · worked out in this browser": "Lo que harían sus condiciones · calculado en este navegador",
+  "An open protocol for group buying": "Un protocolo abierto para compras en grupo",
+  "<1/> homes pledged · projected price per home": "<1/> viviendas comprometidas · precio previsto por vivienda"
 };

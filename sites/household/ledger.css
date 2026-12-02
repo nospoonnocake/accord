@@ -776,3 +776,32 @@ body.home { overflow-x: clip }
 /* Part 3's summary reads like the other parts: eyebrow, then title */
 .more-scenarios > summary span { font: 600 1.6rem/1.2 var(--display) }
 .xr-callout { max-width: 16rem }
+.verify-flow li { white-space: nowrap }
+@media (max-width: 52rem) { .verify-flow { flex-direction: column } .verify-flow li + li::before { content: "↓"; margin: 0 .5rem 0 0 } }
+
+/* Round 15: alignment pass */
+/* Verifier hero: one vertical list, an arrow column on every row */
+.verify-flow { flex-direction: column !important; gap: .35rem !important; align-self: end }
+.verify-flow li { display: grid; grid-template-columns: 1.4rem auto; white-space: normal }
+.verify-flow li::before, .verify-flow li + li::before { content: "→" !important; margin: 0 !important; color: var(--sun) }
+/* Try to cheat: three attacks in one row, Restore underneath */
+#tamper-section .actions.choices { grid-template-columns: repeat(3, minmax(0, 1fr)) !important }
+@media (max-width: 40rem) { #tamper-section .actions.choices { grid-template-columns: 1fr !important } }
+/* Part 3 reads like the other parts: kicker, then a serif title */
+.more-scenarios > summary span { color: var(--cyan); font: 700 .8rem/1.4 var(--sans) !important; letter-spacing: .1em; text-transform: uppercase }
+.more-scenarios > summary small { color: var(--ink) !important; font: 600 1.6rem/1.2 var(--display) !important }
+/* Mobile part nav: a true two-column grid */
+@media (max-width: 40rem) { .part-nav ol { display: grid !important; grid-template-columns: 1fr 1fr; gap: .3rem 1rem !important } }
+/* Demo summary strip: let the package line wrap; Change sits at text size */
+.site .product #package { white-space: normal; overflow: visible }
+#ceiling-change { font-size: inherit !important }
+/* Vault: prose in the text face, only the id stays monospaced */
+.xr-facts { font: 14px/1.5 var(--sans) }
+/* The demo frame stops short of the caption bar */
+.site-page { padding-bottom: 1.2rem }
+/* Mobile home: card link and Not-just-solar links align left with everything else */
+@media (max-width: 60rem) { #deal-join { text-align: left; align-self: flex-start } .home .beyond p:last-child, .home .beyond .links { justify-content: flex-start; text-align: left } }
+#tamper-section .actions.choices { align-items: stretch !important }
+#tamper-section .actions.choices button { height: auto !important; min-height: 100%; display: flex; align-items: center }
+#tamper-section .actions.choices #restore { grid-column: 1 / -1; justify-self: start; min-height: 0; padding: .3rem 0 !important; border: 0 !important; border-bottom: 1px solid var(--ink) !important; background: none !important; box-shadow: none !important; font-weight: 600 }
+#tamper-section .actions.choices #restore { width: max-content !important; display: inline-block }

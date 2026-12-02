@@ -147,3 +147,4 @@ crowd-checkout { margin-top: 1.4rem; --cc-accent: #0f3b33; --cc-on-accent: #bfe3
 .tally-hero text { fill: var(--sun) }
 .tally-hero .tally-key { flex-wrap: wrap; gap: .4rem 2rem }
 .tally-hero .tally-label { margin: 0 0 .7rem; font-size: .8rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase }
+.assistant-fold { margin-top: 1rem }

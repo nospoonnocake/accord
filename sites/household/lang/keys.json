@@ -547,7 +547,7 @@
   ]
  },
  {
-  "key": "<1/> homes in · projected price per home",
+  "key": "<1/> homes pledged · projected price per home",
   "where": [
    "index.html"
   ]
@@ -754,7 +754,7 @@
   ]
  },
  {
-  "key": "An open protocol for group buying · working demo",
+  "key": "An open protocol for group buying",
   "where": [
    "index.html"
   ]
