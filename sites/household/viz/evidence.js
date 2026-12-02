@@ -31,10 +31,13 @@ export function createEvidence() {
       h('span', {class: 'sr-only', text: said}),
       why && !ok ? h('span', {class: 'ev-why', text: why}) : null);
   }
-  const result = (r, f) => r?.outcome === 'SETTLED' ? t('{n} households at {price}', {n: r.size, price: f(r.price_minor)}) : t('No deal');
+  // `people` words a deal that isn't per home (a CrowdCheckout basket) in people.
+  const result = (r, f, people) => r?.outcome !== 'SETTLED' ? t('No deal')
+    : people ? t('{n} people at {price}', {n: r.size, price: f(r.price_minor)})
+    : t('{n} households at {price}', {n: r.size, price: f(r.price_minor)});
 
   function update(input) {
-    const {mode, entry, index = 0, recordHash, recordSigOk, ackSigOk, before, settlement, settlementSigOk, computed, approvals, format: f} = input;
+    const {mode, entry, index = 0, recordHash, recordSigOk, ackSigOk, before, settlement, settlementSigOk, computed, approvals, format: f, people = false} = input;
     const ack = entry?.ack;
     const contentOk = Boolean(ack && ack.record_hash === recordHash);
     const sameResult = computed.outcome === settlement.outcome && computed.size === settlement.size && computed.price_minor === settlement.price_minor;
@@ -48,17 +51,17 @@ export function createEvidence() {
       row(t('Signer'), clip(entry.record.signer, 8, 4), {mono: true}),
       priceRow,
       row(t('Smallest group'), String(entry.record.min_group)),
-      row(t('Signature'), tick(recordSigOk, t('household key'), t('does not verify')), {bad: !recordSigOk}));
+      row(t('Signature'), tick(recordSigOk, people ? t('member key') : t('household key'), t('does not verify')), {bad: !recordSigOk}));
     const ackCard = card(ack ? t('Relay acknowledgement #{seq}', {seq: ack.seq}) : t('Relay acknowledgement'), 'relay',
       row(t('Received'), ack ? ack.received_at.replace('T', ' ').replace(/\.\d+Z|Z$/, ' UTC') : '—'),
       row(t('Content hash'), clip(ack?.record_hash || '—', 10, 0), {mono: true}),
       row(t('Signature'), tick(ackSigOk, t('relay key'), t('does not verify'))));
     const computedCard = card(t('Recomputed here'), 'home',
-      row(t('Result'), h('strong', {text: result(computed, f)}), {bad: !sameResult}),
+      row(t('Result'), h('strong', {text: result(computed, f, people)}), {bad: !sameResult}),
       row(t('From'), t('{n} approvals that count', {n: approvals})),
       row(t('Inputs hash'), clip(computed.inputs_hash || '—', 10, 0), {mono: true}));
     const publishedCard = card(t('Relay published'), 'relay',
-      row(t('Result'), h('strong', {text: result(settlement, f)}), {bad: mode === 'settlement'}),
+      row(t('Result'), h('strong', {text: result(settlement, f, people)}), {bad: mode === 'settlement'}),
       row(t('Signature'), tick(settlementSigOk, t('relay key'), t('does not verify')), {bad: !settlementSigOk}),
       row(t('Inputs hash'), clip(settlement.inputs_hash || '—', 10, 0), {mono: true}));
     const why = !sameInputs && !sameResult ? t('different approvals, different result')

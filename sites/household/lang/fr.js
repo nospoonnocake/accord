@@ -993,5 +993,6 @@ export default {
   "{n} people at {price}": "{n} personnes à {price}",
   "✓ This is the same signed offer you approved.": "✓ C’est la même offre signée que celle que vous avez approuvée.",
   "✗ This is not the offer you approved: the hashes differ.": "✗ Ce n’est pas l’offre que vous avez approuvée : les empreintes diffèrent.",
-  "Changed the published settlement to claim {n} people at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.": "Conclusion publiée modifiée pour affirmer {n} personnes à {price}, dans ce navigateur seulement. La signature du relais n’est plus valide, et les approbations ne l’étayent pas."
+  "Changed the published settlement to claim {n} people at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.": "Conclusion publiée modifiée pour affirmer {n} personnes à {price}, dans ce navigateur seulement. La signature du relais n’est plus valide, et les approbations ne l’étayent pas.",
+  "member key": "clé du membre"
 };

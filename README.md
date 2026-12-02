@@ -52,6 +52,8 @@ Lumenfold is a simulated supplier, and the neighbours on the demo street are sim
 <crowd-checkout offer="offer.json" signer="…your signer ID…"></crowd-checkout>
 ```
 
+[![The Larkspur Hall example page: "Book the band together", and a CrowdCheckout basket showing a signed group offer checked in the browser: £120 per person once 40 join, £95 at 60, how many have joined, and a button to try joining a demo group.](sites/images/accord-dark-cut-crowdcheckout.png)](https://accord-venue.pages.dev/)
+
 The basket checks the offer's signature in the visitor's browser, then shows the tiers, how many have joined (from the relay's public record), what the next tier needs and the time left. **Join never happens inside the vendor's page.** Script on a vendor's site could read anything typed into it, so Join opens the buyer's own page, where they choose the most they'd pay; only a tier price is sent. Agents join the same group through the relay.
 
 - **Try it:** [Larkspur Hall](https://accord-venue.pages.dev/) is a simulated venue booking a band: £120 each once 40 people join, £95 at 60. Its demo group has 59 simulated fans, so you can be the 60th, then check the result in the verifier.

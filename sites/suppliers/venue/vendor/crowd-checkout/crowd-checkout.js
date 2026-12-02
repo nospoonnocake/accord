@@ -30,41 +30,43 @@ import { DEFAULT_JOIN, DEFAULT_RELAY, basketView, joinUrl, joinsOverTime, readBa
 const REFRESH_MS = 30_000;
 const SVG = "http://www.w3.org/2000/svg";
 
+// Internal custom properties are named --cc_* so a page that sets --cc-line: var(--line) (its
+// own --line) can't create a cycle with them.
 const STYLE = `
 :host { display: block; font: 1rem/1.5 var(--cc-font, system-ui, sans-serif); color: var(--cc-ink, #14222e);
-  --a: var(--cc-accent, #0a6c84); --on-a: var(--cc-on-accent, #fff); --muted: var(--cc-muted, #4c6070);
-  --line: var(--cc-line, #c9d5dd); --card: var(--cc-card, #fff); --good: var(--cc-good, #17703f); --r: var(--cc-radius, .6rem) }
-@media (prefers-color-scheme: dark) { :host(:not([theme="light"])) { color: var(--cc-ink, #eaf4fa); --a: var(--cc-accent, #8beefa);
-  --on-a: var(--cc-on-accent, #05202d); --muted: var(--cc-muted, #b5c7d4); --line: var(--cc-line, #35576f);
-  --card: var(--cc-card, #0d2438); --good: var(--cc-good, #5fd69b) } }
-:host([theme="dark"]) { color: var(--cc-ink, #eaf4fa); --a: var(--cc-accent, #8beefa); --on-a: var(--cc-on-accent, #05202d);
-  --muted: var(--cc-muted, #b5c7d4); --line: var(--cc-line, #35576f); --card: var(--cc-card, #0d2438); --good: var(--cc-good, #5fd69b) }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(1rem, 4vw, 1.5rem); overflow-wrap: anywhere }
-.kicker { margin: 0; color: var(--muted); font-size: .85rem; letter-spacing: .02em }
+  --cc_a: var(--cc-accent, #0a6c84); --cc_on_a: var(--cc-on-accent, #fff); --cc_muted: var(--cc-muted, #4c6070);
+  --cc_line: var(--cc-line, #c9d5dd); --cc_card: var(--cc-card, #fff); --cc_good: var(--cc-good, #17703f); --cc_r: var(--cc-radius, .6rem) }
+@media (prefers-color-scheme: dark) { :host(:not([theme="light"])) { color: var(--cc-ink, #eaf4fa); --cc_a: var(--cc-accent, #8beefa);
+  --cc_on_a: var(--cc-on-accent, #05202d); --cc_muted: var(--cc-muted, #b5c7d4); --cc_line: var(--cc-line, #35576f);
+  --cc_card: var(--cc-card, #0d2438); --cc_good: var(--cc-good, #5fd69b) } }
+:host([theme="dark"]) { color: var(--cc-ink, #eaf4fa); --cc_a: var(--cc-accent, #8beefa); --cc_on_a: var(--cc-on-accent, #05202d);
+  --cc_muted: var(--cc-muted, #b5c7d4); --cc_line: var(--cc-line, #35576f); --cc_card: var(--cc-card, #0d2438); --cc_good: var(--cc-good, #5fd69b) }
+.card { background: var(--cc_card); border: 1px solid var(--cc_line); border-radius: var(--cc_r); padding: clamp(1rem, 4vw, 1.5rem); overflow-wrap: anywhere }
+.kicker { margin: 0; color: var(--cc_muted); font-size: .85rem; letter-spacing: .02em }
 h3 { margin: .15rem 0 .2rem; font-size: 1.25rem; line-height: 1.25 }
-.from { margin: 0 0 1rem; color: var(--muted) }
+.from { margin: 0 0 1rem; color: var(--cc_muted) }
 .price { margin: 0; font-size: clamp(1.8rem, 6vw, 2.4rem); font-weight: 700; line-height: 1.1 }
-.price small { font-size: 1rem; font-weight: 450; color: var(--muted) }
+.price small { font-size: 1rem; font-weight: 450; color: var(--cc_muted) }
 .count { margin: .4rem 0 .6rem }
-.bar { position: relative; height: .7rem; border-radius: 1rem; background: color-mix(in srgb, var(--line) 60%, transparent); overflow: hidden }
-.bar > span { position: absolute; inset: 0 auto 0 0; background: var(--a); border-radius: inherit; transition: width .4s }
+.bar { position: relative; height: .7rem; border-radius: 1rem; background: color-mix(in srgb, var(--cc_line) 60%, transparent); overflow: hidden }
+.bar > span { position: absolute; inset: 0 auto 0 0; background: var(--cc_a); border-radius: inherit; transition: width .4s }
 @media (prefers-reduced-motion: reduce) { .bar > span { transition: none } }
 ul { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .4rem }
-li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: calc(var(--r) * .7) }
+li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; padding: .55rem .7rem; border: 1px solid var(--cc_line); border-radius: calc(var(--cc_r) * .7) }
 li b { font-size: 1.05rem }
-li .state { color: var(--muted); font-size: .9rem }
-li.reached { border-color: var(--good) }
-li.reached .state { color: var(--good); font-weight: 600 }
+li .state { color: var(--cc_muted); font-size: .9rem }
+li.reached { border-color: var(--cc_good) }
+li.reached .state { color: var(--cc_good); font-weight: 600 }
 .next { margin: 0 0 1rem; font-weight: 600 }
-.join { display: inline-block; background: var(--a); color: var(--on-a); text-decoration: none; font-weight: 650;
-  padding: .75rem 1.3rem; border-radius: calc(var(--r) * .7) }
-.join:focus-visible, a:focus-visible { outline: 3px solid var(--a); outline-offset: 3px }
-.note, .meta { color: var(--muted); font-size: .85rem; margin: .7rem 0 0 }
+.join { display: inline-block; background: var(--cc_a); color: var(--cc_on_a); text-decoration: none; font-weight: 650;
+  padding: .75rem 1.3rem; border-radius: calc(var(--cc_r) * .7) }
+.join:focus-visible, a:focus-visible { outline: 3px solid var(--cc_a); outline-offset: 3px }
+.note, .meta { color: var(--cc_muted); font-size: .85rem; margin: .7rem 0 0 }
 .meta a { color: inherit }
 .problem { color: var(--cc-bad, #b3261e); font-weight: 600 }
 svg { display: block; width: 100%; height: auto; margin: 1rem 0 0 }
-svg .axis { stroke: var(--line) } svg .line { stroke: var(--a); fill: none; stroke-width: 2.5 }
-svg .goal { stroke: var(--muted); stroke-dasharray: 4 4 } svg text { fill: var(--muted); font-size: 11px }
+svg .axis { stroke: var(--cc_line) } svg .line { stroke: var(--cc_a); fill: none; stroke-width: 2.5 }
+svg .goal { stroke: var(--cc_muted); stroke-dasharray: 4 4 } svg text { fill: var(--cc_muted); font-size: 11px }
 `;
 
 function node(tag, attributes, ...children) {
@@ -204,7 +206,7 @@ export class CrowdCheckout extends HTMLElement {
         "You choose the most you'd pay on your own page; this site never sees it." }));
     }
 
-    if (this.hasAttribute("chart") && state.log) parts.push(this.chart(joinsOverTime(state.log), goal.min_group));
+    if (this.hasAttribute("chart") && state.log && joinsOverTime(state.log).length) parts.push(this.chart(joinsOverTime(state.log), goal.min_group));
 
     const meta = node("p", { class: "meta" }, `Offer ${offer.offer_id} · hash ${check.hash.slice(0, 12)}…`);
     if (state.logUrl) meta.append(" · ", node("a", { href: state.logUrl, text: "public record" }));

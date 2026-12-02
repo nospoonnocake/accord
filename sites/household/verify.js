@@ -324,7 +324,7 @@ async function evidenceFor(report) {
     before: mode === 'price' ? published.entries[0].record.max_price_minor : null,
     settlement: working.settlement,
     settlementSigOk: working.settlement.signer === working.relaySigner && await verifyRecord(working.settlement),
-    computed: report.computed, approvals: report.approvals.length, format: report.format,
+    computed: report.computed, approvals: report.approvals.length, format: report.format, people: perPerson(working.offer),
   };
 }
 

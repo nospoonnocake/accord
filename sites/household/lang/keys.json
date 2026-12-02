@@ -4133,7 +4133,8 @@
  {
   "key": "{n} people at {price}",
   "where": [
-   "verify.js"
+   "verify.js",
+   "viz/evidence.js"
   ]
  },
  {
@@ -4736,6 +4737,12 @@
   "where": [
    "viz/evidence.js",
    "viz/stage.js"
+  ]
+ },
+ {
+  "key": "member key",
+  "where": [
+   "viz/evidence.js"
   ]
  },
  {

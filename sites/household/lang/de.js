@@ -993,5 +993,6 @@ export default {
   "{n} people at {price}": "{n} Personen zu je {price}",
   "✓ This is the same signed offer you approved.": "✓ Das ist dasselbe signierte Angebot, dem Sie zugestimmt haben.",
   "✗ This is not the offer you approved: the hashes differ.": "✗ Das ist nicht das Angebot, dem Sie zugestimmt haben: Die Hashes unterscheiden sich.",
-  "Changed the published settlement to claim {n} people at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.": "Der veröffentlichte Abschluss wurde so geändert, dass er {n} Personen zu je {price} behauptet, nur in diesem Browser. Die Signatur des Relays ist nicht mehr gültig, und die Zusagen stützen ihn nicht."
+  "Changed the published settlement to claim {n} people at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.": "Der veröffentlichte Abschluss wurde so geändert, dass er {n} Personen zu je {price} behauptet, nur in diesem Browser. Die Signatur des Relays ist nicht mehr gültig, und die Zusagen stützen ihn nicht.",
+  "member key": "Schlüssel des Mitglieds"
 };
