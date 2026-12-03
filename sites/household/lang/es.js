@@ -638,7 +638,6 @@ export default {
   "same hash · checked here": "mismo hash · comprobado aquí",
   "sorted · canonical JSON": "ordenado · JSON canónico",
   "you’ll build one at step 3": "crearás uno en el paso 3",
-  "{count} accept both · need {size}": "{count} aceptan ambos · hacen falta {size}",
   "{n} approval counts": "Cuenta {n} aprobación",
   "{n} approval counts. Start with everyone, then try smaller groups.": "Cuenta {n} aprobación. Empieza con todos y luego prueba grupos más pequeños.",
   "{n} approvals count": "Cuentan {n} aprobaciones",
@@ -905,7 +904,6 @@ export default {
   "Verify a settlement · Accord": "Verificar una liquidación · Accord",
   "Check it again": "Comprobar de nuevo",
   "You’ll only be in the group if it reaches {n} homes, where the price is {price}. Below that you’re out, even where the price would be within your budget.": "Solo estará en el grupo si llega a {n} viviendas, donde el precio es {price}. Por debajo queda fuera, aunque el precio entrara en su presupuesto.",
-  "A separate example, not your street. Twenty neighbours approve the same solar offer, but not on the same terms: 15 accept £8,900 in any group of 15 or more, and 5 joined only for £8,500 with all 20. Each case signs every record in your browser and settles it with the relay’s own code. Nothing is sent.": "Un ejemplo aparte, no su calle. Veinte vecinos aprueban la misma oferta solar, pero no en las mismas condiciones: 15 aceptan £8,900 en cualquier grupo de 15 o más, y 5 se unieron solo por £8,500 con los 20. Cada caso firma cada registro en su navegador y lo liquida con el propio código del relé. No se envía nada.",
   "Approvals that count": "Aprobaciones que cuentan",
   "Enough of them?": "¿Son suficientes?",
   "If no size works: no deal": "Si ningún tamaño sirve: no hay acuerdo",
@@ -1023,7 +1021,6 @@ export default {
   "Find two signed offers, the way an agent does": "Encuentre dos ofertas firmadas, como lo hace un agente",
   "Optional: your own AI assistant asks the supplier’s assistant for its offer, on your AI provider key.": "Opcional: su propio asistente de IA pide la oferta al asistente del proveedor, con su clave de proveedor de IA.",
   "The price it accepts and the smallest group it will join. First a pledge: not binding, but it counts toward the projected price. Then an approval: the binding commitment. Each budget stays on the household’s own device.": "El precio que acepta y el grupo más pequeño al que se unirá. Primero una preinscripción: no vinculante, pero cuenta para el precio previsto. Después una aprobación: el compromiso vinculante. Cada presupuesto se queda en el propio dispositivo del hogar.",
-  "Next you set a private budget, then the price and group size you sign. Nothing is charged.": "Después fija un presupuesto privado y luego el precio y el tamaño de grupo que firma. No se cobra nada.",
   "<1>The relay can’t quietly change the result.</1> If the relay alters a signed record or inflates the result, any browser that checks will catch it. If it hides your approval, the receipt it signed for you proves it.": "<1>El relé no puede cambiar el resultado a escondidas.</1> Si el relé altera un registro firmado o infla el resultado, cualquier navegador que lo compruebe lo detectará. Si oculta su aprobación, el recibo que firmó para usted lo demuestra.",
   "A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can quietly change it, and any agent can fetch and check it.": "Un precio para cada tamaño de grupo: £8,900 cada uno desde 15 viviendas, £8,500 desde 20. La firma garantiza que nadie puede cambiarlo a escondidas, y cualquier agente puede obtenerlo y comprobarlo.",
   "One more home and every household pays £8,500 instead of £8,900.": "Una vivienda más y cada hogar paga £8,500 en lugar de £8,900.",
@@ -1045,5 +1042,10 @@ export default {
   "<1/> homes pledged to Lumenfold’s offer, projected price per home": "<1/> viviendas comprometidas con la oferta de Lumenfold, precio previsto por vivienda",
   "The same rule works for any deal that only works at volume: a gig that goes ahead once 40 fans sign up, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group offer to their own website with CrowdCheckout, a small widget built on Accord: the offer boxes on the Lumenfold and Sunmere pages are CrowdCheckout.": "La misma regla sirve para cualquier compra que solo funciona en volumen: un concierto que se celebra en cuanto se apuntan 40 fans, banda ancha para 40 viviendas, un pedido al por mayor. Los vendedores pueden añadir una oferta de grupo firmada a su propio sitio con CrowdCheckout, un pequeño widget construido sobre Accord: los recuadros de oferta de las páginas de Lumenfold y Sunmere son CrowdCheckout.",
   "<1>Watch for</1>With 38 homes, every group size fails. Add two more and the whole group of 40 settles at £28.": "<1>Fíjese en</1>Con 38 viviendas, todos los tamaños de grupo fallan. Añada dos más y todo el grupo de 40 se cierra a £28.",
-  "Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above catch it. Nothing is sent to the relay.": "Haga de relé o sitio web deshonesto. Cada botón edita una copia en este navegador, y las comprobaciones de arriba lo detectan. No se envía nada al relé."
+  "Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above catch it. Nothing is sent to the relay.": "Haga de relé o sitio web deshonesto. Cada botón edita una copia en este navegador, y las comprobaciones de arriba lo detectan. No se envía nada al relé.",
+  "Next you set a private budget, then the price and group size you sign. Nothing is bought.": "Después fija un presupuesto privado y luego el precio y el tamaño de grupo que firma. No se compra nada.",
+  "<1>Watch for</1>In b, a counter would still show 19 in, but only 14 accept £8,900, one short of 15: no deal. In c, the five sign new approvals and it settles at £8,900.": "<1>Fíjese en</1>En b, un contador seguiría mostrando 19 dentro, pero solo 14 aceptan £8,900, uno menos de 15: no hay acuerdo. En c, los cinco firman nuevas aprobaciones y se cierra a £8,900.",
+  "A separate example, not your street. Twenty neighbours approve the same solar offer, but not on the same terms: 15 accept £8,900 in any group of 15 or more, and 5 accept only £8,500, and only if all 20 join. Each case signs every record in your browser and settles it with the relay’s own code. Nothing is sent.": "Un ejemplo aparte, no su calle. Veinte vecinos aprueban la misma oferta solar, pero no en las mismas condiciones: 15 aceptan £8,900 en cualquier grupo de 15 o más, y 5 solo aceptan £8,500, y solo si se unen los 20. Cada caso firma todos los registros en su navegador y los liquida con el propio código del relé. No se envía nada.",
+  "{count} accept this size and price · trying {size}": "{count} aceptan este tamaño y precio · probando {size}",
+  "everyone ({n})": "todos ({n})"
 };

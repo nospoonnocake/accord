@@ -138,3 +138,13 @@ crowd-checkout { --cc-card: #f4f5f8 }
 /* Critic round 26: a crisp offer box with a black rule; a larger drawing on phones */
 crowd-checkout { --cc-card: #fff; display: block; border-top: 3px solid #0b0d12 }
 @media (max-width: 40rem) { .array-art { max-width: 18rem } }
+/* Critic round 27: the note spans the top, so the price column and the offer box start level */
+@media (min-width: 60rem) {
+  section[aria-labelledby="offer-heading"] > .box-note { grid-column: 1 / -1; max-width: 62ch }
+  section[aria-labelledby="offer-heading"] > h2 { grid-row: 1 }
+  section[aria-labelledby="offer-heading"] > .lede { grid-row: 2 }
+  section[aria-labelledby="offer-heading"] > .box-note { grid-row: 3 }
+  section[aria-labelledby="offer-heading"] > :is(crowd-checkout, .solo) { grid-row: 4 }
+  section[aria-labelledby="offer-heading"] > .solo { margin-top: .8rem }
+}
+@media (max-width: 30rem) { .solo-compare dt { font-size: .68rem; letter-spacing: .05em } }

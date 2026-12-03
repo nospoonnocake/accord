@@ -2598,7 +2598,7 @@
   ]
  },
  {
-  "key": "Next you set a private budget, then the price and group size you sign. Nothing is charged.",
+  "key": "Next you set a private budget, then the price and group size you sign. Nothing is bought.",
   "where": [
    "street.html"
   ]
@@ -3995,6 +3995,12 @@
   ]
  },
  {
+  "key": "<1>Watch for</1>In b, a counter would still show 19 in, but only 14 accept £8,900, one short of 15: no deal. In c, the five sign new approvals and it settles at £8,900.",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
   "key": "<1>Watch for</1>The result line above turns red, and one link in the evidence chain below breaks. Editing a signed record breaks its hash. Hiding one changes the inputs. Faking the result breaks the relay’s signature.",
   "where": [
    "verify.html"
@@ -4037,7 +4043,7 @@
   ]
  },
  {
-  "key": "A separate example, not your street. Twenty neighbours approve the same solar offer, but not on the same terms: 15 accept £8,900 in any group of 15 or more, and 5 joined only for £8,500 with all 20. Each case signs every record in your browser and settles it with the relay’s own code. Nothing is sent.",
+  "key": "A separate example, not your street. Twenty neighbours approve the same solar offer, but not on the same terms: 15 accept £8,900 in any group of 15 or more, and 5 accept only £8,500, and only if all 20 join. Each case signs every record in your browser and settles it with the relay’s own code. Nothing is sent.",
   "where": [
    "verify.html"
   ]
@@ -5291,7 +5297,7 @@
   ]
  },
  {
-  "key": "{count} accept both · need {size}",
+  "key": "{count} accept this size and price · trying {size}",
   "where": [
    "viz/scan.js"
   ]
@@ -5352,6 +5358,12 @@
  },
  {
   "key": "can’t count",
+  "where": [
+   "viz/scan.js"
+  ]
+ },
+ {
+  "key": "everyone ({n})",
   "where": [
    "viz/scan.js"
   ]

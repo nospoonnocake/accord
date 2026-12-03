@@ -143,7 +143,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     const tickEls = [];
     for (const v of kept) {
       tickEls.push(s('line', {x1: x(v), x2: x(v), y1: H - m.b, y2: H - m.b + 5}),
-        s('text', {x: x(v), y: H - m.b + 18, class: 'scan-xlabel', text: v === model.n && v !== model.offer.min_group && !model.tiers.some((t) => t.min_group === v) ? 'N=' + v : v}));
+        s('text', {x: x(v), y: H - m.b + 18, class: 'scan-xlabel', text: v === model.n && v !== model.offer.min_group && !model.tiers.some((t) => t.min_group === v) ? t('everyone ({n})', {n: v}) : v}));
     }
     axes.replaceChildren(
       s('line', {x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: 'scan-axis'}),
@@ -334,7 +334,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       tally.classList.toggle('is-enough', Boolean(step && phase !== 'intro' && step.settles));
       tallyText.textContent = phase === 'intro' || !step
         ? (model.n === 1 ? t('{n} approval counts', {n: model.n}) : t('{n} approvals count', {n: model.n}))
-        : t('{count} accept both · need {size}', {count: have, size: step.size});
+        : t('{count} accept this size and price · trying {size}', {count: have, size: step.size});
     }
 
     // Verdict decorations.

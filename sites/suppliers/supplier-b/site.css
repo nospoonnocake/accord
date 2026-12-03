@@ -223,3 +223,13 @@ h2 { line-height: 1.12; text-wrap: balance }
 @media (max-width: 40rem) { section[aria-labelledby="offer-heading"] .solo-compare > div:not(.save) { background: #d6ece0 } }
 /* Critic round 26: the tally caption keeps to the grid's width */
 @media (min-width: 48.01rem) { .tally-hero > * { max-width: 26rem; margin-left: auto !important } }
+/* Critic round 27: the note spans the top, so the price column and the offer box start level */
+@media (min-width: 60rem) {
+  section[aria-labelledby="offer-heading"] > .box-note { grid-column: 1 / -1; max-width: 62ch }
+  section[aria-labelledby="offer-heading"] > h2 { grid-row: 1 }
+  section[aria-labelledby="offer-heading"] > .lede:nth-of-type(1) { grid-row: 2 }
+  section[aria-labelledby="offer-heading"] > .lede:nth-of-type(2) { grid-row: 3 }
+  section[aria-labelledby="offer-heading"] > .box-note { grid-row: 4 }
+  section[aria-labelledby="offer-heading"] > :is(crowd-checkout, .solo) { grid-row: 5 }
+  section[aria-labelledby="offer-heading"] > .solo { margin-top: .8rem }
+}

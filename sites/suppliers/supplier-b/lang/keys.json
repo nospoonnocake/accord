@@ -18,7 +18,7 @@
   ]
  },
  {
-  "key": "<1>Demo note:</1> you would join a street that already has 19 simulated pledges: past our 12-home price, and 11 short of £8,300. This box counts this shop’s own sign-ups only, so it shows 0.",
+  "key": "<1>Demo note:</1> you would be the 20th home on a street with 19 simulated pledges: past our 12-home price, and 10 short of £8,300. At 20 homes Lumenfold’s £8,500 is lower, so the guided demo uses theirs. This box counts this shop’s own sign-ups only, so it shows 0.",
   "where": [
    "index.html"
   ]

@@ -644,7 +644,6 @@ export default {
   "same hash · checked here": "ten sam skrót · sprawdzone tutaj",
   "sorted · canonical JSON": "posortowane · kanoniczny JSON",
   "you’ll build one at step 3": "zbudujesz go w kroku 3",
-  "{count} accept both · need {size}": "akceptujących oba: {count} · potrzeba {size}",
   "{n} approval counts": "Liczy się {n} zatwierdzenie",
   "{n} approval counts. Start with everyone, then try smaller groups.": "Liczy się {n} zatwierdzenie. Zacznij od wszystkich, potem próbuj mniejszych grup.",
   "{n} approvals count": {"one":"Liczy się {n} zatwierdzenie","few":"Liczą się {n} zatwierdzenia","many":"Liczy się {n} zatwierdzeń","other":"Liczy się {n} zatwierdzeń"},
@@ -905,7 +904,6 @@ export default {
   "Verify a settlement · Accord": "Sprawdź rozstrzygnięcie · Accord",
   "Check it again": "Sprawdź ponownie",
   "You’ll only be in the group if it reaches {n} homes, where the price is {price}. Below that you’re out, even where the price would be within your budget.": "Będziesz w grupie tylko wtedy, gdy osiągnie {n} domów, przy cenie {price}. Poniżej tego jesteś poza nią, nawet jeśli cena mieściłaby się w twoim budżecie.",
-  "A separate example, not your street. Twenty neighbours approve the same solar offer, but not on the same terms: 15 accept £8,900 in any group of 15 or more, and 5 joined only for £8,500 with all 20. Each case signs every record in your browser and settles it with the relay’s own code. Nothing is sent.": "Osobny przykład, nie twoja ulica. Dwudziestu sąsiadów zatwierdza tę samą ofertę, ale nie na tych samych warunkach: 15 akceptuje £8,900 w każdej grupie od 15, a 5 dołączyło tylko za £8,500 przy wszystkich 20. Każdy przypadek podpisuje każdy rekord w twojej przeglądarce i rozstrzyga go kodem przekaźnika. Nic nie jest wysyłane.",
   "Approvals that count": "Liczące się zatwierdzenia",
   "Enough of them?": "Czy wystarczy?",
   "If no size works: no deal": "Jeśli żadna wielkość nie pasuje: brak umowy",
@@ -1023,7 +1021,6 @@ export default {
   "Find two signed offers, the way an agent does": "Znajdź dwie podpisane oferty tak, jak robi to agent",
   "Optional: your own AI assistant asks the supplier’s assistant for its offer, on your AI provider key.": "Opcjonalnie: twój własny asystent AI prosi asystenta dostawcy o ofertę, na twoim kluczu dostawcy AI.",
   "The price it accepts and the smallest group it will join. First a pledge: not binding, but it counts toward the projected price. Then an approval: the binding commitment. Each budget stays on the household’s own device.": "Cena, którą akceptuje, i najmniejsza grupa, do której dołączy. Najpierw deklaracja: niewiążąca, ale liczy się do przewidywanej ceny. Potem zatwierdzenie: wiążące zobowiązanie. Każdy budżet zostaje na urządzeniu danego gospodarstwa.",
-  "Next you set a private budget, then the price and group size you sign. Nothing is charged.": "Potem ustalasz prywatny budżet, a następnie cenę i wielkość grupy, które podpisujesz. Nic nie jest pobierane.",
   "<1>The relay can’t quietly change the result.</1> If the relay alters a signed record or inflates the result, any browser that checks will catch it. If it hides your approval, the receipt it signed for you proves it.": "<1>Przekaźnik nie może po cichu zmienić wyniku.</1> Jeśli przekaźnik zmieni podpisany rekord albo zawyży wynik, wykryje to każda przeglądarka, która sprawdza. Jeśli ukryje twoją zgodę, dowodem jest pokwitowanie, które dla ciebie podpisał.",
   "A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can quietly change it, and any agent can fetch and check it.": "Cena dla każdej wielkości grupy: po £8,900 od 15 domów, £8,500 od 20. Podpis sprawia, że nikt nie zmieni jej po cichu, a każdy agent może ją pobrać i sprawdzić.",
   "One more home and every household pays £8,500 instead of £8,900.": "Jeszcze jeden dom i każde gospodarstwo płaci £8,500 zamiast £8,900.",
@@ -1045,5 +1042,10 @@ export default {
   "<1/> homes pledged to Lumenfold’s offer, projected price per home": "<1/> domów z deklaracją na ofertę Lumenfold, przewidywana cena za dom",
   "The same rule works for any deal that only works at volume: a gig that goes ahead once 40 fans sign up, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group offer to their own website with CrowdCheckout, a small widget built on Accord: the offer boxes on the Lumenfold and Sunmere pages are CrowdCheckout.": "Ta sama reguła działa dla każdej transakcji, która ma sens tylko w skali: koncertu, który dojdzie do skutku, gdy zapisze się 40 fanów, szybszego internetu dla 40 domów, zamówienia hurtowego. Sprzedawcy mogą dodać podpisaną ofertę grupową na własnej stronie dzięki CrowdCheckout, małemu widżetowi zbudowanemu na Accord: pola ofert na stronach Lumenfold i Sunmere to właśnie CrowdCheckout.",
   "<1>Watch for</1>With 38 homes, every group size fails. Add two more and the whole group of 40 settles at £28.": "<1>Zwróć uwagę</1>Przy 38 domach każda wielkość grupy odpada. Dodaj dwa kolejne, a cała grupa 40 rozlicza się po £28.",
-  "Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above catch it. Nothing is sent to the relay.": "Wciel się w nieuczciwy przekaźnik lub stronę. Każdy przycisk zmienia kopię w tej przeglądarce, a powyższe sprawdzenia to wykrywają. Nic nie jest wysyłane do przekaźnika."
+  "Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above catch it. Nothing is sent to the relay.": "Wciel się w nieuczciwy przekaźnik lub stronę. Każdy przycisk zmienia kopię w tej przeglądarce, a powyższe sprawdzenia to wykrywają. Nic nie jest wysyłane do przekaźnika.",
+  "Next you set a private budget, then the price and group size you sign. Nothing is bought.": "Potem ustalasz prywatny budżet, a następnie cenę i wielkość grupy, które podpisujesz. Nic nie jest kupowane.",
+  "<1>Watch for</1>In b, a counter would still show 19 in, but only 14 accept £8,900, one short of 15: no deal. In c, the five sign new approvals and it settles at £8,900.": "<1>Zwróć uwagę</1>W b licznik nadal pokazałby 19 chętnych, ale £8,900 akceptuje tylko 14, o jedno mniej niż 15: brak umowy. W c piątka podpisuje nowe zatwierdzenia i grupa rozlicza się po £8,900.",
+  "A separate example, not your street. Twenty neighbours approve the same solar offer, but not on the same terms: 15 accept £8,900 in any group of 15 or more, and 5 accept only £8,500, and only if all 20 join. Each case signs every record in your browser and settles it with the relay’s own code. Nothing is sent.": "Osobny przykład, nie twoja ulica. Dwudziestu sąsiadów zatwierdza tę samą ofertę solarną, ale nie na tych samych warunkach: 15 akceptuje £8,900 w każdej grupie od 15, a 5 akceptuje tylko £8,500 i tylko wtedy, gdy dołączy wszystkie 20. Każdy przypadek podpisuje wszystkie rekordy w twojej przeglądarce i rozlicza je kodem samego przekaźnika. Nic nie jest wysyłane.",
+  "{count} accept this size and price · trying {size}": "{count} akceptuje tę wielkość i cenę · próba dla {size}",
+  "everyone ({n})": "wszyscy ({n})"
 };

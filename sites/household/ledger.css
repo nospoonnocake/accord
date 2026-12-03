@@ -1002,8 +1002,8 @@ body:has(main.verify) { --band: #071b2b }
 .home #deal-join:hover { background: rgb(255 255 255 / .08) }
 .verify h3 + .explain { margin-top: .35rem }
 .more-label { padding-bottom: .6rem }
-:root[data-theme="dark"] .scan-hatch-line { stroke: rgb(255 255 255 / .16) }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scan-hatch-line { stroke: rgb(255 255 255 / .16) } }
+:root[data-theme="dark"] .scan-hatch-line { stroke: rgb(255 255 255 / .09) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scan-hatch-line { stroke: rgb(255 255 255 / .09) } }
 @media (max-width: 48rem) {
   .site .group-table #g-save { grid-column: 1 / -1; padding-top: .7rem; border-top: 1px solid var(--line) }
 }
@@ -1023,3 +1023,17 @@ body:has(main.verify) { --band: #071b2b }
 @media (max-width: 44rem) { .verify .scan-legend { grid-template-columns: 1fr } }
 .verify #report h3 + .explain { margin-top: .35rem }
 body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-path: inset(0 -100vmax -1px) }
+/* Critic round 27 */
+/* The settled point shows the household under it: a ring, not a filled disc */
+.scan[data-phase="verdict"][data-outcome="SETTLED"] .scan-corner { fill: none; r: 7.5 }
+.scan-legend-result { fill: none; stroke-width: 2 }
+.more-scenarios > section > h2 { font-size: 1.3rem; margin-top: 2.2rem }
+.lab-row:last-of-type { border-bottom: 0 }
+#lab-groups { border-bottom: 1px solid var(--hair); padding-bottom: .8rem }
+#lab-groups > .ghost:last-child { height: 2.4rem; padding-block: 0 }
+@media (min-width: 60.01rem) { .trust-points b { min-height: 2.5em } }
+@media (max-width: 52rem) {
+  .verify .verify-flow { display: grid; grid-template-columns: 1fr 1fr; gap: .3rem 1rem; font-size: .9rem }
+  .verify .verify-flow li { white-space: normal }
+  .verify-card .flow-result { font-size: .95rem }
+}
