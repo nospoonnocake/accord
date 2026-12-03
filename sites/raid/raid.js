@@ -10,27 +10,11 @@ const JOIN = 'https://accord-household.pages.dev/join';
 const DEMO = {tank: 4, healer: 3, damage: 32};
 const HELP = {tank: 'Holds the front', healer: 'Keeps everyone alive', damage: 'Everything else'};
 const PLURAL = {tank: 'tanks', healer: 'healers', damage: 'damage'};
-// Where each role's windows are: columns, spacing and the first window. One more than the demo
-// group fills, so there is always a dark window waiting for the visitor.
-const WINDOWS = {
-  tank: {columns: 2, x: 62, y: 308, dx: 34, dy: 34, slots: 5, shape: 'M-6 10v-20h12v20z'},
-  healer: {columns: 2, x: 273, y: 136, dx: 38, dy: 58, slots: 4, shape: 'M-9 15v-20a9 9 0 0 1 18 0v20z'},
-  damage: {columns: 11, x: 372, y: 330, dx: 17, dy: 30, slots: 33, shape: 'M-3.5 9v-18h7v18z'},
-};
 const el = (id) => document.getElementById(id);
-const svg = (name, attributes) => {
-  const node = document.createElementNS('http://www.w3.org/2000/svg', name);
-  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
-  return node;
-};
 
-function draw(counts, added) {
-  el('windows').replaceChildren(...Object.entries(WINDOWS).flatMap(([role, {columns, x, y, dx, dy, slots, shape}]) =>
-    Array.from({length: slots}, (_, i) => svg('path', {
-      d: shape,
-      transform: `translate(${x + (i % columns) * dx} ${y + Math.floor(i / columns) * dy})`,
-      class: `${role} ${i < counts[role] ? 'lit' : 'dark'}${role === added && i === counts[role] - 1 ? ' you' : ''}`,
-    }))));
+/** Show the group, with the game as it looks once the visitor has this role. */
+function draw(counts, role) {
+  el('scene').dataset.role = role;
   el('counts').textContent = Object.entries(counts).map(([role, n]) => `${n} ${PLURAL[role]}`).join(' · ');
 }
 
@@ -46,7 +30,6 @@ function choose(offer, hash, role) {
   const {total, missing, result: {outcome}} = result(offer, counts);
   const on = outcome === 'SETTLED';
   draw(counts, role);
-  el('keep').dataset.open = String(on);
   el('outcome').dataset.on = String(on);
   el('outcome').textContent = on
     ? `The raid is on: ${total} players, ${counts.healer} of them healers.`
@@ -85,16 +68,16 @@ async function load() {
   el('status').textContent = 'Call checked in this browser: signed by Emberwick Raiders’ key. Nothing is signed or sent from this page. You sign on your own.';
 }
 
-// Scale the photo, and the keep on its monitor, to the space there is: beside the call on a wide
+// Scale the photo, and the game on its monitor, to the space there is: beside the call on a wide
 // page, with the monitor at the left; above it on a narrow one, from the monitor to the player.
 function fit() {
-  const {width, height} = el('keep').getBoundingClientRect();
+  const {width, height} = el('scene').getBoundingClientRect();
   const wide = matchMedia('(min-width: 60rem)').matches;
   const scale = wide ? Math.max(height / 1333, width / 2600) : Math.max(width / 1190, height / 1000);
   el('photo').style.transform = wide ? `scale(${scale}) translate(-160px, ${(height / scale - 1333) / 2}px)` : `scale(${scale}) translate(-150px, -200px)`;
 }
-new ResizeObserver(fit).observe(el('keep'));
+new ResizeObserver(fit).observe(el('scene'));
 
 el('play').addEventListener('submit', (event) => event.preventDefault());
-draw(DEMO);
+draw(DEMO, 'none');
 load().catch((error) => { el('status').textContent = error.message; el('status').dataset.failed = 'true'; });

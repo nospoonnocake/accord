@@ -62,15 +62,15 @@ try {
   await chrome.until(`(${text("status")}).includes('Call checked in this browser')`, "the signed call");
   const pick = async (role) => {
     await chrome.evaluate(`document.querySelector('#roles input[value=${role}]').click()`);
-    return { outcome: await chrome.evaluate(text("outcome")), open: await chrome.evaluate("document.getElementById('keep').dataset.open"),
-      lit: await chrome.evaluate("document.querySelectorAll('#windows .lit').length"), link: new URL(await chrome.evaluate("document.getElementById('join').href")) };
+    await chrome.until(`(() => { const on = [...document.querySelectorAll('.screen')].filter((i) => i.naturalWidth && getComputedStyle(i).opacity === '1'); return on.length === 1 && on[0].classList.contains('${role}'); })()`, `the ${role}'s screen`);
+    return { outcome: await chrome.evaluate(text("outcome")), counts: await chrome.evaluate(text("counts")), link: new URL(await chrome.evaluate("document.getElementById('join').href")) };
   };
   const damage = await pick("damage");
   assert.match(damage.outcome, /40 players said yes, and there’s no raid\. It has 3 of the 4 healers it needs\./);
-  assert.deepEqual([damage.open, damage.lit], ["false", 40]);
+  assert.equal(damage.counts, "4 tanks · 3 healers · 33 damage");
   const healer = await pick("healer");
   assert.match(healer.outcome, /The raid is on: 40 players, 4 of them healers\./);
-  assert.deepEqual([healer.open, healer.lit], ["true", 40]);
+  assert.equal(healer.counts, "4 tanks · 4 healers · 32 damage");
   assert.ok(chrome.requests.every((r) => r.url.startsWith(RAID) && !r.body), "the organiser's page talks only to its own origin and sends nothing");
   assert.equal(await chrome.evaluate("/£|\\$|€/.test(document.body.innerText)"), false, "no price on the page");
   ok("the organiser's page checks its call and runs the rule for each role, sending nothing");

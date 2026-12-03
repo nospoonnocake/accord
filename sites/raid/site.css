@@ -1,8 +1,8 @@
 @font-face { font-family: Inter; font-weight: 400 700; font-display: swap; src: url(fonts/inter-latin.woff2) format('woff2') }
 :root {
   color-scheme: light;
-  --mist: #d3e2de; --sky: #bcd3cf; --stone: #173f45; --deep: #0e2c31; --water: #8fb3b1;
-  --ink: #0e2c31; --night: #0c1029; --muted: #335359; --light: #ffb341; --green: #7be0a6; --paper: #f1f6f4;
+  --mist: #d3e2de; --stone: #173f45; --deep: #0e2c31;
+  --ink: #0e2c31; --night: #0c1029; --muted: #335359; --light: #ffb341; --paper: #f1f6f4;
 }
 * { box-sizing: border-box }
 body { margin: 0; background: var(--night); color: var(--ink); font: 400 1.0625rem/1.6 Inter, system-ui, sans-serif }
@@ -47,32 +47,13 @@ legend { padding: 0; font-weight: 600; margin-bottom: .75rem }
 .button[aria-hidden] { visibility: hidden }
 h1 span { display: block }
 
-.keep { position: absolute; inset: 0; margin: 0; overflow: hidden }
+.scene { position: absolute; inset: 0; margin: 0; overflow: hidden }
 .photo { position: absolute; left: 0; top: 0; width: 2000px; height: 1333px; transform-origin: 0 0 }
 .photo img { display: block }
-/* The curved edge of the monitor in the photo, then the corners its picture is pulled to. */
-.screen { position: absolute; inset: 0; clip-path: polygon(191px 400px, 245px 372px, 300px 350px, 350px 333px, 400px 318px, 475px 299px, 550px 283px, 640px 271px, 737px 262px, 736px 785px, 660px 808px, 605px 826px, 550px 848px, 500px 872px, 450px 900px, 400px 934px, 350px 972px, 300px 1014px, 232px 1084px) }
-.screen svg { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: matrix3d(1.283701,-0.1012917,0,0.0005366768,0.1280136,1.733331,0,0.0001773025,0,0,1,0,189,364,0,1) }
-.screen::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, #fff0 18%, #ffffff26 24%, #fff0 31%) }
-.keep figcaption { position: absolute; z-index: 1; left: max(1.25rem, calc(50% - 36rem)); bottom: 1.25rem; padding: .35rem .8rem; border-radius: 6px; background: #0c1029d9; font-size: .92rem; font-weight: 600 }
-.sky { fill: #a9cfd0 }
-.hill { fill: #8fb0ab }
-.stone { fill: var(--stone) }
-.water { fill: var(--water) }
-.mirror { fill: var(--stone); opacity: .2 }
-.flag { fill: #d2541b; stroke: var(--stone); stroke-width: 3 }
-.ripples { stroke: #d9e9e5; stroke-width: 2; fill: none; opacity: .7 }
-.gate { fill: var(--deep); transition: fill .5s }
-.bars { stroke: #4f7a7d; stroke-width: 3; fill: none; transition: transform .7s cubic-bezier(.3, 0, .2, 1), opacity .5s }
-.path { fill: var(--light); opacity: 0; transition: opacity .7s .2s }
-.keep[data-open=true] .gate { fill: var(--light) }
-.keep[data-open=true] .bars { transform: translateY(-60px); opacity: 0 }
-.keep[data-open=true] .path { opacity: .45 }
-#windows .dark { fill: var(--deep); stroke: #4f7a7d; stroke-width: 1 }
-#windows .lit { fill: var(--light) }
-#windows .healer.lit { fill: var(--green) }
-#windows .you { stroke: #fff; stroke-width: 3; animation: light .6s ease-out }
-@keyframes light { from { fill: var(--deep) } 50% { fill: #fff } }
+/* Already bent to the monitor's shape (marketing/make-raid-monitor.py). The one for the chosen role shows. */
+.screen { position: absolute; left: 186px; top: 256px; opacity: 0; transition: opacity .35s }
+.scene[data-role=none] .none, .scene[data-role=tank] .tank, .scene[data-role=healer] .healer, .scene[data-role=damage] .damage { opacity: 1 }
+.scene figcaption { position: absolute; z-index: 1; left: max(1.25rem, calc(50% - 36rem)); bottom: 1.25rem; padding: .35rem .8rem; border-radius: 6px; background: #0c1029d9; font-size: .92rem; font-weight: 600 }
 
 .why { background: var(--mist); padding: clamp(3.5rem, 8vw, 6rem) 0 }
 .why .wrap > p { max-width: 62ch; margin: 0 }
@@ -95,8 +76,8 @@ footer p { margin: 0 0 .4rem }
   .hero { display: flex; flex-direction: column-reverse }
   .hero::after { display: none }
   .call { width: 100%; margin: 0; padding: 1.75rem 0 2.5rem }
-  .keep { position: relative; inset: auto; height: min(84vw, 32rem) }
-  .keep figcaption { left: 1.25rem; bottom: .75rem }
+  .scene { position: relative; inset: auto; height: min(84vw, 32rem) }
+  .scene figcaption { left: 1.25rem; bottom: .75rem }
   .cases { grid-template-columns: 1fr }
 }
 @media (max-width: 26rem) { .roles small { display: none } .roles { min-height: 0 } }
