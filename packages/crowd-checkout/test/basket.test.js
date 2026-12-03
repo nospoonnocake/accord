@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { generateIdentity, signRecord } from "../../accord-core/src/index.js";
-import { basketId, basketView, checkOffer, joinUrl, joinsOverTime, readBasket } from "../src/basket.js";
+import { basketId, basketView, checkOffer, demoSummary, joinUrl, joinsOverTime, readBasket } from "../src/basket.js";
 
 const venue = JSON.parse(readFileSync(new URL("../../../protocol/examples/offer-venue.signed.json", import.meta.url), "utf8"));
 const NOW = Date.parse("2026-12-10T12:00:00Z");
@@ -40,6 +40,12 @@ test("basketView: between tiers, the price is the reached tier and next says how
   assert.equal(view.next.need, 1);
   assert.equal(view.next.price_minor, 9500);
   assert.deepEqual(view.tiers.map((t) => t.reached), [true, false]);
+});
+
+test("demoSummary shows the offer with that many simulated members, and says they are simulated", () => {
+  const summary = demoSummary(venue, 59);
+  assert.deepEqual([summary.demo, summary.pledges.simulated], [true, 59]);
+  assert.equal(basketView(venue, summary, NOW).next.need, 1);
 });
 
 test("basketView: not open yet, past the deadline, and settled", () => {

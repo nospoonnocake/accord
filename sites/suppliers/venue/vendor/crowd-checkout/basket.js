@@ -84,6 +84,18 @@ export function basketView(offer, summary, now = Date.now()) {
 }
 
 /**
+ * A stand-in summary for a demo group, before the visitor has opened one: the offer with a
+ * given number of simulated members. The element labels it as simulated wherever it is shown.
+ *
+ * :param offer: The checked offer.
+ * :param count: How many simulated members the demo group starts with.
+ * :return: A summary basketView can read.
+ */
+export function demoSummary(offer, count) {
+  return { demo: true, pledges: { count, simulated: count }, offers: [{ offer, settlement: null }] };
+}
+
+/**
  * How many people had joined over time, from the relay's public log: one step per new
  * member (their first pledge). Simulated members are counted too and flagged.
  *

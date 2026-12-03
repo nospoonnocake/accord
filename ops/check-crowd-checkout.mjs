@@ -58,7 +58,7 @@ async function fixtures() {
   const household = await stage("sites/household", "crowd-household", "--local");
   const relayPairs = RELAY_ORIGIN === LIVE_RELAY ? [] : [[`${LIVE_RELAY}/v0`, RELAY], [LIVE_RELAY, RELAY_ORIGIN]];
   // The element's attributes are the vendor's to set: point Join at the local household.
-  await rewrite(path.join(venue, "index.html"), [[" demo chart>", ` demo chart join="${HOUSEHOLD}/join" relay="${RELAY}">`]]);
+  await rewrite(path.join(venue, "index.html"), [[' demo="59" crowd>', ` demo="59" crowd join="${HOUSEHOLD}/join" relay="${RELAY}">`]]);
   await rewrite(path.join(venue, "_headers"), relayPairs);
   for (const file of ["join.js", "join.html", "verify.js", "verify.html", "_headers"]) await rewrite(path.join(household, file), relayPairs);
   const tampered = path.join(DIST, "crowd-venue-tampered");
@@ -154,7 +154,7 @@ try {
   await chrome.go(`${VENUE}/`);
   await chrome.until(`(${card}).includes('signature checked')`, "the venue basket");
   const shown = await chrome.evaluate(card);
-  for (const part of ["Larkspur Hall (simulated)", "£120 each at 40+", "£95 each at 60+", "Nobody pays unless at least 40 join"]) assert.ok(shown.includes(part), `basket shows "${part}"`);
+  for (const part of ["Larkspur Hall (simulated)", "£120 each at 40+", "£95 each at 60+", "59 simulated people", "1 more and everyone pays £25 less", "Nobody pays unless at least 40 join"]) assert.ok(shown.includes(part), `basket shows "${part}"`);
   const link = new URL(await chrome.evaluate(joinHref));
   assert.equal(link.origin + link.pathname, `${HOUSEHOLD}/join`);
   assert.deepEqual([...link.searchParams.keys()].sort(), ["demo", "h", "offer"]);

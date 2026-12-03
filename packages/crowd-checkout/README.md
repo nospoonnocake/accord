@@ -21,7 +21,8 @@ Serve `crowd-checkout.js`, `basket.js` and [accord-core](../accord-core/README.m
 | `signer` | Your signer ID. Recommended: an offer signed by any other key is refused |
 | `relay` | The Accord relay (default: the public demo relay) |
 | `join` | The buyer's join page (default: the Accord household site's `/join`) |
-| `demo` | Join opens a demo group with simulated members, which the visitor completes |
+| `demo` | Join opens a demo group with simulated members, which the visitor completes. Give it that group's size (`demo="59"`) to show the basket at that point, labelled as simulated |
+| `crowd` | Draw one figure per place up to the last tier (200 at most), instead of a progress bar |
 | `chart` | Also draw joins over time |
 | `one`, `many` | What one buyer is called (default `person`, `people`) |
 | `locale` | For numbers, money and dates (default: the page's `lang`) |

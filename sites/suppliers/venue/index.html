@@ -3,36 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A simulated venue using CrowdCheckout: book a private gig together, priced by how many people join.">
-  <title>Larkspur Hall · a CrowdCheckout example</title>
+  <title>Larkspur Hall · book the band together with CrowdCheckout</title>
+  <meta name="description" content="A simulated venue using CrowdCheckout: book a private gig as a group, and the more people join, the less everyone pays.">
+  <meta property="og:title" content="Book the band together · Larkspur Hall">
+  <meta property="og:description" content="A simulated venue using CrowdCheckout: £120 each once 40 people join, £95 each at 60.">
+  <meta property="og:image" content="https://accord-venue.pages.dev/hero.jpg">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="site.css">
   <script type="module" src="vendor/crowd-checkout/crowd-checkout.js"></script>
 </head>
 <body>
-<header><b>Larkspur Hall</b> <span>Simulated venue · a CrowdCheckout example</span></header>
-<main>
-  <section class="hero">
-    <h1>Book the band together</h1>
-    <p class="intro">A private evening gig costs the venue the same whether 40 or 60 people come. So split it: once 40 people join it’s £120 each, and at 60 everyone pays £95.</p>
-  </section>
+<a class="skip" href="#basket">Skip to the group offer</a>
+<div class="stage">
+  <header class="wrap">
+    <p class="name"><img src="favicon.svg" alt="" width="30" height="30"> Larkspur Hall</p>
+    <p class="sim">Simulated venue, a CrowdCheckout demo</p>
+    <nav aria-label="Page"><a href="#how">How it works</a><a href="#venues">For venues</a></nav>
+  </header>
+  <main class="wrap hero">
+    <div class="pitch">
+      <h1>Book the band together.</h1>
+      <p>One private evening, one touring band, and a room full of people you’d actually want there. The more of you join, the less each of you pays.</p>
+      <p class="fine">You’d be joining a demo group of 59 simulated fans. Nothing is bought and nobody pays.</p>
+    </div>
+    <div id="basket">
+      <crowd-checkout offer="offer.json" signer="dR20fPQguwC21tvO6FQAj7oTAjjZTq9nHnJcXLS2ZOc" theme="light" demo="59" crowd></crowd-checkout>
+      <p class="powered">Group basket by <a href="https://github.com/nospoonnocake/accord/tree/main/packages/crowd-checkout">CrowdCheckout</a></p>
+    </div>
+  </main>
+</div>
 
-  <crowd-checkout offer="offer.json" signer="dR20fPQguwC21tvO6FQAj7oTAjjZTq9nHnJcXLS2ZOc" demo chart></crowd-checkout>
-  <p class="aside">This demo starts a group of 59 simulated fans, so you can be the 60th. Nothing is bought and nobody pays.</p>
+<section id="how" class="wrap how" aria-labelledby="how-heading">
+  <h2 id="how-heading">It’s on when enough of you say yes</h2>
+  <ol>
+    <li><h3>Set your own limit</h3><p>Join opens your side of the deal, on a page that isn’t ours. Choose the most you’d pay. We never see that number, only the advertised price you accept.</p></li>
+    <li><h3>Bring the room with you</h3><p>At 40 people the gig is on at £120 each. At 60 it drops to £95 for everyone, including those who joined first.</p></li>
+    <li><h3>No crowd, no commitment</h3><p>If fewer than 40 join by the deadline, the deal doesn’t happen and nobody owes anything.</p></li>
+  </ol>
+</section>
 
-  <section class="how" aria-labelledby="how-heading">
-    <h2 id="how-heading">How this page sells to a group</h2>
-    <p>The basket above is two lines of HTML, added to an ordinary page:</p>
-    <pre><code>&lt;script type="module" src="vendor/crowd-checkout/crowd-checkout.js"&gt;&lt;/script&gt;
+<section id="venues" class="venues" aria-labelledby="venues-heading">
+  <div class="wrap">
+    <div class="lead">
+      <h2 id="venues-heading">For venues: sell the whole room, not one ticket at a time</h2>
+      <p>CrowdCheckout is a group basket for your own website. You set a price for each group size, and your customers have a reason to bring their friends.</p>
+    </div>
+
+    <table>
+      <caption>What this offer is worth at each size</caption>
+      <thead><tr><th scope="col">Group</th><th scope="col">Each person pays</th><th scope="col">The venue takes</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">39 people</th><td>Nothing</td><td>No deal</td></tr>
+        <tr><th scope="row">40 people</th><td>£120</td><td>£4,800</td></tr>
+        <tr class="best"><th scope="row">60 people</th><td>£95</td><td>£5,700</td></tr>
+      </tbody>
+    </table>
+    <p class="sum">Going from 40 people to 60 saves each guest £25 and brings the venue £900 more.</p>
+
+    <div class="install">
+      <div>
+        <h3>Two lines on your page</h3>
+        <p>The basket at the top of this page runs on the same code. Sign your prices, publish the file, and once the relay trusts your key, add these lines. This page has no agent, customer accounts or payment system.</p>
+      </div>
+      <pre tabindex="0" aria-label="Install code"><code>&lt;script type="module" src="vendor/crowd-checkout/crowd-checkout.js"&gt;&lt;/script&gt;
 &lt;crowd-checkout offer="offer.json" signer="dR20fPQ…"&gt;&lt;/crowd-checkout&gt;</code></pre>
-    <ul>
-      <li><b>The offer is signed.</b> The venue signs its price tiers with a key that never leaves its own machine, and publishes the result as <code>offer.json</code>. Your browser checks the signature before showing anything.</li>
-      <li><b>The group is public.</b> The Accord relay keeps the signed record of who joined. Anyone can recompute the result from it.</li>
-      <li><b>Your limit stays yours.</b> Join opens a page you control, not this one. You choose the most you’d pay there; only a tier price is sent.</li>
-      <li><b>Agents can join too.</b> The offer can be listed in the NANDA Index, and an agent joins through the relay the same way.</li>
-    </ul>
-    <p>No agent, account or payment system on this site. <a href="https://github.com/nospoonnocake/accord/tree/main/packages/crowd-checkout">CrowdCheckout on GitHub</a></p>
-  </section>
-</main>
-<footer>Larkspur Hall is fictional. No real venue, band or ticket is involved.</footer>
+    </div>
+
+    <dl>
+      <div><dt>A changed price gets caught</dt><dd>You sign the offer with your own key. Each visitor’s browser checks the signature, and refuses an offer that was altered.</dd></div>
+      <div><dt>Customers can check the count</dt><dd>The Accord relay keeps the signed record of who joined, under keys rather than names. Anyone can recompute the result.</dd></div>
+      <div><dt>AI agents can find you</dt><dd>List the offer in the NANDA Index and a customer’s agent can discover it. The customer still decides.</dd></div>
+    </dl>
+
+    <p class="links"><a class="button" href="https://github.com/nospoonnocake/accord/tree/main/packages/crowd-checkout">Get CrowdCheckout on GitHub</a> <a href="https://accord-household.pages.dev/">What is Accord?</a></p>
+  </div>
+</section>
+
+<footer class="wrap">
+  <p>Larkspur Hall is fictional. No real venue, band or ticket is involved, and CrowdCheckout doesn’t take payments yet.</p>
+  <p>Photo: <a href="https://www.pexels.com/photo/people-at-a-concert-6301776/">Piotr Arnoldes / Pexels</a></p>
+</footer>
 </body>
 </html>
