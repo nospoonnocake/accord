@@ -16,9 +16,12 @@ export { offerHash, verifyOffer } from "./offer.js";
 export { EXTENSION_KEY, OFFER_TAG, advertiseOffer, advertisedOffers, agentView, classifyAdvertisedOffer } from "./discovery.js";
 export {
   approvalProblem,
+  isPriced,
+  pledgeProblem,
   projectFromPledges,
   selectApprovals,
   settle,
+  settleRounds,
   settleTrace,
   settlementEntries,
   tierPrice,

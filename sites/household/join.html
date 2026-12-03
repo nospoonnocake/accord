@@ -19,7 +19,7 @@
 <header><a href="./" translate="no"><img class="mark" src="./logo.svg" alt="" width="76" height="102">Accord</a> <span>/ Join a group</span><div class="prefs"><button translate="no" type="button" class="theme-toggle" id="theme-toggle">Light mode</button><select class="lang-select" id="lang-select" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="es">Español</option></select></div></header>
 <main class="street verify join">
   <div class="solar-hero compact">
-    <div><p class="kicker">CrowdCheckout · your side</p><h1>Join a group offer</h1>
+    <div><p class="kicker" id="kicker">CrowdCheckout · your side</p><h1 id="title">Join a group offer</h1>
     <p class="intro" id="intro">A vendor’s site sent you here. You choose the most you’d pay on this page, in your own browser. The vendor’s site never sees it.</p></div>
   </div>
 
@@ -43,8 +43,10 @@
     <h2 id="choose-heading">Your terms</h2>
     <p id="suggested" class="suggested" hidden></p>
     <div class="fields">
-      <label>The most you’d pay each <span class="private">private, stays in this browser</span><span class="money"><span aria-hidden="true">£</span><input id="ceiling" type="number" inputmode="numeric" min="1" step="1" required></span></label>
+      <label id="ceiling-field">The most you’d pay each <span class="private">private, stays in this browser</span><span class="money"><span aria-hidden="true">£</span><input id="ceiling" type="number" inputmode="numeric" min="1" step="1" required></span></label>
+      <label id="role-field" hidden>Your role <select id="role"></select></label>
       <label>Only if at least this many join <select id="minimum"></select></label>
+      <label id="need-field" hidden><span id="need-label"></span> <select id="need"></select></label>
     </div>
     <p id="preview" class="preview" aria-live="polite"></p>
     <p id="suggested-check" class="note" aria-live="polite" hidden></p>
@@ -62,6 +64,7 @@
     <p class="verdict" id="result-text" hidden></p>
     <p id="joined-check" aria-live="polite"></p>
     <p id="result" hidden><a id="verify-link">Check this result yourself in the verifier</a></p>
+    <p id="again" hidden><a id="again-link">Start again with a new demo group, and pick another role</a></p>
     <div class="actions">
       <button id="close" type="button" hidden>Close the group now (demo)</button>
       <button id="refresh" type="button" class="secondary">Check the group again</button>
@@ -73,7 +76,7 @@
         <button id="withdraw" type="button" class="secondary">Withdraw</button>
       </div>
       <div id="confirm-withdraw" hidden>
-        <p>Leave this group? You won’t be committed. If the group gets too small for its price, the others may pay more, up to what each of them agreed, or there may be no deal.</p>
+        <p id="leave-text">Leave this group? You won’t be committed. If the group gets too small for its price, the others may pay more, up to what each of them agreed, or there may be no deal.</p>
         <div class="actions">
           <button id="withdraw-yes" type="button">Yes, withdraw</button>
           <button id="stay" type="button" class="secondary">Stay in the group</button>

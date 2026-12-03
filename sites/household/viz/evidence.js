@@ -8,7 +8,8 @@ import {t} from '../l10n.js';
 /**
  * :return: { el, update(input) } where input is
  *   { mode: 'published'|'price'|'settlement'|'omit', entry, index, recordHash, recordSigOk,
- *     ackSigOk, before, settlement, settlementSigOk, computed, approvals, format }.
+ *     ackSigOk, before, terms (the approval's price or role, as text), priced, settlement,
+ *     settlementSigOk, computed, approvals, format }.
  */
 export function createEvidence() {
   const el = h('div', {class: 'evidence fx', 'data-mode': 'published'});
@@ -33,19 +34,20 @@ export function createEvidence() {
   }
   // `people` words a deal that isn't per home (a CrowdCheckout basket) in people.
   const result = (r, f, people) => r?.outcome !== 'SETTLED' ? t('No deal')
+    : r.price_minor == null ? t('{n} people', {n: r.size})
     : people ? t('{n} people at {price}', {n: r.size, price: f(r.price_minor)})
     : t('{n} households at {price}', {n: r.size, price: f(r.price_minor)});
 
   function update(input) {
-    const {mode, entry, index = 0, recordHash, recordSigOk, ackSigOk, before, settlement, settlementSigOk, computed, approvals, format: f, people = false} = input;
+    const {mode, entry, index = 0, recordHash, recordSigOk, ackSigOk, before, terms, priced = true, settlement, settlementSigOk, computed, approvals, format: f, people = false} = input;
     const ack = entry?.ack;
     const contentOk = Boolean(ack && ack.record_hash === recordHash);
     const sameResult = computed.outcome === settlement.outcome && computed.size === settlement.size && computed.price_minor === settlement.price_minor;
     const sameInputs = computed.inputs_hash === settlement.inputs_hash;
-    const priceText = h('span', null, f(entry.record.max_price_minor));
+    const label = priced ? t('Highest price') : t('Role');
     const priceRow = mode === 'price' && before != null
-      ? row(t('Highest price'), h('span', null, h('s', {text: f(before)}), ' → ', h('strong', {text: f(entry.record.max_price_minor)})), {bad: true, extra: h('span', {class: 'ev-tag', text: t('altered')})})
-      : row(t('Highest price'), priceText);
+      ? row(label, h('span', null, h('s', {text: before}), ' → ', h('strong', {text: terms})), {bad: true, extra: h('span', {class: 'ev-tag', text: t('altered')})})
+      : row(label, terms);
 
     const recordCard = card(ack ? t('Approval {number} · log entry #{seq}', {number: index + 1, seq: ack.seq}) : t('Approval {number} · held here', {number: index + 1}), 'home',
       row(t('Signer'), clip(entry.record.signer, 8, 4), {mono: true}),
@@ -76,7 +78,7 @@ export function createEvidence() {
       h('p', {class: 'ev-title viz-label', text: t('Evidence chain · what you hold against what the relay signed')}),
       h('div', {class: 'ev-chain'}, recordCard, link(t('content hash'), recordHash, ack?.record_hash, contentOk, t('record changed after the relay received it'), contentSaid), ackCard),
       h('div', {class: 'ev-chain'}, computedCard, link(t('inputs and result'), computed.inputs_hash, settlement.inputs_hash, sameInputs && sameResult, why, resultSaid), publishedCard),
-      h('p', {class: 'ev-foot', text: footFor(mode, contentOk, sameInputs, sameResult, settlementSigOk)}));
+      h('p', {class: 'ev-foot', text: footFor(mode, priced, contentOk, sameInputs, sameResult, settlementSigOk)}));
     if (lastMode !== null && lastMode !== mode) {
       el.classList.remove('is-changing');
       void el.offsetWidth;
@@ -85,7 +87,8 @@ export function createEvidence() {
     lastMode = mode;
   }
 
-  function footFor(mode, contentOk, sameInputs, sameResult, sigOk) {
+  function footFor(mode, priced, contentOk, sameInputs, sameResult, sigOk) {
+    if (mode === 'price' && !priced) return t('Changing one word breaks that record’s signature and its acknowledged hash, and the recomputed group no longer matches the published one.');
     if (mode === 'price') return t('Changing one number breaks that record’s signature and its acknowledged hash, and the recomputed group no longer matches the published one.');
     if (mode === 'settlement') return t('The approvals are untouched, so their links hold. The inflated result breaks the relay’s own signature, and recomputing gives the real answer.');
     if (mode === 'omit') return t('Every remaining record and acknowledgement still verifies. Only the set of inputs changed, so the inputs hash and the result no longer match.');

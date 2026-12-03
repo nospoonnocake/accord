@@ -6341,6 +6341,963 @@
     "inputs_hash": "iOE8SI_IRwBD6cVMg3qKNcnOGhYoyMADWmL4Qs08TnU",
     "rejected": []
    }
+  },
+  {
+   "name": "raid, no price: 12 sign up with 2 healers of 3 → no raid",
+   "offer": {
+    "type": "accord.offer",
+    "version": "0.1",
+    "offer_id": "vector-raid",
+    "supplier": {
+     "name": "Vector Organiser (test)",
+     "origin": "https://organiser.example"
+    },
+    "package": {
+     "id": "vector-raid"
+    },
+    "min_group": 12,
+    "roles": [
+     {
+      "id": "tank",
+      "name": "Tank"
+     },
+     {
+      "id": "healer",
+      "name": "Healer"
+     },
+     {
+      "id": "damage",
+      "name": "Damage"
+     }
+    ],
+    "needs": [
+     {
+      "role": "healer",
+      "min": 3
+     }
+    ],
+    "expires_at": "2030-01-01T00:00:00Z",
+    "signer": "MgKk0EphO3WvUm4_qCfdZ529aNY5VypTgd5TZ9L0F74",
+    "signer_key": {
+     "crv": "P-256",
+     "kty": "EC",
+     "x": "TQR8zei3k4X4XpdYEzoxohe3BoWXu-uGtbK7g4guQpw",
+     "y": "nRrthoEpaXr1xE-iYuMMTqwj_1Ous-SB47oXAYK-X_8"
+    },
+    "signature": "JlfXytClQIAwxazrUln7V32e0Z0seRy_KYmuaJbo9K3wOMSqn0BQcg2pxDYxnU2f5RAjMTs0RsBWbIcJP2hToA"
+   },
+   "entries": [
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "healer",
+      "signer": "RqOJ1nsuNDAYg-jMd-_o5jOrtHMsK2y_0NhFw85Bi8s",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "75pVk2MP9wgi8NE4lz8KNtZuRNTcjoWa0UN1HGGoeHo",
+       "y": "oifki6sz1SEIRYx85uCuQWhFD16-TSnNlraS6uG48gU"
+      },
+      "signature": "Qe68FRnqywTI8XLHHSD7lKApWZwCLjKycKsm96sKDatZ1ydq2m3yNWxlZ4Cnj-ojsa4U_uszIMTsCnYIpP4cqQ"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "healer",
+      "signer": "-fihXaxL_WWYT0lhxXtWEVqpIT0DxZGZAob0hflX5C8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "6DQ4iQ6Hf_vJZPDiH1RFWdnfxfN7yTs_-cLNZF77xz0",
+       "y": "wsMG-5e66rKEitz43tsgqJR9qvxyBM5Pukec5_j2Hnk"
+      },
+      "signature": "6BCi74n41AWC3480Cf7_s0qConcQ83xUZwnzdGzzJhgRDcJYKqEUJTj6Nwifj9zCeHgnKGbN1Rp_Bqd8osaOYA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "tank",
+      "signer": "hxU452jeJpxuJNX_x4RzK5pJ767VsAxQ2DFEJWd__7s",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "Mt82LqrNp5hwDOm_dhUzOf5XdE0BX12qjK2MvfXnZ-Y",
+       "y": "F8k8-xHtmrK_33VmwUmsAa6EH6qwJmRRZKrgutGZgXk"
+      },
+      "signature": "1xETlvjjkPYgsng9lfNCAkDGqWPde4RH8q1bEzEP7cfbTE4P3wv8MjFaeeIVQvd3ic-Nc1R1PGa_aAxcHWBMKA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "tank",
+      "signer": "CDihXnzzphEdhD3Fi1L0ScpCJf_mFWWUCcTDDvVXVHo",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "gBQO6AYuy_dZzdxm-pwfOgLNr_wz1nZ3VsQ7Llm9HA0",
+       "y": "4ko4gm8LXBtgxeqF5l0Y6g8vNB2H0g9ZauOJm5_6U-M"
+      },
+      "signature": "yH9LcZM6KU2-t3G4JTt4XZ2ffIvFO5wUsFMxWhnylvc7TYm_jZxpTn6cL6gEJy16lf9zdq7yrO0jwhAXlDMUjQ"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "eIWk3N3_pBlq7VUkGFOTeJvggCX6NTI-ahnvKvYaWj8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "wxRy6BNKxbtzsqr3bPt6wtUuGTazYN0ZTij5cfLyXuo",
+       "y": "gmXc8Is8gWmjQMz3gBWCUCnVMYMMf2n8yoK-TNJmURI"
+      },
+      "signature": "fw6nNbzfLc_0UJQIX_Qr9iPMeE7N_Ckx-JSqK8hLy4BNO09q-sqPYBfUstUL86Et3FYX664fA03HRGlswj2Rfg"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "zEJx7quUpk0xN3Z8j5dEAUZfWU8-UisvkRNtgVQBbQo",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "ERzPmKnP7eBQTcpNwHxeEXGBj2-WB_lEx8uOq4BgAro",
+       "y": "UQtjcMmIuHpedVzAzviKHS-bmUWrFKB-TWI_hLTZz9M"
+      },
+      "signature": "aX7VIlIdnI8FUSO42pLTYuROO4xL_Umw8pmD4iuiSVZvrPN1EQDyNHEgSXA5vVejr6TloqaEnqiGLbE0zkVNiA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "pVwZay56G7hckM1wPKV55bZJbXCpMz1FUOyv1fNyVVw",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "y9ofPLSFyLtQ3_E7cpAKU55hkBm-667HUBoeWdQxf-M",
+       "y": "xL8fslFqhC-dKfVFOG60CAvnUhAKZoym4-BUXd2U_3A"
+      },
+      "signature": "vVyrc0kI0lclv0dUft6wxiBnvkkzIJkUs2HUDq70ODVbb9YbDxZ9VkuKlfdxymxab4Jhqymu1Ds8M4qzbDI5oQ"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "WG0OG2Z3LIgFvDYlLLY1_AGcX-bCaTSS1CkJmj4-t84",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "fOcl2HPy8Le-mMYDbidHBn45iczxnB1Ej0U5jGJciyQ",
+       "y": "IYapK5ir_CF65zxqTFkhIvepRYtzWaC6Ks9mGybJ_XM"
+      },
+      "signature": "FfoQcWBhNkR0HKIjqtJuaMDMGzYTszmmnyN6gLPdPQ4ZYxchENSYOaPhGlDrwmuXJmvnFVXaZR3S2gSGsluELA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "4aIG4tRSQujofGK6o1TfkeNVQZ06F__cItivl9zcOJg",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "hIkMaeiOBs3i4mf-25OMPEdfAIPdbyVRZ-q3KXR-nDk",
+       "y": "Mj6GvDnnF0QkRvy2JdZWa1PzBW2LysB9xGgwFTujVW4"
+      },
+      "signature": "YhLXMRX4CI22l3pyRpxs5Q4R6qbXPhNsT8VkPzSE43iorC5SxaZJniXlfPIkgHbqoq5f_xUc53cnLWsXhsXsOA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "ItYiIqpjEaKm2rTOY5njGqssSCsC6EdqWzpehc-hNKs",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "DJKelVGePZLb31wosm2NJ5I10JK_TkXH8t1C7i6muaY",
+       "y": "jnXTKByu8bqgyYqcyr_imAESb-MiGTxvcezFsKzg6EY"
+      },
+      "signature": "WlXMIs0FQAUTB4UQYHbra77ImOH6w4Vpj3xF1_ke7aXQEjEGFeotMtu68vKArKRnpl4lvx12nsOUBNpNCo1OnA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "3oGQDLeEaJmRpcZ4gbb896Wvs1mhswnzrDxXBvcYwq8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "pzOBgtnrWvnUTtMBDIzk0u1ZiVEZs0UTtyyPx9ufsbw",
+       "y": "H0DQYpGoonGa6KKC-alhhJOPYQ14JCg1zWMPZo-O2QI"
+      },
+      "signature": "91gadpr8HkEJ9ubKXhB6brmC2IryLFs6e7OcmUbwt2VSLpMUaF6XKBdk8MjXH7IZRERsLb4odm54jc4AZgJWoA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "vXJsGcUDgV6dpHBzInMKP3oQgt471w8LkRsttmSHpLk",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "4cDBpwY-9UmzTSO07Rlj2wSAE9lrD91LUcoACxADzTQ",
+       "y": "YMZcHnm281pBOFO9kdvYntB3HAQitsq6p7NTq15aO9A"
+      },
+      "signature": "uOihMOhNETRuL9BWIIyVddeDMplNwOPNHJoky1MNcNADwpE7REDQj3Gwq5jQYah_ZiTBhpCFexPoJDoFNwva5g"
+     }
+    }
+   ],
+   "expected": {
+    "outcome": "NO_DEAL",
+    "size": 0,
+    "price_minor": null,
+    "included": [],
+    "inputs_hash": "npwwI5CRx8G42bSNhz5CSz8037bAJQf7G9tVgcbFFOU",
+    "rejected": []
+   }
+  },
+  {
+   "name": "raid, no price: the 12th is a healer → all 12",
+   "offer": {
+    "type": "accord.offer",
+    "version": "0.1",
+    "offer_id": "vector-raid",
+    "supplier": {
+     "name": "Vector Organiser (test)",
+     "origin": "https://organiser.example"
+    },
+    "package": {
+     "id": "vector-raid"
+    },
+    "min_group": 12,
+    "roles": [
+     {
+      "id": "tank",
+      "name": "Tank"
+     },
+     {
+      "id": "healer",
+      "name": "Healer"
+     },
+     {
+      "id": "damage",
+      "name": "Damage"
+     }
+    ],
+    "needs": [
+     {
+      "role": "healer",
+      "min": 3
+     }
+    ],
+    "expires_at": "2030-01-01T00:00:00Z",
+    "signer": "MgKk0EphO3WvUm4_qCfdZ529aNY5VypTgd5TZ9L0F74",
+    "signer_key": {
+     "crv": "P-256",
+     "kty": "EC",
+     "x": "TQR8zei3k4X4XpdYEzoxohe3BoWXu-uGtbK7g4guQpw",
+     "y": "nRrthoEpaXr1xE-iYuMMTqwj_1Ous-SB47oXAYK-X_8"
+    },
+    "signature": "JlfXytClQIAwxazrUln7V32e0Z0seRy_KYmuaJbo9K3wOMSqn0BQcg2pxDYxnU2f5RAjMTs0RsBWbIcJP2hToA"
+   },
+   "entries": [
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "healer",
+      "signer": "RqOJ1nsuNDAYg-jMd-_o5jOrtHMsK2y_0NhFw85Bi8s",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "75pVk2MP9wgi8NE4lz8KNtZuRNTcjoWa0UN1HGGoeHo",
+       "y": "oifki6sz1SEIRYx85uCuQWhFD16-TSnNlraS6uG48gU"
+      },
+      "signature": "Qe68FRnqywTI8XLHHSD7lKApWZwCLjKycKsm96sKDatZ1ydq2m3yNWxlZ4Cnj-ojsa4U_uszIMTsCnYIpP4cqQ"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "healer",
+      "signer": "-fihXaxL_WWYT0lhxXtWEVqpIT0DxZGZAob0hflX5C8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "6DQ4iQ6Hf_vJZPDiH1RFWdnfxfN7yTs_-cLNZF77xz0",
+       "y": "wsMG-5e66rKEitz43tsgqJR9qvxyBM5Pukec5_j2Hnk"
+      },
+      "signature": "6BCi74n41AWC3480Cf7_s0qConcQ83xUZwnzdGzzJhgRDcJYKqEUJTj6Nwifj9zCeHgnKGbN1Rp_Bqd8osaOYA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "tank",
+      "signer": "hxU452jeJpxuJNX_x4RzK5pJ767VsAxQ2DFEJWd__7s",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "Mt82LqrNp5hwDOm_dhUzOf5XdE0BX12qjK2MvfXnZ-Y",
+       "y": "F8k8-xHtmrK_33VmwUmsAa6EH6qwJmRRZKrgutGZgXk"
+      },
+      "signature": "1xETlvjjkPYgsng9lfNCAkDGqWPde4RH8q1bEzEP7cfbTE4P3wv8MjFaeeIVQvd3ic-Nc1R1PGa_aAxcHWBMKA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "tank",
+      "signer": "CDihXnzzphEdhD3Fi1L0ScpCJf_mFWWUCcTDDvVXVHo",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "gBQO6AYuy_dZzdxm-pwfOgLNr_wz1nZ3VsQ7Llm9HA0",
+       "y": "4ko4gm8LXBtgxeqF5l0Y6g8vNB2H0g9ZauOJm5_6U-M"
+      },
+      "signature": "yH9LcZM6KU2-t3G4JTt4XZ2ffIvFO5wUsFMxWhnylvc7TYm_jZxpTn6cL6gEJy16lf9zdq7yrO0jwhAXlDMUjQ"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "eIWk3N3_pBlq7VUkGFOTeJvggCX6NTI-ahnvKvYaWj8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "wxRy6BNKxbtzsqr3bPt6wtUuGTazYN0ZTij5cfLyXuo",
+       "y": "gmXc8Is8gWmjQMz3gBWCUCnVMYMMf2n8yoK-TNJmURI"
+      },
+      "signature": "fw6nNbzfLc_0UJQIX_Qr9iPMeE7N_Ckx-JSqK8hLy4BNO09q-sqPYBfUstUL86Et3FYX664fA03HRGlswj2Rfg"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "zEJx7quUpk0xN3Z8j5dEAUZfWU8-UisvkRNtgVQBbQo",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "ERzPmKnP7eBQTcpNwHxeEXGBj2-WB_lEx8uOq4BgAro",
+       "y": "UQtjcMmIuHpedVzAzviKHS-bmUWrFKB-TWI_hLTZz9M"
+      },
+      "signature": "aX7VIlIdnI8FUSO42pLTYuROO4xL_Umw8pmD4iuiSVZvrPN1EQDyNHEgSXA5vVejr6TloqaEnqiGLbE0zkVNiA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "pVwZay56G7hckM1wPKV55bZJbXCpMz1FUOyv1fNyVVw",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "y9ofPLSFyLtQ3_E7cpAKU55hkBm-667HUBoeWdQxf-M",
+       "y": "xL8fslFqhC-dKfVFOG60CAvnUhAKZoym4-BUXd2U_3A"
+      },
+      "signature": "vVyrc0kI0lclv0dUft6wxiBnvkkzIJkUs2HUDq70ODVbb9YbDxZ9VkuKlfdxymxab4Jhqymu1Ds8M4qzbDI5oQ"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "WG0OG2Z3LIgFvDYlLLY1_AGcX-bCaTSS1CkJmj4-t84",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "fOcl2HPy8Le-mMYDbidHBn45iczxnB1Ej0U5jGJciyQ",
+       "y": "IYapK5ir_CF65zxqTFkhIvepRYtzWaC6Ks9mGybJ_XM"
+      },
+      "signature": "FfoQcWBhNkR0HKIjqtJuaMDMGzYTszmmnyN6gLPdPQ4ZYxchENSYOaPhGlDrwmuXJmvnFVXaZR3S2gSGsluELA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "4aIG4tRSQujofGK6o1TfkeNVQZ06F__cItivl9zcOJg",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "hIkMaeiOBs3i4mf-25OMPEdfAIPdbyVRZ-q3KXR-nDk",
+       "y": "Mj6GvDnnF0QkRvy2JdZWa1PzBW2LysB9xGgwFTujVW4"
+      },
+      "signature": "YhLXMRX4CI22l3pyRpxs5Q4R6qbXPhNsT8VkPzSE43iorC5SxaZJniXlfPIkgHbqoq5f_xUc53cnLWsXhsXsOA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "ItYiIqpjEaKm2rTOY5njGqssSCsC6EdqWzpehc-hNKs",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "DJKelVGePZLb31wosm2NJ5I10JK_TkXH8t1C7i6muaY",
+       "y": "jnXTKByu8bqgyYqcyr_imAESb-MiGTxvcezFsKzg6EY"
+      },
+      "signature": "WlXMIs0FQAUTB4UQYHbra77ImOH6w4Vpj3xF1_ke7aXQEjEGFeotMtu68vKArKRnpl4lvx12nsOUBNpNCo1OnA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "3oGQDLeEaJmRpcZ4gbb896Wvs1mhswnzrDxXBvcYwq8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "pzOBgtnrWvnUTtMBDIzk0u1ZiVEZs0UTtyyPx9ufsbw",
+       "y": "H0DQYpGoonGa6KKC-alhhJOPYQ14JCg1zWMPZo-O2QI"
+      },
+      "signature": "91gadpr8HkEJ9ubKXhB6brmC2IryLFs6e7OcmUbwt2VSLpMUaF6XKBdk8MjXH7IZRERsLb4odm54jc4AZgJWoA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "healer",
+      "signer": "7vi5qRhqAnCCsb4UVpPlBUBZRtlMex4bxHyPBwKG3AU",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "V5x9bUje-6XDkzWMtRnwxN0SGFEr7cBZO_eRLziKYXI",
+       "y": "f7ljpOCAEXQF0f3bBnllFrXKIox5Ud-r48bEZJ2u8Zw"
+      },
+      "signature": "Ftei0_ydsRIWUOQH9hYyZ6TZHv_n1qQY7e3h7ww4cMkqbCTpq-TH8lwWypTgZ77w3GBEcGPs_uAXZ2xMR6fyWw"
+     }
+    }
+   ],
+   "expected": {
+    "outcome": "SETTLED",
+    "size": 12,
+    "price_minor": null,
+    "included": [
+     "-fihXaxL_WWYT0lhxXtWEVqpIT0DxZGZAob0hflX5C8",
+     "3oGQDLeEaJmRpcZ4gbb896Wvs1mhswnzrDxXBvcYwq8",
+     "4aIG4tRSQujofGK6o1TfkeNVQZ06F__cItivl9zcOJg",
+     "7vi5qRhqAnCCsb4UVpPlBUBZRtlMex4bxHyPBwKG3AU",
+     "CDihXnzzphEdhD3Fi1L0ScpCJf_mFWWUCcTDDvVXVHo",
+     "ItYiIqpjEaKm2rTOY5njGqssSCsC6EdqWzpehc-hNKs",
+     "RqOJ1nsuNDAYg-jMd-_o5jOrtHMsK2y_0NhFw85Bi8s",
+     "WG0OG2Z3LIgFvDYlLLY1_AGcX-bCaTSS1CkJmj4-t84",
+     "eIWk3N3_pBlq7VUkGFOTeJvggCX6NTI-ahnvKvYaWj8",
+     "hxU452jeJpxuJNX_x4RzK5pJ767VsAxQ2DFEJWd__7s",
+     "pVwZay56G7hckM1wPKV55bZJbXCpMz1FUOyv1fNyVVw",
+     "zEJx7quUpk0xN3Z8j5dEAUZfWU8-UisvkRNtgVQBbQo"
+    ],
+    "inputs_hash": "mZkCFEy21r-wf3pnSNbdglLZMlZJzP0lfUCusi57wk4",
+    "rejected": []
+   }
+  },
+  {
+   "name": "raid, no price: a tank wants 15 people, so a healer who wants 3 tanks leaves too → 12 of 14",
+   "offer": {
+    "type": "accord.offer",
+    "version": "0.1",
+    "offer_id": "vector-raid",
+    "supplier": {
+     "name": "Vector Organiser (test)",
+     "origin": "https://organiser.example"
+    },
+    "package": {
+     "id": "vector-raid"
+    },
+    "min_group": 12,
+    "roles": [
+     {
+      "id": "tank",
+      "name": "Tank"
+     },
+     {
+      "id": "healer",
+      "name": "Healer"
+     },
+     {
+      "id": "damage",
+      "name": "Damage"
+     }
+    ],
+    "needs": [
+     {
+      "role": "healer",
+      "min": 3
+     }
+    ],
+    "expires_at": "2030-01-01T00:00:00Z",
+    "signer": "MgKk0EphO3WvUm4_qCfdZ529aNY5VypTgd5TZ9L0F74",
+    "signer_key": {
+     "crv": "P-256",
+     "kty": "EC",
+     "x": "TQR8zei3k4X4XpdYEzoxohe3BoWXu-uGtbK7g4guQpw",
+     "y": "nRrthoEpaXr1xE-iYuMMTqwj_1Ous-SB47oXAYK-X_8"
+    },
+    "signature": "JlfXytClQIAwxazrUln7V32e0Z0seRy_KYmuaJbo9K3wOMSqn0BQcg2pxDYxnU2f5RAjMTs0RsBWbIcJP2hToA"
+   },
+   "entries": [
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "healer",
+      "signer": "RqOJ1nsuNDAYg-jMd-_o5jOrtHMsK2y_0NhFw85Bi8s",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "75pVk2MP9wgi8NE4lz8KNtZuRNTcjoWa0UN1HGGoeHo",
+       "y": "oifki6sz1SEIRYx85uCuQWhFD16-TSnNlraS6uG48gU"
+      },
+      "signature": "Qe68FRnqywTI8XLHHSD7lKApWZwCLjKycKsm96sKDatZ1ydq2m3yNWxlZ4Cnj-ojsa4U_uszIMTsCnYIpP4cqQ"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "healer",
+      "signer": "-fihXaxL_WWYT0lhxXtWEVqpIT0DxZGZAob0hflX5C8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "6DQ4iQ6Hf_vJZPDiH1RFWdnfxfN7yTs_-cLNZF77xz0",
+       "y": "wsMG-5e66rKEitz43tsgqJR9qvxyBM5Pukec5_j2Hnk"
+      },
+      "signature": "6BCi74n41AWC3480Cf7_s0qConcQ83xUZwnzdGzzJhgRDcJYKqEUJTj6Nwifj9zCeHgnKGbN1Rp_Bqd8osaOYA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "tank",
+      "signer": "hxU452jeJpxuJNX_x4RzK5pJ767VsAxQ2DFEJWd__7s",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "Mt82LqrNp5hwDOm_dhUzOf5XdE0BX12qjK2MvfXnZ-Y",
+       "y": "F8k8-xHtmrK_33VmwUmsAa6EH6qwJmRRZKrgutGZgXk"
+      },
+      "signature": "1xETlvjjkPYgsng9lfNCAkDGqWPde4RH8q1bEzEP7cfbTE4P3wv8MjFaeeIVQvd3ic-Nc1R1PGa_aAxcHWBMKA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "tank",
+      "signer": "CDihXnzzphEdhD3Fi1L0ScpCJf_mFWWUCcTDDvVXVHo",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "gBQO6AYuy_dZzdxm-pwfOgLNr_wz1nZ3VsQ7Llm9HA0",
+       "y": "4ko4gm8LXBtgxeqF5l0Y6g8vNB2H0g9ZauOJm5_6U-M"
+      },
+      "signature": "yH9LcZM6KU2-t3G4JTt4XZ2ffIvFO5wUsFMxWhnylvc7TYm_jZxpTn6cL6gEJy16lf9zdq7yrO0jwhAXlDMUjQ"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "eIWk3N3_pBlq7VUkGFOTeJvggCX6NTI-ahnvKvYaWj8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "wxRy6BNKxbtzsqr3bPt6wtUuGTazYN0ZTij5cfLyXuo",
+       "y": "gmXc8Is8gWmjQMz3gBWCUCnVMYMMf2n8yoK-TNJmURI"
+      },
+      "signature": "fw6nNbzfLc_0UJQIX_Qr9iPMeE7N_Ckx-JSqK8hLy4BNO09q-sqPYBfUstUL86Et3FYX664fA03HRGlswj2Rfg"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "zEJx7quUpk0xN3Z8j5dEAUZfWU8-UisvkRNtgVQBbQo",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "ERzPmKnP7eBQTcpNwHxeEXGBj2-WB_lEx8uOq4BgAro",
+       "y": "UQtjcMmIuHpedVzAzviKHS-bmUWrFKB-TWI_hLTZz9M"
+      },
+      "signature": "aX7VIlIdnI8FUSO42pLTYuROO4xL_Umw8pmD4iuiSVZvrPN1EQDyNHEgSXA5vVejr6TloqaEnqiGLbE0zkVNiA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "pVwZay56G7hckM1wPKV55bZJbXCpMz1FUOyv1fNyVVw",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "y9ofPLSFyLtQ3_E7cpAKU55hkBm-667HUBoeWdQxf-M",
+       "y": "xL8fslFqhC-dKfVFOG60CAvnUhAKZoym4-BUXd2U_3A"
+      },
+      "signature": "vVyrc0kI0lclv0dUft6wxiBnvkkzIJkUs2HUDq70ODVbb9YbDxZ9VkuKlfdxymxab4Jhqymu1Ds8M4qzbDI5oQ"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "WG0OG2Z3LIgFvDYlLLY1_AGcX-bCaTSS1CkJmj4-t84",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "fOcl2HPy8Le-mMYDbidHBn45iczxnB1Ej0U5jGJciyQ",
+       "y": "IYapK5ir_CF65zxqTFkhIvepRYtzWaC6Ks9mGybJ_XM"
+      },
+      "signature": "FfoQcWBhNkR0HKIjqtJuaMDMGzYTszmmnyN6gLPdPQ4ZYxchENSYOaPhGlDrwmuXJmvnFVXaZR3S2gSGsluELA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "4aIG4tRSQujofGK6o1TfkeNVQZ06F__cItivl9zcOJg",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "hIkMaeiOBs3i4mf-25OMPEdfAIPdbyVRZ-q3KXR-nDk",
+       "y": "Mj6GvDnnF0QkRvy2JdZWa1PzBW2LysB9xGgwFTujVW4"
+      },
+      "signature": "YhLXMRX4CI22l3pyRpxs5Q4R6qbXPhNsT8VkPzSE43iorC5SxaZJniXlfPIkgHbqoq5f_xUc53cnLWsXhsXsOA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "ItYiIqpjEaKm2rTOY5njGqssSCsC6EdqWzpehc-hNKs",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "DJKelVGePZLb31wosm2NJ5I10JK_TkXH8t1C7i6muaY",
+       "y": "jnXTKByu8bqgyYqcyr_imAESb-MiGTxvcezFsKzg6EY"
+      },
+      "signature": "WlXMIs0FQAUTB4UQYHbra77ImOH6w4Vpj3xF1_ke7aXQEjEGFeotMtu68vKArKRnpl4lvx12nsOUBNpNCo1OnA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "damage",
+      "signer": "3oGQDLeEaJmRpcZ4gbb896Wvs1mhswnzrDxXBvcYwq8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "pzOBgtnrWvnUTtMBDIzk0u1ZiVEZs0UTtyyPx9ufsbw",
+       "y": "H0DQYpGoonGa6KKC-alhhJOPYQ14JCg1zWMPZo-O2QI"
+      },
+      "signature": "91gadpr8HkEJ9ubKXhB6brmC2IryLFs6e7OcmUbwt2VSLpMUaF6XKBdk8MjXH7IZRERsLb4odm54jc4AZgJWoA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "healer",
+      "signer": "kkjKImHpgK8gOiXZ2YMQb9-R9mt1CmnRT7DGc940kow",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "hBLVDglUm1nfwhtP6ynvgkspJ5wyfkJqe3gurBQJ00k",
+       "y": "m27c6fU9qdCzjUphDrk2wwkOq3uXIGd153Icjmu1kP0"
+      },
+      "signature": "IDnROPUuCEvtABoY94Au1gV-R4ukmit6Hb37L08-aVLxSSpwxVlTK38UZShKE5SRTNff9DEbq658FRPDnrKgeg"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 15,
+      "role": "tank",
+      "signer": "YB5r2Jdj_RiYKDSOK9vrR9s9-VV6cRFICzk8dr6Ou60",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "weQdJl86HhXBQrn9VXArdqh1NtKKJEkXmtpyV1lx2tA",
+       "y": "vJxs-sUFrf2-Z20SZLuAOJcdgCCOrPXdT1vHAIeHB9Y"
+      },
+      "signature": "WvXHDzBNHMAJ-bi_iVvvkkVZuswoJwXkbNrJO07H1a3i2EAG9nRgJ6k7iw2x4yCmiUSuwb9j9cXcAI-gZlB0qA"
+     }
+    },
+    {
+     "received_at": "2029-12-01T12:00:00Z",
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-raid",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "min_group": 12,
+      "role": "healer",
+      "needs": [
+       {
+        "role": "tank",
+        "min": 3
+       }
+      ],
+      "signer": "FRBhxrXf9Zb2CnR8vsxl4gEaVb8UHMR9P5X6Vj-LSas",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "0UZ5Xpd1RJ16OAJESqC9KDTKRr8ZQNkdXBlawLF-cY4",
+       "y": "sW7Wb-7RvGhRnxiVg1z8e3KIG_I_sBOk3xCANFUtnKA"
+      },
+      "signature": "l9YVxgLGjiFKwMvMzJsEgDrsoPajb08neJmdv03QVGX6Tea-aLd6uAbDva9ZBo72sZHz48aghx9YlDEqk4_lwQ"
+     }
+    }
+   ],
+   "expected": {
+    "outcome": "SETTLED",
+    "size": 12,
+    "price_minor": null,
+    "included": [
+     "-fihXaxL_WWYT0lhxXtWEVqpIT0DxZGZAob0hflX5C8",
+     "3oGQDLeEaJmRpcZ4gbb896Wvs1mhswnzrDxXBvcYwq8",
+     "4aIG4tRSQujofGK6o1TfkeNVQZ06F__cItivl9zcOJg",
+     "CDihXnzzphEdhD3Fi1L0ScpCJf_mFWWUCcTDDvVXVHo",
+     "ItYiIqpjEaKm2rTOY5njGqssSCsC6EdqWzpehc-hNKs",
+     "RqOJ1nsuNDAYg-jMd-_o5jOrtHMsK2y_0NhFw85Bi8s",
+     "WG0OG2Z3LIgFvDYlLLY1_AGcX-bCaTSS1CkJmj4-t84",
+     "eIWk3N3_pBlq7VUkGFOTeJvggCX6NTI-ahnvKvYaWj8",
+     "hxU452jeJpxuJNX_x4RzK5pJ767VsAxQ2DFEJWd__7s",
+     "kkjKImHpgK8gOiXZ2YMQb9-R9mt1CmnRT7DGc940kow",
+     "pVwZay56G7hckM1wPKV55bZJbXCpMz1FUOyv1fNyVVw",
+     "zEJx7quUpk0xN3Z8j5dEAUZfWU8-UisvkRNtgVQBbQo"
+    ],
+    "inputs_hash": "35WdcZ1yVUygXd4sGtcQxypkLj1TSEz6N6pjhtSeV5U",
+    "rejected": []
+   }
   }
  ]
 }

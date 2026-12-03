@@ -137,17 +137,17 @@ export async function classifyAdvertisedOffer(ad, { trusted, fetchOffer, now = D
  * text can't reach a model.
  *
  * :param results: classifyAdvertisedOffer() results.
- * :return: { joinable: [{ offer_id, supplier, package, currency, tiers, min_group,
- *   expires_at, hash }], untrusted: number, invalid: [{ codes }] }.
+ * :return: { joinable: [{ offer_id, supplier, package, currency and tiers (if it has prices),
+ *   min_group, roles and needs (if it has roles), expires_at, hash }], untrusted: number, invalid: [{ codes }] }.
  */
 export function agentView(results) {
   const joinable = results.filter((r) => r.state === "joinable").map(({ offer, hash }) => ({
     offer_id: offer.offer_id,
     supplier: offer.supplier.name,
     package: offer.package.description ?? offer.package.id,
-    currency: offer.currency,
-    tiers: offer.tiers.map((t) => ({ min_group: t.min_group, price_minor: t.price_minor })),
+    ...(offer.tiers ? { currency: offer.currency, tiers: offer.tiers.map((t) => ({ min_group: t.min_group, price_minor: t.price_minor })) } : {}),
     min_group: offer.min_group,
+    ...(offer.roles ? { roles: offer.roles.map(({ id, name }) => ({ id, name })), needs: (offer.needs || []).map(({ role, min }) => ({ role, min })) } : {}),
     expires_at: offer.expires_at,
     hash,
   }));

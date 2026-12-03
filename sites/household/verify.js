@@ -3,7 +3,7 @@
 // signature, acknowledgement and the settlement itself are re-checked locally.
 
 import {
-  canonicalize, generateIdentity, offerHash, settleTrace, sha256, signRecord,
+  canonicalize, generateIdentity, isPriced, offerHash, settleRounds, settleTrace, sha256, signRecord,
   settlementEntries, validateOffer, validateRecord, verifyAndSettle, verifyRecord, withdrawnSigners,
 } from './vendor/accord-core/index.js';
 import {countingApprovals, scanModel} from './viz/model.js';
@@ -22,6 +22,7 @@ const money = {format: (major) => pounds(Math.round(major * 100))};
 // as the venue's) in people. Offers with no package (the what-if lab) are the solar street's.
 const HOME_PACKAGES = new Set(['solar-4kw-battery-5kwh', 'fttp-900']);
 const perPerson = (offer) => Boolean(offer?.package?.id) && !HOME_PACKAGES.has(offer.package.id);
+const roleName = (offer, id) => data(offer.roles?.find((role) => role.id === id)?.name ?? id);
 
 let published = null;   // records exactly as the relay published them
 let working = null;     // the copy being checked (possibly tampered with, locally)
@@ -83,10 +84,16 @@ async function audit({offer, entries, settlement, relaySigner, coalitionId, supp
   add(offerSigned && offerKey, offerSigned && offerKey
     ? (expectedSupplier ? t('Supplier offer signature valid (the key {supplier} publishes)', {supplier: data(offer.supplier.name)}) : t('Supplier offer signature valid'))
     : !offerSigned ? t('Supplier offer signature does not verify') : t('Supplier offer is signed by an unexpected key'));
-  const tiers = [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
   const rule = validateOffer(offer);
-  const tierList = tiers.map(tier => t('{price} at {size}+', {price: price(tier.price_minor), size: tier.min_group})).join(', ');
-  add(rule.ok, rule.ok ? t('Price tiers never rise as the group grows: {tiers}', {tiers: tierList}) : t('Invalid tiers: {tiers}', {tiers: tierList}));
+  if (isPriced(offer)) {
+    const tiers = [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
+    const tierList = tiers.map(tier => t('{price} at {size}+', {price: price(tier.price_minor), size: tier.min_group})).join(', ');
+    add(rule.ok, rule.ok ? t('Price tiers never rise as the group grows: {tiers}', {tiers: tierList}) : t('Invalid tiers: {tiers}', {tiers: tierList}));
+  } else {
+    const needs = [t('{n} people', {n: offer.min_group}),
+      ...(offer.needs || []).map(need => t('{role}: at least {n}', {role: roleName(offer, need.role), n: need.min}))].join(', ');
+    add(rule.ok, rule.ok ? t('The organiser’s conditions are well formed: {needs}', {needs}) : t('The organiser’s conditions are invalid: {needs}', {needs}));
+  }
 
   // 2. The approvals.
   const approvalEntries = entries.filter(e => e.record.type === 'accord.approval');
@@ -152,10 +159,12 @@ async function audit({offer, entries, settlement, relaySigner, coalitionId, supp
 
   // 4. Recompute: the same function the relay ran, then show its search step by step.
   const computed = await verifyAndSettle(offer, entries.map(({record, received_at}) => ({record, received_at})), {coalitionId});
-  const trace = settleTrace(offer, approvals);
-  const search = trace.steps.map(step => ({size: step.size, price: price(step.price_minor),
+  const charted = isPriced(offer) && !offer.roles;
+  const trace = charted ? settleTrace(offer, approvals) : settleRounds(offer, approvals);
+  const search = charted && trace.steps.map(step => ({size: step.size, price: price(step.price_minor),
     acceptPrice: step.accept_price.length, acceptSize: step.accept_size.length, both: step.qualifying.length, ok: step.settles}));
-  const outcome = computed.outcome === 'SETTLED' && people
+  const outcome = computed.outcome === 'SETTLED' && !isPriced(offer) ? t('SETTLED · {n} people', {n: computed.size})
+    : computed.outcome === 'SETTLED' && people
     ? (computed.size === 1 ? t('SETTLED · {n} person · {price}', {n: computed.size, price: price(computed.price_minor)})
       : t('SETTLED · {n} people · {price}', {n: computed.size, price: price(computed.price_minor)}))
     : computed.outcome === 'SETTLED'
@@ -164,6 +173,7 @@ async function audit({offer, entries, settlement, relaySigner, coalitionId, supp
     : computed.outcome === 'NO_DEAL' ? t('NO DEAL · nobody is committed') : computed.outcome;
   // The same result in a sentence, for the verdict line (the stamp form above reads as a label).
   const plain = computed.outcome !== 'SETTLED' ? outcome
+    : !isPriced(offer) ? t('a group of {n} people', {n: computed.size})
     : people ? t('{n} people at {price}', {n: computed.size, price: price(computed.price_minor)})
     : t('{n} households at {price}', {n: computed.size, price: price(computed.price_minor)});
 
@@ -175,6 +185,7 @@ async function audit({offer, entries, settlement, relaySigner, coalitionId, supp
     add(same, same ? t('Recomputed result matches the published settlement, including the hash of its inputs')
       : t('Recomputed result differs from the published settlement'));
     const claimed = settlement.outcome !== 'SETTLED' ? t('no deal')
+      : !isPriced(offer) ? t('a group of {n} people', {n: settlement.size})
       : people ? t('{n} people at {price}', {n: settlement.size, price: price(settlement.price_minor)})
       : t('{n} households at {price}', {n: settlement.size, price: price(settlement.price_minor)});
     verdict = checks.every(c => c.ok)
@@ -196,10 +207,49 @@ async function audit({offer, entries, settlement, relaySigner, coalitionId, supp
   // The picture must never contradict the checked result.
   const agrees = trace.result.outcome === computed.outcome && trace.result.size === computed.size &&
     trace.result.price_minor === computed.price_minor;
-  return {checks, search, computed, verdict, outcome, offer, trace: agrees ? trace : null, approvals, rejected, format: price};
+  return {checks, search, computed, verdict, outcome, offer, charted, trace: agrees ? trace : null, approvals, rejected, format: price};
 }
 
 // ---- Rendering -------------------------------------------------------------------
+
+/**
+ * The search for an offer with roles or no prices, round by round: who was in, and whose
+ * conditions the group didn't meet. There is no price to chart, so the table is the picture.
+ */
+function roundsTable({offer, trace}) {
+  const roles = offer.roles || [];
+  const why = (reason) => reason === 'size' ? t('wanted a bigger group') : reason === 'price' ? t('price too high')
+    : t('wanted more as {role}', {role: roleName(offer, reason)});
+  const table = document.createElement('table');
+  table.className = 'rounds';
+  const addRow = (cells, parent, tag) => {
+    const tr = parent.insertRow();
+    for (const value of cells) {
+      const cell = document.createElement(tag);
+      if (tag === 'th') cell.scope = 'col';
+      cell.textContent = value;
+      tr.append(cell);
+    }
+    return tr;
+  };
+  addRow([t('Round'), t('People'), ...roles.map((role) => data(role.name)), t('Dropped')], table.createTHead(), 'th');
+  const body = table.createTBody();
+  trace.rounds.forEach((round, i) => {
+    const counts = new Map();
+    for (const {reasons} of round.dropped) for (const reason of reasons) counts.set(reason, (counts.get(reason) || 0) + 1);
+    addRow([i + 1, round.size, ...roles.map(({id}) => round.roles?.[id] ?? 0), round.dropped.length
+      ? `${round.dropped.length} (${[...counts].map(([reason, n]) => `${why(reason)}: ${n}`).join(', ')})` : t('Nobody')], body, 'td');
+  });
+  const end = document.createElement('p');
+  end.className = 'rounds-end';
+  end.textContent = !trace.missing.length ? t('Everyone left is happy with the group, and it meets the organiser’s minimums: it goes ahead.')
+    : t('The group fell short of the organiser’s minimums, so it doesn’t go ahead.') + ' ' + trace.missing.map(({reason, have, need}) =>
+      reason === 'size' ? t('People: {have} of {need}.', {have, need}) : t('{role}: {have} of {need}.', {role: roleName(offer, reason), have, need})).join(' ');
+  const wrap = document.createElement('div');
+  wrap.className = 'table-wrap';
+  wrap.append(table);
+  return [wrap, end];
+}
 
 function render(target, report, extras = {}) {
   const root = el(target);
@@ -226,6 +276,22 @@ function render(target, report, extras = {}) {
   heading.textContent = t('How the group was found');
   const explain = document.createElement('p');
   explain.className = 'explain';
+  // When every check passes, the list folds under one line; a failure keeps it open.
+  let checks = list;
+  if (report.checks.every(c => c.ok)) {
+    checks = document.createElement('details');
+    checks.className = 'checks-fold';
+    const summary = document.createElement('summary');
+    summary.textContent = t('All {n} checks passed: show them', {n: report.checks.length});
+    checks.append(summary, list);
+  }
+  if (extras.evidence) evidence.update(extras.evidence);
+  const chain = extras.evidence ? [evidence.el] : [];
+  if (!report.charted) {
+    explain.textContent = t('The rule starts with everyone who said yes. It drops anyone whose conditions the group doesn’t meet, then looks again, until nobody is dropped. If the group that’s left meets the organiser’s minimums, it goes ahead.');
+    root.append(verdict, checks, ...chain, heading, explain, ...(report.trace ? roundsTable(report) : []));
+    return;
+  }
   explain.textContent = t('Each dot is a household: up is the most it will pay, right is the smallest group it needs. A household accepts any tier below and to the right of its dot. Starting from everyone, the rule tries each group size downwards and settles at the first size where enough households accept that size and its price.');
   const table = document.createElement('table');
   // Built as elements, not markup, so a translation can only ever be text.
@@ -266,17 +332,7 @@ function render(target, report, extras = {}) {
   summary.textContent = t('The same search as a table');
   details.append(summary, wrap);
   const scan = scans[target];
-  if (extras.evidence) evidence.update(extras.evidence);
-  // When every check passes, the list folds under one line; a failure keeps it open.
-  let checks = list;
-  if (report.checks.every(c => c.ok)) {
-    checks = document.createElement('details');
-    checks.className = 'checks-fold';
-    const summary = document.createElement('summary');
-    summary.textContent = t('All {n} checks passed: show them', {n: report.checks.length});
-    checks.append(summary, list);
-  }
-  root.append(verdict, checks, ...(extras.evidence ? [evidence.el] : []), heading, explain, ...(report.trace ? [scan.el] : []), details);
+  root.append(verdict, checks, ...chain, heading, explain, ...(report.trace ? [scan.el] : []), details);
   if (report.trace) {
     scan.update(scanModel({offer: report.offer, approvals: report.approvals, rejected: report.rejected,
       missing: extras.missing || [], claimed: extras.claimed || null, trace: report.trace, format: report.format}));
@@ -344,16 +400,17 @@ async function check() {
   return report;
 }
 
-/** The evidence chain inputs: approval 1 against its ack, and the recomputed result against the signed one. */
+/** The evidence chain inputs: one approval (the one a tamper would edit) against its ack, and the recomputed result against the signed one. */
 async function evidenceFor(report) {
-  const entry = working.entries.find(isApproval);
+  const index = focus();
+  const entry = working.entries.filter(isApproval)[index];
   if (!working.settlement || !entry) return null;
   return {
-    mode, entry, index: 0,
+    mode, entry, index,
     recordHash: await sha256(canonicalize(entry.record)),
     recordSigOk: await verifyRecord(entry.record),
     ackSigOk: Boolean(entry.ack) && entry.ack.signer === working.relaySigner && await verifyRecord(entry.ack),
-    before: mode === 'price' ? published.entries.find(isApproval).record.max_price_minor : null,
+    before: mode === 'price' ? terms(published.entries.filter(isApproval)[index].record) : null, terms: terms(entry.record), priced: isPriced(working.offer),
     settlement: working.settlement,
     settlementSigOk: working.settlement.signer === working.relaySigner && await verifyRecord(working.settlement),
     computed: report.computed, approvals: report.approvals.length, format: report.format, people: perPerson(working.offer),
@@ -369,10 +426,33 @@ function restore() {
 }
 
 const isApproval = e => e.record.type === 'accord.approval';
+/** What an approval says besides its group size: the most its signer pays, or their role. */
+const terms = (record) => record.role !== undefined ? roleName(working.offer, record.role) : record.max_price_minor === undefined ? '—' : money.format(record.max_price_minor / 100);
+/**
+ * Which approval to edit and to show in the evidence chain: the first, except where the group
+ * needs a role. Then it is one whose role decides the result: a member of that role if the
+ * group goes ahead, anyone else if it doesn't.
+ */
+function focus() {
+  const needed = published.offer.needs?.[0]?.role;
+  if (!needed) return 0;
+  const settled = published.settlement?.outcome === 'SETTLED';
+  return Math.max(0, published.entries.filter(isApproval).findIndex(({record}) => (record.role === needed) === settled));
+}
 const TAMPER = {
   price() {
-    const target = working.entries.find(isApproval);
+    const target = working.entries.filter(isApproval)[focus()];
     if (!target) throw new Error(t('There is no approval to change.'));
+    if (!isPriced(working.offer)) {
+      const before = terms(target.record), needed = working.offer.needs?.[0]?.role;
+      if (!needed) {
+        target.record.min_group += 1000;
+        return t('Edited a signed approval so it asks for a much bigger group, in this browser only. Its signature no longer matches, so the approval is thrown out.');
+      }
+      target.record.role = target.record.role === needed ? working.offer.roles.find(({id}) => id !== needed)?.id ?? needed : needed;
+      return t('Edited a signed approval’s role from {before} to {after}, in this browser only. Its signature no longer matches, so the approval is thrown out.',
+        {before, after: terms(target.record)});
+    }
     const lowest = Math.min(...working.offer.tiers.map(tier => tier.price_minor));
     const before = target.record.max_price_minor;
     target.record.max_price_minor = Math.max(1, lowest - 10000);
@@ -387,6 +467,11 @@ const TAMPER = {
   },
   settlement() {
     if (!working.settlement) throw new Error(t('There is no settlement to change.'));
+    if (!isPriced(working.offer)) {
+      const size = Math.max(working.offer.min_group, (working.settlement.size || 0) + 1);
+      Object.assign(working.settlement, {outcome: 'SETTLED', size});
+      return t('Changed the published result to claim the group goes ahead with {n} people, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.', {n: size});
+    }
     const top = [...working.offer.tiers].sort((a, b) => b.min_group - a.min_group)[0];
     // Always more than the real result: a street already at the best tier gains a household.
     const size = Math.max(top.min_group, working.settlement.size + 1);

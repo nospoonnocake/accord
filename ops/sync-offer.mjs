@@ -20,6 +20,7 @@ const OFFERS = [
   { source: "protocol/examples/offer-supplier-a.signed.json", site: "sites/suppliers/supplier-a" },
   { source: "protocol/examples/offer-supplier-b.signed.json", site: "sites/suppliers/supplier-b" },
   { source: "protocol/examples/offer-venue.signed.json", site: "sites/suppliers/venue" },
+  { source: "protocol/examples/offer-raid.signed.json", site: "sites/raid" },
 ];
 
 const check = process.argv.includes("--check");

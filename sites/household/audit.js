@@ -7,7 +7,7 @@
 // gives the same result from the same inputs · 5 the records this browser holds
 // acknowledgements for are in the log.
 
-import {canonicalize, settleTrace, settlementEntries, sha256, verifyAndSettle, verifyRecord} from './vendor/accord-core/index.js';
+import {canonicalize, isPriced, settleRounds, settleTrace, settlementEntries, sha256, verifyAndSettle, verifyRecord} from './vendor/accord-core/index.js';
 import {countingApprovals, scanModel} from './viz/model.js';
 import {t} from './l10n.js';
 
@@ -57,15 +57,17 @@ export async function audit({coalition, offer, log, claim, claimSigned = true, r
   // 4. Recompute with the function the relay runs, and keep every step of the search.
   const computed = await verifyAndSettle(offer, deciding, {coalitionId: coalition.coalition_id});
   const {approvals: counted, rejected} = await countingApprovals(offer, deciding);
-  const trace = settleTrace(offer, counted);
+  // The price chart only fits an offer with prices and no roles; any offer has rounds.
+  const trace = isPriced(offer) && !offer.roles ? settleTrace(offer, counted) : null;
   report.computed = computed;
   report.counted = counted.length;
   report.trace = trace;
+  report.missing = settleRounds(offer, counted).missing;
   report.sameResult = !claim || (computed.outcome === claim.outcome && computed.size === claim.size &&
     computed.price_minor === claim.price_minor && canonicalize(computed.included) === canonicalize(claim.included));
   report.sameInputs = !claim || computed.inputs_hash === claim.inputs_hash;
   if (!report.sameResult || !report.sameInputs) fail(4, t('The published approvals produce a different settlement.'));
-  report.model = scanModel({
+  report.model = trace && scanModel({
     offer, approvals: counted, rejected, you: signer, trace, claimed: claim, format,
     missing: removed.filter((e) => e.record.type === 'accord.approval').map((e) => e.record),
   });

@@ -1200,6 +1200,12 @@
   ]
  },
  {
+  "key": "Start again with a new demo group, and pick another role",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
   "key": "Stay in the group",
   "where": [
    "join.html"
@@ -1243,9 +1249,21 @@
   ]
  },
  {
+  "key": "Your role <1/>",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
   "key": "Your terms",
   "where": [
    "join.html",
+   "join.js"
+  ]
+ },
+ {
+  "key": "({n} so far)",
+  "where": [
    "join.js"
   ]
  },
@@ -1257,6 +1275,18 @@
  },
  {
   "key": "{n} joined so far: {price} each if the group closed now.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "{n} joined so far. If the group closed now, it would go ahead.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "{n} joined so far. If the group closed now, it wouldn’t go ahead.",
   "where": [
    "join.js"
   ]
@@ -1276,6 +1306,40 @@
  {
   "key": "{n} people",
   "where": [
+   "join.js",
+   "verify.js",
+   "viz/evidence.js"
+  ]
+ },
+ {
+  "key": "{n} said yes, but the group still fell short.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "{role}: {have} of {need}.",
+  "where": [
+   "join.js",
+   "verify.js"
+  ]
+ },
+ {
+  "key": "{role}: at least {n}",
+  "where": [
+   "join.js",
+   "verify.js"
+  ]
+ },
+ {
+  "key": "Also needed: {needs}.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "An organiser’s site sent you here. You choose your role and your conditions on this page, and sign them with a key made in your own browser.",
+  "where": [
    "join.js"
   ]
  },
@@ -1287,6 +1351,18 @@
  },
  {
   "key": "Checked just now: your signed withdrawal is in the group’s public record.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Choose your role",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Choose your role. Nothing is sent until you sign.",
   "where": [
    "join.js"
   ]
@@ -1349,6 +1425,37 @@
   ]
  },
  {
+  "key": "It’s going ahead with {n} people, without you: your conditions weren’t met.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "It’s going ahead without you, with {n} people.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "It’s going ahead: {n} people, and you’re one of them.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Join this group",
+  "where": [
+   "join.js",
+   "street.html"
+  ]
+ },
+ {
+  "key": "Leave this group? You won’t be committed. If it gets too small, or loses a role it needs, it may not go ahead.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "Needs {n} more",
   "where": [
    "join.js",
@@ -1357,6 +1464,12 @@
  },
  {
   "key": "No deal. Nobody is committed.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Nobody is committed.",
   "where": [
    "join.js"
   ]
@@ -1380,6 +1493,12 @@
   ]
  },
  {
+  "key": "Only with at least this many as {role}",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "Open a group to see whether you’re in it, and at what price.",
   "where": [
    "join.js"
@@ -1389,6 +1508,13 @@
   "key": "Opening a demo group with simulated members…",
   "where": [
    "join.js"
+  ]
+ },
+ {
+  "key": "People: {have} of {need}.",
+  "where": [
+   "join.js",
+   "verify.js"
   ]
  },
  {
@@ -1411,6 +1537,12 @@
    "join.js",
    "street.js",
    "verify.js"
+  ]
+ },
+ {
+  "key": "Saved in this browser. To open your receipt on another device, or if this browser’s data is cleared, keep this link.",
+  "where": [
+   "join.js"
   ]
  },
  {
@@ -1439,7 +1571,31 @@
   ]
  },
  {
+  "key": "Signed and public: you’re in as {role}, only if at least {n} join by {date}.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Signed and public: you’re in, only if at least {n} join by {date}.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "Something doesn’t add up. {reason}",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Suggested: join as {role}, only if at least {n} join.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Suggested: join only if at least {n} do.",
   "where": [
    "join.js"
   ]
@@ -1530,6 +1686,12 @@
   ]
  },
  {
+  "key": "This browser couldn’t save your place. Keep this link: it’s your way back to this receipt.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "This browser couldn’t save your place. Keep this link: it’s your way back to this receipt. It doesn’t contain your limit.",
   "where": [
    "join.js"
@@ -1566,6 +1728,12 @@
   ]
  },
  {
+  "key": "This link suggests terms for you to review. You decide on this page, in your own browser. Whoever prepared the link can’t sign for you.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "This offer closed on {date}. Nobody can join it now.",
   "where": [
    "join.js"
@@ -1573,6 +1741,18 @@
  },
  {
   "key": "Worked out again in this browser from the group’s {n} signed records: same result.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "You agreed to come as {role} if at least {n} join.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "You agreed to come if at least {n} join.",
   "where": [
    "join.js"
   ]
@@ -1633,6 +1813,12 @@
   ]
  },
  {
+  "key": "Your side",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "Your signed terms are saved here, but the relay hasn’t confirmed them. Check again to send the same terms; you won’t be counted twice.",
   "where": [
    "join.js"
@@ -1657,7 +1843,25 @@
   ]
  },
  {
+  "key": "Damage",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
   "key": "Dark mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Emberwick Raiders (simulated)",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Healer",
   "where": [
    "l10n.js"
   ]
@@ -1687,6 +1891,12 @@
   ]
  },
  {
+  "key": "Saturday night raid on Glasswater Keep, in an invented game",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
   "key": "Sunmere Solar (simulated)",
   "where": [
    "l10n.js"
@@ -1700,6 +1910,12 @@
  },
  {
   "key": "Switch to light mode",
+  "where": [
+   "l10n.js"
+  ]
+ },
+ {
+  "key": "Tank",
   "where": [
    "l10n.js"
   ]
@@ -2933,12 +3149,6 @@
  },
  {
   "key": "Join",
-  "where": [
-   "street.html"
-  ]
- },
- {
-  "key": "Join this group",
   "where": [
    "street.html"
   ]
@@ -4404,7 +4614,7 @@
   ]
  },
  {
-  "key": "<1>Your street from the demo.</1> These are the records your receipt points to, checked below in this browser.",
+  "key": "<1>Your group from the demo.</1> These are the records your receipt points to, checked below in this browser.",
   "where": [
    "verify.html"
   ]
@@ -4493,6 +4703,12 @@
   "where": [
    "verify.html",
    "viz/stage.js"
+  ]
+ },
+ {
+  "key": "Group ID <1/> · relay key <2/> · <3>raw signed log</3>",
+  "where": [
+   "verify.html"
   ]
  },
  {
@@ -4593,19 +4809,13 @@
   ]
  },
  {
-  "key": "Secretly edit a neighbour’s signed approval",
+  "key": "Secretly edit someone’s signed approval",
   "where": [
    "verify.html"
   ]
  },
  {
   "key": "Set up groups of households with conflicting conditions for the same solar offer (£8,900 each at 15 or more, £8,500 at 20 or more), and watch the settlement rule decide. This is an unsigned what-if: nothing is sent, and it runs the same settlement function as the relay.",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Street ID <1/> · relay key <2/> · <3>raw signed log</3>",
   "where": [
    "verify.html"
   ]
@@ -4677,7 +4887,7 @@
   ]
  },
  {
-  "key": "Your browser re-checked every signature and re-ran the rule itself: nine checks, all of which must pass.",
+  "key": "Your browser re-checked every signature and re-ran the rule itself. Every check must pass.",
   "where": [
    "verify.html"
   ]
@@ -4919,6 +5129,12 @@
   ]
  },
  {
+  "key": "a group of {n} people",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "Accept both",
   "where": [
    "verify.js"
@@ -4973,6 +5189,12 @@
   ]
  },
  {
+  "key": "Changed the published result to claim the group goes ahead with {n} people, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "Changed the published settlement to claim {n} households at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.",
   "where": [
    "verify.js"
@@ -5003,6 +5225,12 @@
   ]
  },
  {
+  "key": "Dropped",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "Each approval matches the relay’s signed acknowledgement (content hash, order and arrival time)",
   "where": [
    "verify.js"
@@ -5021,6 +5249,18 @@
   ]
  },
  {
+  "key": "Edited a signed approval so it asks for a much bigger group, in this browser only. Its signature no longer matches, so the approval is thrown out.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "Edited a signed approval’s role from {before} to {after}, in this browser only. Its signature no longer matches, so the approval is thrown out.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "Every approval arrived before the offer expired",
   "where": [
    "verify.js"
@@ -5028,6 +5268,12 @@
  },
  {
   "key": "Every record checks out, and the rule finds no group that all its members accept: no deal, and nobody is committed.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "Everyone left is happy with the group, and it meets the organiser’s minimums: it goes ahead.",
   "where": [
    "verify.js"
   ]
@@ -5099,6 +5345,12 @@
   ]
  },
  {
+  "key": "Nobody",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "One flexible neighbour withdraws. At 19 the price would be £8,900, but the five only accept £8,500 in a group of 20, so only 14 qualify, one short of the supplier’s minimum of 15. Nobody is committed. A simple group-buying counter would still show “19 in”.",
   "where": [
    "verify.js"
@@ -5111,7 +5363,19 @@
   ]
  },
  {
+  "key": "People",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "Price tiers never rise as the group grows: {tiers}",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "price too high",
   "where": [
    "verify.js"
   ]
@@ -5154,6 +5418,12 @@
   ]
  },
  {
+  "key": "Round",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "SETTLED · {n} household · {price}",
   "where": [
    "verify.js"
@@ -5161,6 +5431,12 @@
  },
  {
   "key": "SETTLED · {n} households · {price}",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "SETTLED · {n} people",
   "where": [
    "verify.js"
   ]
@@ -5256,6 +5532,30 @@
   ]
  },
  {
+  "key": "The group fell short of the organiser’s minimums, so it doesn’t go ahead.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "The organiser’s conditions are invalid: {needs}",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "The organiser’s conditions are well formed: {needs}",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "The rule starts with everyone who said yes. It drops anyone whose conditions the group doesn’t meet, then looks again, until nobody is dropped. If the group that’s left meets the organiser’s minimums, it goes ahead.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "The same search as a table",
   "where": [
    "verify.js"
@@ -5328,6 +5628,18 @@
   ]
  },
  {
+  "key": "wanted a bigger group",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "wanted more as {role}",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "Without it the rule gives {after} households at {price}, not the {before} the relay signed: caught.",
   "where": [
    "verify.js"
@@ -5389,6 +5701,12 @@
  },
  {
   "key": "Changing one number breaks that record’s signature and its acknowledged hash, and the recomputed group no longer matches the published one.",
+  "where": [
+   "viz/evidence.js"
+  ]
+ },
+ {
+  "key": "Changing one word breaks that record’s signature and its acknowledged hash, and the recomputed group no longer matches the published one.",
   "where": [
    "viz/evidence.js"
   ]
@@ -5558,6 +5876,12 @@
  },
  {
   "key": "Relay published",
+  "where": [
+   "viz/evidence.js"
+  ]
+ },
+ {
+  "key": "Role",
   "where": [
    "viz/evidence.js"
   ]

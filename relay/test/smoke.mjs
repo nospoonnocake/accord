@@ -7,6 +7,8 @@ import { readFileSync } from "node:fs";
 
 const venueOffer = JSON.parse(readFileSync(new URL("../../protocol/examples/offer-venue.signed.json", import.meta.url), "utf8"));
 
+const raidOffer = JSON.parse(readFileSync(new URL("../../protocol/examples/offer-raid.signed.json", import.meta.url), "utf8"));
+
 const BASE = (process.argv[2] || "http://127.0.0.1:8787").replace(/\/$/, "");
 const ORIGIN = "http://127.0.0.1:8081";
 let step = 0;
@@ -215,6 +217,30 @@ const leftLog = (await call("GET", `/v0/coalitions/${open.coalition_id}/log`)).d
 const recomputed = await verifyAndSettle(offer, settlementEntries(leftLog.entries, offer, open.coalition_id), { coalitionId: open.coalition_id });
 assert.equal(recomputed.inputs_hash, afterwards.data.inputs_hash);
 ok("withdrawal: 20 back to 19 at £8,900, final for that key, refused after settling, and the log recomputes to the same result");
+
+// No price, and roles: 39 simulated players with 3 healers of the 4 the raid needs.
+for (const [role, outcome] of [["damage", "NO_DEAL"], ["healer", "SETTLED"]]) {
+  const raid = await call("POST", "/v0/demo-coalitions", { offer_id: raidOffer.offer_id });
+  assert.equal(raid.status, 201, JSON.stringify(raid.data));
+  assert.equal(raid.data.pledges.count, 39);
+  assert.deepEqual(raid.data.pledges.roles, { tank: 4, healer: 3, damage: 32 });
+  const player = await generateIdentity();
+  const path = `/v0/coalitions/${raid.data.coalition_id}`;
+  const terms = { version: "0.1", coalition_id: raid.data.coalition_id, min_group: 40, role };
+  const yes = { ...terms, type: "accord.approval", offer_id: raidOffer.offer_id, expires_at: raidOffer.expires_at };
+  const send = async (record) => (await call("POST", `${path}/records`, { record: await signRecord(record, player) })).data;
+  assert.equal((await send({ ...yes, role: "bard" })).error, "unknown_role");
+  assert.equal((await send({ ...yes, max_price_minor: 100 })).error, "malformed");
+  assert.ok((await send({ ...terms, type: "accord.pledge", package_id: raidOffer.package.id })).ack);
+  assert.ok((await send(yes)).ack);
+  const result = (await call("POST", `${path}/demo-close/${raidOffer.offer_id}`)).data;
+  assert.deepEqual([result.outcome, result.size, result.price_minor, result.included.includes(player.id)], [outcome, outcome === "SETTLED" ? 40 : 0, null, outcome === "SETTLED"]);
+  assert.ok(validateRecord(result).ok && await verifyRecord(result));
+  const raidLog = (await call("GET", `${path}/log`)).data;
+  const again = await verifyAndSettle(raidOffer, settlementEntries(raidLog.entries, raidOffer, raid.data.coalition_id), { coalitionId: raid.data.coalition_id });
+  assert.equal(again.inputs_hash, result.inputs_hash);
+}
+ok("raid demo, no price: as damage the 40th player makes no raid, as a healer all 40 are in, and the log recomputes to both");
 
 const stranger = await call("POST", `/v0/coalitions/${id}/records`, { record: pledge }, "https://evil.example");
 assert.equal(stranger.headers.get("access-control-allow-origin"), null);

@@ -13,7 +13,7 @@ The relay is a convenience, not a trust anchor. Anything it publishes can be che
 | An **agent or agentic site** | Read a coalition's state, settlement or one household's receipt | Read-only MCP, below |
 | A **verifier** (anyone) | Re-check any coalition | `GET …/log`, then `verifyAndSettle`; or `examples/verify-coalition.mjs` |
 | A **participant page** | Submit a signed pledge or approval that the user confirmed | `POST …/records` |
-| **Trying it out** | Create a demo coalition: a signed offer plus simulated members (19 households for solar, 59 fans for the venue) | `POST /v0/demo-coalitions` |
+| **Trying it out** | Create a demo coalition: a signed offer plus simulated members (19 households for solar, 59 fans for the venue, 39 players for the raid) | `POST /v0/demo-coalitions` |
 | A **vendor** using [CrowdCheckout](../packages/crowd-checkout/README.md) | Open the public basket for your signed offer | `POST /v0/baskets` |
 
 **Limits of v0.1:**
@@ -27,7 +27,7 @@ All bodies are JSON. Coalition IDs match `^[A-Za-z0-9_-]{8,64}$`.
 
 | Method and path | Body or result |
 | --- | --- |
-| `GET /v0/coalitions/:id` | Summary: package, pledge count (and how many are simulated), `relay_signer`, and each offer with `status` (`open`, `provisional`, `settled`, `expired`), `projection` and `settlement` |
+| `GET /v0/coalitions/:id` | Summary: package, pledge count (how many are simulated, and how many in each role if the offer has roles), `relay_signer`, and each offer with `status` (`open`, `provisional`, `settled`, `expired`), `projection` and `settlement` |
 | `GET /v0/coalitions/:id/log` | `{ coalition, entries: [{ seq, record, received_at, ack }], settlements }`, everything in order |
 | `GET /v0/coalitions/:id/settlements/:offer_id` | The signed `accord.settlement`, or `{ status: "pending", settles_at }` |
 | `GET /v0/coalitions/:id/receipts/:offer_id/:signer` | The settlement plus `included: true/false` for that signer |
@@ -36,7 +36,7 @@ All bodies are JSON. Coalition IDs match `^[A-Za-z0-9_-]{8,64}$`.
 | `POST /v0/baskets` | `{ "offer": <signed offer> }` → `201` summary of the offer's basket, coalition ID `basket-<offer hash>`, or `200` if it is already open. Refused: `offer_required`, `malformed`, `schema`, `bad_signature`, `unknown_supplier` (403), `invalid_offer`, `late`. Rate-limited like demo coalitions |
 | `POST /v0/coalitions/:id/demo-close/:offer_id` | Demo only: close the approval window now and settle. The settlement says `deadline: "demo_close"` |
 
-**Submitting a record.** The relay checks, in order: the closed schema, the signature, the coalition, then type-specific rules (package, offer exists and isn't settled, on time, supplier allowed, tiers valid). Rejections are `schema`, `bad_signature`, `wrong_coalition`, `wrong_package`, `unknown_offer`, `already_settled`, `late`, `withdrawn` (this key has left the offer, which is final), `not_a_member` (a withdrawal from a key that never joined), `unknown_supplier`, `invalid_offer`, `duplicate_offer`, `coalition_full` and `unsupported_type`.
+**Submitting a record.** The relay checks, in order: the closed schema, the signature, the coalition, then type-specific rules (package, offer exists and isn't settled, on time, supplier allowed, tiers valid). Rejections are `schema`, `bad_signature`, `wrong_coalition`, `wrong_package`, `unknown_offer`, `already_settled`, `late`, `withdrawn` (this key has left the offer, which is final), `not_a_member` (a withdrawal from a key that never joined), `unknown_supplier`, `invalid_offer`, `unknown_role` (an approval or pledge whose role or needs aren't in the offer), `duplicate_offer`, `coalition_full` and `unsupported_type`.
 
 **If a response is lost, resend the same signed bytes.** A resubmission is recognised by the hash of the whole record and returns the original `ack`. It's never counted twice.
 
@@ -74,7 +74,7 @@ From a browser this works only on a listed origin. From a server or a script it 
 
 | Tool | Arguments | Returns |
 | --- | --- | --- |
-| `get_coalition` | `coalition_id` | Package, pledge count (and simulated count), each offer's tiers, status and projected size and price |
+| `get_coalition` | `coalition_id` | Package, pledge count (simulated, and by role), each offer's tiers or its roles and needs, status and projected size and price |
 | `get_settlement` | `coalition_id`, `offer_id` | The settlement, or when it will settle |
 | `get_receipt` | `coalition_id`, `offer_id`, `signer` | Whether that signer is included, at what size and price |
 

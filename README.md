@@ -8,13 +8,15 @@
 
 **Agents discover opportunities. People authorise commitments. Accord verifies agreements.**
 
+**It’s a protocol for products to use, not a product.** The sites here are examples of what can be built on it. A street buys solar panels, fans book a band, and 40 players agree to a raid with no money involved. All three use the same records, relay, settlement rule and verifier.
+
 [![The household demo's home page: “Group deals your neighbours can trust”, a short explanation of Accord, links to try the demo street or check a settled one yourself, and a street with 19 homes pledged at £8,900, one short of £8,500.](sites/images/accord-dark-cut-header.png)](https://accord-household.pages.dev/)
 
 ## Why Accord is different
 
 Agents usually act for one person. Agreements between many people usually run through a middleman: a platform or organiser who sees everyone’s limits, decides the outcome and asks to be trusted. With Accord, no middleman makes that decision. Each person’s limit stays on their own device, only the condition they accept is published, and anyone can recompute the outcome from the signed records. When conditions conflict (one will pay £8,900, another only £8,500, a third joins only if 20 homes do), Accord settles the largest group that satisfies everyone included, or there’s no deal.
 
-**The first demonstration is neighbourhood solar.** With 19 simulated households, the projected price is £8,900 per installation. Join as the twentieth and it drops to £8,500. Your exact budget stays in a private field in your browser, and you decide whether to approve the advertised price and group size. The same code settles a community broadband deal. Version 0.1 covers agreements where each commitment depends on how many others join, on terms you can state as numbers: group orders, community energy tariffs, shared bookings.
+**The main example is neighbourhood solar.** With 19 simulated households, the projected price is £8,900 per installation. Join as the twentieth and it drops to £8,500. Your exact budget stays in a private field in your browser, and you decide whether to approve the advertised price and group size. The same code settles a community broadband deal, a concert booking and a game raid. Accord covers agreements where each commitment depends on who else joins, on terms you can state as “at least”: how many people, at what price, and how many in each role.
 
 ![How it works, in three steps: the supplier signs an offer with a price for every group size, each household signs the price and group size it accepts, and a public rule settles it that anyone can re-run. Below: why counting sign-ups isn't enough, and what each household keeps after it settles.](sites/images/accord-dark-cut-group-deal.png)
 
@@ -66,6 +68,28 @@ The basket checks the offer's signature in the visitor's browser, then shows the
 
 Not in v0.1: taking payment (a joined pledge is a signed, conditional commitment, not money; a card hold charged only if the group closes is the next step), hosted vendor accounts, and platform plugins.
 
+## Same protocol, no money: the raid
+
+A raid needs 40 players, at least 4 of them healers. 39 simulated players have said yes, 3 of them healers. [Pick a role](https://accord-raid.pages.dev/):
+
+- **As damage:** 40 people have said yes, and there is no raid. It is still a healer short, and nobody is committed.
+- **As a healer:** the raid is on, and anyone can check why.
+
+A poll would say “40 yes” both times. The organiser’s page publishes a signed call with no price in it, and you sign your role and conditions on your own page. From there it is the same receipt, withdrawal, public log and verifier as the solar street. The group and the game are invented. Roles are self-declared, and Accord settles who agreed, not who turned up. ([Site](sites/raid/), [rules R3a and R6](protocol/semantics.md).)
+
+## What you could build on it
+
+| Idea | What people sign | Status |
+| --- | --- | --- |
+| Group orders, shared bookings, energy tariffs | “Up to £X if at least N join” | **Works today:** the solar, broadband and concert examples |
+| Raids, scratch teams and bands | “I’ll play this role if at least N come, with enough in each role” | **Works today:** the raid example |
+| Volunteer days | “I’ll come if at least 12 do, with 2 first-aiders” | **Works today**, with the same fields |
+| Open-source sprints | “I’ll work on this if two reviewers and a maintainer do too” | **Works today** for who commits. Checking the work needs an extension |
+| Pooled research data | “I’ll share mine if at least 50 others do” | **Works today** for the agreement. Moving the data safely needs an extension |
+| Finding a time that suits the group | “Any Saturday, if at least 10 can make the same one” | **Needs an extension:** one offer has one set of terms |
+| Crowdfunding to a target | “I’ll give £X if the total reaches £Y” | **Needs an extension:** groups are counted by people, not by amount |
+| Limited places | “At most 12 people” | **Needs an extension:** with maximums there can be several equally good groups, so the rule would need a fair way to choose |
+
 ## How group approval works
 
 The protocol extends the offer demo with conditional pledges and signed approvals. Each household screens an offer against its exact ceiling locally. Its approval names the offer, the highest **advertised tier price** it accepts, and the smallest group it will join.
@@ -103,6 +127,7 @@ A signature attributes a record to a signing key and makes changes to its conten
 | --- | --- |
 | [Household site](sites/household/) | Requests supplier terms through the browser agent runtime and displays the receipt after consent. Finds and compares signed offers advertised in the NANDA Index, joining only those from suppliers it already trusts. |
 | Supplier sites: [Lumenfold](sites/suppliers/supplier-a/), [Sunmere](sites/suppliers/supplier-b/) | Two independent simulated suppliers, each on its own website with its own brand and signing key, publishing a signed offer and its price tiers through a read-only site action. Each page shows its offer with the same `<crowd-checkout>` element vendors can use, and opens a demo street on that exact record. |
+| [Raid organiser’s site](sites/raid/) | A simulated gaming group. Publishes a signed call with roles and no price, checks it in the visitor’s browser, and links to the visitor’s own page to sign. |
 | [Protocol core](packages/accord-core/README.md) | Dependency-free JavaScript for P-256 signing, offer validation and deterministic settlement. Reusable on its own: quickstart, API and examples. |
 | [Protocol rules](protocol/semantics.md) | Defines the public records, consent conditions and settlement examples. |
 | [Relay](relay/API.md) | A Cloudflare Durable Object stores each street’s signed records and settles its group offer. HTTP and read-only MCP interface in [API.md](relay/API.md), internals in [DESIGN.md](relay/DESIGN.md). Agents can find the MCP service through its [server card](https://accord-relay.accord-relay.workers.dev/.well-known/mcp/server-card.json) and the [NANDA Index entry](https://api.nandaindex.org/api/v1/index/accord-relay) (`accord-relay`). |
@@ -118,7 +143,8 @@ Every push runs these in [CI](.github/workflows/ci.yml); the live checks also ru
 | Attacks | Replayed approval doesn’t inflate the count · an old approval, even with its signature rewritten, can’t undo a withdrawal or bring back replaced terms · forged or altered approval rejected · signer swapped · late approval · approval for another offer · tampered offer · offer whose price rises with group size | [`settle.test.js`](packages/accord-core/test/settle.test.js) |
 | Second domain | Broadband: 38 homes → no deal, 40 → all at £28, using the same code | [`broadband.test.js`](packages/accord-core/test/broadband.test.js) |
 | Properties | 3,000 random coalitions per property, all seeded: matches a brute-force reference · every included household accepts the final price and size, and nobody eligible is left out · record order never matters · one more flexible household never shrinks the group or raises the price · forged approvals never change a signed result | [`properties.test.js`](packages/accord-core/test/properties.test.js) |
-| Same result everywhere | 12 fixed signed cases (including a withdrawal that collapses a deal, attempts to undo one, a forgery and late approvals), reproduced exactly by Node and by headless Chrome running the browser copy. The relay’s Worker settles with the same code, and the smoke test and verifier compare its settlements byte for byte | [`vectors.test.js`](packages/accord-core/test/vectors.test.js), [`check-verify.mjs`](ops/check-verify.mjs) |
+| No price, and roles | 40 people with 3 healers is no raid, and 4 healers make it one · a forged role or an unexpected price doesn’t count · on 4,000 random groups, the rule finds the same largest group as trying every possible subset, and for priced offers it matches the earlier rule | [`roles.test.js`](packages/accord-core/test/roles.test.js) |
+| Same result everywhere | 15 fixed signed cases (including a withdrawal that collapses a deal, attempts to undo one, a forgery and late approvals), reproduced exactly by Node and by headless Chrome running the browser copy. The relay’s Worker settles with the same code, and the smoke test and verifier compare its settlements byte for byte | [`vectors.test.js`](packages/accord-core/test/vectors.test.js), [`check-verify.mjs`](ops/check-verify.mjs) |
 | Record format | Closed schemas: a signed record carrying an extra field (an address, a ceiling) is rejected · canonical JSON | [`schemas.test.js`](packages/accord-core/test/schemas.test.js), [`canonical.test.js`](packages/accord-core/test/canonical.test.js) |
 | Relay | Tampered pledge rejected · replay keeps the count · extra field rejected · settlement recomputed independently · MCP exposes only read tools · vendor baskets open once per offer and refuse unknown vendors · a withdrawal moves the count and price back and is final for its key | [`smoke.mjs`](relay/test/smoke.mjs), against the live relay |
 | Browser security | Page CSP blocks other origins · no framing · key never reaches the supplier · private context stays home · invalid, cyclic, over-budget and unapproved peers stopped with visible errors | [`check-headers.mjs`](ops/check-headers.mjs), [`check-interop.mjs`](ops/check-interop.mjs) |
@@ -128,6 +154,7 @@ Every push runs these in [CI](.github/workflows/ci.yml); the live checks also ru
 | Offer discovery | An index entry is only a hint: unknown suppliers are never contacted, an offer whose signature, origin, package or hash doesn’t match is refused, and index text never reaches the model · both verified offers open a street on that exact record · the live NANDA entry advertises exactly the signed offers, each served by its supplier and used by the relay | [`discovery.test.js`](packages/accord-core/test/discovery.test.js), [`check-found-offers.mjs`](sites/check-found-offers.mjs), [`check-discovery.mjs`](ops/check-discovery.mjs) against the live index |
 | Agent-prepared terms | The price comes from the signed offer, not the model · a dearer choice, or one needing more homes than expected, is flagged · an unverified offer or made-up group size is refused · the agent has no tool that commits, and nothing reaches the relay until the person signs · the person’s limit is in no request and overrides the suggestion · the group settles with them in it | [`prepare-terms.test.mjs`](sites/prepare-terms.test.mjs), [`check-prepared-terms.mjs`](sites/check-prepared-terms.mjs) |
 | CrowdCheckout | Basket state, tiers and next-tier counts · a tampered or self-signed offer is refused when the vendor's key is pinned · a missing basket shows as not open · join links carry only the offer ID, hash and demo flag · relay baskets open under the offer hash and refuse unknown vendors and tampered offers · in headless Chrome under production headers: the plain venue page shows the verified offer, a tampered `offer.json` gets no Join link, the join page refuses a mismatched hash, the private limit appears in no request, the visitor tips the demo group to 60 at £95, which the verifier recomputes, and a buyer who closes the tab can return: a lost reply is retried without counting them twice, the result reopens after the offer's date from the same browser or a receipt link, a public record missing their approval is reported, and they can change terms, withdraw and join again without being counted twice | [`basket.test.js`](packages/crowd-checkout/test/basket.test.js), [`smoke.mjs`](relay/test/smoke.mjs), [`check-crowd-checkout.mjs`](ops/check-crowd-checkout.mjs) |
+| Raid, end to end | The organiser’s page checks its call and sends nothing, and a tampered call is refused · as damage: 40 yeses, no raid, and the verifier shows why · as a healer: it goes ahead, with no price in any record · editing a healer’s role, inflating the result or hiding an approval is caught · a player who asks for more healers than there are is dropped · changing role and withdrawing | [`check-raid.mjs`](ops/check-raid.mjs) |
 | Cross-site agent and street flow | Consent card, supplier network loaded from its own origin, offer read from the supplier’s action receipt and shown only once its signature verifies · household delegates to `street_status`, which reads the live relay over MCP · a lost acknowledgement is retried without double counting · the street page reproduces the signed settlement and catches a modified log | [`check-local-offer.mjs`](sites/check-local-offer.mjs); the reference `check_partner.mjs`, daily against both live sites |
 
 ## Run the checks

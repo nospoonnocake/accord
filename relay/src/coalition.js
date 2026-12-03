@@ -8,6 +8,8 @@ import {
   canonicalize,
   generateIdentity,
   importIdentity,
+  isPriced,
+  pledgeProblem,
   projectFromPledges,
   settlementEntries,
   sha256,
@@ -25,7 +27,18 @@ const MAX_ENTRIES = 1200;
 const SIMULATED_HOUSEHOLDS = 19;
 const SOLAR_PACKAGE = "solar-4kw-battery-5kwh";
 const MAX_SIMULATED = 99;
-const isPosInt = (n) => Number.isSafeInteger(n) && n > 0;
+
+/**
+ * The roles a demo group's simulated members take: one fewer than the offer needs of each role
+ * it needs, four of every other role, and everyone else in the last of those. So one more person
+ * reaches the group size, and only the right role makes the group work.
+ */
+function demoRoles(offer, count) {
+  const need = new Map((offer.needs || []).map(({ role, min }) => [role, min]));
+  const free = offer.roles.filter(({ id }) => !need.has(id)).map(({ id }) => id);
+  const taken = offer.roles.flatMap(({ id }) => Array(need.has(id) ? need.get(id) - 1 : 4).fill(id));
+  return Array.from({ length: count }, (_, i) => taken[i] ?? free.at(-1) ?? offer.roles.at(-1).id);
+}
 
 export class Coalition extends DurableObject {
   constructor(ctx, env) {
@@ -54,12 +67,14 @@ export class Coalition extends DurableObject {
    * own throwaway key, a signed pledge and a signed approval, all labelled simulated.
    *
    * The solar street has 19 households, so the visitor is the 20th. Any other offer gets one
-   * fewer member than its largest tier needs, so the visitor's join reaches that tier.
+   * fewer member than its largest tier (or, without prices, its smallest group) needs, so the
+   * visitor's join reaches it. Members take roles where the offer has them.
    */
   async initDemo(coalitionId, offer) {
     if (await this.meta()) throw new Error("coalition already exists");
     const solar = offer.package.id === SOLAR_PACKAGE;
-    const tiers = [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
+    const priced = isPriced(offer);
+    const tiers = priced ? [...offer.tiers].sort((a, b) => a.min_group - b.min_group) : [{ min_group: offer.min_group }];
     const seed = solar
       ? { count: SIMULATED_HOUSEHOLDS, band: 900000, price: 890000, group: 15, label: "Simulated household" }
       : { count: Math.min(MAX_SIMULATED, tiers.at(-1).min_group - 1), band: tiers[0].price_minor,
@@ -73,14 +88,16 @@ export class Coalition extends DurableObject {
     await this.ctx.storage.put("meta", meta);
     await this.ctx.storage.put("seq", 0);
     await this.append(offer);
+    const roles = offer.roles ? demoRoles(offer, seed.count) : [];
     for (let i = 1; i <= seed.count; i++) {
       const member = await generateIdentity();
-      const common = { version: VERSION, coalition_id: coalitionId, simulated: true, label: `${seed.label} ${i}` };
+      const common = { version: VERSION, coalition_id: coalitionId, simulated: true, label: `${seed.label} ${i}`,
+        ...(offer.roles ? { role: roles[i - 1] } : {}) };
       await this.append(await signRecord({
         ...common,
         type: "accord.pledge",
         package_id: meta.package_id,
-        band_max_minor: seed.band,
+        ...(priced ? { band_max_minor: seed.band } : {}),
         min_group: seed.group,
       }, member));
       await this.append(await signRecord({
@@ -88,7 +105,7 @@ export class Coalition extends DurableObject {
         type: "accord.approval",
         offer_id: offer.offer_id,
         expires_at: offer.expires_at,
-        max_price_minor: seed.price,
+        ...(priced ? { max_price_minor: seed.price } : {}),
         min_group: seed.group,
       }, member));
     }
@@ -183,7 +200,8 @@ export class Coalition extends DurableObject {
     const now = Date.now();
     if (record.type === "accord.pledge") {
       if (record.package_id !== meta.package_id) return "wrong_package";
-      if (!isPosInt(record.band_max_minor) || !isPosInt(record.min_group)) return "malformed";
+      const problems = (await this.offers()).map((offer) => pledgeProblem(record, offer));
+      if (problems.length && !problems.includes(null)) return problems[0];
       if (await this.hasLeft(record.signer)) return "withdrawn";
       return null;
     }
@@ -260,7 +278,11 @@ export class Coalition extends DurableObject {
     return {
       ...meta,
       relay_signer: (await this.relayIdentity()).id,
-      pledges: { count: pledges.length, simulated: pledges.filter((p) => p.simulated === true).length },
+      pledges: {
+        count: pledges.length,
+        simulated: pledges.filter((p) => p.simulated === true).length,
+        ...(pledges.some((p) => p.role) ? { roles: pledges.reduce((all, p) => ({ ...all, [p.role]: (all[p.role] || 0) + 1 }), {}) } : {}),
+      },
       offers,
     };
   }

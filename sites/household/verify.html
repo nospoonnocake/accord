@@ -49,11 +49,11 @@
     <p class="kicker">Part 1 · Recompute</p>
     <h2 id="start-heading">Check a settled street</h2>
     <p>This page opens on a street the relay settled earlier: 19 simulated neighbours and a simulated 20th home, all at £8,500. It is checked below, in this browser. You can also create a fresh street, or open this page from a street’s receipt to check that one.</p>
-    <p class="note own-note" id="own-note" hidden><strong>Your street from the demo.</strong> These are the records your receipt points to, checked below in this browser.</p>
+    <p class="note own-note" id="own-note" hidden><strong>Your group from the demo.</strong> These are the records your receipt points to, checked below in this browser.</p>
     <p class="note sample-note" id="sample-note" hidden><strong>An example street, not yours.</strong> Its records are read from the relay, not written. Your own street’s receipt links here with its own records.</p>
     <button id="create">Create and settle a fresh demo street</button>
     <div id="source" hidden>
-      <details class="meta-fold"><summary>Technical details</summary><p class="meta">Street ID <code id="coalition"></code> · relay key <code id="relay-key"></code> · <a id="raw-log" rel="noopener">raw signed log</a></p>
+      <details class="meta-fold"><summary>Technical details</summary><p class="meta">Group ID <code id="coalition"></code> · relay key <code id="relay-key"></code> · <a id="raw-log" rel="noopener">raw signed log</a></p>
       <p class="meta">Supplier offer <code id="offer-ref"></code> · offer hash, computed here <code id="offer-hash"></code></p>
       <p class="meta" id="offer-match" hidden></p></details>
     </div>
@@ -67,7 +67,7 @@
 
   <section id="report-section" aria-labelledby="report-heading" hidden>
     <h2 id="report-heading">Verification</h2>
-    <p class="explain">Your browser re-checked every signature and re-ran the rule itself: nine checks, all of which must pass.</p>
+    <p class="explain">Your browser re-checked every signature and re-ran the rule itself. Every check must pass.</p>
     <p id="tamper-note" class="note"></p>
     <div id="report" aria-live="polite"></div>
   </section>
@@ -78,7 +78,7 @@
     <p>Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above should catch it. Nothing is sent to the relay.</p>
     <p class="watch"><b>Watch for</b>Which link in the evidence chain breaks. Editing a signed record breaks its hash. Hiding one changes the inputs. Faking the result breaks the relay’s signature.</p>
     <div class="actions choices">
-      <button data-tamper="price">Secretly edit a neighbour’s signed approval</button>
+      <button data-tamper="price">Secretly edit someone’s signed approval</button>
       <button data-tamper="settlement">Inflate the published result</button>
       <button data-tamper="omit">Hide one approval</button>
       <button id="restore" class="secondary">Restore published records</button>

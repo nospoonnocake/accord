@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glasswater Keep · a raid that only happens if it can work</title>
+  <meta name="description" content="A simulated raid group using the Accord Coalition Protocol: 40 players and at least 4 healers, or nobody is committed. No price anywhere.">
+  <meta property="og:title" content="Forty players. Four healers. Or nobody goes.">
+  <meta property="og:description" content="A commitment with no money in it, on the Accord Coalition Protocol.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="raid.js"></script>
+</head>
+<body>
+<a class="skip" href="#play">Skip to the call</a>
+<header class="wrap">
+  <p class="name"><img src="favicon.svg" alt="" width="32" height="32"> Emberwick Raiders</p>
+  <p class="sim">Simulated group, invented game: an Accord example</p>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="call">
+        <h1><span>Forty players. </span><span>Four healers. </span><span>Or nobody goes.</span></h1>
+        <p class="lead">We’re raiding Glasswater Keep on Saturday night. Say yes once, on your own conditions. You’re only committed if the whole group comes together.</p>
+
+        <form id="play" class="play">
+          <fieldset disabled>
+            <legend>39 simulated players have said yes. What would you play?</legend>
+            <div class="roles" id="roles"></div>
+          </fieldset>
+          <p class="outcome" id="outcome" aria-live="polite">Pick a role to see what the rule says.</p>
+          <p><a class="button" id="join" aria-hidden="true">Commit on your own page</a></p>
+          <p class="fine" id="status">Checking the signed call…</p>
+        </form>
+      </div>
+    </div>
+
+    <figure class="keep" data-open="false" id="keep">
+      <svg viewBox="0 0 640 560" role="img" aria-labelledby="keep-title">
+        <title id="keep-title">A lakeside keep with one lit window for each player who has said yes</title>
+        <defs>
+          <g id="walls">
+            <path d="M40 430V262h14v14h16v-14h16v14h16v-14h16v14h16v-14h14v168z"/>
+            <path d="M232 430V96h13v-16h14v16h14V80h14v16h14V80h14v16h14V80h14v16h13v334z"/>
+            <path d="M134 430V300h426v130z"/>
+            <path d="M356 310v-14h12v-14h16v14h16v-14h16v14h16v-14h16v14h16v-14h16v14h16v-14h16v14h16v-14h16v14h16v-14h12v148H356z"/>
+          </g>
+        </defs>
+        <path class="hill" d="M-3000 430V404C-1200 400-500 428-150 396 20 372 150 396 236 388S470 340 660 402C1000 440 1400 380 3640 404v26z"/>
+        <use href="#walls" class="stone"/>
+        <path class="flag" d="M294 80V30l34 11-34 11"/>
+        <g id="windows"></g>
+        <path class="gate" d="M261 430v-44a31 31 0 0 1 62 0v44z"/>
+        <path class="bars" d="M271 430v-61M282 430v-72M292 430v-74M302 430v-72M313 430v-61M261 384h62M261 406h62"/>
+        <rect class="water" x="-3000" y="430" width="6640" height="130"/>
+        <g class="mirror" transform="matrix(1 0 0 -.36 0 585)"><use href="#walls"/></g>
+        <path class="path" d="M261 430h62l42 130H219z"/>
+        <path class="ripples" d="M30 458h120M190 474h70M400 462h150M70 500h90M430 506h120M160 530h60M360 538h70"/>
+      </svg>
+      <figcaption id="counts"></figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap why" aria-labelledby="why-heading">
+    <h2 id="why-heading">A sign-up sheet counts names. This checks the group would work.</h2>
+    <div class="cases">
+      <div><h3>With a poll</h3><p>Forty people tick yes. On the night there are three healers, and it falls apart in the first room.</p></div>
+      <div><h3>With Accord</h3><p>The call says what the raid needs. Forty yeses with three healers is not a raid, so nobody is held to it.</p></div>
+    </div>
+    <p>Your own conditions count too. You can say you’ll only come with at least five healers. If that isn’t met, you’re left out, and the rule checks whether the rest can still go.</p>
+  </section>
+
+  <section class="builders" aria-labelledby="builders-heading">
+    <div class="wrap">
+      <h2 id="builders-heading">Same protocol, no money</h2>
+      <p>This page is here to show what can be built on the Accord Coalition Protocol. It uses the same signed records, relay, settlement rule and verifier as our solar and concert examples. This is the part of the signed call that makes it a raid:</p>
+      <pre tabindex="0" aria-label="Part of the signed call"><code id="terms">"min_group": 40,
+"needs": [{"role":"healer","min":4}]</code></pre>
+      <p>A volunteer day that needs two first-aiders, or a study that needs fifty people in each group, has the same shape.</p>
+      <h3>What it doesn’t do</h3>
+      <ul>
+        <li>Roles are self-declared. A signature shows that a key claimed “healer”, not that the player can heal.</li>
+        <li>It settles who agreed. It can’t show who turned up.</li>
+        <li>One person could hold several keys.</li>
+        <li>Your role and conditions are public once you sign them, under a key and not your name.</li>
+      </ul>
+      <p class="links"><a class="button" href="https://github.com/nospoonnocake/accord">Read the protocol on GitHub</a> <a href="https://accord-household.pages.dev/">See the solar example</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Emberwick Raiders, the 39 players and Glasswater Keep are invented. This isn’t connected to any real game.</p>
+</footer>
+</body>
+</html>

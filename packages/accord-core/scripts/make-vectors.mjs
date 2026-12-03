@@ -90,6 +90,23 @@ await add("solar: terms changed, then a copy of the old approval → the changed
 await add("solar: terms changed and changed back with a new revision → 20 at £8,500", solar,
   [first, ...others, strict, { record: await terms(890000, 15, 2), received_at: ON_TIME }]);
 
+const raid = await signRecord({
+  type: "accord.offer", version: "0.1", offer_id: "vector-raid",
+  supplier: { name: "Vector Organiser (test)", origin: "https://organiser.example" }, package: { id: "vector-raid" },
+  min_group: 12, roles: [{ id: "tank", name: "Tank" }, { id: "healer", name: "Healer" }, { id: "damage", name: "Damage" }],
+  needs: [{ role: "healer", min: 3 }], expires_at: EXPIRES,
+}, await generateIdentity());
+const players = async (count, role, extra = {}) => Promise.all(Array.from({ length: count }, async () => ({
+  received_at: ON_TIME, record: await signRecord({
+    type: "accord.approval", version: "0.1", coalition_id: "vectors", offer_id: raid.offer_id, expires_at: EXPIRES, min_group: 12, role, ...extra,
+  }, await generateIdentity()),
+})));
+const eleven = [...await players(2, "healer"), ...await players(2, "tank"), ...await players(7, "damage")];
+await add("raid, no price: 12 sign up with 2 healers of 3 → no raid", raid, [...eleven, ...await players(1, "damage")]);
+await add("raid, no price: the 12th is a healer → all 12", raid, [...eleven, ...await players(1, "healer")]);
+await add("raid, no price: a tank wants 15 people, so a healer who wants 3 tanks leaves too → 12 of 14", raid,
+  [...eleven, ...await players(1, "healer"), ...await players(1, "tank", { min_group: 15 }), ...await players(1, "healer", { needs: [{ role: "tank", min: 3 }] })]);
+
 await mkdir(fileURLToPath(new URL("../test/vectors/", import.meta.url)), { recursive: true });
 await writeFile(target, JSON.stringify({ version: "0.1", generated: new Date().toISOString().slice(0, 10), cases }, null, 1) + "\n");
 for (const c of cases) console.log(`${c.expected.outcome.padEnd(8)} ${String(c.expected.size).padStart(2)} ${String(c.expected.price_minor).padStart(6)}  ${c.name}`);

@@ -1,0 +1,44 @@
+{
+  "type": "accord.offer",
+  "offer_id": "offer-raid-0001",
+  "supplier": {
+    "name": "Emberwick Raiders (simulated)",
+    "origin": "https://accord-raid.pages.dev"
+  },
+  "package": {
+    "id": "raid-glasswater-keep",
+    "description": "Saturday night raid on Glasswater Keep, in an invented game"
+  },
+  "min_group": 40,
+  "roles": [
+    {
+      "id": "tank",
+      "name": "Tank"
+    },
+    {
+      "id": "healer",
+      "name": "Healer"
+    },
+    {
+      "id": "damage",
+      "name": "Damage"
+    }
+  ],
+  "needs": [
+    {
+      "role": "healer",
+      "min": 4
+    }
+  ],
+  "issued_at": "2026-12-03T12:00:00Z",
+  "expires_at": "2027-01-31T23:59:00Z",
+  "version": "0.1",
+  "signer": "7eN7syyzGytr1ZXPbmDAqCJ3FmJw80k4oOpYLnNBDsM",
+  "signer_key": {
+    "crv": "P-256",
+    "kty": "EC",
+    "x": "6yYhx-n7nLxXj3yHUlNFQcbjZqF5lJaQJUkRVTriutw",
+    "y": "Wk_PjZtqylsRgQAsXeoC7sBTAnnklW7yaE6WNOel9rY"
+  },
+  "signature": "jIHyfWwXdvlOhQT1JyeUMUB2F8Jl1LYqF3eQ7UDF0e3-cNC1Ox9deuijMSzxxQddv0VhmsCRS2N2Gz16IniVQA"
+}

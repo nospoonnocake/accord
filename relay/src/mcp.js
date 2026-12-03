@@ -45,11 +45,13 @@ function coalitionView(s) {
     demo: s.demo,
     households_pledged: s.pledges.count,
     of_which_simulated: s.pledges.simulated,
+    ...(s.pledges.roles ? { roles_pledged: s.pledges.roles } : {}),
     offers: s.offers.map((o) => ({
       offer_id: o.offer.offer_id,
       supplier: o.offer.supplier && o.offer.supplier.name,
       tiers: o.offer.tiers,
       min_group: o.offer.min_group,
+      ...(o.offer.roles ? { roles: o.offer.roles, needs: o.offer.needs } : {}),
       expires_at: o.offer.expires_at,
       status: o.status,
       projected_group_size: o.projection.size,

@@ -181,6 +181,11 @@ t('Lumenfold Solar (simulated)');
 t('Sunmere Solar (simulated)');
 t('Larkspur Hall (simulated)');
 t('A private evening gig by a touring band, booked for the group');
+t('Emberwick Raiders (simulated)');
+t('Saturday night raid on Glasswater Keep, in an invented game');
+t('Tank');
+t('Healer');
+t('Damage');
 
 if (root) {
   if (language !== 'en') translatePage();

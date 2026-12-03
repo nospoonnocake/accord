@@ -20,11 +20,14 @@
 // that is all a link can do: the price comes from the signed offer, the limit is typed here,
 // and nothing is signed until the buyer confirms. The agent isn't on this page.
 //
+// Offers without prices. An organiser's call (R3a) has no price, so there is no limit to keep
+// private: the visitor picks a role and their conditions, and all of it is public once signed.
+//
 // Changing and leaving, until the group closes. New terms are a new pledge and approval from
 // the same key, with a revision number so they can't be confused with a copy of old ones (R2).
 // A withdrawal is final for its key (R2a), so joining again afterwards uses a new one.
 
-import {canonicalize, generateIdentity, sha256, signRecord, tierPrice, verifyRecord, withdrawnSigners} from './vendor/accord-core/index.js';
+import {canonicalize, generateIdentity, isPriced, sha256, signRecord, tierPrice, verifyRecord, withdrawnSigners} from './vendor/accord-core/index.js';
 import {audit} from './audit.js';
 import {addGroup, removeGroup, savedGroup, savedGroups, updateGroup} from './saved-groups.js';
 import {checkTrustedOffer} from './trusted-offer.js';
@@ -65,6 +68,9 @@ const route = () => '/coalitions/' + encodeURIComponent(coalitionId);
 const day = (date) => new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeZone: 'UTC'}).format(new Date(date));
 const closes = () => day(offer.expires_at);
 const tiers = () => [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
+const roleName = (id) => data(offer.roles?.find((role) => role.id === id)?.name ?? id);
+/** "Healer: at least 4" for each of a record's role conditions. */
+const needsText = (needs) => (needs || []).map((need) => t('{role}: at least {n}', {role: roleName(need.role), n: need.min})).join(', ');
 
 // ---- 1. The offer --------------------------------------------------------------------
 
@@ -100,6 +106,12 @@ async function load() {
   }
   coalitionId = summary.coalition_id;
   relaySigner = summary.relay_signer;
+  if (!isPriced(offer)) {
+    el('kicker').textContent = t('Your side');
+    el('title').textContent = t('Join this group');
+    el('intro').textContent = t('An organiser’s site sent you here. You choose your role and your conditions on this page, and sign them with a key made in your own browser.');
+    el('leave-text').textContent = t('Leave this group? You won’t be committed. If it gets too small, or loses a role it needs, it may not go ahead.');
+  }
   showOffer(summary);
   el('status').textContent = t('Offer checked in this browser: signed by {vendor}.', {vendor: data(offer.supplier.name)});
 
@@ -157,19 +169,29 @@ function showOffer(summary) {
     : t('Group offer · closes {date}', {date: closes()});
   el('offer-heading').textContent = data(offer.package.description);
   el('offer-from').textContent = t('from {vendor}', {vendor: data(offer.supplier.name)});
-  el('tiers').replaceChildren(...tiers().map((tier) => {
+  const row = (strong, rest, have, need) => {
     const item = document.createElement('li');
-    const price = document.createElement('span');
-    price.append(Object.assign(document.createElement('b'), {textContent: pounds(tier.price_minor)}),
-      ' ' + t('each at {n}+', {n: tier.min_group}));
+    const what = document.createElement('span');
+    what.append(Object.assign(document.createElement('b'), {textContent: strong}), ' ' + rest);
     const state = Object.assign(document.createElement('span'), {className: 'state',
-      textContent: count >= tier.min_group ? t('Reached') : t('Needs {n} more', {n: tier.min_group - count})});
-    if (count >= tier.min_group) item.className = 'reached';
-    item.append(price, state);
+      textContent: have >= need ? t('Reached') : t('Needs {n} more', {n: need - have})});
+    if (have >= need) item.className = 'reached';
+    item.append(what, state);
     return item;
-  }));
+  };
+  el('tiers').replaceChildren(...isPriced(offer)
+    ? tiers().map((tier) => row(pounds(tier.price_minor), t('each at {n}+', {n: tier.min_group}), count, tier.min_group))
+    : [row(t('{n} people', {n: offer.min_group}), t('({n} so far)', {n: count}), count, offer.min_group),
+      ...(offer.needs || []).map(({role, min}) => {
+        const have = summary.pledges.roles?.[role] || 0;
+        return row(t('{role}: at least {n}', {role: roleName(role), n: min}), t('({n} so far)', {n: have}), have, min);
+      })]);
   const now = tierPrice(offer, count);
-  el('group-now').textContent = summary.offers[0]?.settlement ? t('{n} joined. The group has closed.', {n: count}) : now === null
+  el('group-now').textContent = summary.offers[0]?.settlement ? t('{n} joined. The group has closed.', {n: count})
+    : !isPriced(offer) ? (summary.offers[0]?.projection.outcome === 'SETTLED'
+      ? t('{n} joined so far. If the group closed now, it would go ahead.', {n: count})
+      : t('{n} joined so far. If the group closed now, it wouldn’t go ahead.', {n: count}))
+    : now === null
     ? t('{n} joined so far. Nobody pays unless at least {min} join.', {n: count, min: offer.min_group})
     : t('{n} joined so far: {price} each if the group closed now.', {n: count, price: pounds(now)});
   el('offer-meta').textContent = t('Offer {id} · hash {hash}… · checked in this browser', {id: offer.offer_id, hash: hash.slice(0, 12)});
@@ -181,22 +203,45 @@ function showOffer(summary) {
 /** The tier a link suggests, if it is one of this offer's and the buyer hasn't joined. */
 function suggestion() {
   if (member || query.getAll('min').length !== 1) return null;
-  return tiers().find((tier) => tier.min_group >= offer.min_group && String(tier.min_group) === query.get('min')) || null;
+  if (isPriced(offer)) return tiers().find((tier) => tier.min_group >= offer.min_group && String(tier.min_group) === query.get('min')) || null;
+  const role = query.get('role') || undefined;
+  if (String(offer.min_group) !== query.get('min') || (offer.roles ? !offer.roles.some(({id}) => id === role) : role)) return null;
+  return {min_group: offer.min_group, role};
+}
+
+/** The fields of an offer without prices: a role, and conditions at or above the offer's own. */
+function setUpRoles() {
+  el('ceiling-field').hidden = true;
+  el('ceiling').required = false;
+  el('minimum').replaceChildren(...[0, 5, 10].map((more) => new Option(t('{n} people', {n: offer.min_group + more}), offer.min_group + more)));
+  el('role-field').hidden = !offer.roles;
+  if (!offer.roles) return;
+  el('role').replaceChildren(new Option(t('Choose your role'), ''), ...offer.roles.map(({id}) => new Option(roleName(id), id)));
+  const [need] = offer.needs || [];
+  el('need-field').hidden = !need;
+  if (!need) return;
+  el('need-label').textContent = t('Only with at least this many as {role}', {role: roleName(need.role)});
+  el('need').replaceChildren(...[0, 1, 2].map((more) => new Option(need.min + more, need.min + more)));
 }
 
 function setUpTerms() {
   const suggested = suggestion();
   el('suggested').hidden = el('suggested-check').hidden = !suggested;
-  el('minimum').replaceChildren();
-  for (const tier of tiers().filter((tier) => tier.min_group >= offer.min_group)) {
-    el('minimum').add(new Option(t('{n} people', {n: tier.min_group}), tier.min_group));
-  }
-  el('ceiling').placeholder = String(tiers()[0].price_minor / 100);
-  for (const id of ['ceiling', 'minimum']) el(id).addEventListener('input', preview);
+  if (isPriced(offer)) {
+    el('minimum').replaceChildren(...tiers().filter((tier) => tier.min_group >= offer.min_group)
+      .map((tier) => new Option(t('{n} people', {n: tier.min_group}), tier.min_group)));
+    el('ceiling').placeholder = String(tiers()[0].price_minor / 100);
+  } else setUpRoles();
+  for (const id of ['ceiling', 'minimum', 'role', 'need']) el(id).addEventListener('input', preview);
   if (suggested) {
     el('minimum').value = String(suggested.min_group);
-    el('intro').textContent = t('This link suggests terms for you to review. You choose the most you’d pay on this page, in your own browser. Whoever prepared the link can’t see it, and can’t sign for you.');
-    el('suggested').textContent = t('Suggested: up to {price} each, only if at least {n} join. Enter your own limit to check it.',
+    if (suggested.role) el('role').value = suggested.role;
+    el('intro').textContent = !isPriced(offer)
+      ? t('This link suggests terms for you to review. You decide on this page, in your own browser. Whoever prepared the link can’t sign for you.')
+      : t('This link suggests terms for you to review. You choose the most you’d pay on this page, in your own browser. Whoever prepared the link can’t see it, and can’t sign for you.');
+    el('suggested').textContent = suggested.role ? t('Suggested: join as {role}, only if at least {n} join.', {role: roleName(suggested.role), n: suggested.min_group})
+      : !isPriced(offer) ? t('Suggested: join only if at least {n} do.', {n: suggested.min_group})
+      : t('Suggested: up to {price} each, only if at least {n} join. Enter your own limit to check it.',
       {price: pounds(suggested.price_minor), n: suggested.min_group});
   }
   el('choose-section').hidden = false;
@@ -209,6 +254,14 @@ function setUpTerms() {
  * higher figure would only tell the public record about their limit.
  */
 function terms() {
+  if (!isPriced(offer)) {
+    const [need] = offer.needs || [];
+    if (offer.roles && !el('role').value) return null;
+    const min = Number(el('need').value);
+    // Their own role condition is signed only if it asks for more than the offer already does.
+    return {min: Number(el('minimum').value), ...(offer.roles ? {role: el('role').value} : {}),
+      ...(need && min > need.min ? {needs: [{role: need.role, min}]} : {})};
+  }
   const ceiling = Math.round(el('ceiling').valueAsNumber * 100);
   if (!Number.isFinite(ceiling) || ceiling <= 0) return null;
   const prices = tiers().map((tier) => tier.price_minor).filter((price) => price <= ceiling);
@@ -219,25 +272,31 @@ function terms() {
 function preview() {
   const chosen = terms();
   el('join').disabled = !chosen || chosen.max === null || busy;
-  el('preview').textContent = !chosen ? t('Enter the most you’d pay. It stays in this browser.')
+  const about = chosen && {role: chosen.role && roleName(chosen.role), n: chosen.min, date: closes()};
+  el('preview').textContent = !isPriced(offer) ? (!chosen ? t('Choose your role. Nothing is sent until you sign.')
+      : (chosen.role ? t('Signed and public: you’re in as {role}, only if at least {n} join by {date}.', about)
+        : t('Signed and public: you’re in, only if at least {n} join by {date}.', about)) +
+        (chosen.needs ? ' ' + t('Also needed: {needs}.', {needs: needsText(chosen.needs)}) : ''))
+    : !chosen ? t('Enter the most you’d pay. It stays in this browser.')
     : chosen.max === null ? t('{limit} is below every price in this offer, so there is nothing to join at that limit.', {limit: pounds(chosen.ceiling)})
       : t('Sent to the relay, signed: up to {price} each, only if at least {n} join by {date}. Kept here: your limit of {limit}.',
         {price: pounds(chosen.max), n: chosen.min, date: closes(), limit: pounds(chosen.ceiling)});
   const suggested = suggestion();
   el('suggested-check').textContent = !suggested || !chosen || chosen.max === null ? ''
-    : chosen.max === suggested.price_minor && chosen.min === suggested.min_group ? t('These are the suggested terms.')
+    : chosen.max === suggested.price_minor && chosen.min === suggested.min_group && chosen.role === suggested.role && !chosen.needs ? t('These are the suggested terms.')
       : t('These are not the suggested terms. What you choose here is what you sign.');
 }
 
 // ---- 3. Join -----------------------------------------------------------------------------
 
 /** A pledge and an approval at the chosen terms. A revision marks them as a change. */
-async function signTerms({max, min}, revision) {
-  const common = {version: '0.1', coalition_id: coalitionId, min_group: min, ...(revision ? {revision} : {})};
+async function signTerms({max, min, role, needs}, revision) {
+  const priced = isPriced(offer);
+  const common = {version: '0.1', coalition_id: coalitionId, min_group: min, ...(role ? {role} : {}), ...(needs ? {needs} : {}), ...(revision ? {revision} : {})};
   return [
-    await signRecord({...common, type: 'accord.pledge', package_id: offer.package.id, band_max_minor: max}, identity),
+    await signRecord({...common, type: 'accord.pledge', package_id: offer.package.id, ...(priced ? {band_max_minor: max} : {})}, identity),
     await signRecord({...common, type: 'accord.approval', offer_id: offer.offer_id,
-      expires_at: offer.expires_at, max_price_minor: max}, identity),
+      expires_at: offer.expires_at, ...(priced ? {max_price_minor: max} : {})}, identity),
   ];
 }
 
@@ -384,12 +443,15 @@ function showUnconfirmed() {
 }
 
 function showJoined(approval, settlement, report, left) {
-  const terms = {price: pounds(approval.max_price_minor), n: approval.min_group};
+  const priced = isPriced(offer);
+  const terms = {price: priced && pounds(approval.max_price_minor), n: approval.min_group, role: approval.role && roleName(approval.role)};
   const fromLink = member.kept === 'link';
   const over = Boolean(settlement) || Date.now() > Date.parse(offer.expires_at);
   el('choose-section').hidden = true;
   el('joined-heading').textContent = left ? t('You’ve withdrawn') : settlement || fromLink ? t('Your receipt') : t('You’re in the group');
   el('joined-text').textContent = left ? t('You left this group before it closed, so you’re not committed to anything.')
+    : !priced ? (approval.role ? t('You agreed to come as {role} if at least {n} join.', terms) : t('You agreed to come if at least {n} join.', terms)) +
+      (approval.needs ? ' ' + t('Also needed: {needs}.', {needs: needsText(approval.needs)}) : '')
     : fromLink ? t('You agreed to pay up to {price} each if at least {n} join.', terms)
     : t('You agreed to pay up to {price} each if at least {n} join. Your limit never left this browser.', terms);
   if (!settlement && over) el('joined-text').textContent += ' ' + t('The offer has closed and the relay is working out the result. Check again in a minute.');
@@ -410,20 +472,25 @@ function showJoined(approval, settlement, report, left) {
     : settlement ? t('Worked out again in this browser from the group’s {n} signed records: same result.', {n: report.records})
       : left ? t('Checked just now: your signed withdrawal is in the group’s public record.')
         : t('Checked just now: your signed approval is in the group’s public record.');
-  if (settlement) showResult(settlement, report.ok, left);
+  if (settlement) showResult(settlement, report, left);
 
   const link = receiptLink({offer_id: offer.offer_id, hash, coalition_id: coalitionId, demo, signer: member.signer});
   // Reloading or changing language now reopens this receipt instead of starting again.
   history.replaceState(null, '', link);
   el('receipt-url').value = link;
-  el('receipt-note').textContent = member.kept === 'saved'
-    ? t('Saved in this browser. To open your receipt on another device, or if this browser’s data is cleared, keep this link. It doesn’t contain your limit.')
+  el('receipt-note').textContent = !priced ? (member.kept === 'saved'
+    ? t('Saved in this browser. To open your receipt on another device, or if this browser’s data is cleared, keep this link.')
+    : t('This browser couldn’t save your place. Keep this link: it’s your way back to this receipt.'))
+    : member.kept === 'saved' ? t('Saved in this browser. To open your receipt on another device, or if this browser’s data is cleared, keep this link. It doesn’t contain your limit.')
     : t('This browser couldn’t save your place. Keep this link: it’s your way back to this receipt. It doesn’t contain your limit.');
   el('receipt').hidden = fromLink;
   el('from-link').hidden = !fromLink;
   const own = new URL(location.pathname, location.origin);
   own.search = new URLSearchParams({offer: offer.offer_id, h: hash, ...(demo ? {demo: '1'} : {}), ...(demo && !settlement ? {group: coalitionId} : {})});
   el('join-yourself').href = own.href;
+  own.searchParams.delete('group');
+  el('again').hidden = !demo || !settlement || !offer.roles;
+  el('again-link').href = own.href;
   el('saved-link').href = location.pathname;
   el('joined-section').hidden = false;
 }
@@ -435,10 +502,21 @@ async function close() {
   await refresh();
 }
 
-function showResult(settlement, checked, left) {
+/** Why a group without a deal fell short: "40 people said yes. Healer: 3 of 4." */
+function shortfall({counted, missing}) {
+  return t('{n} said yes, but the group still fell short.', {n: counted}) + ' ' + missing.map(({reason, have, need}) =>
+    reason === 'size' ? t('People: {have} of {need}.', {have, need}) : t('{role}: {have} of {need}.', {role: roleName(reason), have, need})).join(' ') +
+    ' ' + t('Nobody is committed.');
+}
+
+function showResult(settlement, report, left) {
+  const checked = report.ok;
   const included = settlement.included?.includes(member.signer);
   el('result-text').textContent = !checked ? t('The relay’s result could not be confirmed.')
-    : settlement.outcome !== 'SETTLED' ? t('No deal. Nobody is committed.')
+    : settlement.outcome !== 'SETTLED' ? (isPriced(offer) ? t('No deal. Nobody is committed.') : shortfall(report))
+      : !isPriced(offer) ? (left ? t('It’s going ahead without you, with {n} people.', {n: settlement.size})
+        : included ? t('It’s going ahead: {n} people, and you’re one of them.', {n: settlement.size})
+          : t('It’s going ahead with {n} people, without you: your conditions weren’t met.', {n: settlement.size}))
       : left ? t('The group settled without you: {n} people at {price} each.', {n: settlement.size, price: pounds(settlement.price_minor)})
       : included ? t('The group settled: {n} people at {price} each. You are in it.', {n: settlement.size, price: pounds(settlement.price_minor)})
         : t('The group settled: {n} people at {price} each, without you: that size or price is outside your terms.', {n: settlement.size, price: pounds(settlement.price_minor)});
@@ -452,13 +530,15 @@ function chooseAgain() {
   setUpTerms();
   const current = hasLeft() ? null : member.records.filter((record) => record.type === 'accord.approval').at(-1);
   if (current) el('minimum').value = String(current.min_group);
+  if (current?.role) el('role').value = current.role;
+  if (current?.needs) el('need').value = String(current.needs[0].min);
   el('ceiling').value = ''; // It was never saved.
   el('choose-heading').textContent = current ? t('Your new terms') : t('Your terms');
   el('join').textContent = current ? t('Sign new terms') : t('Sign and join');
   el('keep').hidden = false;
   el('joined-section').hidden = true;
   preview();
-  el('ceiling').focus();
+  el(isPriced(offer) ? 'ceiling' : offer.roles ? 'role' : 'minimum').focus();
 }
 
 function keepTerms() {

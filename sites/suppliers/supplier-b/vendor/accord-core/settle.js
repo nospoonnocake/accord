@@ -24,8 +24,14 @@ export function validateOffer(offer) {
   if (!offer || typeof offer.offer_id !== "string" || !offer.offer_id) errors.push("offer_id missing");
   if (!offer || !isPosInt(offer.min_group)) errors.push("min_group must be a positive integer");
   if (!offer || Number.isNaN(time(offer.expires_at))) errors.push("expires_at must be an ISO time");
+  errors.push(...roleErrors(offer));
+  if (offer && !isPriced(offer)) {
+    if (offer.currency !== undefined) errors.push("currency needs tiers");
+    return { ok: errors.length === 0, errors };
+  }
   const tiers = offer && Array.isArray(offer.tiers) ? offer.tiers : [];
   if (tiers.length === 0) errors.push("tiers must be a non-empty array");
+  if (offer && offer.currency === undefined) errors.push("tiers need a currency");
   for (const t of tiers) {
     if (!t || !isPosInt(t.min_group) || !isPosInt(t.price_minor)) {
       errors.push("each tier needs positive integer min_group and price_minor");
@@ -46,18 +52,70 @@ export function validateOffer(offer) {
 }
 
 /**
+ * Does the offer have prices? One without them is a call for people rather than a sale.
+ *
+ * :param offer: The offer.
+ * :return: true if it has price tiers.
+ */
+export const isPriced = (offer) => offer.tiers !== undefined;
+
+/** Problems with a list of needs: each names a listed role, once, with a whole number. */
+function needsErrors(needs, roles) {
+  if (needs === undefined) return [];
+  if (!Array.isArray(needs) || needs.length === 0) return ["needs must be a non-empty array"];
+  const ids = new Set((roles || []).map((role) => role?.id));
+  const named = needs.map((need) => need?.role);
+  if (needs.some((need) => !ids.has(need?.role) || !isPosInt(need.min))) return ["each need names a listed role and a positive integer min"];
+  return new Set(named).size === named.length ? [] : ["each role can be needed only once"];
+}
+
+function roleErrors(offer) {
+  if (!offer) return [];
+  if (offer.roles === undefined) return needsErrors(offer.needs, []);
+  if (!Array.isArray(offer.roles) || offer.roles.length === 0 || offer.roles.some((role) => typeof role?.id !== "string" || !role.id)) {
+    return ["roles must be a non-empty array of { id, name }"];
+  }
+  // These two words are reasons in settleRounds.
+  if (offer.roles.some(({ id }) => id === "size" || id === "price")) return ["size and price can't be role IDs"];
+  if (new Set(offer.roles.map(({ id }) => id)).size !== offer.roles.length) return ["role IDs must be different"];
+  return needsErrors(offer.needs, offer.roles);
+}
+
+/** Does a record name one of the offer's roles, if it has any, and only needs those? */
+function roleProblem(record, offer) {
+  if (offer.roles === undefined) return record.role === undefined && record.needs === undefined ? null : "unknown_role";
+  if (!offer.roles.some(({ id }) => id === record.role)) return "unknown_role";
+  return needsErrors(record.needs, offer.roles).length ? "unknown_role" : null;
+}
+
+/**
  * The tier price for a group of size s: the tier with the largest min_group <= s.
  *
  * :param offer: A valid offer.
  * :param s: Group size.
- * :return: price_minor, or null if no tier applies.
+ * :return: price_minor, or null if no tier applies or the offer has no prices.
  */
 export function tierPrice(offer, s) {
+  if (!isPriced(offer)) return null;
   let best = null;
   for (const t of offer.tiers) {
     if (t.min_group <= s && (best === null || t.min_group > best.min_group)) best = t;
   }
   return best ? best.price_minor : null;
+}
+
+/**
+ * Why a pledge doesn't fit an offer, or null if it does: a price band where there are prices
+ * and only there, and a listed role where there are roles and only there.
+ *
+ * :param pledge: An accord.pledge record.
+ * :param offer: The offer.
+ * :return: A reason string, or null.
+ */
+export function pledgeProblem(pledge, offer) {
+  if (!isPosInt(pledge.min_group)) return "malformed";
+  if (isPriced(offer) ? !isPosInt(pledge.band_max_minor) : pledge.band_max_minor !== undefined) return "malformed";
+  return roleProblem(pledge, offer);
 }
 
 /**
@@ -71,9 +129,10 @@ export function approvalProblem(approval, offer) {
   if (!approval || approval.type !== "accord.approval") return "malformed";
   if (approval.offer_id !== offer.offer_id) return "wrong_offer";
   if (approval.expires_at !== offer.expires_at) return "wrong_expiry";
-  if (!isPosInt(approval.max_price_minor) || !isPosInt(approval.min_group)) return "malformed";
+  if (!isPosInt(approval.min_group)) return "malformed";
+  if (isPriced(offer) ? !isPosInt(approval.max_price_minor) : approval.max_price_minor !== undefined) return "malformed";
   if (typeof approval.signer !== "string" || !approval.signer) return "malformed";
-  return null;
+  return roleProblem(approval, offer);
 }
 
 /**
@@ -151,32 +210,75 @@ export function selectApprovals(offer, entries, { coalitionId } = {}) {
 }
 
 /**
- * Settle an offer from its counting approvals (R6).
+ * Settle an offer from its counting approvals (R6): start with everyone, drop whoever's own
+ * conditions this group doesn't meet, and repeat until nobody is dropped. If the group left
+ * meets the offer's own minimums, it settles.
+ *
+ * Every condition is "at least": another person can only help to meet it (R3 makes the price
+ * behave the same way). So the groups that work can be merged into one that works, there is
+ * exactly one largest group, and this finds it whatever the order of the records.
  *
  * :param offer: A valid offer.
  * :param approvals: Approvals from selectApprovals (one per signer).
- * :return: { outcome: "SETTLED" | "NO_DEAL", size, price_minor, included }.
+ * :return: { outcome: "SETTLED" | "NO_DEAL", size, price_minor, included }. price_minor is null
+ *   when there is no deal, or when the offer has no prices.
  */
 export function settle(offer, approvals) {
-  for (let s = approvals.length; s >= offer.min_group; s--) {
-    const p = tierPrice(offer, s);
-    if (p === null) continue;
-    const qualifying = approvals.filter((a) => a.max_price_minor >= p && a.min_group <= s);
-    if (qualifying.length >= s) {
-      return {
-        outcome: "SETTLED",
-        size: qualifying.length,
-        price_minor: p,
-        included: qualifying.map((a) => a.signer).sort(),
-      };
-    }
-  }
-  return { outcome: "NO_DEAL", size: 0, price_minor: null, included: [] };
+  return settleRounds(offer, approvals).result;
 }
 
 /**
- * The settlement search (R6) with every step recorded, for explanation and display.
- * Pure. settleTrace(offer, approvals).result always deep-equals settle(offer, approvals).
+ * settle() with each round recorded, for explanation and display.
+ *
+ * :param offer: A valid offer.
+ * :param approvals: Approvals from selectApprovals (one per signer).
+ * :return: { rounds: [{ size, price_minor, roles: { id: count }, dropped: [{ signer, reasons }] }],
+ *   missing: [{ reason, have, need }], result }. A dropped signer's reasons are "size", "price"
+ *   or a role ID there are too few of. The last round drops nobody. missing lists which of the
+ *   offer's own minimums ("size" or a role ID) weren't met, in the first round that fell short:
+ *   later rounds are only smaller, so no later group could meet them.
+ */
+export function settleRounds(offer, approvals) {
+  const priced = isPriced(offer);
+  const short = (needs, roles) => (needs || []).filter((need) => (roles[need.role] || 0) < need.min);
+  const rounds = [];
+  let missing = [];
+  let group = approvals;
+  for (;;) {
+    const size = group.length;
+    const price = tierPrice(offer, size);
+    const roles = Object.fromEntries((offer.roles || []).map(({ id }) => [id, 0]));
+    for (const a of group) if (a.role !== undefined) roles[a.role] = (roles[a.role] || 0) + 1;
+    const dropped = [];
+    const stay = [];
+    for (const a of group) {
+      const reasons = short(a.needs, roles).map((need) => need.role);
+      if (a.min_group > size) reasons.unshift("size");
+      if (priced && (price === null || a.max_price_minor < price)) reasons.unshift("price");
+      if (reasons.length) dropped.push({ signer: a.signer, reasons });
+      else stay.push(a);
+    }
+    rounds.push({ size, price_minor: price, roles, dropped });
+    if (!missing.length) {
+      missing = short(offer.needs, roles).map((need) => ({ reason: need.role, have: roles[need.role] || 0, need: need.min }));
+      if (size < offer.min_group) missing.unshift({ reason: "size", have: size, need: offer.min_group });
+    }
+    if (dropped.length) {
+      group = stay;
+      continue;
+    }
+    const result = missing.length
+      ? { outcome: "NO_DEAL", size: 0, price_minor: null, included: [] }
+      : { outcome: "SETTLED", size, price_minor: price, included: group.map((a) => a.signer).sort() };
+    return { rounds, missing, result };
+  }
+}
+
+/**
+ * The settlement of an offer with prices, as a search down the group sizes: the largest size at
+ * which enough people accept that size and its price. It gives the same result as settle(), one
+ * step per size, which is easier to draw. Pure. It doesn't know about roles: for an offer with
+ * roles or without prices, use settleRounds.
  *
  * :param offer: A valid offer.
  * :param approvals: Approvals from selectApprovals (one per signer).
@@ -184,6 +286,7 @@ export function settle(offer, approvals) {
  *   settles }], result }. The three lists hold signer ids in input order.
  */
 export function settleTrace(offer, approvals) {
+  if (!isPriced(offer) || offer.roles) throw new TypeError("settleTrace needs an offer with prices and no roles; use settleRounds");
   const steps = [];
   let result = { outcome: "NO_DEAL", size: 0, price_minor: null, included: [] };
   for (let s = approvals.length; s >= offer.min_group; s--) {
@@ -220,8 +323,8 @@ export function settleTrace(offer, approvals) {
  */
 export function projectFromPledges(offer, pledges) {
   const asApprovals = pledges
-    .filter((p) => p.package_id === (offer.package && offer.package.id))
-    .map((p) => ({ signer: p.signer, max_price_minor: p.band_max_minor, min_group: p.min_group }));
+    .filter((p) => p.package_id === (offer.package && offer.package.id) && pledgeProblem(p, offer) === null)
+    .map((p) => ({ signer: p.signer, max_price_minor: p.band_max_minor, min_group: p.min_group, role: p.role, needs: p.needs }));
   return settle(offer, asApprovals);
 }
 

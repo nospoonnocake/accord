@@ -73,10 +73,20 @@ The package isn't on npm yet. Either:
 An offer has price tiers that never rise as the group grows. Each approval says *"I accept up to `max_price_minor`, in a group of at least `min_group`."* At settlement:
 
 1. Keep approvals that are well formed, validly signed, for this offer and on time. A later approval from the same key replaces its earlier one.
-2. For each group size `s` from the number of approvals down to the offer's minimum: take the tier price `p` for `s`. The approvals that qualify are those with `max_price_minor ≥ p` and `min_group ≤ s`. If at least `s` qualify, **settle**: all of them are included at `p`.
-3. If no size works: **no deal**, and nobody is committed.
+2. Start with everyone. Drop anyone whose own conditions this group doesn't meet (its size, its price, or how many it has in a role), and repeat until nobody is dropped.
+3. If the group that's left meets the offer's minimums, **settle**: all of them are included, at that size's price. If not: **no deal**, and nobody is committed.
 
-That finds the largest group whose members all accept its size and price. The full rules, including pledges, projections and edge cases, are in [`protocol/semantics.md`](../../protocol/semantics.md). JSON Schemas for every record are in [`protocol/schemas/`](../../protocol/schemas/).
+That finds the one largest group whose members' conditions are all met ([why there is only one](../../protocol/semantics.md)).
+
+**Prices are optional, and so are roles.** Leave out `currency` and `tiers`, and nobody signs a price. Add `roles` and `needs`, and the group only settles with enough people in each role:
+
+```js
+const call = { ...offer, min_group: 40, roles: [{ id: "healer", name: "Healer" }, { id: "damage", name: "Damage" }],
+  needs: [{ role: "healer", min: 4 }] };                                    // unsigned, without currency or tiers
+const yes = { ...approval, min_group: 40, role: "healer" };                 // without max_price_minor
+```
+
+Every condition is "at least". Maximums aren't supported, because with them there can be several equally good groups. The full rules, including pledges, projections and edge cases, are in [`protocol/semantics.md`](../../protocol/semantics.md). JSON Schemas for every record are in [`protocol/schemas/`](../../protocol/schemas/).
 
 ## API
 
@@ -104,13 +114,16 @@ All functions are named exports of `src/index.js`. Amounts are integers in minor
 | `classifyAdvertisedOffer(ad, { trusted, fetchOffer, now })` async | `{ state, ad, offer?, hash?, problems }` | `joinable`, `untrusted` or `invalid`. Fetches (through your `fetchOffer`) only from a pinned `{ signer, origin }` pair, then checks the signature, expiry, offer ID, origin, package and the advertised hash |
 | `agentView(results)` | `{ joinable, untrusted, invalid }` | What a model may be told: fields from verified offers only; untrusted and invalid results are counted, never described |
 | `validateOffer(offer)` | `{ ok, errors }` | Structure plus the tier rule: prices never rise with group size, and the smallest tier starts at `min_group` |
-| `tierPrice(offer, size)` | `price_minor` or `null` | The tier price for a group of `size` |
+| `isPriced(offer)` | `boolean` | Whether the offer has prices |
+| `tierPrice(offer, size)` | `price_minor` or `null` | The tier price for a group of `size`; `null` if the offer has no prices |
 | `approvalProblem(approval, offer)` | reason or `null` | Why an approval can't count (structure only) |
+| `pledgeProblem(pledge, offer)` | reason or `null` | Why a pledge doesn't fit an offer |
 | `selectApprovals(offer, entries, { coalitionId })` | `{ approvals, rejected }` | Rule 1 above, on `[{ record, received_at }]` in log order. Signatures must already be checked. With `coalitionId`, approvals signed for another coalition are rejected |
 | `settlementEntries(entries, offer, coalitionId)` | entries | The log entries settlement depends on: the offer's approvals and withdrawals. Pass these to `verifyAndSettle` |
 | `withdrawnSigners(offer, entries, { coalitionId })` | `Set` of signer IDs | Who withdrew in time. Signatures must already be checked |
-| `settle(offer, approvals)` | `{ outcome, size, price_minor, included }` | Rule 2 above. Pure |
-| `settleTrace(offer, approvals)` | `{ n, min_group, steps, result }` | The same search as `settle`, with each group size tried: its tier price and who accepts the price, the size, and both. `result` always equals `settle`. Pure; for explaining or animating a settlement |
+| `settle(offer, approvals)` | `{ outcome, size, price_minor, included }` | Rules 2 and 3 above. Pure |
+| `settleRounds(offer, approvals)` | `{ rounds, missing, result }` | `settle` with each round: the size, price and role counts, who was dropped and which condition failed. `missing` says which of the offer's own minimums weren't met. Pure; works for every offer |
+| `settleTrace(offer, approvals)` | `{ n, min_group, steps, result }` | For offers with prices and no roles: the same result as `settle`, found by trying each group size, with its tier price and who accepts the price, the size, and both. Pure; for drawing a settlement as a chart. Throws for other offers |
 | `projectFromPledges(offer, pledges)` | as `settle` | The provisional price if pledges became approvals. Commits nobody |
 | `verifyAndSettle(offer, entries, { coalitionId, requireOfferSignature = true })` async | settle result + `offer_id`, `inputs_hash`, `rejected` | Everything at once: validates the offer, checks every signature and closed schema, selects, settles, and hashes the inputs used |
 
@@ -135,6 +148,7 @@ npm --prefix packages/accord-core test
 This covers:
 - the acceptance cases and attacks (replay, forgery, swapped signer, late, wrong offer, rising tiers, tampered offer);
 - schemas and canonical JSON;
+- offers without prices and groups that need roles, compared with every possible subset;
 - the broadband example and the quickstart;
 - **property tests** over thousands of seeded random coalitions, checked against a brute-force reference;
 - **fixed signed vectors** in `test/vectors/settlement.json`, which the browser copy must also reproduce exactly. `scripts/make-vectors.mjs` regenerates them; only do that deliberately, and review the `expected` diff.
