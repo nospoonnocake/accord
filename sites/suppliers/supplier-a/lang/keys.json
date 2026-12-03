@@ -1,6 +1,18 @@
 [
  {
+  "key": "← Back to the Accord demo",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "<1>Lumenfold Solar</1> is simulated: a supplier for the <2>Accord</2> demo. The other simulated supplier is <3>Sunmere Solar</3>.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "5 kWh",
   "where": [
    "index.html"
   ]
@@ -25,12 +37,6 @@
  },
  {
   "key": "For agents",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "Household demo",
   "where": [
    "index.html"
   ]

@@ -28,7 +28,7 @@ export function createLab(mount, {offer, prices, presets, format}) {
     const rows = groups.map((g, i) => h('div', {class: 'lab-row'},
       h('label', null, t('Households'), h('input', {type: 'number', min: 0, max: 60, step: 1, value: g.count,
         oninput: (e) => change(i, 'count', e.target.valueAsNumber)})),
-      h('label', null, t('Will pay up to'), h('select', {onchange: (e) => change(i, 'max_price_minor', Number(e.target.value))},
+      h('label', null, t('Accepts up to'), h('select', {onchange: (e) => change(i, 'max_price_minor', Number(e.target.value))},
         ...prices.map((p) => {
           const option = h('option', {value: p, text: format(p)});
           option.selected = p === g.max_price_minor;

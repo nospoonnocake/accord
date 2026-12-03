@@ -44,8 +44,8 @@ export function createEvidence() {
     const sameInputs = computed.inputs_hash === settlement.inputs_hash;
     const priceText = h('span', null, f(entry.record.max_price_minor));
     const priceRow = mode === 'price' && before != null
-      ? row(t('Highest price'), h('span', null, h('s', {text: f(before)}), ' → ', h('strong', {text: f(entry.record.max_price_minor)})), {bad: true, extra: h('span', {class: 'ev-tag', text: t('altered')})})
-      : row(t('Highest price'), priceText);
+      ? row(t('Accepts up to'), h('span', null, h('s', {text: f(before)}), ' → ', h('strong', {text: f(entry.record.max_price_minor)})), {bad: true, extra: h('span', {class: 'ev-tag', text: t('altered')})})
+      : row(t('Accepts up to'), priceText);
 
     const recordCard = card(ack ? t('Approval {number} · log entry #{seq}', {number: index + 1, seq: ack.seq}) : t('Approval {number} · held here', {number: index + 1}), 'home',
       row(t('Signer'), clip(entry.record.signer, 8, 4), {mono: true}),

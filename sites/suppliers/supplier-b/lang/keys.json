@@ -1,5 +1,11 @@
 [
  {
+  "key": "← Back to the Accord demo",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "<1/> each from 12 homes",
   "where": [
    "index.html"
@@ -31,12 +37,6 @@
  },
  {
   "key": "Can an AI assistant read this offer?",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "Household demo",
   "where": [
    "index.html"
   ]

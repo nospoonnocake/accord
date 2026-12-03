@@ -107,7 +107,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     if (!model) return;
     measure();
     const narrow = W < 480;
-    const m = {l: narrow ? 60 : 76, r: 22, t: compact ? 34 : 66, b: 36};
+    const m = {l: narrow ? 60 : 76, r: 22, t: compact ? 34 : narrow ? 42 : 66, b: 36};
     const [lo, hi] = model.xDomain;
     const x = (v) => m.l + (v - lo) / Math.max(1, hi - lo) * (W - m.l - m.r);
     const ys = model.yValues;
@@ -148,7 +148,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       s('line', {x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: 'scan-axis'}),
       ...tickEls,
       s('text', {x: W - m.r, y: H - 4, class: 'scan-axis-title end', text: t('smallest group accepted →')}),
-      compact ? null : s('text', {x: 10, y: m.t - 14, class: 'scan-axis-title', text: t('↑ highest price accepted')}),
+      compact ? null : s('text', {x: 10, y: m.t - 14, class: 'scan-axis-title', text: t('↑ accepts up to')}),
     );
 
     // Below the supplier's minimum group nothing can settle.
@@ -169,13 +169,14 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       const next = model.tiers[i + 1];
       const end = next ? x(next.min_group) : W - m.r;
       const roomy = end - x(tier.min_group) > 150;
-      return s('text', {x: roomy ? (x(tier.min_group) + end) / 2 : end, y: y(tier.price_minor) + (roomy ? -9 : 31),
+      return s('text', {x: roomy ? (x(tier.min_group) + end) / 2 : end - 8, y: y(tier.price_minor) + (roomy ? -9 : 31),
         class: 'scan-tier-label' + (roomy ? '' : ' end'),
         text: compact ? tier.min_group + '+' : t('tier: {price} at {size}+', {price: model.format(tier.price_minor), size: tier.min_group})});
     }));
 
     // Cursor parts are drawn around (0, 0) and translated to (x(s), y(p)).
-    const pad = 9;
+    // The box's edges sit on the cursor's own grid lines, so no second line runs beside them.
+    const pad = 0;
     region.setAttribute('x', -W); region.setAttribute('y', -H);
     region.setAttribute('width', W + pad); region.setAttribute('height', H + pad);
     vline.setAttribute('y1', -H); vline.setAttribute('y2', H);

@@ -202,3 +202,4 @@ section[aria-labelledby="offer-heading"] .solo-compare > .save { background: #a6
 .dev h2 { font-size: 1.6rem }
 .dev { border-top-color: var(--line) !important }
 @media (max-width: 48rem) { .tally-hero svg { max-width: 18rem } }
+@media (max-width: 40rem) { section[aria-labelledby="offer-heading"] { padding: 1.2rem .8rem 1.4rem } }

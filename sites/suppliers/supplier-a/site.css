@@ -125,3 +125,5 @@ crowd-checkout { --cc-line: #9ea3ad }
   .solo-compare dt { white-space: nowrap; letter-spacing: .04em }
   .solar-hero { padding-bottom: 1rem }
 }
+.array-art .bat-line { stroke: var(--blue) }
+.array-art .pv-line { stroke: #2a3a7a; stroke-width: 1 }

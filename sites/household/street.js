@@ -670,7 +670,7 @@ async function openStreet() {
     : t('needs {n} to go ahead', {n: tiers[0].min_group}),
     upcoming ? (more === 1 ? t('1 more for {price}', {price: pounds(upcoming.price_minor)}) : t('{more} more for {price}', {more, price: pounds(upcoming.price_minor)}))
       : t('lowest price reached'));
-  cell('g-min', t('Price you must accept'), pounds(floor), t('or more, to count at today’s price'));
+  cell('g-min', t('Limit needed'), pounds(floor), t('to count at today’s price'));
   if (solo === null) el('g-save').replaceChildren();
   else cell('g-save', t('Saving per home'), pounds(solo - floor), t('today, vs. {price} bought alone', {price: pounds(solo)}));
   el('group-table').classList.toggle('no-solo', solo === null);

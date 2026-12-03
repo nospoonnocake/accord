@@ -947,12 +947,12 @@ body:has(main.verify) { --band: #071b2b }
 .verify-card[data-state="pass"] .flow-result { color: #8be3b6 }
 .verify-card[data-state="fail"] .flow-result { color: #ff9a8c }
 @media (max-width: 52rem) { .verify .verify-card { margin-top: 0 } }
-/* Dark mode: the solid result block keeps dark text on its light tint */
-:root[data-theme="dark"] .verify #report-head .verdict.pass, :root[data-theme="dark"] .verify #report-head .verdict.pass::before { color: #06261a !important }
-:root[data-theme="dark"] .verify #report-head .verdict.fail, :root[data-theme="dark"] .verify #report-head .verdict.fail::before { color: #2a0703 !important }
+/* Dark mode: the result block is a deep green (or red) with white text, as in light mode */
+:root[data-theme="dark"] .verify #report-head .verdict.pass { background: #1f6f4c }
+:root[data-theme="dark"] .verify #report-head .verdict.fail { background: #a3261b }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .verify #report-head .verdict.pass, :root:not([data-theme="light"]) .verify #report-head .verdict.pass::before { color: #06261a !important }
-  :root:not([data-theme="light"]) .verify #report-head .verdict.fail, :root:not([data-theme="light"]) .verify #report-head .verdict.fail::before { color: #2a0703 !important }
+  :root:not([data-theme="light"]) .verify #report-head .verdict.pass { background: #1f6f4c }
+  :root:not([data-theme="light"]) .verify #report-head .verdict.fail { background: #a3261b }
 }
 /* Verifier controls: one border weight; the search table drops two columns on phones */
 .verify .create-row button { border-width: 2px }
@@ -964,10 +964,13 @@ body:has(main.verify) { --band: #071b2b }
 .lab-row :is(input, select) { height: 2.4rem; box-sizing: border-box }
 /* Home previews keep their own shape; the light shop page is dimmed a little in dark mode */
 .home .tour-shot img { aspect-ratio: 1056 / 624; object-fit: contain }
-:root[data-theme="dark"] .home .tour-shot img.only-dark[src*="website"] { filter: brightness(.85) }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .tour-shot img.only-dark[src*="website"] { filter: brightness(.85) } }
+:root[data-theme="dark"] .home .tour-shot img.only-dark { filter: none; border-color: rgb(255 255 255 / .18) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .tour-shot img.only-dark { filter: none; border-color: rgb(255 255 255 / .18) } }
 /* Product step: the three stats run the full height of the product column */
 @media (min-width: 48.01rem) {
   .pdp-spec { display: flex; flex-direction: column; align-self: stretch }
   .pdp-spec > div { flex: 1; display: flex; flex-direction: column-reverse; justify-content: center }
 }
+#tamper-section .actions.choices #restore[hidden] { display: none !important }
+/* At the verdict the settled group has its own bracket: drop the cursor lines and the region edge that ran beside it */
+.scan[data-phase="verdict"][data-outcome="SETTLED"] :is(.scan-vline, .scan-hline, .scan-region) { opacity: 0 }

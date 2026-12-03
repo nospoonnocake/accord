@@ -675,13 +675,13 @@
   ]
  },
  {
-  "key": "<1>Why not just count sign-ups?</1> Say five neighbours only agreed to £8,500, the price for a group of 20. If someone else drops out, a counter still says “19 in” at £8,900, but those five never agreed to that. The rule checks every household’s own terms, finds no group that works, and nobody is committed.",
+  "key": "<1>Why not just count sign-ups?</1> Say five neighbours only agreed to £8,500, the price for a group of 20. If someone else drops out, a counter still says “19 in” at £8,900, but those five never agreed to that. The rule checks every household’s own terms: only 14 accept £8,900, one short of the 15 that price needs. No deal, and nobody is committed.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "<1>Your budget stays private.</1> Only the price you accept is published, never the most you could pay.",
+  "key": "<1>Your budget stays private.</1> Only the price you agree to is published; your real budget never leaves your browser.",
   "where": [
    "index.html"
   ]
@@ -975,7 +975,7 @@
   ]
  },
  {
-  "key": "The price it accepts and the smallest group it will join. First a pledge, which commits it to nothing and moves the price; then an approval, the real commitment. Its budget never leaves its own device.",
+  "key": "The price it accepts and the smallest group it will join. First a pledge: not binding, but it counts toward the projected price. Then an approval: the binding commitment. Its budget never leaves its own device.",
   "where": [
    "index.html"
   ]
@@ -987,7 +987,7 @@
   ]
  },
  {
-  "key": "The same rule works for any deal that only works at volume: a gig that needs 60 fans, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group basket to their own website with CrowdCheckout, Accord’s checkout widget.",
+  "key": "The same rule works for any deal that only works at volume: a gig that needs 60 fans, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group basket to their own website with CrowdCheckout, a small checkout widget built on Accord.",
   "where": [
    "index.html"
   ]
@@ -2553,6 +2553,13 @@
   ]
  },
  {
+  "key": "Limit needed",
+  "where": [
+   "street.html",
+   "street.js"
+  ]
+ },
+ {
   "key": "Link to this street",
   "where": [
    "street.html"
@@ -2615,13 +2622,6 @@
  },
  {
   "key": "Price per home",
-  "where": [
-   "street.html",
-   "street.js"
-  ]
- },
- {
-  "key": "Price you must accept",
   "where": [
    "street.html",
    "street.js"
@@ -3424,12 +3424,6 @@
   ]
  },
  {
-  "key": "or more, to count at today’s price",
-  "where": [
-   "street.js"
-  ]
- },
- {
   "key": "over the {n} needed",
   "where": [
    "street.js"
@@ -3731,6 +3725,12 @@
  },
  {
   "key": "This tier is above your private ceiling, so the page won’t let you send it.",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "to count at today’s price",
   "where": [
    "street.js"
   ]
@@ -4942,6 +4942,13 @@
   ]
  },
  {
+  "key": "Accepts up to",
+  "where": [
+   "viz/evidence.js",
+   "viz/lab.js"
+  ]
+ },
+ {
   "key": "altered",
   "where": [
    "viz/evidence.js"
@@ -5027,12 +5034,6 @@
  },
  {
   "key": "Fingerprint",
-  "where": [
-   "viz/evidence.js"
-  ]
- },
- {
-  "key": "Highest price",
   "where": [
    "viz/evidence.js"
   ]
@@ -5209,12 +5210,6 @@
   ]
  },
  {
-  "key": "Will pay up to",
-  "where": [
-   "viz/lab.js"
-  ]
- },
- {
   "key": "{n} bytes",
   "where": [
    "viz/record-card.js",
@@ -5336,7 +5331,7 @@
   ]
  },
  {
-  "key": "↑ highest price accepted",
+  "key": "↑ accepts up to",
   "where": [
    "viz/scan.js"
   ]

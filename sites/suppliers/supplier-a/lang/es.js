@@ -3,7 +3,6 @@ export default {
   "A simulated supplier for the Accord demo. Nothing here is for sale.": "Un proveedor simulado para la demo de Accord. Aquí no se vende nada.",
   "Accord demo": "Demo de Accord",
   "For agents": "Para agentes",
-  "Household demo": "Demo del hogar",
   "Language": "Idioma",
   "Loading agent settings…": "Cargando los ajustes del agente…",
   "Lumenfold Solar · a simulated supplier in the Accord demo": "Lumenfold Solar · un proveedor simulado de la demo de Accord",
@@ -36,5 +35,7 @@ export default {
   "You save up to": "Ahorra hasta",
   "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges, one short of our £8,500 price.": "Este recuadro solo cuenta las inscripciones de esta tienda, así que empieza en 0. Unirse abre una calle de demo que ya tiene 19 compromisos simulados, a uno de nuestro precio de £8,500.",
   "One of two simulated shops in the Accord demo. An agent can compare this signed offer with Sunmere’s; you set your own limit on the household site.": "Una de las dos tiendas simuladas de la demo de Accord. Un agente puede comparar esta oferta firmada con la de Sunmere; usted fija su propio límite en el sitio para hogares.",
-  "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Por vivienda, con instalación. Comprar por su cuenta es nuestro precio de tienda; la oferta firmada solo fija precios de grupo."
+  "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Por vivienda, con instalación. Comprar por su cuenta es nuestro precio de tienda; la oferta firmada solo fija precios de grupo.",
+  "← Back to the Accord demo": "← Volver a la demo de Accord",
+  "5 kWh": "5 kWh"
 };

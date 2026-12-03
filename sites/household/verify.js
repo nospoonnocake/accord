@@ -365,6 +365,7 @@ function restore() {
   working = structuredClone({offer: published.offer, entries: published.entries, coalitionId: published.coalitionId,
     settlement: published.settlement, relaySigner: published.relaySigner});
   el('tamper-note').textContent = t('Showing the records exactly as the relay published them.');
+  el('restore').hidden = true;
   return check();
 }
 
@@ -402,6 +403,7 @@ async function tamper(kind) {
   working = structuredClone({offer: published.offer, entries: published.entries, coalitionId: published.coalitionId,
     settlement: published.settlement, relaySigner: published.relaySigner});
   mode = kind;
+  el('restore').hidden = false;
   el('tamper-note').textContent = TAMPER[kind]();
   const report = await check();
   // Why a changed approval shrinks the group, not just that it does.

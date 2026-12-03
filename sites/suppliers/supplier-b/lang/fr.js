@@ -2,7 +2,6 @@
 export default {
   "A simulated supplier for the Accord demo. Nothing here is for sale.": "Un fournisseur simulé pour la démo Accord. Rien n’est à vendre ici.",
   "Accord demo": "Démo Accord",
-  "Household demo": "Démo foyer",
   "Language": "Langue",
   "Loading agent settings…": "Chargement des réglages de l’agent…",
   "Neighbourhood solar · Home batteries": "Solaire de quartier · Batteries domestiques",
@@ -37,5 +36,6 @@ export default {
   "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone.": "Sunmere pose des panneaux en toiture et une batterie domestique. Plus il y a de voisins inscrits, plus le prix baisse pour tout le monde.",
   "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges: past our 12-home price, and 11 short of £8,300.": "Ce cadre ne compte que les inscriptions faites dans cette boutique, il part donc de 0. Rejoindre ouvre une rue de démo qui a déjà 19 engagements simulés : au-delà de notre prix à 12 logements, et à 11 de £8,300.",
   "One of two simulated shops in the Accord demo. An agent can compare this signed offer with Lumenfold’s; you set your own limit on the household site.": "L’une des deux boutiques simulées de la démo Accord. Un agent peut comparer cette offre signée à celle de Lumenfold ; vous fixez votre propre limite sur le site des foyers.",
-  "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Par logement, pose comprise. L’achat seul est notre prix boutique ; l’offre signée ne fixe que les prix de groupe."
+  "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Par logement, pose comprise. L’achat seul est notre prix boutique ; l’offre signée ne fixe que les prix de groupe.",
+  "← Back to the Accord demo": "← Retour à la démo Accord"
 };
