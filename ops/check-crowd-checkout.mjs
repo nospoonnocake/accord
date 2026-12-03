@@ -7,9 +7,16 @@
 //   4. Joining sends only a tier price: the private limit appears in no request from either page.
 //   5. The visitor tips the demo group from 59 to 60; it settles at £95 with them included,
 //      and the verifier recomputes the same result from the public log.
+//   6. Coming back: if the relay's reply is lost and the tab is closed, reopening the page
+//      sends the same signed records, and the buyer is counted once.
+//   7. After settlement and after the offer's date, the buyer's place reopens with the result,
+//      from this browser's saved copy and from the receipt link in a browser that never joined.
+//   8. Nothing saved in the browser holds the private limit or an extractable key, and a
+//      public log without the buyer's acknowledged approval is reported, not shown as a result.
 //
 // Usage (repo root, Node 22, Chrome; set CHROME_PATH outside Windows):
 //   node ops/check-crowd-checkout.mjs [--relay URL]
+// With another relay it also joins a real (not demo) basket and comes back through the vendor's link.
 // The default relay is the deployed one. --relay points the staged copies at another (such as
 // `wrangler dev` on http://127.0.0.1:8787/v0); the source folders are never modified.
 
@@ -86,10 +93,32 @@ class Chrome {
     this.waiting = new Map();
     this.requests = [];
     this.problems = [];
+    this.intercept = null;
     this.ws.onmessage = ({ data }) => this.onMessage(JSON.parse(data));
-    const { targetId } = await this.send("Target.createTarget", { url: "about:blank" });
+    await this.open();
+  }
+
+  /** Close this tab and open another: in the same browser, or (fresh) one with empty storage. */
+  async open({ fresh = false } = {}) {
+    const old = this.target;
+    const context = fresh ? await this.send("Target.createBrowserContext") : {};
+    const { targetId } = await this.send("Target.createTarget", { url: "about:blank", ...context });
+    this.target = targetId;
     this.page = (await this.send("Target.attachToTarget", { targetId, flatten: true })).sessionId;
     for (const domain of ["Network", "Runtime", "Page", "Log"]) await this.send(`${domain}.enable`, {}, this.page);
+    if (old) await this.send("Target.closeTarget", { targetId: old });
+  }
+
+  /** Hand each relay response to handler(event), which returns a CDP command to answer it with. */
+  async onRelayResponse(handler) {
+    this.intercept = handler;
+    if (handler) await this.send("Fetch.enable", { patterns: [{ urlPattern: `${RELAY_ORIGIN}/*`, requestStage: "Response" }] }, this.page);
+    else await this.send("Fetch.disable", {}, this.page);
+  }
+
+  async answer({ params, sessionId }) {
+    const [method, extra] = (await this.intercept?.(params, sessionId)) || ["Fetch.continueRequest", {}];
+    await this.send(method, { requestId: params.requestId, ...extra }, sessionId);
   }
 
   send(method, params = {}, sessionId) {
@@ -107,6 +136,8 @@ class Chrome {
     } else if (m.method === "Network.requestWillBeSent") {
       const r = m.params.request;
       this.requests.push({ page: m.params.documentURL, url: r.url, headers: JSON.stringify(r.headers), body: r.postData || "" });
+    } else if (m.method === "Fetch.requestPaused") {
+      this.answer(m).catch(() => {});
     } else if (m.method === "Runtime.exceptionThrown") {
       this.problems.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
     } else if (m.method === "Log.entryAdded" && m.params.entry.level === "error" && /Content Security Policy/.test(m.params.entry.text)) {
@@ -205,6 +236,109 @@ try {
   await chrome.until("(document.querySelector('.verdict')?.textContent || '').startsWith('Verified')", "the verifier", 45000);
   assert.match(await chrome.evaluate("document.querySelector('.verdict').textContent"), /Recomputed 60 people at £95/);
   ok("the visitor tipped the group to 60; it settled at £95 with them in it, and the verifier recomputes it");
+
+  // ---- Coming back ----
+
+  const joined = "!document.getElementById('joined-section').hidden && !document.getElementById('refresh').disabled";
+  const join = async () => {
+    await chrome.go(link.toString());
+    await chrome.until("!document.getElementById('choose-section').hidden", "the join form");
+    await chrome.evaluate(`(() => { const c = document.getElementById('ceiling'); c.value = '${LIMIT}'; c.dispatchEvent(new Event('input')); document.getElementById('join').click(); })()`);
+  };
+
+  // The relay stores the approval, but its reply never arrives.
+  let lost = 0;
+  await chrome.onRelayResponse((event) => event.request.method === "POST" && (event.request.postData || "").includes("accord.approval") && ++lost
+    ? ["Fetch.failRequest", { errorReason: "ConnectionReset" }] : null);
+  await join();
+  await chrome.until(`${joined} && (${text("joined-heading")}) === 'Not confirmed yet'`, "the unconfirmed state");
+  assert.equal(lost, 1);
+  await chrome.open();
+  await chrome.go(`${HOUSEHOLD}/join`);
+  await chrome.until("!document.getElementById('saved-section').hidden", "the saved groups");
+  const entries = await chrome.evaluate("[...document.querySelectorAll('#saved a')].map((a) => a.href)");
+  assert.equal(entries.length, 2, "both demo groups joined here are listed");
+  await chrome.go(entries[0]);
+  await chrome.until(`${joined} && (${text("joined-heading")}) === "You’re in the group"`, "the reopened group");
+  assert.match(await chrome.evaluate(text("joined-check")), /your signed approval is in the group’s public record/);
+  assert.match(await chrome.evaluate(text("group-now")), /^60 joined/);
+  const receipt = await chrome.evaluate("document.getElementById('receipt-url').value");
+  const group = new URL(receipt).searchParams.get("group");
+  const buyer = new URL(receipt).searchParams.get("buyer");
+  const log = await (await fetch(`${RELAY}/coalitions/${group}/log`)).json();
+  assert.equal(log.entries.filter((e) => e.record.signer === buyer).length, 2, "one pledge and one approval from this buyer");
+  ok("a lost reply and a closed tab: reopening sent the same records again, and the buyer is counted once");
+
+  const stored = await chrome.evaluate(`(async () => {
+    const db = await new Promise((resolve) => { const o = indexedDB.open('accord'); o.onsuccess = () => resolve(o.result); });
+    const all = await new Promise((resolve) => { const g = db.transaction('groups').objectStore('groups').getAll(); g.onsuccess = () => resolve(g.result); });
+    db.close();
+    return { text: JSON.stringify(all) + JSON.stringify({ ...localStorage }), extractable: all.map((g) => g.identity.privateKey.extractable) };
+  })()`);
+  for (const leak of [LIMIT, LIMIT_MINOR]) assert.ok(!stored.text.includes(leak) && !receipt.includes(leak), "the private limit is not saved or in the receipt link");
+  assert.deepEqual(stored.extractable, [false, false]);
+  ok("the saved copy and the receipt link hold no private limit, and the saved keys can't be exported");
+
+  await chrome.evaluate("document.getElementById('close').click()");
+  await chrome.until("!document.getElementById('result').hidden", "the second group to settle");
+  await chrome.open();
+  // A month after the offer's date.
+  const later = `(() => { const Real = Date, shift = Real.parse('2027-03-01T12:00:00Z') - Real.now(); Date = class extends Real { constructor(...a) { a.length ? super(...a) : super(Real.now() + shift); } static now() { return Real.now() + shift; } }; })()`;
+  await chrome.send("Page.addScriptToEvaluateOnNewDocument", { source: later }, chrome.page);
+  await chrome.go(receipt);
+  await chrome.until("!document.getElementById('result').hidden", "the saved result");
+  assert.match(await chrome.evaluate(text("result-text")), /60 people at £95 each\. You are in it\./);
+  assert.match(await chrome.evaluate(text("joined-check")), /Worked out again in this browser .* same result/);
+  await chrome.open({ fresh: true });
+  await chrome.send("Page.addScriptToEvaluateOnNewDocument", { source: later }, chrome.page);
+  await chrome.go(receipt);
+  await chrome.until("!document.getElementById('result').hidden", "the result from the link alone");
+  assert.match(await chrome.evaluate(text("result-text")), /60 people at £95 each\. You are in it\./);
+  assert.equal(await chrome.evaluate("document.getElementById('from-link').hidden"), false);
+  const unjoined = new URL(receipt);
+  unjoined.searchParams.delete("buyer");
+  await chrome.go(unjoined.toString());
+  await chrome.until(`(${text("status")}).includes('Nobody can join it now')`, "the closed offer");
+  assert.equal(await chrome.evaluate("document.getElementById('choose-section').hidden"), true);
+  ok("after the offer's date, the result reopens from the saved copy and from the receipt link on a new device");
+
+  // A relay that leaves the buyer's acknowledged approval out of its public record.
+  await chrome.open();
+  await join();
+  await chrome.until(`${joined} && (${text("joined-heading")}) === "You’re in the group"`, "the third join");
+  const mine = new URL(await chrome.evaluate("document.getElementById('receipt-url').value")).searchParams.get("buyer");
+  await chrome.onRelayResponse(async (event, session) => {
+    if (!event.request.url.endsWith("/log")) return null;
+    const { body, base64Encoded } = await chrome.send("Fetch.getResponseBody", { requestId: event.requestId }, session);
+    const published = JSON.parse(base64Encoded ? Buffer.from(body, "base64").toString("utf8") : body);
+    published.entries = published.entries.filter((e) => !(e.record.type === "accord.approval" && e.record.signer === mine));
+    return ["Fetch.fulfillRequest", { responseCode: 200, responseHeaders: event.responseHeaders.filter((h) => !/^content-(encoding|length)$/i.test(h.name)),
+      body: Buffer.from(JSON.stringify(published)).toString("base64") }];
+  });
+  await chrome.evaluate("document.getElementById('close').click()");
+  await chrome.until("!document.getElementById('result').hidden", "the result with a dropped approval");
+  assert.match(await chrome.evaluate(text("joined-check")), /Something doesn’t add up\. /);
+  assert.match(await chrome.evaluate(text("result-text")), /could not be confirmed/);
+  ok("a public record without the buyer's acknowledged approval is reported, and its result isn't shown as theirs");
+
+  // A real basket, not a demo. Never on the deployed relay: its baskets are public and permanent.
+  if (RELAY_ORIGIN !== LIVE_RELAY) {
+    const offer = JSON.parse(await readFile(path.join(venue, "offer.json"), "utf8"));
+    const opened = await fetch(`${RELAY}/baskets`, { method: "POST", headers: { "Content-Type": "application/json", Origin: HOUSEHOLD }, body: JSON.stringify({ offer }) });
+    assert.ok(opened.ok, `the basket opens (HTTP ${opened.status})`);
+    const before = (await opened.json()).pledges.count;
+    link.searchParams.delete("demo");
+    await chrome.open();
+    await join();
+    await chrome.until(`${joined} && (${text("joined-heading")}) === "You’re in the group"`, "joining the basket");
+    await chrome.open();
+    await chrome.go(link.toString());
+    await chrome.until(`${joined} && (${text("joined-heading")}) === "You’re in the group"`, "the vendor's link to reopen the buyer's place");
+    assert.match(await chrome.evaluate(text("joined-text")), /The group settles on 31 Jan 2027/);
+    assert.equal(await chrome.evaluate("document.getElementById('choose-section').hidden && document.getElementById('close').hidden"), true);
+    assert.match(await chrome.evaluate(text("group-now")), new RegExp(`^${before + 1} joined`));
+    ok("a real basket: the vendor's own link reopens the buyer's place instead of letting them join twice");
+  }
 
   assert.deepEqual(chrome.problems, [], "no script errors or CSP violations");
   ok("no script errors or CSP violations on any page");

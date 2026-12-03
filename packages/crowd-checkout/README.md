@@ -50,7 +50,17 @@ node bin/crowd-checkout.mjs advert offer.json                    # your NANDA In
 | **The relay** | Signed records: each member's tier price and minimum group size. Not their limit, name or address |
 | **Anyone** | The public log, from which the result can be recomputed (the [verifier](https://accord-household.pages.dev/verify) does this in a browser) |
 
+## Coming back for the result
+
+A real group can stay open for weeks, so the buyer's page keeps their place:
+
+- **In the same browser,** the vendor's Join link reopens their place instead of letting them join twice, and `/join` on its own lists their groups. The browser stores the signed terms, the relay's receipts and a signing key that can't be exported. It never stores their limit.
+- **On another device,** or if the browser's data is cleared, the receipt link shows the same result from the public record. It holds only public identifiers. Anyone who has it can tell which entry in the record is theirs, so it's worth keeping private.
+- **Before showing a result,** the page works it out again from the group's signed records. If the relay acknowledged the buyer's approval and the record doesn't contain it, the page says so.
+
 ## Not in v0.1
+
+- **Changing or withdrawing terms** from the buyer's page after joining.
 
 - **Payment.** A joined pledge is a signed, conditional commitment, not money. The next step is a card hold that is only charged if the group closes.
 - **Hosted vendor accounts.** Vendors keep their own key, and joining the public relay's vendor list is manual.

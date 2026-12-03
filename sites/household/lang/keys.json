@@ -1078,7 +1078,26 @@
   ]
  },
  {
+  "key": "Come back to this receipt",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Copy link",
+  "where": [
+   "join.html",
+   "street.html"
+  ]
+ },
+ {
   "key": "CrowdCheckout · your side",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Groups you joined in this browser",
   "where": [
    "join.html"
   ]
@@ -1102,6 +1121,12 @@
   ]
  },
  {
+  "key": "Link to your receipt",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
   "key": "Only if at least this many join <1/>",
   "where": [
    "join.html"
@@ -1120,9 +1145,16 @@
   ]
  },
  {
-  "key": "You’re in the group",
+  "key": "This receipt was opened from a link. If it isn’t yours, <1>join the group yourself</1>.",
   "where": [
    "join.html"
+  ]
+ },
+ {
+  "key": "You’re in the group",
+  "where": [
+   "join.html",
+   "join.js"
   ]
  },
  {
@@ -1162,11 +1194,36 @@
   ]
  },
  {
+  "key": "Checked just now: your signed approval is in the group’s public record.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "closes {date}",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Copied",
+  "where": [
+   "join.js",
+   "street.js"
+  ]
+ },
+ {
   "key": "Could not complete this step. {reason}",
   "where": [
    "join.js",
    "street.js",
    "verify.js"
+  ]
+ },
+ {
+  "key": "Demo group",
+  "where": [
+   "join.js"
   ]
  },
  {
@@ -1213,6 +1270,12 @@
   ]
  },
  {
+  "key": "Not confirmed yet",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "Offer {id} · hash {hash}… · checked in this browser",
   "where": [
    "join.js"
@@ -1220,6 +1283,12 @@
  },
  {
   "key": "Offer checked in this browser: signed by {vendor}.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Open a group to see whether you’re in it, and at what price.",
   "where": [
    "join.js"
   ]
@@ -1253,7 +1322,26 @@
   ]
  },
  {
+  "key": "Saved in this browser. To open your receipt on another device, or if this browser’s data is cleared, keep this link. It doesn’t contain your limit.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Select and copy the link",
+  "where": [
+   "join.js",
+   "street.js"
+  ]
+ },
+ {
   "key": "Sent to the relay, signed: up to {price} each, only if at least {n} join by {date}. Kept here: your limit of {limit}.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Something doesn’t add up. {reason}",
   "where": [
    "join.js"
   ]
@@ -1284,13 +1372,49 @@
   ]
  },
  {
+  "key": "The offer has closed and the relay is working out the result. Check again in a minute.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "The relay did not return an offer.",
   "where": [
    "join.js"
   ]
  },
  {
+  "key": "The relay hasn’t confirmed your terms. Keep this page open and check again to send the same terms; you won’t be counted twice.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "The relay’s receipt does not verify.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "The relay’s result could not be confirmed.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "This browser couldn’t save your place. Keep this link: it’s your way back to this receipt. It doesn’t contain your limit.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "This group does not match the offer you opened. Return to the vendor’s site to check its terms.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "This group has no signed approval from the buyer in this link.",
   "where": [
    "join.js"
   ]
@@ -1308,7 +1432,50 @@
   ]
  },
  {
+  "key": "This offer closed on {date}. Nobody can join it now.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Worked out again in this browser from the group’s {n} signed records: same result.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "You agreed to pay up to {price} each if at least {n} join.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "You agreed to pay up to {price} each if at least {n} join. Your limit never left this browser.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "You had already joined this group in this browser, so your earlier terms stand.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Your key for this group {key}…",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Your receipt",
+  "where": [
+   "join.js",
+   "street.html"
+  ]
+ },
+ {
+  "key": "Your signed terms are saved here, but the relay hasn’t confirmed them. Check again to send the same terms; you won’t be counted twice.",
   "where": [
    "join.js"
   ]
@@ -2443,12 +2610,6 @@
   ]
  },
  {
-  "key": "Copy link",
-  "where": [
-   "street.html"
-  ]
- },
- {
   "key": "Demo",
   "where": [
    "street.html"
@@ -2965,12 +3126,6 @@
   ]
  },
  {
-  "key": "Your receipt",
-  "where": [
-   "street.html"
-  ]
- },
- {
   "key": "Your street",
   "where": [
    "street.html"
@@ -3220,12 +3375,6 @@
  },
  {
   "key": "Confirm your approval",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "Copied",
   "where": [
    "street.js"
   ]
@@ -3510,12 +3659,6 @@
  },
  {
   "key": "See behind the scenes",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "Select and copy the link",
   "where": [
    "street.js"
   ]

@@ -25,6 +25,11 @@
 
   <p role="status" id="status">Checking the offer…</p>
 
+  <section id="saved-section" aria-labelledby="saved-heading" hidden>
+    <h2 id="saved-heading">Groups you joined in this browser</h2>
+    <ul class="tiers" id="saved"></ul>
+  </section>
+
   <section id="offer-section" aria-labelledby="offer-heading" hidden>
     <p class="kicker" id="offer-kicker"></p>
     <h2 id="offer-heading"></h2>
@@ -48,14 +53,20 @@
     <h2 id="joined-heading">You’re in the group</h2>
     <p id="joined-text"></p>
     <p class="meta" id="joined-meta"></p>
+    <p class="verdict" id="result-text" hidden></p>
+    <p id="joined-check" aria-live="polite"></p>
+    <p id="result" hidden><a id="verify-link">Check this result yourself in the verifier</a></p>
     <div class="actions">
       <button id="close" type="button" hidden>Close the group now (demo)</button>
       <button id="refresh" type="button" class="secondary">Check the group again</button>
     </div>
-    <div id="result" hidden>
-      <p class="verdict" id="result-text"></p>
-      <p><a id="verify-link">Check this result yourself in the verifier</a></p>
+    <div id="receipt" class="receipt-link" hidden>
+      <h3>Come back to this receipt</h3>
+      <p id="receipt-note"></p>
+      <p class="invite-row"><input id="receipt-url" type="url" readonly aria-label="Link to your receipt"> <button id="receipt-copy" type="button" class="secondary">Copy link</button></p>
+      <p><a id="saved-link">Groups you joined in this browser</a></p>
     </div>
+    <p id="from-link" class="note" hidden>This receipt was opened from a link. If it isn’t yours, <a id="join-yourself">join the group yourself</a>.</p>
   </section>
 </main>
 </body>

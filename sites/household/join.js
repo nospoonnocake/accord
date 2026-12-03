@@ -8,18 +8,31 @@
 //   3. signs a pledge and an approval with a fresh key made here, at a tier price at or under
 //      that limit, and sends them to the relay;
 //   4. shows the group, and in a demo lets the visitor close it and check the result.
+//
+// Coming back. The signed records and the key are saved in this browser before anything is
+// sent (saved-groups.js), so the same offer link, or a reload, reopens the buyer's place, and
+// a lost reply is retried with the identical records instead of a second signer. After
+// joining, the page's address is also a receipt link (&group=<group ID>&buyer=<public key
+// ID>): opened on another device, it shows the same receipt from the public record alone.
+// With no offer in the address, the page lists the groups joined in this browser.
 
-import {generateIdentity, signRecord, tierPrice} from './vendor/accord-core/index.js';
+import {canonicalize, generateIdentity, sha256, signRecord, tierPrice, verifyRecord} from './vendor/accord-core/index.js';
+import {audit} from './audit.js';
+import {addGroup, removeGroup, savedGroup, savedGroups, updateGroup} from './saved-groups.js';
 import {checkTrustedOffer} from './trusted-offer.js';
 import {data, locale, pounds, t} from './l10n.js';
 
 const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
 const HASH = /^[A-Za-z0-9_-]{43}$/;
+const DEMO_GROUP = /^demo-[0-9a-f-]{36}$/;
 const el = (id) => document.getElementById(id);
 const query = new URLSearchParams(location.search);
 const demo = query.get('demo') === '1';
 
-let offer, hash, coalitionId, identity, sent, busy = false;
+let offer, hash, coalitionId, relaySigner, identity, busy = false;
+// The buyer this page is showing: { signer, records, acks, kept } once they have joined.
+// kept: 'saved' in this browser, 'unsaved' if it couldn't be, 'link' from a receipt link.
+let member = null;
 
 async function request(path, method = 'GET', body) {
   const response = await fetch(relay + path, {
@@ -39,7 +52,8 @@ async function request(path, method = 'GET', body) {
 }
 
 const route = () => '/coalitions/' + encodeURIComponent(coalitionId);
-const closes = () => new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeZone: 'UTC'}).format(new Date(offer.expires_at));
+const day = (date) => new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeZone: 'UTC'}).format(new Date(date));
+const closes = () => day(offer.expires_at);
 const tiers = () => [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
 
 // ---- 1. The offer --------------------------------------------------------------------
@@ -47,16 +61,20 @@ const tiers = () => [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
 async function load() {
   const offerId = query.get('offer');
   const expected = query.get('h');
-  if (query.getAll('offer').length !== 1 || query.getAll('h').length !== 1 || !offerId || !HASH.test(expected || '')) {
+  const group = query.get('group');
+  const buyer = query.get('buyer');
+  if (!offerId && !expected && await listSaved()) return;
+  if (query.getAll('offer').length !== 1 || query.getAll('h').length !== 1 || !offerId || !HASH.test(expected || '') ||
+      (buyer !== null && !HASH.test(buyer)) || (demo && group !== null && !DEMO_GROUP.test(group))) {
     throw new Error(t('This link is incomplete. Open the offer again from the vendor’s site.'));
   }
   let summary;
-  if (demo) {
+  if (demo && group === null) {
     el('status').textContent = t('Opening a demo group with simulated members…');
     summary = await request('/demo-coalitions', 'POST', {offer_id: offerId});
   } else {
     try {
-      summary = await request('/coalitions/' + encodeURIComponent('basket-' + expected));
+      summary = await request('/coalitions/' + encodeURIComponent(demo ? group : 'basket-' + expected));
     } catch (error) {
       if (error.status === 404) throw new Error(t('This group isn’t open yet. The vendor opens it when the offer starts.'));
       throw error;
@@ -64,13 +82,60 @@ async function load() {
   }
   offer = summary.offers?.[0]?.offer;
   if (!offer) throw new Error(t('The relay did not return an offer.'));
-  hash = await checkTrustedOffer(offer);
+  // An expired offer still has to open here, or nobody could come back for the result.
+  // join() checks the date again before signing anything.
+  hash = await checkTrustedOffer(offer, 'verify');
   if (offer.offer_id !== offerId || hash !== expected) {
     throw new Error(t('This group does not match the offer you opened. Return to the vendor’s site to check its terms.'));
   }
   coalitionId = summary.coalition_id;
+  relaySigner = summary.relay_signer;
   showOffer(summary);
   el('status').textContent = t('Offer checked in this browser: signed by {vendor}.', {vendor: data(offer.supplier.name)});
+
+  const saved = await savedGroup(coalitionId).catch(() => undefined);
+  if (saved && (buyer === null || buyer === saved.identity.id)) {
+    restore(saved);
+    await refresh();
+  } else if (buyer !== null) {
+    member = {signer: buyer, records: [], acks: [], kept: 'link'};
+    await refresh();
+  } else if (summary.offers[0].settlement || Date.now() > Date.parse(offer.expires_at)) {
+    el('status').textContent = t('This offer closed on {date}. Nobody can join it now.', {date: closes()});
+  } else {
+    setUpTerms();
+  }
+}
+
+/** Show the groups joined in this browser. Returns false if there are none. */
+async function listSaved() {
+  const groups = await savedGroups().catch(() => []);
+  if (!groups.length) return false;
+  el('saved').replaceChildren(...groups.map((group) => {
+    const item = document.createElement('li');
+    const link = Object.assign(document.createElement('a'), {textContent: data(group.name),
+      href: receiptLink({...group, signer: group.identity.id})});
+    const about = Object.assign(document.createElement('span'), {className: 'state',
+      textContent: (group.demo ? t('Demo group') + ' · ' : '') + t('closes {date}', {date: day(group.expires_at)})});
+    item.append(link, about);
+    return item;
+  }));
+  el('saved-section').hidden = false;
+  el('status').textContent = t('Open a group to see whether you’re in it, and at what price.');
+  return true;
+}
+
+function restore(saved) {
+  identity = saved.identity;
+  relaySigner = saved.relay_signer;
+  member = {signer: saved.identity.id, records: saved.records, acks: saved.acks, kept: 'saved', saved};
+}
+
+/** The address that reopens this receipt anywhere. It holds only public identifiers. */
+function receiptLink({offer_id, hash, coalition_id, demo, signer}) {
+  const url = new URL(location.pathname, location.origin);
+  url.search = new URLSearchParams({offer: offer_id, h: hash, ...(demo ? {demo: '1'} : {}), group: coalition_id, buyer: signer});
+  return url.href;
 }
 
 function showOffer(summary) {
@@ -102,6 +167,7 @@ function showOffer(summary) {
 // ---- 2. The visitor's terms -------------------------------------------------------------
 
 function setUpTerms() {
+  el('minimum').replaceChildren();
   for (const tier of tiers().filter((tier) => tier.min_group >= offer.min_group)) {
     el('minimum').add(new Option(t('{n} people', {n: tier.min_group}), tier.min_group));
   }
@@ -133,49 +199,151 @@ function preview() {
 async function join() {
   const chosen = terms();
   if (!chosen || chosen.max === null) return;
+  await checkTrustedOffer(offer);
   identity ||= await generateIdentity();
   const common = {version: '0.1', coalition_id: coalitionId, min_group: chosen.min};
-  const pledge = await signRecord({...common, type: 'accord.pledge', package_id: offer.package.id, band_max_minor: chosen.max}, identity);
-  const approval = await signRecord({...common, type: 'accord.approval', offer_id: offer.offer_id,
-    expires_at: offer.expires_at, max_price_minor: chosen.max}, identity);
-  const acks = [];
-  for (const record of [pledge, approval]) acks.push((await request(route() + '/records', 'POST', {record})).ack);
-  sent = {max: chosen.max, min: chosen.min, seq: acks.at(-1).seq};
-  el('choose-section').hidden = true;
-  el('joined-section').hidden = false;
-  el('close').hidden = !demo;
+  const records = [
+    await signRecord({...common, type: 'accord.pledge', package_id: offer.package.id, band_max_minor: chosen.max}, identity),
+    await signRecord({...common, type: 'accord.approval', offer_id: offer.offer_id,
+      expires_at: offer.expires_at, max_price_minor: chosen.max}, identity),
+  ];
+  const group = {coalition_id: coalitionId, offer_id: offer.offer_id, hash, demo, relay_signer: relaySigner,
+    name: offer.package.description, expires_at: offer.expires_at, joined_at: new Date().toISOString(),
+    identity, records, acks: []};
+  // Saved before it is sent: if the reply is lost or the tab closes now, the same records can
+  // be sent again. If another tab got here first, its terms stand.
+  const added = await addGroup(group).catch(() => null);
+  const earlier = added === false ? await savedGroup(coalitionId) : null;
+  if (earlier) restore(earlier);
+  else member = {signer: identity.id, records, acks: [], kept: added ? 'saved' : 'unsaved', saved: added ? group : null};
   await refresh();
+  if (earlier) el('status').textContent = t('You had already joined this group in this browser, so your earlier terms stand.');
   el('joined-heading').focus?.();
 }
 
+/** Send whatever the relay hasn't acknowledged. Identical records are never counted twice. */
+async function deliver() {
+  for (let i = member.acks.length; i < member.records.length; i++) {
+    const record = member.records[i];
+    const {ack} = await request(route() + '/records', 'POST', {record});
+    if (ack?.type !== 'accord.ack' || ack.signer !== relaySigner || ack.coalition_id !== coalitionId ||
+        ack.record_hash !== await sha256(canonicalize(record)) || !await verifyRecord(ack)) {
+      throw new Error(t('The relay’s receipt does not verify.'));
+    }
+    member.acks.push(ack);
+    if (member.saved) await updateGroup({...member.saved, acks: member.acks}).catch(() => {});
+  }
+}
+
+/** Was the record refused for good? Rate limits, timeouts and server errors can be retried. */
+const refused = (error) => error.status >= 400 && error.status < 500 && ![408, 429].includes(error.status);
+
 async function refresh() {
+  if (member.acks.length < member.records.length) {
+    try {
+      await deliver();
+    } catch (error) {
+      if (refused(error)) {
+        // Not in the group, so there is nothing to come back to: let them choose again.
+        if (member.saved) await removeGroup(coalitionId).catch(() => {});
+        member = null;
+        el('joined-section').hidden = true;
+        if (el('choose-section').hidden && Date.now() <= Date.parse(offer.expires_at)) setUpTerms();
+      } else showUnconfirmed();
+      throw error;
+    }
+  }
+  // In this order, so a group that settles in between is in the log if it is in the summary.
   const summary = await request(route());
+  const log = await request(route() + '/log');
   showOffer(summary);
-  el('joined-text').textContent = t('You agreed to pay up to {price} each if at least {n} join. Your limit never left this browser.',
-    {price: pounds(sent.max), n: sent.min});
-  el('joined-meta').textContent = t('Receipt #{seq} from the relay · your key for this group {key}…', {seq: sent.seq, key: identity.id.slice(0, 12)});
-  const settlement = summary.offers[0]?.settlement;
-  if (settlement) showResult(settlement);
-  else if (!demo) el('joined-text').textContent += ' ' + t('The group settles on {date}. Come back to this page to see the result.', {date: closes()});
+  const settlement = summary.offers[0]?.settlement || null;
+  const approval = member.records.at(-1) || log.entries.map((entry) => entry.record)
+    .filter((record) => record.type === 'accord.approval' && record.offer_id === offer.offer_id && record.signer === member.signer).at(-1);
+  if (!approval) throw new Error(t('This group has no signed approval from the buyer in this link.'));
+  const report = await audit({coalition: {coalition_id: coalitionId, relay_signer: relaySigner}, offer, log, claim: settlement,
+    receipts: member.acks.map((ack, i) => ({kind: i === 0 ? 'pledge' : 'approval', ack})), signer: member.signer, format: pounds});
+  showJoined(approval, settlement, report);
+}
+
+function showUnconfirmed() {
+  el('choose-section').hidden = true;
+  el('joined-heading').textContent = t('Not confirmed yet');
+  el('joined-text').textContent = member.kept === 'saved'
+    ? t('Your signed terms are saved here, but the relay hasn’t confirmed them. Check again to send the same terms; you won’t be counted twice.')
+    : t('The relay hasn’t confirmed your terms. Keep this page open and check again to send the same terms; you won’t be counted twice.');
+  for (const id of ['joined-meta', 'joined-check']) el(id).textContent = '';
+  for (const id of ['close', 'receipt', 'result', 'result-text', 'from-link']) el(id).hidden = true;
+  el('refresh').hidden = false;
+  el('joined-section').hidden = false;
+}
+
+function showJoined(approval, settlement, report) {
+  const terms = {price: pounds(approval.max_price_minor), n: approval.min_group};
+  const fromLink = member.kept === 'link';
+  const over = Boolean(settlement) || Date.now() > Date.parse(offer.expires_at);
+  el('choose-section').hidden = true;
+  el('joined-heading').textContent = settlement || fromLink ? t('Your receipt') : t('You’re in the group');
+  el('joined-text').textContent = fromLink ? t('You agreed to pay up to {price} each if at least {n} join.', terms)
+    : t('You agreed to pay up to {price} each if at least {n} join. Your limit never left this browser.', terms);
+  if (!settlement && over) el('joined-text').textContent += ' ' + t('The offer has closed and the relay is working out the result. Check again in a minute.');
+  else if (!settlement && !demo) el('joined-text').textContent += ' ' + t('The group settles on {date}. Come back to this page to see the result.', {date: closes()});
+  el('joined-meta').textContent = member.acks.length
+    ? t('Receipt #{seq} from the relay · your key for this group {key}…', {seq: member.acks.at(-1).seq, key: member.signer.slice(0, 12)})
+    : t('Your key for this group {key}…', {key: member.signer.slice(0, 12)});
+  el('close').hidden = !demo || Boolean(settlement) || fromLink;
+  el('refresh').hidden = Boolean(settlement) && report.ok;
+
+  // The relay's answer is shown as a result only if the public record gives the same one here.
+  for (const id of ['result', 'result-text']) el(id).hidden = !settlement;
+  el('joined-check').className = report.ok ? 'note' : 'verdict fail';
+  el('joined-check').textContent = !report.ok ? t('Something doesn’t add up. {reason}', {reason: report.message})
+    : settlement ? t('Worked out again in this browser from the group’s {n} signed records: same result.', {n: report.records})
+      : t('Checked just now: your signed approval is in the group’s public record.');
+  if (settlement) showResult(settlement, report.ok);
+
+  const link = receiptLink({offer_id: offer.offer_id, hash, coalition_id: coalitionId, demo, signer: member.signer});
+  // Reloading or changing language now reopens this receipt instead of starting again.
+  history.replaceState(null, '', link);
+  el('receipt-url').value = link;
+  el('receipt-note').textContent = member.kept === 'saved'
+    ? t('Saved in this browser. To open your receipt on another device, or if this browser’s data is cleared, keep this link. It doesn’t contain your limit.')
+    : t('This browser couldn’t save your place. Keep this link: it’s your way back to this receipt. It doesn’t contain your limit.');
+  el('receipt').hidden = fromLink;
+  el('from-link').hidden = !fromLink;
+  const own = new URL(location.pathname, location.origin);
+  own.search = new URLSearchParams({offer: offer.offer_id, h: hash, ...(demo ? {demo: '1'} : {}), ...(demo && !settlement ? {group: coalitionId} : {})});
+  el('join-yourself').href = own.href;
+  el('saved-link').href = location.pathname;
+  el('joined-section').hidden = false;
 }
 
 // ---- 4. The result -----------------------------------------------------------------------
 
 async function close() {
-  showResult(await request(route() + '/demo-close/' + encodeURIComponent(offer.offer_id), 'POST'));
-  el('close').hidden = true;
+  await request(route() + '/demo-close/' + encodeURIComponent(offer.offer_id), 'POST');
   await refresh();
 }
 
-function showResult(settlement) {
-  const included = settlement.included?.includes(identity.id);
-  el('result-text').textContent = settlement.outcome !== 'SETTLED' ? t('No deal. Nobody is committed.')
-    : included ? t('The group settled: {n} people at {price} each. You are in it.', {n: settlement.size, price: pounds(settlement.price_minor)})
-      : t('The group settled: {n} people at {price} each, without you: that size or price is outside your terms.', {n: settlement.size, price: pounds(settlement.price_minor)});
-  el('result-text').className = 'verdict ' + (settlement.outcome === 'SETTLED' && included ? 'pass' : 'info');
+function showResult(settlement, checked) {
+  const included = settlement.included?.includes(member.signer);
+  el('result-text').textContent = !checked ? t('The relay’s result could not be confirmed.')
+    : settlement.outcome !== 'SETTLED' ? t('No deal. Nobody is committed.')
+      : included ? t('The group settled: {n} people at {price} each. You are in it.', {n: settlement.size, price: pounds(settlement.price_minor)})
+        : t('The group settled: {n} people at {price} each, without you: that size or price is outside your terms.', {n: settlement.size, price: pounds(settlement.price_minor)});
+  el('result-text').className = 'verdict ' + (checked && settlement.outcome === 'SETTLED' && included ? 'pass' : 'info');
   const verifier = location.hostname === '127.0.0.1' ? './verify.html' : './verify';
   el('verify-link').href = verifier + '?' + new URLSearchParams({coalition: coalitionId, h: hash});
-  el('result').hidden = false;
+}
+
+async function copyLink() {
+  try {
+    await navigator.clipboard.writeText(el('receipt-url').value);
+    el('receipt-copy').textContent = t('Copied');
+  } catch {
+    el('receipt-url').select();
+    el('receipt-copy').textContent = t('Select and copy the link');
+  }
 }
 
 // ---- Wiring ------------------------------------------------------------------------------
@@ -198,11 +366,11 @@ async function step(task) {
 el('join').addEventListener('click', () => step(join));
 el('refresh').addEventListener('click', () => step(refresh));
 el('close').addEventListener('click', () => step(close));
+el('receipt-copy').addEventListener('click', copyLink);
 el('joined-heading').tabIndex = -1;
 
 try {
   await load();
-  setUpTerms();
 } catch (error) {
   el('status').textContent = error.message;
 }

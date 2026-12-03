@@ -19,13 +19,14 @@ export async function checkJoinableOffer(offer) {
 /**
  * Check any offer this site will let a visitor join from a vendor's basket (join page): a
  * valid signature from a pinned vendor key, published for that vendor's own origin, in
- * pounds, and not expired.
+ * pounds, and, for a new approval, not expired.
  *
  * :param offer: The offer record.
+ * :param purpose: 'approve' to join it, 'verify' to show a group that may already have closed.
  * :return: Its hash. Throws a readable error otherwise.
  */
-export async function checkTrustedOffer(offer) {
-  const result = await verifyOffer(offer, {trustedSigners: trustedSuppliers.map(s => s.signer), purpose: 'approve'});
+export async function checkTrustedOffer(offer, purpose = 'approve') {
+  const result = await verifyOffer(offer, {trustedSigners: trustedSuppliers.map(s => s.signer), purpose});
   if (!result.ok) throw new Error(t('Supplier offer verification failed: {problem}', {problem: result.problems[0].message}));
   if (!trustedSuppliers.some(s => s.origin === offer.supplier.origin && s.signer === offer.signer) || offer.currency !== 'GBP')
     throw new Error(t('This offer is not from a vendor this site knows.'));
