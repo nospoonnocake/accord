@@ -107,11 +107,15 @@ Earlier versions of this file stated R6 as a search down the group sizes: the la
 - **Index text never reaches the model.** Names, descriptions and other free text in an index entry are untrusted input. The household agent receives only fields derived from verified records (`agentView`): state, offer ID, supplier name and tiers from the **verified** offer, expiry, hash and problem codes. Untrusted and invalid entries are counted, not described.
 - **Limit (stated):** an index or a relay can leave an offer out of its results. Discovery can't prove completeness; it can only make what it does show checkable.
 
-**R12. Agents prepare, people sign.** An agent may choose an offer and suggest terms. It never holds a signing key or the household's private limit.
+**R12. People set the limits, agents act inside them.** An agent may choose an offer and suggest terms. It never holds a signing key or a price limit, and nothing is signed that the person didn't approve: the exact terms, or limits for that one offer.
 
 - **What an agent supplies.** An offer ID and the smallest group to join, which must be one of that offer's tier sizes. The price is that tier's price, read from the verified offer (R10, R11), never from the agent.
 - **Handover link.** `/join?offer=<offer_id>&h=<offer hash>&min=<group size>` (with `&demo=1` for a demo group). If the offer has roles, the link adds `&role=<role id>`; if it has no prices, `min` is its `min_group`. It carries only public terms, so any agent or site may build one. The join page checks the offer and the hash itself, preselects the group size and role, and ignores a suggestion that the offer doesn't have.
 - **The person decides.** The limit is entered on the join page, which runs no agent. If the offer has no price there is no limit to enter, and every term the person chooses is public once signed. Nothing can be signed until the terms are complete, and the terms signed are the ones chosen there, whether or not they match the suggestion. The page shows which.
+- **Signing inside approved limits.** For an offer without prices, a person may approve limits instead: the roles they would take, in order, and the smallest group they would join. Code on their own page may then sign for them, once, for that offer (by hash) and one coalition. It signs the first role on their list with which the group would go ahead as it stands, or their first choice if none would, and always their own group size. An agent asks for a role and gets that or a refusal. It can't approve the limits, change them or sign again.
+- **Priced offers are never signed this way.** The person signs the exact terms on the join page.
+- **What is published.** Only the role and group size that were signed. The other roles and their order are in no record. An agent that reads the person's own words does see them, and so does its AI provider.
+- **Limit (stated):** the group can change between the check and its close, so the role that worked may stop working, or the first choice may start to. The person can change their terms or withdraw until then (R2, R2a).
 - **Limit (stated):** an agent can leave out an offer or suggest poor terms. The household page compares its choice with the other verified offers it found and says when one is cheaper, but it can't know about offers nobody advertised.
 
 ## 4. Frozen acceptance tests
@@ -133,6 +137,8 @@ Offer tests (R10): the published offer verifies against its pinned signer; an al
 Discovery tests (R11): a pinned, valid advertised offer is joinable; an unpinned one is untrusted and never fetched; a pinned one whose record is altered, re-signed, expired, from another origin, for another package or under a different hash is invalid; a malformed advertisement is ignored; the agent's view contains no index free text.
 
 Prepared-terms tests (R12): the price comes from the signed offer; the best choice changes with the expected size; a dearer choice and one that needs more homes than expected are flagged; an unverified offer or a made-up group size is refused; the person's limit is in no request and overrides the suggestion.
+
+Approved-limits tests (R12): nothing is signed before approval; the first role that works is signed, and the first choice if none does; a role that isn't in the limits, a smaller group, another offer, a preferred role that doesn't work and a second commitment are each refused; an offer with prices is refused; the person's first choice is in no record or request.
 
 ## 5. Out of scope (stated in the threat model)
 

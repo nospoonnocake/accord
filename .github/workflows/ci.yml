@@ -73,6 +73,12 @@ jobs:
           sites/household/accord_household.hocon
           --manifest sites/household/agent-manifest.json --check
 
+      - name: Organisers' build check, the agent page
+        run: >
+          node .upstream/skills/agentify-website/scripts/build_network.mjs
+          sites/household/agent/accord_agent.hocon
+          --manifest sites/household/agent/agent-manifest.json --runtime sites/household/runtime --check
+
       - name: Organisers' build check, supplier A
         run: >
           node .upstream/skills/agentify-website/scripts/build_network.mjs
@@ -114,6 +120,9 @@ jobs:
       - name: The check on terms the household agent prepares (unit tests)
         run: node --test sites/prepare-terms.test.mjs
 
+      - name: What an agent may sign for a person (unit tests)
+        run: node --test sites/agent-limits.test.mjs
+
       - name: Settlement verifier page (this checkout, live relay, one demo street)
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
@@ -131,6 +140,11 @@ jobs:
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
           node ops/check-raid.mjs
+
+      - name: Agent page, from a person's words to a commitment inside their limits (scripted model, live relay, four demo groups)
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          node ops/check-agent.mjs
 
       - name: Two-origin browser test, street flow and street status over MCP (scripted model, live relay)
         run: |

@@ -55,7 +55,7 @@ async function fixtures() {
   // The element's attributes are the vendor's to set: point Join at the local household.
   await rewrite(path.join(venue, "index.html"), [[' demo="59" crowd>', ` demo="59" crowd join="${HOUSEHOLD}/join" relay="${RELAY}">`]]);
   await rewrite(path.join(venue, "_headers"), relayPairs);
-  for (const file of ["join.js", "join.html", "verify.js", "verify.html", "_headers"]) await rewrite(path.join(household, file), relayPairs);
+  for (const file of ["membership.js", "join.js", "join.html", "verify.js", "verify.html", "_headers"]) await rewrite(path.join(household, file), relayPairs);
   const tampered = path.join(DIST, "crowd-venue-tampered");
   await rm(tampered, { recursive: true, force: true });
   await cp(venue, tampered, { recursive: true });

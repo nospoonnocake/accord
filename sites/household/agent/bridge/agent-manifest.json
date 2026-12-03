@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "accord_agent"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

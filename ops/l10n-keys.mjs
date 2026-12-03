@@ -31,7 +31,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const siteArg = process.argv.includes("--site") ? process.argv[process.argv.indexOf("--site") + 1] : "sites/household";
 const SITE = path.resolve(ROOT, siteArg);
 const SITE_NAME = path.relative(ROOT, SITE).split(path.sep).join("/");
-const PAGES = SITE_NAME === "sites/household" ? ["index.html", "street.html", "verify.html", "join.html"] : ["index.html"];
+const PAGES = SITE_NAME === "sites/household" ? ["index.html", "street.html", "verify.html", "join.html", "agent/index.html"] : ["index.html"];
 const LANGUAGES = ["fr", "de", "pl", "es"];
 const check = process.argv.includes("--check");
 const problems = [];

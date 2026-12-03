@@ -1,5 +1,690 @@
 [
  {
+  "key": "{have} of {need}",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "{n} of the {min} players it needs have said yes. All but you are simulated.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "{n} people",
+  "where": [
+   "agent/agent.js",
+   "join.js",
+   "verify.js",
+   "viz/evidence.js"
+  ]
+ },
+ {
+  "key": "{n} players, and no raid with you in it.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "{n} players, and the raid goes ahead.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "{n} players, and you’re one of them, as {role}.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "{role} isn’t in your limits.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "{role} isn’t the role your limits call for right now.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "{role}, only if at least {n} go.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "{role}: {have} of {need}.",
+  "where": [
+   "agent/agent.js",
+   "join.js",
+   "verify.js"
+  ]
+ },
+ {
+  "key": "{role}: at least {n}",
+  "where": [
+   "agent/agent.js",
+   "join.js",
+   "verify.js"
+  ]
+ },
+ {
+  "key": "Ask my agent",
+  "where": [
+   "agent/agent.js",
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Asking…",
+  "where": [
+   "agent/agent.js",
+   "site.js"
+  ]
+ },
+ {
+  "key": "Check ⚙ AI model settings and try again, or fill in the limits yourself.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Choice {n}",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Commit me a second time",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Could not complete this step. {reason}",
+  "where": [
+   "agent/agent.js",
+   "join.js",
+   "street.js",
+   "verify.js"
+  ]
+ },
+ {
+  "key": "First choice",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Found the raid.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Get me into Saturday’s raid. I’d rather play damage, but I’ll heal if that’s what it takes. Only if 40 of us go.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "I approved these limits: {roles}, in that order, and at least {n} players. Get me in.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "If it closed now, the raid would go ahead.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "If it closed now, there would be no raid with you in it.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "It isn’t in the NANDA Index yet, so this came from the organiser’s own site, signed.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "It’s listed in the NANDA Index and signed by its organiser.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Looking for the raid…",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "No raid with you in it.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Not this one",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Nothing was signed.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Only if at least {n} players go.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Opening a demo group with 39 simulated players…",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Players: {have} of {need}.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Refused.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Second choice",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Settle for a group of 10",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Sign me up as {role}",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Sign me up before I approve",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "signature checked here",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Signed as {role}.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Signed, but the relay hasn’t confirmed it. Send it again: you won’t be counted twice.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "That isn’t in your limits.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "That should have been refused.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "That you’d also have played {roles}.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "That you’d rather have played {role}.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "The AI part of this page could not load. You can still fill in the limits yourself.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "The group size comes from your limits. The AI can’t change it.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "The raid is on, and you’re in it.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "The raid is on.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "The raid isn’t on yet.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "There’s no raid with you in it.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Third choice",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Tried {role}.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Trying your roles against the group…",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "What this page did for you",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "What you told your agent.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "What your agent did",
+  "where": [
+   "agent/agent.js",
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "With you, it’s {n} players, and the raid has everything it needs.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Without AI: choose the roles you’d take, then approve.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Worked out again in this browser from the group’s {n} signed records: same result.",
+  "where": [
+   "agent/agent.js",
+   "join.js"
+  ]
+ },
+ {
+  "key": "You haven’t approved any limits yet.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "You’re in, as {role}.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "You’re not committed to anything.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Your agent didn’t answer. You can ask again.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Your agent is reading that and looking for the raid…",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Your agent is trying your roles against the group…",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Your agent needs an AI provider: connect one below. Or fill in the limits yourself, and everything after that works the same.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Your agent says this card can’t hold: “{text}”. It won’t be a condition.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Your agent says: “{reply}”",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Your agent stopped before committing you. Nothing was signed.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Your commitment stands until the group closes.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Your limits allow one commitment, and it has been made.",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Your limits, approved",
+  "where": [
+   "agent/agent.js"
+  ]
+ },
+ {
+  "key": "Your receipt",
+  "where": [
+   "agent/agent.js",
+   "join.js",
+   "street.html"
+  ]
+ },
+ {
+  "key": "/ Your agent",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "⚙ AI model settings",
+  "where": [
+   "agent/index.html",
+   "index.html"
+  ]
+ },
+ {
+  "key": "A raid needs 40 players, and 39 have said yes. Your agent works out what’s missing and commits you, only within limits you approve.",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Check it yourself in the verifier",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Close the group now (demo)",
+  "where": [
+   "agent/index.html",
+   "join.html"
+  ]
+ },
+ {
+  "key": "Finish without AI",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Holds your key, and signs only inside your limits.",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Is settled by a public rule that anyone can run again.",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "It never holds your key. It can only ask this page to sign, and the page checks each request against your limits. Send one a confused or hijacked AI might send:",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Language",
+  "where": [
+   "agent/index.html",
+   "index.html",
+   "join.html",
+   "street.html",
+   "verify.html"
+  ]
+ },
+ {
+  "key": "Let my agent commit me within these limits",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "No AI key? Fill in the limits yourself",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Nothing else. One commitment, to this group only, and no money.",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Reads your words, finds the group and picks a role. It can’t sign.",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Roles you’d take",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Say what you’d agree to and approve the limits, once.",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Send it again",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Send your agent · Accord",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Simulated group, invented game. Nothing is bought.",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Smallest group you’d join <1/>",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Tell your agent what you’d agree to. It does the rest.",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Tell your agent what you'd agree to. It finds the group, works out what it needs and commits you, inside limits you approve. An example built on the Accord protocol.",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "The group",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "This page",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "What if the AI gets it wrong?",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "What it can’t",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "What the group can see",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "What would you agree to?",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Who does what",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "You",
+  "where": [
+   "agent/index.html",
+   "street.html",
+   "viz/scan.js"
+  ]
+ },
+ {
+  "key": "Your agent runs in this page on your own AI provider key. What you type goes to that provider. The key stays in this browser.",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Your agent’s AI",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Your limits",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "Your receipt, and how to withdraw",
+  "where": [
+   "agent/index.html"
+  ]
+ },
+ {
+  "key": "No call for players passed its signature check.",
+  "where": [
+   "agent/session.js"
+  ]
+ },
+ {
+  "key": "The organiser’s site could not be read. Try again.",
+  "where": [
+   "agent/session.js"
+  ]
+ },
+ {
+  "key": "This group does not match the offer you opened. Return to the vendor’s site to check its terms.",
+  "where": [
+   "agent/session.js",
+   "join.js"
+  ]
+ },
+ {
   "key": "{n} household has pledged so far, at {price} each.",
   "where": [
    "assistant.js"
@@ -693,19 +1378,13 @@
   ]
  },
  {
-  "key": "⚙ AI model settings",
-  "where": [
-   "index.html"
-  ]
- },
- {
   "key": "A few minutes, no account.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "A few minutes, no account. The supplier and your 19 neighbours are simulated, and nothing is bought.",
+  "key": "A few minutes, no account. Every other player, neighbour and supplier is simulated, and nothing is bought.",
   "where": [
    "index.html"
   ]
@@ -760,7 +1439,7 @@
   ]
  },
  {
-  "key": "An open protocol for group buying",
+  "key": "An open protocol for people’s agents",
   "where": [
    "index.html"
   ]
@@ -844,15 +1523,6 @@
   ]
  },
  {
-  "key": "Language",
-  "where": [
-   "index.html",
-   "join.html",
-   "street.html",
-   "verify.html"
-  ]
- },
- {
   "key": "Let it choose, then you sign",
   "where": [
    "index.html"
@@ -914,13 +1584,13 @@
   ]
  },
  {
-  "key": "or check a settled street yourself →",
+  "key": "Or follow steps 2 to 4 to ask one supplier’s agent directly.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "Or follow steps 2 to 4 to ask one supplier’s agent directly.",
+  "key": "or try the demo street →",
   "where": [
    "index.html"
   ]
@@ -946,6 +1616,12 @@
  },
  {
   "key": "See it for yourself",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Send your agent",
   "where": [
    "index.html"
   ]
@@ -1066,6 +1742,12 @@
   ]
  },
  {
+  "key": "Your agent",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Your assistant compares the signed offers from both suppliers for the size of group you expect, picks one and prepares the terms. It can’t sign or join. You do that on the next page, where you enter your own limit.",
   "where": [
    "index.html"
@@ -1109,12 +1791,6 @@
  },
  {
   "key": "Checking the offer…",
-  "where": [
-   "join.html"
-  ]
- },
- {
-  "key": "Close the group now (demo)",
   "where": [
    "join.html"
   ]
@@ -1304,31 +1980,9 @@
   ]
  },
  {
-  "key": "{n} people",
-  "where": [
-   "join.js",
-   "verify.js",
-   "viz/evidence.js"
-  ]
- },
- {
   "key": "{n} said yes, but the group still fell short.",
   "where": [
    "join.js"
-  ]
- },
- {
-  "key": "{role}: {have} of {need}.",
-  "where": [
-   "join.js",
-   "verify.js"
-  ]
- },
- {
-  "key": "{role}: at least {n}",
-  "where": [
-   "join.js",
-   "verify.js"
   ]
  },
  {
@@ -1378,14 +2032,6 @@
   "where": [
    "join.js",
    "street.js"
-  ]
- },
- {
-  "key": "Could not complete this step. {reason}",
-  "where": [
-   "join.js",
-   "street.js",
-   "verify.js"
   ]
  },
  {
@@ -1532,14 +2178,6 @@
   ]
  },
  {
-  "key": "Relay returned HTTP {status}",
-  "where": [
-   "join.js",
-   "street.js",
-   "verify.js"
-  ]
- },
- {
   "key": "Saved in this browser. To open your receipt on another device, or if this browser’s data is cleared, keep this link.",
   "where": [
    "join.js"
@@ -1607,13 +2245,6 @@
   ]
  },
  {
-  "key": "The demo relay is busy. Please try again in a few minutes.",
-  "where": [
-   "join.js",
-   "verify.js"
-  ]
- },
- {
   "key": "The group has already closed, so nothing can change now.",
   "where": [
    "join.js"
@@ -1662,12 +2293,6 @@
   ]
  },
  {
-  "key": "The relay’s receipt does not verify.",
-  "where": [
-   "join.js"
-  ]
- },
- {
   "key": "The relay’s result could not be confirmed.",
   "where": [
    "join.js"
@@ -1693,12 +2318,6 @@
  },
  {
   "key": "This browser couldn’t save your place. Keep this link: it’s your way back to this receipt. It doesn’t contain your limit.",
-  "where": [
-   "join.js"
-  ]
- },
- {
-  "key": "This group does not match the offer you opened. Return to the vendor’s site to check its terms.",
   "where": [
    "join.js"
   ]
@@ -1735,12 +2354,6 @@
  },
  {
   "key": "This offer closed on {date}. Nobody can join it now.",
-  "where": [
-   "join.js"
-  ]
- },
- {
-  "key": "Worked out again in this browser from the group’s {n} signed records: same result.",
   "where": [
    "join.js"
   ]
@@ -1803,13 +2416,6 @@
   "key": "Your new terms",
   "where": [
    "join.js"
-  ]
- },
- {
-  "key": "Your receipt",
-  "where": [
-   "join.js",
-   "street.html"
   ]
  },
  {
@@ -1918,6 +2524,27 @@
   "key": "Tank",
   "where": [
    "l10n.js"
+  ]
+ },
+ {
+  "key": "Relay returned HTTP {status}",
+  "where": [
+   "membership.js",
+   "street.js",
+   "verify.js"
+  ]
+ },
+ {
+  "key": "The demo relay is busy. Please try again in a few minutes.",
+  "where": [
+   "membership.js",
+   "verify.js"
+  ]
+ },
+ {
+  "key": "The relay’s receipt does not verify.",
+  "where": [
+   "membership.js"
   ]
  },
  {
@@ -2681,12 +3308,6 @@
  },
  {
   "key": "Asking your assistant to contact {supplier}…",
-  "where": [
-   "site.js"
-  ]
- },
- {
-  "key": "Asking…",
   "where": [
    "site.js"
   ]
@@ -3511,13 +4132,6 @@
   "key": "Why keep it private? If your real budget were public, a supplier could price up to it.",
   "where": [
    "street.html"
-  ]
- },
- {
-  "key": "You",
-  "where": [
-   "street.html",
-   "viz/scan.js"
   ]
  },
  {

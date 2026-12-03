@@ -27,13 +27,13 @@
 // the same key, with a revision number so they can't be confused with a copy of old ones (R2).
 // A withdrawal is final for its key (R2a), so joining again afterwards uses a new one.
 
-import {canonicalize, generateIdentity, isPriced, sha256, signRecord, tierPrice, verifyRecord, withdrawnSigners} from './vendor/accord-core/index.js';
+import {generateIdentity, isPriced, signRecord, tierPrice, verifyRecord, withdrawnSigners} from './vendor/accord-core/index.js';
 import {audit} from './audit.js';
+import {groupPath, refused, request, sendRecord, signTerms} from './membership.js';
 import {addGroup, removeGroup, savedGroup, savedGroups, updateGroup} from './saved-groups.js';
 import {checkTrustedOffer} from './trusted-offer.js';
 import {data, locale, pounds, t} from './l10n.js';
 
-const relay = 'https://accord-relay.accord-relay.workers.dev/v0';
 const HASH = /^[A-Za-z0-9_-]{43}$/;
 const DEMO_GROUP = /^demo-[0-9a-f-]{36}$/;
 const el = (id) => document.getElementById(id);
@@ -47,24 +47,7 @@ let offer, hash, coalitionId, relaySigner, identity, busy = false, failed = fals
 // kept: 'saved' in this browser, 'unsaved' if it couldn't be, 'link' from a receipt link.
 let member = null;
 
-async function request(path, method = 'GET', body) {
-  const response = await fetch(relay + path, {
-    method, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
-    headers: body ? {'Content-Type': 'application/json'} : {},
-    body: body ? JSON.stringify(body) : undefined,
-    signal: AbortSignal.timeout(30000),
-  });
-  const answer = await response.json().catch(() => ({}));
-  if (!response.ok) {
-    const error = new Error(answer.error === 'rate_limited' ? t('The demo relay is busy. Please try again in a few minutes.')
-      : answer.error || t('Relay returned HTTP {status}', {status: response.status}));
-    error.status = response.status;
-    throw error;
-  }
-  return answer;
-}
-
-const route = () => '/coalitions/' + encodeURIComponent(coalitionId);
+const route = () => groupPath(coalitionId);
 const day = (date) => new Intl.DateTimeFormat(locale, {dateStyle: 'medium', timeZone: 'UTC'}).format(new Date(date));
 const closes = () => day(offer.expires_at);
 const tiers = () => [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
@@ -289,30 +272,19 @@ function preview() {
 
 // ---- 3. Join -----------------------------------------------------------------------------
 
-/** A pledge and an approval at the chosen terms. A revision marks them as a change. */
-async function signTerms({max, min, role, needs}, revision) {
-  const priced = isPriced(offer);
-  const common = {version: '0.1', coalition_id: coalitionId, min_group: min, ...(role ? {role} : {}), ...(needs ? {needs} : {}), ...(revision ? {revision} : {})};
-  return [
-    await signRecord({...common, type: 'accord.pledge', package_id: offer.package.id, ...(priced ? {band_max_minor: max} : {})}, identity),
-    await signRecord({...common, type: 'accord.approval', offer_id: offer.offer_id,
-      expires_at: offer.expires_at, ...(priced ? {max_price_minor: max} : {})}, identity),
-  ];
-}
-
 async function join() {
   const chosen = terms();
   if (!chosen || chosen.max === null) return;
   await checkTrustedOffer(offer);
   if (member) await latest();
-  if (member && !hasLeft()) return add(await signTerms(chosen, member.records.length));
+  if (member && !hasLeft()) return add(await signTerms({offer, coalitionId, identity}, chosen, member.records.length));
   const before = member && {member, identity};
   const past = member ? [...member.past, {records: member.records, acks: member.acks}] : [];
   if (member) identity = null; // A withdrawal is final for its key.
   identity ||= await generateIdentity();
   const group = {coalition_id: coalitionId, offer_id: offer.offer_id, hash, demo, relay_signer: relaySigner,
     name: offer.package.description, expires_at: offer.expires_at, joined_at: new Date().toISOString(),
-    identity, records: await signTerms(chosen), acks: [], past};
+    identity, records: await signTerms({offer, coalitionId, identity}, chosen), acks: [], past};
   // Saved before it is sent: if the reply is lost or the tab closes now, the same records can
   // be sent again. If another tab got here first, its terms stand.
   const added = await (past.length ? updateGroup(group).then(() => true) : addGroup(group)).catch(() => null);
@@ -370,18 +342,11 @@ const hasLeft = () => member.records.at(-1)?.type === 'accord.withdrawal' && mem
 async function deliver() {
   for (let i = member.acks.length; i < member.records.length; i++) {
     const record = member.records[i];
-    const {ack} = await request(route() + '/records', 'POST', {record});
-    if (ack?.type !== 'accord.ack' || ack.signer !== relaySigner || ack.coalition_id !== coalitionId ||
-        ack.record_hash !== await sha256(canonicalize(record)) || !await verifyRecord(ack)) {
-      throw new Error(t('The relay’s receipt does not verify.'));
-    }
+    const ack = await sendRecord({coalitionId, relaySigner}, record);
     member.acks = [...member.acks, ack];
     await persist();
   }
 }
-
-/** Was the record refused for good? Rate limits, timeouts and server errors can be retried. */
-const refused = (error) => error.status >= 400 && error.status < 500 && ![408, 429].includes(error.status);
 
 async function refresh() {
   let problem = null;

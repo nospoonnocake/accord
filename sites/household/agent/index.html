@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tell your agent what you'd agree to. It finds the group, works out what it needs and commits you, inside limits you approve. An example built on the Accord protocol.">
+  <title>Send your agent · Accord</title>
+  <meta property="og:type" content="website"><meta property="og:site_name" content="Accord"><meta property="og:title" content="Send your agent · Accord">
+  <meta property="og:description" content="Tell your agent what you'd agree to. It commits you to a group inside limits you approve, and you can check the result.">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script src="../theme.js"></script>
+  <script src="../lang.js"></script>
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../verify.css">
+  <link rel="stylesheet" href="./agent.css">
+  <script type="module" src="./agent.js"></script>
+</head>
+<body>
+<header><a href="../" translate="no"><img class="mark" src="../logo.svg" alt="" width="76" height="102">Accord</a> <span>/ Your agent</span><div class="prefs"><button translate="no" type="button" class="theme-toggle" id="theme-toggle">Light mode</button><select class="lang-select" id="lang-select" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="es">Español</option></select></div></header>
+<main class="street verify agent">
+  <div class="opening">
+    <h1>Tell your agent what you’d agree to. It does the rest.</h1>
+    <p class="intro">A raid needs 40 players, and 39 have said yes. Your agent works out what’s missing and commits you, only within limits you approve.</p>
+    <p class="note">Simulated group, invented game. Nothing is bought.</p>
+  </div>
+
+  <div class="columns">
+    <div class="flow">
+      <section id="say" aria-labelledby="say-heading">
+        <h2 id="say-heading">What would you agree to?</h2>
+        <form id="say-form">
+          <textarea id="wish" rows="3" maxlength="500" required aria-labelledby="say-heading"></textarea>
+          <div class="actions">
+            <button id="ask" type="submit" disabled>Ask my agent</button>
+            <button id="by-hand" type="button" class="secondary">No AI key? Fill in the limits yourself</button>
+          </div>
+        </form>
+        <p id="say-status" role="status"></p>
+        <div id="agent-app">
+          <details id="ai-settings"><summary>⚙ AI model settings</summary>
+            <p>Your agent runs in this page on your own AI provider key. What you type goes to that provider. The key stays in this browser.</p>
+            <div data-ns-slot="header"></div><div data-ns-slot="settings"></div>
+          </details>
+          <div hidden><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div>
+        </div>
+      </section>
+
+      <section id="limits-section" aria-labelledby="limits-heading" hidden>
+        <h2 id="limits-heading">Your limits</h2>
+        <form id="limits" class="card">
+          <fieldset id="limits-fields">
+            <p class="card-call"><b id="call-name"></b><span id="call-from"></span></p>
+            <div id="ranks" class="ranks" role="group" aria-label="Roles you’d take"></div>
+            <label class="size">Smallest group you’d join <input id="min-group" type="number" inputmode="numeric" step="1" max="10000" required></label>
+            <p class="card-rest">Nothing else. One commitment, to this group only, and no money.</p>
+            <p id="left-out" class="left-out" hidden></p>
+          </fieldset>
+          <div class="actions">
+            <button id="approve" type="submit">Let my agent commit me within these limits</button>
+          </div>
+        </form>
+        <p id="limits-status" role="status"></p>
+      </section>
+
+      <section id="work-section" aria-labelledby="work-heading" hidden>
+        <h2 id="work-heading">What your agent did</h2>
+        <ol id="work"></ol>
+        <p id="work-status" role="status"></p>
+        <div class="actions"><button id="finish" type="button" hidden>Finish without AI</button><button id="retry" type="button" hidden>Send it again</button></div>
+      </section>
+
+      <section id="done-section" aria-labelledby="done-heading" hidden>
+        <h2 id="done-heading" tabindex="-1"></h2>
+        <p id="done-text"></p>
+        <blockquote id="reply" hidden></blockquote>
+        <dl class="split">
+          <div><dt>What the group can see</dt><dd id="seen"></dd></div>
+          <div><dt>What it can’t</dt><dd id="unseen"></dd></div>
+        </dl>
+        <p id="checked" aria-live="polite"></p>
+        <div class="actions">
+          <button id="close" type="button">Close the group now (demo)</button>
+          <a id="receipt">Your receipt, and how to withdraw</a>
+          <a id="verifier" hidden>Check it yourself in the verifier</a>
+        </div>
+        <p id="done-status" role="status"></p>
+      </section>
+
+      <section id="wrong-section" aria-labelledby="wrong-heading" hidden>
+        <h2 id="wrong-heading">What if the AI gets it wrong?</h2>
+        <p>It never holds your key. It can only ask this page to sign, and the page checks each request against your limits. Send one a confused or hijacked AI might send:</p>
+        <div class="actions" id="wrong"></div>
+        <p id="wrong-result" class="verdict" role="status"></p>
+      </section>
+    </div>
+
+    <aside class="group" aria-labelledby="group-heading">
+      <h2 id="group-heading">Who does what</h2>
+      <dl id="who">
+        <div><dt>You</dt><dd>Say what you’d agree to and approve the limits, once.</dd></div>
+        <div><dt>Your agent’s AI</dt><dd>Reads your words, finds the group and picks a role. It can’t sign.</dd></div>
+        <div><dt>This page</dt><dd>Holds your key, and signs only inside your limits.</dd></div>
+        <div><dt>The group</dt><dd>Is settled by a public rule that anyone can run again.</dd></div>
+      </dl>
+      <div id="roster" hidden>
+        <p id="roster-count"></p>
+        <div id="roster-roles"></div>
+        <p id="roster-outcome"></p>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>

@@ -36,7 +36,7 @@ const raid = await stage("sites/raid", "raid-site", "--plain");
 const household = await stage("sites/household", "raid-household", "--local");
 await rewrite(path.join(raid, "index.html"), [['<html lang="en-GB">', `<html lang="en-GB" data-join="${HOUSEHOLD}/join">`]]);
 if (RELAY_ORIGIN !== LIVE_RELAY) {
-  for (const file of ["join.js", "join.html", "verify.js", "verify.html", "_headers"]) {
+  for (const file of ["membership.js", "join.js", "join.html", "verify.js", "verify.html", "_headers"]) {
     await rewrite(path.join(household, file), [[`${LIVE_RELAY}/v0`, RELAY], [LIVE_RELAY, RELAY_ORIGIN]]);
   }
 }

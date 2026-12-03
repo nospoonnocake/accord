@@ -1,0 +1,77 @@
+{
+  "brand": "Accord",
+  "networks": [
+    {
+      "name": "accord_agent",
+      "front_man": "player_agent",
+      "hocon": "./accord_agent.network.json",
+      "description": "Get you into a group raid, inside limits you approve.",
+      "tags": [
+        "group-agreement"
+      ],
+      "sample_queries": [
+        "Get me into Saturday’s raid. I’d rather play damage, but I’ll heal if that’s what it takes. Only if 40 of us go.",
+        "I only heal. Get me in if at least 45 people go.",
+        "Find me a raid. I’ll play anything except tank."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "mock": false,
+    "byok_router": "https://api.openai.com/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This network calls no other agent. Its page reads signed calls and the relay itself."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "accord_agent",
+    "front_man": "player_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#205647"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "accord_agent",
+        "front_man": "player_agent",
+        "aliases": [
+          "accord_agent",
+          "player_agent"
+        ],
+        "url": "accord_agent"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./agent-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "find_calls",
+      "propose_limits",
+      "check_roles",
+      "commit"
+    ]
+  }
+}
