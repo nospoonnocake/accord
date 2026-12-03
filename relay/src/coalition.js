@@ -18,8 +18,8 @@ import {
 } from "../../packages/accord-core/src/index.js";
 
 const VERSION = "0.1";
-// Each person adds two records (pledge and approval), so this allows groups of several hundred.
-const MAX_ENTRIES = 1000;
+// The offer is one record and each person adds two (pledge and approval), so 1200 allows 599 people.
+const MAX_ENTRIES = 1200;
 const SIMULATED_HOUSEHOLDS = 19;
 const SOLAR_PACKAGE = "solar-4kw-battery-5kwh";
 const MAX_SIMULATED = 99;
