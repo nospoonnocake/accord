@@ -706,7 +706,7 @@
   ]
  },
  {
-  "key": "A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can quietly change it, and any agent can fetch and check it.",
+  "key": "A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can change it unnoticed, and any agent can fetch and check it.",
   "where": [
    "index.html"
   ]
@@ -987,7 +987,7 @@
   ]
  },
  {
-  "key": "The relay, the server that collects the signed records, runs one rule: the largest group whose members all accept its size and price goes ahead. If 20 homes accept £8,500, all 20 pay £8,500. With only 19, the £8,900 price applies, and only homes that accepted £8,900 are in. Anyone can re-run it, so nobody has to trust the relay.",
+  "key": "The relay, the server that collects the signed records, runs one rule: the largest group whose members all accept its size and price goes ahead. Anyone can re-run it, so nobody has to trust the relay.",
   "where": [
    "index.html"
   ]
@@ -3056,7 +3056,7 @@
   ]
  },
  {
-  "key": "{saving} each at {n} homes",
+  "key": "{saving} once {n} join",
   "where": [
    "street.js"
   ]
@@ -4292,7 +4292,7 @@
   ]
  },
  {
-  "key": "Your browser ran the four steps above as nine checks, all of which must pass.",
+  "key": "Your browser ran the four steps at the top of the page as nine checks, all of which must pass.",
   "where": [
    "verify.html"
   ]

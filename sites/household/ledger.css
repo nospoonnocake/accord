@@ -1057,3 +1057,13 @@ body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-p
   .lab-row label:nth-of-type(3) input { width: calc(50% - .5rem) }
 }
 @media (max-width: 48rem) { .site .group-table #g-save { border-top: 0; padding-top: 0 } }
+/* Critic round 30 */
+.verify #report-head .verdict { font-size: 1.4rem; text-wrap: balance }
+@media (min-width: 60.01rem) {
+  .trust-points { grid-template-rows: auto auto }
+  .trust-points li { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0 }
+  .trust-points b { min-height: 0; display: block }
+}
+.verify .part-nav { border-bottom: 0 }
+.site .group-table :is(#g-save, #g-count) small + small { margin-top: .35rem; color: var(--ink); font-weight: 600 }
+.verify #tamper-section .watch { margin-top: 1rem }

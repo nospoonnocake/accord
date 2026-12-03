@@ -14,7 +14,7 @@ const MAX_GROUPS = 5;
  * :param options: { offer, prices: [price_minor], presets: [{ label, groups }], format }.
  */
 export function createLab(mount, {offer, prices, presets, format}) {
-  const scan = createScan({idPrefix: 'scan-lab'});
+  const scan = createScan({idPrefix: 'scan-lab', tally: false});
   mount.scan.append(scan.el);
   let groups = structuredClone(presets[0].groups);
   let timer = null;

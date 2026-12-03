@@ -674,7 +674,7 @@ async function openStreet() {
   if (solo === null) el('g-save').replaceChildren();
   else cell('g-save', t('Saving per home'), pounds(solo - floor), t('today, vs. {price} bought alone', {price: pounds(solo)}),
     // The next tier's saving is the reason to bring one more home in.
-    ...(upcoming ? [t('{saving} each at {n} homes', {saving: pounds(solo - upcoming.price_minor), n: upcoming.min_group})] : []));
+    ...(upcoming ? [t('{saving} once {n} join', {saving: pounds(solo - upcoming.price_minor), n: upcoming.min_group})] : []));
   el('group-table').classList.toggle('no-solo', solo === null);
   el('price-heading').textContent = t('Price per home · offer open until {date}', {date: closes()});
   el('finish-lede').textContent = t('A real group closes when the supplier’s offer expires, on {date}. In this demo you can close it now. The relay then finds the largest group whose members all accept its size and price, and signs the result.', {date: closes()});

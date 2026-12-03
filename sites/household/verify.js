@@ -27,8 +27,9 @@ let published = null;   // records exactly as the relay published them
 let working = null;     // the copy being checked (possibly tampered with, locally)
 let busy = false;
 // One scan per report, kept across renders so changes animate from the previous state.
-const scans = {report: createScan({idPrefix: 'scan-report'}), 'sc-report': createScan({idPrefix: 'scan-sc'}),
-  'bb-report': createScan({idPrefix: 'scan-bb'})};
+// The caption above each chart already says how many accept, so the verifier's charts carry no tally bar.
+const scans = {report: createScan({idPrefix: 'scan-report', tally: false}), 'sc-report': createScan({idPrefix: 'scan-sc', tally: false}),
+  'bb-report': createScan({idPrefix: 'scan-bb', tally: false})};
 const evidence = createEvidence();
 let mode = 'published';  // which tamper, if any, the working copy carries
 

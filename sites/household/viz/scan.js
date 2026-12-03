@@ -33,7 +33,7 @@ const REASON = {bad_signature: t('bad signature'), late: t('arrived late'), wron
  *   onStep(phase, step, result) is called whenever the search shows a new state).
  * :return: { el, update(model, { play = true }), replay(), finish() }.
  */
-export function createScan({compact = false, idPrefix = 'scan', onStep = null} = {}) {
+export function createScan({compact = false, tally: withTally = true, idPrefix = 'scan', onStep = null} = {}) {
   let model = null, geo = null, W = 0, H = 0;
   const dots = new Map();   // key -> { el, member, x, y }
 
@@ -72,7 +72,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     s('defs', null, hatchPattern, s('clipPath', {id: idPrefix + '-clip'}, clipRect)),
     grid, below, belowLabel, axes,
     s('g', {'clip-path': `url(#${idPrefix}-clip)`}, cursor),
-    stairs, stairLabels, marker, bracket, bracketLabel, dotLayer, labelLayer, claim, stamp, compact ? null : tally);
+    stairs, stairLabels, marker, bracket, bracketLabel, dotLayer, labelLayer, claim, stamp, compact || !withTally ? null : tally);
   const legend = h('ul', {class: 'scan-legend'});
   const scrub = h('input', {type: 'range', class: 'scan-scrub', min: 0, max: 0, value: 0, step: 1, 'aria-label': t('Step through the search')});
   const replayButton = h('button', {type: 'button', class: 'ghost scan-replay', text: t('Replay')});
@@ -108,7 +108,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     if (!model) return;
     measure();
     const narrow = W < 480;
-    const m = {l: narrow ? 60 : 76, r: 22, t: compact ? 34 : narrow ? 30 : 66, b: 36};
+    const m = {l: narrow ? 60 : 76, r: 22, t: compact ? 34 : narrow ? 30 : withTally ? 66 : 38, b: 36};
     const [lo, hi] = model.xDomain;
     const x = (v) => m.l + (v - lo) / Math.max(1, hi - lo) * (W - m.l - m.r);
     const ys = model.yValues;
@@ -184,7 +184,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     hline.setAttribute('x1', -W); hline.setAttribute('x2', W);
 
     // Tally sits above the plot.
-    if (!compact) {
+    if (!compact && withTally) {
       const tw = Math.max(90, Math.min(220, W - m.l - m.r - 190));
       geo.tw = tw;
       tally.style.transform = `translate(${m.l}px, ${16}px)`;
