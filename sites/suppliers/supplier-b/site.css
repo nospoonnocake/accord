@@ -206,3 +206,6 @@ section[aria-labelledby="offer-heading"] .solo-compare > .save { background: #a6
 section[aria-labelledby="offer-heading"] { background: #d6ece0 }
 .logo { background: #a6dcc0 }
 crowd-checkout { --cc-line: #5fae8b }
+/* Critic round 23: the hero floats like the offer panel; headings set tight */
+.solar-hero { width: auto !important; margin: .75rem .75rem 0; border-radius: 28px }
+h2 { line-height: 1.12; text-wrap: balance }

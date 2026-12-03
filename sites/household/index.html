@@ -21,8 +21,8 @@
         <li class="is-reached"><b>£8,900</b> with 15 or more <span>Reached</span></li>
         <li id="deal-top"><b>£8,500</b> with 20 or more <span id="deal-top-state">Needs 1 more</span></li>
       </ul>
-      <button type="button" id="deal-join" aria-pressed="false">Add your home as the 20th</button>
-      <p class="deal-result" id="deal-result" role="status">One more home and every household pays £400 less.</p>
+      <button type="button" id="deal-join" aria-pressed="false">Preview with your home as the 20th</button>
+      <p class="deal-result" id="deal-result" role="status">One more home and every household pays £8,500 instead of £8,900.</p>
     </div>
   </figure>
 </div>
@@ -30,19 +30,19 @@
 <section class="how" aria-labelledby="how-heading"><h2 id="how-heading">How it works</h2>
 <ol class="how-steps">
   <li><h3>The supplier signs an offer</h3>
-    <p>A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can quietly change it.</p></li>
+    <p>A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can quietly change it, and any agent can fetch and check it.</p></li>
   <li><h3>Each household signs its terms</h3>
     <p>The price it accepts and the smallest group it will join. First a pledge: not binding, but it counts toward the projected price. Then an approval: the binding commitment. Each budget stays on the household’s own device.</p></li>
   <li><h3>A public rule settles it</h3>
     <p>The relay, the server that collects the signed records, runs one rule: the largest group whose members all accept its size and price goes ahead. If all 20 accept £8,500, all 20 pay £8,500; if only 19 do, they pay £8,900. Anyone can re-run it, so nobody has to trust the relay.</p></li>
 </ol>
-<p class="how-after"><strong>Why not just count sign-ups?</strong> Twenty neighbours sign up, but five only at £8,500, the 20-home price. One of the others drops out. A counter would show “19 in at £8,900”, but only 14 accept £8,900, one short of the 15 that price needs. The rule checks every household’s own terms: no deal, and nobody is committed.</p>
+<p class="how-after"><strong>Why not just count sign-ups?</strong> Say 19 neighbours sign up, but five of them only at £8,500, the 20-home price. A counter would show “19 in at £8,900”. Only 14 accept £8,900, one short of the 15 that price needs. The rule checks every household’s own terms: no deal, and nobody is committed.</p>
 <p class="how-after"><strong>After it settles.</strong> Every household keeps a signed receipt, and the supplier gets one list: who is in, at one price. No money moves in this demo.</p>
 </section>
 
 <section class="trust" aria-labelledby="trust-heading"><h2 id="trust-heading">Why you can trust the result</h2>
 <ul class="trust-points">
-  <li><b>The relay can’t quietly change the result.</b> Whoever runs the relay can’t alter a signed record or inflate the result without any browser catching it. If it hides your approval, the receipt it signed for you proves it.</li>
+  <li><b>The relay can’t quietly change the result.</b> If the relay alters a signed record or inflates the result, any browser that checks will catch it. If it hides your approval, the receipt it signed for you proves it.</li>
   <li><b>Your budget stays private.</b> Only the price you agree to is published; your real budget never leaves your browser.</li>
   <li><b>Anyone can check.</b> Your browser downloads the records and recomputes the result itself.</li>
 </ul>
@@ -60,7 +60,7 @@
 
 
 
-<p class="more-label">More to explore</p>
+<p class="more-label">The agent side</p>
 <details class="explore find" id="find"><summary><h2 id="discovery-heading">Find two signed offers, the way an agent does</h2><span class="explore-note">Searches a public agent directory, fetches each supplier’s offer and checks its signature. No AI key needed.</span></summary>
 <p class="lede">Suppliers advertise signed group offers in the NANDA Index, a public directory that agents (AI assistants that can shop for you) search. This page reads those adverts, fetches each offer from the supplier’s own website, and checks its signature before it shows a price.</p>
 <ol class="find-steps">

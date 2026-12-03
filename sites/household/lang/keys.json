@@ -599,7 +599,8 @@
  {
   "key": "<1>Accord.</1> A demo: the suppliers and neighbours are simulated and nothing is bought.",
   "where": [
-   "index.html"
+   "index.html",
+   "verify.html"
   ]
  },
  {
@@ -669,13 +670,13 @@
   ]
  },
  {
-  "key": "<1>The relay can’t quietly change the result.</1> Whoever runs the relay can’t alter a signed record or inflate the result without any browser catching it. If it hides your approval, the receipt it signed for you proves it.",
+  "key": "<1>The relay can’t quietly change the result.</1> If the relay alters a signed record or inflates the result, any browser that checks will catch it. If it hides your approval, the receipt it signed for you proves it.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "<1>Why not just count sign-ups?</1> Twenty neighbours sign up, but five only at £8,500, the 20-home price. One of the others drops out. A counter would show “19 in at £8,900”, but only 14 accept £8,900, one short of the 15 that price needs. The rule checks every household’s own terms: no deal, and nobody is committed.",
+  "key": "<1>Why not just count sign-ups?</1> Say 19 neighbours sign up, but five of them only at £8,500, the 20-home price. A counter would show “19 in at £8,900”. Only 14 accept £8,900, one short of the 15 that price needs. The rule checks every household’s own terms: no deal, and nobody is committed.",
   "where": [
    "index.html"
   ]
@@ -705,7 +706,7 @@
   ]
  },
  {
-  "key": "A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can quietly change it.",
+  "key": "A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can quietly change it, and any agent can fetch and check it.",
   "where": [
    "index.html"
   ]
@@ -744,13 +745,6 @@
   "key": "Add Accord to a seller’s site →",
   "where": [
    "index.html"
-  ]
- },
- {
-  "key": "Add your home as the 20th",
-  "where": [
-   "index.html",
-   "site.js"
   ]
  },
  {
@@ -798,7 +792,8 @@
  {
   "key": "Guided demo",
   "where": [
-   "index.html"
+   "index.html",
+   "verify.html"
   ]
  },
  {
@@ -837,19 +832,15 @@
  {
   "key": "Lumenfold (simulated)",
   "where": [
-   "index.html"
+   "index.html",
+   "verify.html"
   ]
  },
  {
   "key": "More",
   "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "More to explore",
-  "where": [
-   "index.html"
+   "index.html",
+   "verify.html"
   ]
  },
  {
@@ -871,7 +862,7 @@
   ]
  },
  {
-  "key": "One more home and every household pays £400 less.",
+  "key": "One more home and every household pays £8,500 instead of £8,900.",
   "where": [
    "index.html",
    "site.js"
@@ -887,6 +878,13 @@
   "key": "or check a settled street yourself →",
   "where": [
    "index.html"
+  ]
+ },
+ {
+  "key": "Preview with your home as the 20th",
+  "where": [
+   "index.html",
+   "site.js"
   ]
  },
  {
@@ -941,17 +939,25 @@
  {
   "key": "Source and protocol rules",
   "where": [
-   "index.html"
+   "index.html",
+   "verify.html"
   ]
  },
  {
   "key": "Sunmere (simulated)",
   "where": [
-   "index.html"
+   "index.html",
+   "verify.html"
   ]
  },
  {
   "key": "Suppliers advertise signed group offers in the NANDA Index, a public directory that agents (AI assistants that can shop for you) search. This page reads those adverts, fetches each offer from the supplier’s own website, and checks its signature before it shows a price.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "The agent side",
   "where": [
    "index.html"
   ]
@@ -1385,6 +1391,7 @@
   "where": [
    "offer-view.js",
    "street.js",
+   "viz/scan.js",
    "viz/stage.js"
   ]
  },
@@ -2073,12 +2080,6 @@
   ]
  },
  {
-  "key": "All 20 households now pay £8,500: £400 less each, because one more home joined.",
-  "where": [
-   "site.js"
-  ]
- },
- {
   "key": "Allowed. Waiting for the signed offer from {supplier}…",
   "where": [
    "site.js"
@@ -2098,6 +2099,12 @@
  },
  {
   "key": "Available once an AI provider is connected in step 1.",
+  "where": [
+   "site.js"
+  ]
+ },
+ {
+  "key": "Back to 19 homes",
   "where": [
    "site.js"
   ]
@@ -2169,12 +2176,6 @@
   ]
  },
  {
-  "key": "Take your home out again",
-  "where": [
-   "site.js"
-  ]
- },
- {
   "key": "Technical log",
   "where": [
    "site.js"
@@ -2212,6 +2213,12 @@
  },
  {
   "key": "Waiting for you: allow or decline the contact in step 3.",
+  "where": [
+   "site.js"
+  ]
+ },
+ {
+  "key": "With 20 homes, every household pays £8,500 instead of £8,900. Just a preview: nothing is signed.",
   "where": [
    "site.js"
   ]
@@ -4098,6 +4105,12 @@
   ]
  },
  {
+  "key": "Home",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
   "key": "How it was checked",
   "where": [
    "verify.html"
@@ -5313,12 +5326,6 @@
   ]
  },
  {
-  "key": "{n} approvals",
-  "where": [
-   "viz/scan.js"
-  ]
- },
- {
   "key": "{n} approvals count",
   "where": [
    "viz/scan.js"
@@ -5441,6 +5448,12 @@
  },
  {
   "key": "SETTLED · {size} at {price}",
+  "where": [
+   "viz/scan.js"
+  ]
+ },
+ {
+  "key": "settled group: {n}",
   "where": [
    "viz/scan.js"
   ]

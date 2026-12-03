@@ -55,6 +55,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
   const cursor = s('g', {class: 'scan-cursor'}, region, vline, hline);
   const marker = s('g', {class: 'scan-cursor scan-marker'}, corner, cornerLabel);
   const bracket = s('rect', {class: 'scan-bracket', rx: 10});
+  const bracketLabel = s('text', {class: 'scan-bracket-label'});
   const dotLayer = s('g', {class: 'scan-dots'});
   const labelLayer = s('g', {class: 'scan-labels'});
   const claimLine = s('line', {class: 'scan-claim-line'});
@@ -71,7 +72,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     s('defs', null, hatchPattern, s('clipPath', {id: idPrefix + '-clip'}, clipRect)),
     grid, below, belowLabel, axes,
     s('g', {'clip-path': `url(#${idPrefix}-clip)`}, cursor),
-    stairs, stairLabels, marker, bracket, dotLayer, labelLayer, claim, stamp, compact ? null : tally);
+    stairs, stairLabels, marker, bracket, bracketLabel, dotLayer, labelLayer, claim, stamp, compact ? null : tally);
   const legend = h('ul', {class: 'scan-legend'});
   const scrub = h('input', {type: 'range', class: 'scan-scrub', min: 0, max: 0, value: 0, step: 1, 'aria-label': t('Step through the search')});
   const replayButton = h('button', {type: 'button', class: 'ghost scan-replay', text: t('Replay')});
@@ -236,7 +237,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       });
       // Clear of the relay's claim ring (r 12) that can circle the settled point.
       const right = ax + Math.max(radius + r, 12) + 7;
-      if (members.length > 6) labels.push(s('text', {x: ax, y: ay - radius - r - 7, class: 'scan-count', text: t('{n} approvals', {n: members.length})}));
+      if (members.length > 6) labels.push(s('text', {x: ax, y: ay - radius - r - 7, class: 'scan-count', text: t('{n} households', {n: members.length})}));
       const you = members.find((mm) => mm.signer === model.you);
       // Under the dots, centred: clear of the tier line and its label, which sit above and to the right.
       if (you) labels.push(s('text', {x: ax, y: ay + radius + r + 16, class: 'scan-tag is-you', 'text-anchor': 'middle', text: t('You')}));
@@ -338,14 +339,20 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     const settled = phase === 'verdict' && result.outcome === 'SETTLED';
     if (settled) {
       const locked = [...dots.values()].filter((d) => included.has(d.member.signer) && d.member.kind === 'approval');
-      const pad = geo.r + 6;
+      // Wider on the right, so the box clears the stair riser that meets the settled point.
+      const pad = geo.r + 6, padRight = pad + 14;
       const xs = locked.map((d) => d.x), ys = locked.map((d) => d.y);
       bracket.setAttribute('x', Math.min(...xs) - pad);
       bracket.setAttribute('y', Math.min(...ys) - pad);
-      bracket.setAttribute('width', Math.max(...xs) - Math.min(...xs) + pad * 2);
+      bracket.setAttribute('width', Math.max(...xs) - Math.min(...xs) + pad + padRight);
       bracket.setAttribute('height', Math.max(...ys) - Math.min(...ys) + pad * 2);
+      // Named under its bottom-left corner, so a cluster's own count is not read as the group's size.
+      bracketLabel.setAttribute('x', Math.min(...xs) - pad);
+      bracketLabel.setAttribute('y', Math.max(...ys) + pad + 17);
+      bracketLabel.textContent = t('settled group: {n}', {n: result.size});
     }
     bracket.classList.toggle('is-on', settled);
+    bracketLabel.classList.toggle('is-on', settled);
     stamp.textContent = phase !== 'verdict' || (geo.narrow && !compact) ? '' : result.outcome === 'SETTLED'
       ? t('SETTLED · {size} at {price}', {size: result.size, price: model.format(result.price_minor)}) : t('NO DEAL');
     stamp.setAttribute('class', 'scan-stamp' + (phase === 'verdict' ? (settled ? ' is-settled' : ' is-nodeal') : ''));

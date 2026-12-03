@@ -27,7 +27,7 @@ searchButton.addEventListener('click', () => findOffers().catch(() => {}));
 // The assistant is optional and needs a key, so its panel stays folded until asked for: from
 // its own button, a link to #get-offer, or for a visitor who has already connected a provider.
 const fold = document.querySelector('#assistant-fold');
-// Opening the assistant also opens the "More to explore" entry around it.
+// Opening the assistant also opens the "The agent side" entry around it.
 const openAssistant = () => { fold.open = true; fold.closest('details.explore')?.setAttribute('open', ''); };
 const openFoldForHash = () => { if (location.hash === '#get-offer') openAssistant(); };
 openFoldForHash();
@@ -45,14 +45,14 @@ document.querySelector('#deal-join').addEventListener('click', (event) => {
   const joined = deal.dataset.joined !== 'true';
   deal.dataset.joined = String(joined);
   event.currentTarget.setAttribute('aria-pressed', String(joined));
-  event.currentTarget.textContent = joined ? t('Take your home out again') : t('Add your home as the 20th');
+  event.currentTarget.textContent = joined ? t('Back to 19 homes') : t('Preview with your home as the 20th');
   document.querySelector('#deal-count').textContent = joined ? '20' : '19';
   document.querySelector('#deal-figure').textContent = pounds(joined ? 850000 : 890000);
   document.querySelector('#deal-top').classList.toggle('is-reached', joined);
   document.querySelector('#deal-top-state').textContent = joined ? t('Reached') : t('Needs 1 more');
   document.querySelector('#deal-result').textContent = joined
-    ? t('All 20 households now pay £8,500: £400 less each, because one more home joined.')
-    : t('One more home and every household pays £400 less.');
+    ? t('With 20 homes, every household pays £8,500 instead of £8,900. Just a preview: nothing is signed.')
+    : t('One more home and every household pays £8,500 instead of £8,900.');
 });
 
 // ---- The four steps: connect, ask, approve, check -----------------------------------------

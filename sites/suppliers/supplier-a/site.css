@@ -127,3 +127,5 @@ crowd-checkout { --cc-line: #9ea3ad }
 }
 .array-art .bat-line { stroke: var(--blue) }
 .array-art .pv-line { stroke: #2a3a7a; stroke-width: 1 }
+/* Critic round 23: a smaller roof drawing on phones */
+@media (max-width: 40rem) { .array-art { max-width: 15rem; font-size: 17px } }

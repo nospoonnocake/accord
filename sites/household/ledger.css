@@ -639,8 +639,8 @@ main.verify { padding-top: 0 }
 .xr-truth[data-truth="private"] { font-style: normal }
 .xr-board .scan-controls { display: none }
 /* Dark mode: one navy family, a softer yellow band */
-:root[data-theme="dark"] { --page: #0a1726 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #0a1726 } }
+:root[data-theme="dark"] { --page: #0f2033 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #0f2033 } }
 :root[data-theme="dark"] .home .trust { --bandbg: #d9a531 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .trust { --bandbg: #d9a531 } }
 /* Header: the motion toggle is a quiet control */
@@ -979,9 +979,20 @@ body:has(main.verify) { --band: #071b2b }
   .home .hero { padding-top: 10rem; row-gap: 1.5rem }
   .home .hero::before {
     background: linear-gradient(180deg, rgba(7,27,43,0) 0%, rgba(7,27,43,.2) 6rem, rgba(7,27,43,.97) 10rem, #071b2b 100%),
-                var(--hero-pic) 62% top / auto 13rem no-repeat, #071b2b;
+                var(--hero-pic) 62% top / max(100vw, 23rem) auto no-repeat, #071b2b;
   }
 }
 .verify #tamper-section .actions.choices { max-width: 58rem }
 .evidence .ev-row { margin-bottom: .6rem }
 .verify .create-row button, .verify .create-row button:hover { width: auto !important; padding: .3rem 0 !important; border: 0 !important; border-bottom: 1px solid var(--ink) !important; background: none !important; box-shadow: none !important; color: var(--ink); font-weight: 600; text-align: left }
+/* Critic round 23 */
+.scan-bracket { stroke: var(--muted); stroke-width: 1.25; stroke-dasharray: 3 5 }
+.scan-bracket-label { fill: var(--muted); font: 650 12.5px var(--sans); opacity: 0; transition: opacity var(--t-slow) }
+.scan-bracket-label.is-on { opacity: 1 }
+#lab-presets { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem }
+.verify details:has(> table) { margin-bottom: 2.4rem }
+.verify .home-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; margin-top: 3rem; padding: 1.2rem 0 2.4rem; border-top: 1px solid var(--hair) !important; font-size: .9rem; color: var(--muted) }
+.verify .home-foot p { margin: 0 }
+.verify .home-foot b { color: var(--ink) }
+.verify .home-foot nav { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem }
+.explore > summary::after { align-self: start; margin-top: .3rem }
