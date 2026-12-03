@@ -669,7 +669,7 @@
   ]
  },
  {
-  "key": "<1>The relay can’t rig it.</1> Whoever runs the relay can’t alter a signed record or inflate the result without any browser catching it. If it hides your approval, the receipt it signed for you proves it.",
+  "key": "<1>The relay can’t quietly change the result.</1> Whoever runs the relay can’t alter a signed record or inflate the result without any browser catching it. If it hides your approval, the receipt it signed for you proves it.",
   "where": [
    "index.html"
   ]
@@ -754,7 +754,7 @@
   ]
  },
  {
-  "key": "An open protocol for group deals made by AI agents",
+  "key": "An open protocol for group deals: agents find them, people sign them",
   "where": [
    "index.html"
   ]
@@ -2571,6 +2571,13 @@
   ]
  },
  {
+  "key": "Minimum top price",
+  "where": [
+   "street.html",
+   "street.js"
+  ]
+ },
+ {
   "key": "Neigh­bours",
   "where": [
    "street.html"
@@ -2814,13 +2821,6 @@
   ]
  },
  {
-  "key": "To count today",
-  "where": [
-   "street.html",
-   "street.js"
-  ]
- },
- {
   "key": "Try more cheats on the verifier →",
   "where": [
    "street.html"
@@ -3053,12 +3053,6 @@
   "where": [
    "street.js",
    "viz/stage.js"
-  ]
- },
- {
-  "key": "{supplier} sells this package for less the more homes on a street buy it together. Join the group on your street: if enough neighbours join, every home in it pays the lower price.",
-  "where": [
-   "street.js"
   ]
  },
  {
@@ -3622,6 +3616,12 @@
   ]
  },
  {
+  "key": "The package costs less the more homes on a street buy it together. Join the group on your street: if enough neighbours join, every home in it pays the lower price.",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "the private half",
   "where": [
    "street.js"
@@ -3725,6 +3725,12 @@
  },
  {
   "key": "This tier is above your private ceiling, so the page won’t let you send it.",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
+  "key": "to count at today’s price",
   "where": [
    "street.js"
   ]
@@ -3946,12 +3952,6 @@
   ]
  },
  {
-  "key": "your top price must be this or more",
-  "where": [
-   "street.js"
-  ]
- },
- {
   "key": "Supplier offer verification failed: {problem}",
   "where": [
    "trusted-offer.js"
@@ -4079,12 +4079,6 @@
   ]
  },
  {
-  "key": "Create and settle a fresh demo street",
-  "where": [
-   "verify.html"
-  ]
- },
- {
   "key": "Download the log",
   "where": [
    "verify.html",
@@ -4123,6 +4117,12 @@
  },
  {
   "key": "One neighbour withdraws",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "Or create and settle a fresh demo street",
   "where": [
    "verify.html"
   ]
@@ -4225,7 +4225,7 @@
   ]
  },
  {
-  "key": "The relay is the server that collects everyone’s signed records and announces the result. Recompute that result in this browser, then tamper with one record and watch verification fail.",
+  "key": "The relay is the server that collects everyone’s signed records and announces the result. This page recomputes that result in your browser as it opens. Then try to cheat, and watch verification fail.",
   "where": [
    "verify.html"
   ]
@@ -4273,7 +4273,7 @@
   ]
  },
  {
-  "key": "When the deal changes · another kind of deal · build your own street",
+  "key": "When the deal changes, another kind of deal, and a street you build",
   "where": [
    "verify.html"
   ]

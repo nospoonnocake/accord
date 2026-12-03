@@ -108,7 +108,7 @@
   ]
  },
  {
-  "key": "Simulated terms, for the demo. Join takes you to a demo street on the Accord household site that already has 19 simulated pledges, where you choose your own limit. The counter below only counts real sign-ups on this site.",
+  "key": "Simulated terms, for the demo. You choose your own limit on the Accord household site.",
   "where": [
    "index.html"
   ]
@@ -120,7 +120,7 @@
   ]
  },
  {
-  "key": "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone, and the bigger the group, the bigger the saving.",
+  "key": "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone.",
   "where": [
    "index.html"
   ]
@@ -139,6 +139,12 @@
  },
  {
   "key": "Sunshine, shared by the street",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges: past our 12-home price, and 11 short of £8,300.",
   "where": [
    "index.html"
   ]

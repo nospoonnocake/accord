@@ -184,3 +184,18 @@ crowd-checkout { --cc-radius: 14px; --cc-card: #fff; --cc-line: #8fc4ab }
 #agent-app { border-radius: 14px; overflow: hidden }
 .record pre { border-radius: 10px }
 .foot { border-top-width: 3px }
+/* Critic round 20: a deeper mint hero, white squares, and the offer on a cream panel */
+.solar-hero { background: #a6dcc0 }
+.tally-hero .tile { fill: var(--white); stroke-width: 2 }
+.tally-hero .tile.mark { fill: var(--ink) }
+section[aria-labelledby="offer-heading"] { padding: 2rem 2rem 2.2rem; border-top: 0; border-radius: 28px; background: var(--cream) }
+section[aria-labelledby="offer-heading"] .solo-compare > div { background: var(--white) }
+section[aria-labelledby="offer-heading"] .solo-compare > .save { background: #a6dcc0 }
+@media (max-width: 40rem) { section[aria-labelledby="offer-heading"] { padding: 1.4rem 1rem 1.6rem; border-radius: 20px } }
+/* The note on what the box counts sits right above it */
+.box-note { margin: 1.4rem 0 0; padding-left: .8rem; border-left: 3px solid var(--ink); color: var(--ink); font-size: .92rem; line-height: 1.45 }
+.box-note + crowd-checkout { margin-top: .8rem }
+@media (min-width: 60rem) {
+  section[aria-labelledby="offer-heading"] > .box-note { grid-column: 1 }
+  section[aria-labelledby="offer-heading"] > .solo { grid-row: span 2 }
+}

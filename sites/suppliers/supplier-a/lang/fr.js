@@ -31,9 +31,10 @@ export default {
   "<1>Lumenfold Solar</1> is simulated: a supplier for the <2>Accord</2> demo. The other simulated supplier is <3>Sunmere Solar</3>.": "<1>Lumenfold Solar</1> est simulé : un fournisseur pour la démo <2>Accord</2>. L’autre fournisseur simulé est <3>Sunmere Solar</3>.",
   "Agents (AI assistants that can shop for someone) read this offer without scraping the page. A household’s assistant asks ours through a read-only action, after its own user allows the contact.": "Les agents (des assistants IA qui peuvent faire des achats pour quelqu’un) lisent cette offre sans extraire la page. L’assistant d’un foyer interroge le nôtre par une action en lecture seule, après que son utilisateur a autorisé le contact.",
   "Rooftop solar, engineered for the whole street": "Le solaire en toiture, conçu pour toute la rue",
-  "Simulated terms, for the demo. Join takes you to a demo street on the Accord household site that already has 19 simulated pledges, where you choose your own limit. The counter below only counts real sign-ups on this site.": "Conditions simulées, pour la démo. Rejoindre vous emmène dans une rue de démonstration du site foyer d’Accord qui compte déjà 19 déclarations simulées, où vous choisissez votre propre limite. Le compteur ci-dessous ne compte que les vraies inscriptions sur ce site.",
   "On your own": "Seul",
   "In a group, from": "En groupe, dès",
   "You save up to": "Vous économisez jusqu’à",
-  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Par logement, pose comprise. L’achat seul est notre prix boutique ; l’offre signée ci-dessous ne fixe que les prix de groupe."
+  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Par logement, pose comprise. L’achat seul est notre prix boutique ; l’offre signée ci-dessous ne fixe que les prix de groupe.",
+  "Simulated terms, for the demo. You choose your own limit on the Accord household site.": "Conditions simulées, pour la démo. Vous fixez votre propre limite sur le site Accord des foyers.",
+  "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges, one short of our £8,500 price.": "Ce cadre ne compte que les inscriptions faites dans cette boutique, il part donc de 0. Rejoindre ouvre une rue de démo qui a déjà 19 engagements simulés, à un près de notre prix de £8,500."
 };

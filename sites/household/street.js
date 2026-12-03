@@ -653,7 +653,7 @@ async function openStreet() {
   el('pdp-by').textContent = t('Sold and installed by {supplier}', {supplier: data(offer.supplier.name)});
   el('pdp-price').textContent = coalition.offers[0].projection?.price_minor == null ? '' : poundsApprox(coalition.offers[0].projection.price_minor);
   el('pdp-terms').textContent = t('per home, with the {n} homes pledged so far', {n: count});
-  el('offer-lede').textContent = t('{supplier} sells this package for less the more homes on a street buy it together. Join the group on your street: if enough neighbours join, every home in it pays the lower price.', {supplier: data(offer.supplier.name)});
+  el('offer-lede').textContent = t('The package costs less the more homes on a street buy it together. Join the group on your street: if enough neighbours join, every home in it pays the lower price.');
   // The group this visitor can join. In the demo there is exactly one, opened a moment ago.
   el('groups-heading').textContent = t('Groups open for this package');
   // One row per open group, in the same columns, so several listings can be compared at a glance.
@@ -670,7 +670,7 @@ async function openStreet() {
     : t('needs {n} to go ahead', {n: tiers[0].min_group}),
     upcoming ? (more === 1 ? t('1 more for {price}', {price: pounds(upcoming.price_minor)}) : t('{more} more for {price}', {more, price: pounds(upcoming.price_minor)}))
       : t('lowest price reached'));
-  cell('g-min', t('To count today'), pounds(floor), t('your top price must be this or more'));
+  cell('g-min', t('Minimum top price'), pounds(floor), t('to count at today’s price'));
   if (solo === null) el('g-save').replaceChildren();
   else cell('g-save', t('Saving per home'), pounds(solo - floor), t('today, vs. {price} bought alone', {price: pounds(solo)}));
   el('group-table').classList.toggle('no-solo', solo === null);

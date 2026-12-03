@@ -31,9 +31,10 @@ export default {
   "<1>Lumenfold Solar</1> is simulated: a supplier for the <2>Accord</2> demo. The other simulated supplier is <3>Sunmere Solar</3>.": "<1>Lumenfold Solar</1> ist simuliert: ein Anbieter für die <2>Accord</2>-Demo. Der andere simulierte Anbieter ist <3>Sunmere Solar</3>.",
   "Agents (AI assistants that can shop for someone) read this offer without scraping the page. A household’s assistant asks ours through a read-only action, after its own user allows the contact.": "Agenten (KI-Assistenten, die für jemanden einkaufen können) lesen dieses Angebot, ohne die Seite auszulesen. Der Assistent eines Haushalts fragt unseren über eine Nur-Lese-Aktion, nachdem sein eigener Nutzer den Kontakt erlaubt hat.",
   "Rooftop solar, engineered for the whole street": "Solar auf dem Dach, geplant für die ganze Straße",
-  "Simulated terms, for the demo. Join takes you to a demo street on the Accord household site that already has 19 simulated pledges, where you choose your own limit. The counter below only counts real sign-ups on this site.": "Simulierte Bedingungen, für die Demo. Beitreten führt Sie zu einer Demo-Straße auf der Haushaltsseite von Accord, die bereits 19 simulierte Interessensbekundungen hat und wo Sie Ihr eigenes Limit wählen. Der Zähler unten zählt nur echte Anmeldungen auf dieser Seite.",
   "On your own": "Allein",
   "In a group, from": "In der Gruppe, ab",
   "You save up to": "Sie sparen bis zu",
-  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Pro Haus, inklusive Montage. Der Einzelkauf ist unser Ladenpreis; das signierte Angebot unten gilt nur für Gruppen."
+  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Pro Haus, inklusive Montage. Der Einzelkauf ist unser Ladenpreis; das signierte Angebot unten gilt nur für Gruppen.",
+  "Simulated terms, for the demo. You choose your own limit on the Accord household site.": "Simulierte Bedingungen, für die Demo. Ihr eigenes Limit legen Sie auf der Accord-Haushaltsseite fest.",
+  "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges, one short of our £8,500 price.": "Dieses Feld zählt nur Anmeldungen aus diesem Shop und beginnt daher bei 0. Beitreten öffnet eine Demo-Straße mit bereits 19 simulierten Vormerkungen, eine weniger als für unseren Preis von £8,500 nötig."
 };

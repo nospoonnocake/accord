@@ -114,7 +114,7 @@
   ]
  },
  {
-  "key": "Simulated terms, for the demo. Join takes you to a demo street on the Accord household site that already has 19 simulated pledges, where you choose your own limit. The counter below only counts real sign-ups on this site.",
+  "key": "Simulated terms, for the demo. You choose your own limit on the Accord household site.",
   "where": [
    "index.html"
   ]
@@ -133,6 +133,12 @@
  },
  {
   "key": "The signed offer record",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges, one short of our £8,500 price.",
   "where": [
    "index.html"
   ]

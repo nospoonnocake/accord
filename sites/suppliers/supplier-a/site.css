@@ -113,3 +113,11 @@ crowd-checkout { margin-top: 1.4rem; --cc-accent: #1f45ff; --cc-on-accent: #fff;
 }
 crowd-checkout { --cc-line: #0b0d12 }
 @media (max-width: 52rem) { .array-art { max-width: 20rem; margin-inline: auto; display: block } }
+crowd-checkout { --cc-line: #9ea3ad }
+/* The note on what the box counts sits right above it */
+.box-note { margin: 1.4rem 0 0; padding-left: .8rem; border-left: 3px solid var(--ink); color: var(--ink); font-size: .92rem; line-height: 1.45 }
+.box-note + crowd-checkout { margin-top: .8rem }
+@media (min-width: 60rem) {
+  section[aria-labelledby="offer-heading"] > .box-note { grid-column: 1 }
+  section[aria-labelledby="offer-heading"] > .solo { grid-row: span 2 }
+}

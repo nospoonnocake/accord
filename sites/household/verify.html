@@ -27,7 +27,7 @@
 <main class="street verify">
   <div class="solar-hero compact">
     <div><p class="kicker">Verifier</p><h1>Don’t trust the relay. Check it.</h1>
-    <p class="intro">The relay is the server that collects everyone’s signed records and announces the result. Recompute that result in this browser, then tamper with one record and watch verification fail.</p></div>
+    <p class="intro">The relay is the server that collects everyone’s signed records and announces the result. This page recomputes that result in your browser as it opens. Then try to cheat, and watch verification fail.</p></div>
     <ol class="verify-flow">
       <li>Download the log</li>
       <li>Check every signature</li>
@@ -56,7 +56,6 @@
       <p class="meta">Supplier offer <code id="offer-ref"></code> · offer hash, computed here <code id="offer-hash"></code></p>
       <p class="meta" id="offer-match" hidden></p></details>
     </div>
-    <p class="create-row"><button id="create" class="secondary">Create and settle a fresh demo street</button></p>
     <div id="pending" hidden>
       <p id="pending-text"></p>
       <button id="close" hidden>Close the approval window now</button>
@@ -83,6 +82,7 @@
       <button data-tamper="omit">Hide one approval</button>
       <button id="restore" class="secondary">Restore published records</button>
     </div>
+    <p class="create-row"><button id="create" class="secondary">Or create and settle a fresh demo street</button></p>
   </section>
 
   <section id="detail-section" aria-labelledby="detail-heading" hidden>
@@ -90,7 +90,7 @@
     <div id="report"></div>
   </section>
 
-  <details class="more-scenarios" id="more-scenarios" open><summary><span>Part 3 · More scenarios</span> <small>When the deal changes · another kind of deal · build your own street</small></summary>
+  <details class="more-scenarios" id="more-scenarios" open><summary><span>Part 3 · More scenarios</span> <small>When the deal changes, another kind of deal, and a street you build</small></summary>
   <section id="part-changes" aria-labelledby="sc-heading">
     <p class="kicker">When the deal changes</p>
     <h2 id="sc-heading">What happens when the deal changes?</h2>

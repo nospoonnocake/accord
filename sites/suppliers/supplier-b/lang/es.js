@@ -10,7 +10,6 @@ export default {
   "See the group offer": "Ver la oferta de grupo",
   "Simulated supplier": "Proveedor simulado",
   "Source and protocol rules": "Código fuente y reglas del protocolo",
-  "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone, and the bigger the group, the bigger the saving.": "Sunmere instala paneles en el tejado y una batería doméstica. Cuantos más vecinos se apunten, más baja el precio para todos: cuanto mayor el grupo, mayor el ahorro.",
   "Sunmere Solar · a simulated supplier in the Accord demo": "Sunmere Solar · un proveedor simulado de la demo de Accord",
   "Sunmere Solar is a simulated supplier in the Accord demo. It publishes a signed group offer for rooftop solar with battery storage that any agent can read and check.": "Sunmere Solar es un proveedor simulado de la demo de Accord. Publica una oferta de grupo firmada para paneles solares con batería que cualquier agente puede leer y comprobar.",
   "Sunshine, shared by the street": "El sol, compartido por toda la calle",
@@ -31,10 +30,12 @@ export default {
   "Neighbours sign up with the price they’ll accept. Nobody pays a penny unless the group closes at a price every member agreed to.": "Los vecinos se apuntan con el precio que aceptan. Nadie paga un céntimo si el grupo no se cierra a un precio que aceptó cada miembro.",
   "Can an AI assistant read this offer?": "¿Puede un asistente de IA leer esta oferta?",
   "Yes. Agents (AI assistants that can shop for someone) read our signed offer straight from <1>offer.json</1>, and ask our own assistant through one read-only action described in <2>agent-manifest.json</2> and <3>agent-mcp.json</3>. They only make contact after their own user allows it.": "Sí. Los agentes (asistentes de IA que pueden comprar por alguien) leen nuestra oferta firmada directamente de <1>offer.json</1> y consultan a nuestro asistente mediante una sola acción de solo lectura descrita en <2>agent-manifest.json</2> y <3>agent-mcp.json</3>. Solo contactan cuando su propio usuario lo permite.",
-  "Simulated terms, for the demo. Join takes you to a demo street on the Accord household site that already has 19 simulated pledges, where you choose your own limit. The counter below only counts real sign-ups on this site.": "Condiciones simuladas, para la demo. Unirse le lleva a una calle de demostración en la web de hogares de Accord que ya tiene 19 compromisos simulados, donde usted elige su propio límite. El contador de abajo solo cuenta las inscripciones reales en este sitio.",
   "One square per home on the street": "Un cuadrado por vivienda de la calle",
   "On your own": "Por su cuenta",
   "In a group, from": "En grupo, desde",
   "You save up to": "Ahorra hasta",
-  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Por vivienda, con instalación. Comprar por su cuenta es nuestro precio de tienda; la oferta firmada de abajo solo fija precios de grupo."
+  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Por vivienda, con instalación. Comprar por su cuenta es nuestro precio de tienda; la oferta firmada de abajo solo fija precios de grupo.",
+  "Simulated terms, for the demo. You choose your own limit on the Accord household site.": "Condiciones simuladas, para la demo. Usted fija su propio límite en el sitio de Accord para hogares.",
+  "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone.": "Sunmere instala paneles en el tejado y una batería doméstica. Cuantos más vecinos se apuntan, más baja el precio para todos.",
+  "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges: past our 12-home price, and 11 short of £8,300.": "Este recuadro solo cuenta las inscripciones de esta tienda, así que empieza en 0. Unirse abre una calle de demo que ya tiene 19 compromisos simulados: por encima de nuestro precio de 12 viviendas, y a 11 de £8,300."
 };

@@ -924,3 +924,17 @@ body:has(main.verify) { --band: #071b2b }
 @media (max-width: 44rem) { .evidence .ev-row { margin-bottom: .5rem } }
 /* Critic round 19: product step. The listing's first column matches the spec column plus the gap */
 @media (min-width: 60.01rem) { .site .group-table thead th:first-child { width: 20.8rem } .site .group-table thead th:last-child { width: 11rem } }
+/* Critic round 20: the verifier's payoff is a solid result block; the workings use more of the width */
+.verify #report-head .verdict.pass { background: var(--pass); color: #fff; border-top: 0 !important }
+.verify #report-head .verdict.fail { background: var(--fail); color: #fff; border-top: 0 !important; padding-left: 3rem }
+.verify #report-head .verdict::before { color: #fff !important }
+.verify #report-head .verdict.fail::before { content: "✗" }
+.verify #detail-section .evidence, .verify .scan-svg, .verify :is(.scan-legend, .scan-controls, .scan-caption), .verify .scan + details, .verify details:has(> table) { max-width: 58rem }
+/* Home: the two previews show the top of each screen, larger, without a mat */
+.home .tour-shot img { padding: 0; background: none; aspect-ratio: 16 / 10; object-fit: cover; object-position: top left; border: 1px solid var(--line); box-shadow: 0 18px 40px -24px rgb(7 27 43 / .45) }
+:root[data-theme="dark"] .home .tour-shot img { background: none }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .tour-shot img { background: none } }
+.verify .solar-hero { align-items: start }
+.verify .verify-flow { margin-top: 3.2rem }
+.verify .create-row { margin-top: 1.4rem }
+@media (max-width: 52rem) { .verify .verify-flow { margin-top: 0 } }

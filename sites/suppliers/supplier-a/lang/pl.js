@@ -31,9 +31,10 @@ export default {
   "<1>Lumenfold Solar</1> is simulated: a supplier for the <2>Accord</2> demo. The other simulated supplier is <3>Sunmere Solar</3>.": "<1>Lumenfold Solar</1> jest symulowany: to dostawca w demonstracji <2>Accord</2>. Drugi symulowany dostawca to <3>Sunmere Solar</3>.",
   "Agents (AI assistants that can shop for someone) read this offer without scraping the page. A household’s assistant asks ours through a read-only action, after its own user allows the contact.": "Agenci (asystenci AI, którzy mogą robić zakupy za kogoś) czytają tę ofertę bez parsowania strony. Asystent gospodarstwa pyta naszego przez akcję tylko do odczytu, gdy jego użytkownik zezwoli na kontakt.",
   "Rooftop solar, engineered for the whole street": "Fotowoltaika dachowa zaprojektowana dla całej ulicy",
-  "Simulated terms, for the demo. Join takes you to a demo street on the Accord household site that already has 19 simulated pledges, where you choose your own limit. The counter below only counts real sign-ups on this site.": "Warunki symulowane, na potrzeby demo. Dołącz przenosi cię na ulicę demonstracyjną na stronie gospodarstw Accord, która ma już 19 symulowanych deklaracji i gdzie wybierasz własny limit. Licznik poniżej liczy tylko prawdziwe zapisy na tej stronie.",
   "On your own": "Samodzielnie",
   "In a group, from": "W grupie, od",
   "You save up to": "Oszczędzasz do",
-  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Za dom, z montażem. Zakup samodzielny to nasza cena sklepowa; podpisana oferta poniżej wycenia tylko grupy."
+  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Za dom, z montażem. Zakup samodzielny to nasza cena sklepowa; podpisana oferta poniżej wycenia tylko grupy.",
+  "Simulated terms, for the demo. You choose your own limit on the Accord household site.": "Warunki symulowane, na potrzeby demo. Swój limit ustalasz na stronie Accord dla gospodarstw.",
+  "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges, one short of our £8,500 price.": "To pole liczy tylko zapisy z tego sklepu, więc zaczyna od 0. Dołączenie otwiera ulicę demo, która ma już 19 symulowanych deklaracji, o jedną za mało do naszej ceny £8,500."
 };

@@ -10,7 +10,6 @@ export default {
   "See the group offer": "Gruppenangebot ansehen",
   "Simulated supplier": "Simulierter Anbieter",
   "Source and protocol rules": "Quellcode und Protokollregeln",
-  "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone, and the bigger the group, the bigger the saving.": "Sunmere montiert Solarmodule auf dem Dach und einen Heimspeicher. Je mehr Nachbarn mitmachen, desto niedriger der Preis für alle: Je größer die Gruppe, desto größer die Ersparnis.",
   "Sunmere Solar · a simulated supplier in the Accord demo": "Sunmere Solar · ein simulierter Anbieter der Accord-Demo",
   "Sunmere Solar is a simulated supplier in the Accord demo. It publishes a signed group offer for rooftop solar with battery storage that any agent can read and check.": "Sunmere Solar ist ein simulierter Anbieter der Accord-Demo. Er veröffentlicht ein signiertes Gruppenangebot für Solaranlagen mit Batteriespeicher, das jeder Agent lesen und prüfen kann.",
   "Sunshine, shared by the street": "Sonne, geteilt von der ganzen Straße",
@@ -31,10 +30,12 @@ export default {
   "Neighbours sign up with the price they’ll accept. Nobody pays a penny unless the group closes at a price every member agreed to.": "Nachbarn melden sich mit dem Preis an, den sie akzeptieren. Niemand zahlt einen Cent, wenn die Gruppe nicht zu einem Preis abschließt, dem jedes Mitglied zugestimmt hat.",
   "Can an AI assistant read this offer?": "Kann ein KI-Assistent dieses Angebot lesen?",
   "Yes. Agents (AI assistants that can shop for someone) read our signed offer straight from <1>offer.json</1>, and ask our own assistant through one read-only action described in <2>agent-manifest.json</2> and <3>agent-mcp.json</3>. They only make contact after their own user allows it.": "Ja. Agenten (KI-Assistenten, die für jemanden einkaufen können) lesen unser signiertes Angebot direkt aus <1>offer.json</1> und fragen unseren Assistenten über eine einzige Nur-Lese-Aktion, beschrieben in <2>agent-manifest.json</2> und <3>agent-mcp.json</3>. Sie nehmen erst Kontakt auf, wenn ihr eigener Nutzer es erlaubt.",
-  "Simulated terms, for the demo. Join takes you to a demo street on the Accord household site that already has 19 simulated pledges, where you choose your own limit. The counter below only counts real sign-ups on this site.": "Simulierte Bedingungen, für die Demo. Beitreten führt Sie zu einer Demo-Straße auf der Haushaltsseite von Accord, die bereits 19 simulierte Interessensbekundungen hat und wo Sie Ihr eigenes Limit wählen. Der Zähler unten zählt nur echte Anmeldungen auf dieser Seite.",
   "One square per home on the street": "Ein Quadrat pro Haus in der Straße",
   "On your own": "Allein",
   "In a group, from": "In der Gruppe, ab",
   "You save up to": "Sie sparen bis zu",
-  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Pro Haus, inklusive Montage. Der Einzelkauf ist unser Ladenpreis; das signierte Angebot unten gilt nur für Gruppen."
+  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Pro Haus, inklusive Montage. Der Einzelkauf ist unser Ladenpreis; das signierte Angebot unten gilt nur für Gruppen.",
+  "Simulated terms, for the demo. You choose your own limit on the Accord household site.": "Simulierte Bedingungen, für die Demo. Ihr eigenes Limit legen Sie auf der Accord-Haushaltsseite fest.",
+  "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone.": "Sunmere montiert Dachmodule und einen Heimspeicher. Je mehr Nachbarn sich anmelden, desto niedriger der Preis für alle.",
+  "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges: past our 12-home price, and 11 short of £8,300.": "Dieses Feld zählt nur Anmeldungen aus diesem Shop und beginnt daher bei 0. Beitreten öffnet eine Demo-Straße mit bereits 19 simulierten Vormerkungen: über unserem Preis ab 12 Häusern und 11 entfernt von £8,300."
 };

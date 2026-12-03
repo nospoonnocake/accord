@@ -10,7 +10,6 @@ export default {
   "See the group offer": "Zobacz ofertę grupową",
   "Simulated supplier": "Symulowany dostawca",
   "Source and protocol rules": "Kod źródłowy i reguły protokołu",
-  "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone, and the bigger the group, the bigger the saving.": "Sunmere montuje panele dachowe i domowy magazyn energii. Im więcej sąsiadów się zapisze, tym niższa cena dla wszystkich: im większa grupa, tym większa oszczędność.",
   "Sunmere Solar · a simulated supplier in the Accord demo": "Sunmere Solar · symulowany dostawca w demonstracji Accord",
   "Sunmere Solar is a simulated supplier in the Accord demo. It publishes a signed group offer for rooftop solar with battery storage that any agent can read and check.": "Sunmere Solar to symulowany dostawca w demonstracji Accord. Publikuje podpisaną ofertę grupową na fotowoltaikę z magazynem energii, którą każdy agent może odczytać i sprawdzić.",
   "Sunshine, shared by the street": "Słońce dzielone przez całą ulicę",
@@ -31,10 +30,12 @@ export default {
   "Neighbours sign up with the price they’ll accept. Nobody pays a penny unless the group closes at a price every member agreed to.": "Sąsiedzi zapisują się z ceną, którą zaakceptują. Nikt nie płaci ani grosza, jeśli grupa nie zamknie się po cenie, na którą zgodził się każdy członek.",
   "Can an AI assistant read this offer?": "Czy asystent AI może przeczytać tę ofertę?",
   "Yes. Agents (AI assistants that can shop for someone) read our signed offer straight from <1>offer.json</1>, and ask our own assistant through one read-only action described in <2>agent-manifest.json</2> and <3>agent-mcp.json</3>. They only make contact after their own user allows it.": "Tak. Agenci (asystenci AI, którzy mogą robić zakupy za kogoś) czytają naszą podpisaną ofertę wprost z <1>offer.json</1> i pytają naszego asystenta przez jedną akcję tylko do odczytu, opisaną w <2>agent-manifest.json</2> i <3>agent-mcp.json</3>. Kontaktują się dopiero, gdy ich użytkownik na to pozwoli.",
-  "Simulated terms, for the demo. Join takes you to a demo street on the Accord household site that already has 19 simulated pledges, where you choose your own limit. The counter below only counts real sign-ups on this site.": "Warunki symulowane, na potrzeby demo. Dołącz przenosi cię na ulicę demonstracyjną na stronie gospodarstw Accord, która ma już 19 symulowanych deklaracji i gdzie wybierasz własny limit. Licznik poniżej liczy tylko prawdziwe zapisy na tej stronie.",
   "One square per home on the street": "Jeden kwadrat na każdy dom na ulicy",
   "On your own": "Samodzielnie",
   "In a group, from": "W grupie, od",
   "You save up to": "Oszczędzasz do",
-  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Za dom, z montażem. Zakup samodzielny to nasza cena sklepowa; podpisana oferta poniżej wycenia tylko grupy."
+  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Za dom, z montażem. Zakup samodzielny to nasza cena sklepowa; podpisana oferta poniżej wycenia tylko grupy.",
+  "Simulated terms, for the demo. You choose your own limit on the Accord household site.": "Warunki symulowane, na potrzeby demo. Swój limit ustalasz na stronie Accord dla gospodarstw.",
+  "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone.": "Sunmere montuje panele dachowe i domowy magazyn energii. Im więcej sąsiadów się zapisze, tym niższa cena dla wszystkich.",
+  "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges: past our 12-home price, and 11 short of £8,300.": "To pole liczy tylko zapisy z tego sklepu, więc zaczyna od 0. Dołączenie otwiera ulicę demo, która ma już 19 symulowanych deklaracji: powyżej naszej ceny od 12 domów i 11 do £8,300."
 };
