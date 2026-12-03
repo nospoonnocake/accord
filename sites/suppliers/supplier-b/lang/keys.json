@@ -18,7 +18,7 @@
   ]
  },
  {
-  "key": "<1>Demo note:</1> you would be the 20th home on a street with 19 simulated pledges: past our 12-home price, and 10 short of £8,300. At 20 homes Lumenfold’s £8,500 is lower, so the guided demo uses theirs. This box counts this shop’s own sign-ups only, so it shows 0.",
+  "key": "<1>Demo note:</1> joining opens a separate demo street for this offer, with 19 simulated pledges. You would be the 20th: past our 12-home price, and 10 short of £8,300. This box counts this shop’s own sign-ups only, so it shows 0.",
   "where": [
    "index.html"
   ]
@@ -42,7 +42,7 @@
   ]
  },
  {
-  "key": "An agent can compare this signed offer with Lumenfold’s. You set your limit on your own household page, never here.",
+  "key": "An agent can compare this signed offer with Lumenfold’s. You set your private budget on your own household page; this site never sees it.",
   "where": [
    "index.html"
   ]

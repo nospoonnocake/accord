@@ -34,8 +34,8 @@ export default {
   "You save up to": "Ahorra hasta",
   "← Back to the Accord demo": "← Volver a la demo de Accord",
   "5 kWh": "5 kWh",
-  "An agent can compare this signed offer with Sunmere’s. You set your limit on your own household page, never here.": "Un agente puede comparar esta oferta firmada con la de Sunmere. Usted fija su límite en su propia página de hogar, nunca aquí.",
   "<1>Demo note:</1> you would join a street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price. This box counts this shop’s own sign-ups only, so it shows 0.": "<1>Nota de la demo:</1> se uniría a una calle que ya tiene 19 preinscripciones simuladas: usted sería la 20.ª, suficiente para nuestro precio de £8,500. Este recuadro solo cuenta las inscripciones de esta tienda, así que muestra 0.",
   "Group price from": "Precio de grupo desde",
-  "Per home, installed. “On your own” is our price for a single home; the signed offer covers groups only.": "Por vivienda, con instalación. «Por su cuenta» es nuestro precio para una sola vivienda; la oferta firmada solo cubre grupos."
+  "Per home, installed. “On your own” is our price for a single home; the signed offer covers groups only.": "Por vivienda, con instalación. «Por su cuenta» es nuestro precio para una sola vivienda; la oferta firmada solo cubre grupos.",
+  "An agent can compare this signed offer with Sunmere’s. You set your private budget on your own household page; this site never sees it.": "Un agente puede comparar esta oferta firmada con la de Sunmere. Usted fija su presupuesto privado en su propia página de hogar; este sitio nunca lo ve."
 };

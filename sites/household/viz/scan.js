@@ -334,7 +334,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       tally.classList.toggle('is-enough', Boolean(step && phase !== 'intro' && step.settles));
       tallyText.textContent = phase === 'intro' || !step
         ? (model.n === 1 ? t('{n} approval counts', {n: model.n}) : t('{n} approvals count', {n: model.n}))
-        : t('{count} accept this size and price · trying {size}', {count: have, size: step.size});
+        : t('Group of {size} at {price}: {count} accept', {count: have, size: step.size, price: model.format(step.price_minor)});
     }
 
     // Verdict decorations.

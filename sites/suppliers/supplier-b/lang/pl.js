@@ -33,9 +33,9 @@ export default {
   "You save up to": "Oszczędzasz do",
   "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone.": "Sunmere montuje panele dachowe i domowy magazyn energii. Im więcej sąsiadów się zapisze, tym niższa cena dla wszystkich.",
   "← Back to the Accord demo": "← Wróć do demo Accord",
-  "An agent can compare this signed offer with Lumenfold’s. You set your limit on your own household page, never here.": "Agent może porównać tę podpisaną ofertę z ofertą Lumenfold. Swój limit ustalasz na własnej stronie gospodarstwa, nigdy tutaj.",
   "One square per home · dark squares mark a price drop": "Jeden kwadrat na dom · ciemne kwadraty oznaczają spadek ceny",
   "Group price from": "Cena grupowa od",
   "Per home, installed. “On your own” is our price for a single home; the signed offer covers groups only.": "Za dom, z montażem. „Samodzielnie” to nasza cena za pojedynczy dom; podpisana oferta obejmuje tylko grupy.",
-  "<1>Demo note:</1> you would be the 20th home on a street with 19 simulated pledges: past our 12-home price, and 10 short of £8,300. At 20 homes Lumenfold’s £8,500 is lower, so the guided demo uses theirs. This box counts this shop’s own sign-ups only, so it shows 0.": "<1>Uwaga demo:</1> byłbyś 20. domem na ulicy z 19 symulowanymi deklaracjami: ponad naszą cenę dla 12 domów i o 10 mniej niż do £8,300. Przy 20 domach £8,500 od Lumenfold jest niższe, więc demo z przewodnikiem korzysta z ich oferty. To pole liczy tylko zapisy z tego sklepu, więc pokazuje 0."
+  "An agent can compare this signed offer with Lumenfold’s. You set your private budget on your own household page; this site never sees it.": "Agent może porównać tę podpisaną ofertę z ofertą Lumenfold. Swój prywatny budżet ustalasz na własnej stronie gospodarstwa; ta strona nigdy go nie widzi.",
+  "<1>Demo note:</1> joining opens a separate demo street for this offer, with 19 simulated pledges. You would be the 20th: past our 12-home price, and 10 short of £8,300. This box counts this shop’s own sign-ups only, so it shows 0.": "<1>Uwaga demo:</1> dołączenie otwiera osobną ulicę demo dla tej oferty, z 19 symulowanymi deklaracjami. Byłbyś 20.: ponad naszą cenę dla 12 domów i o 10 mniej niż do £8,300. To pole liczy tylko zapisy z tego sklepu, więc pokazuje 0."
 };

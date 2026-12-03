@@ -1037,3 +1037,11 @@ body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-p
   .verify .verify-flow li { white-space: normal }
   .verify-card .flow-result { font-size: .95rem }
 }
+/* Critic round 28 */
+.verify #report-head .verdict { max-width: 58rem }
+@media (max-width: 40rem) { .verify #report-head .verdict { font-size: 1.15rem } }
+.verify-card[data-state="pass"] .verify-flow li::before { content: "✓" !important }
+@media (max-width: 40rem) { .verify .verify-flow { grid-template-columns: 1fr; gap: .25rem } }
+.site .group-table .g-join small { font-size: .78rem }
+.home .tour-shot img { box-shadow: none; border: 1px solid var(--line) }
+@media (max-width: 40rem) { .home .tour-shot b { font-size: 1.05rem } }

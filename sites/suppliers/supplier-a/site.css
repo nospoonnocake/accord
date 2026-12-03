@@ -148,3 +148,5 @@ crowd-checkout { --cc-card: #fff; display: block; border-top: 3px solid #0b0d12 
   section[aria-labelledby="offer-heading"] > .solo { margin-top: .8rem }
 }
 @media (max-width: 30rem) { .solo-compare dt { font-size: .68rem; letter-spacing: .05em } }
+/* Critic round 28: the price strip wraps cleanly on phones */
+@media (max-width: 40rem) { .solo-compare dt { white-space: normal; line-height: 1.25 } .solo-compare > div { padding-inline: .6rem } .solo-compare > div:first-child { padding-left: 0 } }

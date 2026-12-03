@@ -809,7 +809,7 @@
   ]
  },
  {
-  "key": "In the guided demo you join that street as the twentieth household. Each step shows the website a household would use, then what happened behind it.",
+  "key": "In the guided demo you join Lumenfold’s 19-home street as the 20th household. Each step shows the website a household would use, then what happened behind it.",
   "where": [
    "index.html"
   ]
@@ -987,7 +987,7 @@
   ]
  },
  {
-  "key": "The relay, the server that collects the signed records, runs one rule: the largest group whose members all accept its size and price goes ahead. If 20 homes accept £8,500, all 20 pay £8,500. If only 19 join, £8,900 applies to every home whose limit reaches it. Anyone can re-run it, so nobody has to trust the relay.",
+  "key": "The relay, the server that collects the signed records, runs one rule: the largest group whose members all accept its size and price goes ahead. If 20 homes accept £8,500, all 20 pay £8,500. If only 19 join, they pay £8,900, but only those who accepted £8,900 are in. Anyone can re-run it, so nobody has to trust the relay.",
   "where": [
    "index.html"
   ]
@@ -2598,7 +2598,7 @@
   ]
  },
  {
-  "key": "Next you set a private budget, then the price and group size you sign. Nothing is bought.",
+  "key": "Next you set a private budget, then the price and group size you sign.",
   "where": [
    "street.html"
   ]
@@ -4001,7 +4001,7 @@
   ]
  },
  {
-  "key": "<1>Watch for</1>The result line above turns red, and one link in the evidence chain below breaks. Editing a signed record breaks its hash. Hiding one changes the inputs. Faking the result breaks the relay’s signature.",
+  "key": "<1>Watch for</1>The result line above turns red, and one link in the evidence chain below breaks. Editing an approval breaks its hash. Inflating the result breaks the relay’s signature. Hiding an approval changes the inputs.",
   "where": [
    "verify.html"
   ]
@@ -5297,12 +5297,6 @@
   ]
  },
  {
-  "key": "{count} accept this size and price · trying {size}",
-  "where": [
-   "viz/scan.js"
-  ]
- },
- {
   "key": "{n} approval counts",
   "where": [
    "viz/scan.js"
@@ -5370,6 +5364,12 @@
  },
  {
   "key": "Fewer approvals than the offer’s minimum group of {minimum}, so no size can settle.",
+  "where": [
+   "viz/scan.js"
+  ]
+ },
+ {
+  "key": "Group of {size} at {price}: {count} accept",
   "where": [
    "viz/scan.js"
   ]

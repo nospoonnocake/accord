@@ -233,3 +233,6 @@ h2 { line-height: 1.12; text-wrap: balance }
   section[aria-labelledby="offer-heading"] > :is(crowd-checkout, .solo) { grid-row: 5 }
   section[aria-labelledby="offer-heading"] > .solo { margin-top: .8rem }
 }
+/* Critic round 28: a lighter tally outline; a smaller tally on phones */
+.tally-hero .tile { stroke-width: 1.5 }
+@media (max-width: 40rem) { .tally-hero svg { max-width: 18rem } }
