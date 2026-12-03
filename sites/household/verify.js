@@ -66,10 +66,10 @@ async function run(task, status) {
  * Re-check a settlement from its published records.
  *
  * :param input: { offer, entries: [{ record, received_at, seq?, ack? }], settlement?,
- *   relaySigner?, supplierSigner?, unit? }. Entries are the approval entries for the offer.
+ *   relaySigner?, coalitionId?, supplierSigner?, unit? }. Entries are the approval entries for the offer.
  * :return: { checks: [{ ok, text }], search: rows, computed, verdict: { ok, text } }.
  */
-async function audit({offer, entries, settlement, relaySigner, supplierSigner: expectedSupplier, unit = ''}) {
+async function audit({offer, entries, settlement, relaySigner, coalitionId, supplierSigner: expectedSupplier, unit = ''}) {
   // `unit`, when given, puts a formatted price into its per-period wording ("£28/month").
   const price = minor => minor == null ? '—' : unit ? unit(money.format(minor / 100)) : money.format(minor / 100);
   const people = perPerson(offer);
@@ -124,7 +124,7 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
     let ackProblems = 0, previous = 0;
     for (const {ack, record, received_at, seq} of entries) {
       const ok = Number.isSafeInteger(seq) && seq > previous && ack?.type === 'accord.ack' &&
-        ack.signer === relaySigner && ack.seq === seq && ack.received_at === received_at &&
+        ack.signer === relaySigner && ack.coalition_id === coalitionId && ack.seq === seq && ack.received_at === received_at &&
         ack.record_hash === await sha256(canonicalize(record)) && await verifyRecord(ack);
       if (!ok) ackProblems++;
       previous = Number.isSafeInteger(seq) ? seq : previous;
@@ -135,12 +135,12 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
       : t('{n} approvals do not match the relay’s signed acknowledgement', {n: ackProblems}));
   }
   if (settlement) {
-    const ok = settlement.signer === relaySigner && await verifyRecord(settlement);
+    const ok = settlement.signer === relaySigner && settlement.coalition_id === coalitionId && await verifyRecord(settlement);
     add(ok, ok ? t('Settlement signature valid (the relay’s key)') : t('Settlement signature does not verify'));
   }
 
   // 4. Recompute: the same function the relay ran, then show its search step by step.
-  const computed = await verifyAndSettle(offer, entries.map(({record, received_at}) => ({record, received_at})));
+  const computed = await verifyAndSettle(offer, entries.map(({record, received_at}) => ({record, received_at})), {coalitionId});
   const trace = settleTrace(offer, approvals);
   const search = trace.steps.map(step => ({size: step.size, price: price(step.price_minor),
     acceptPrice: step.accept_price.length, acceptSize: step.accept_size.length, both: step.qualifying.length, ok: step.settles}));
@@ -169,7 +169,9 @@ async function audit({offer, entries, settlement, relaySigner, supplierSigner: e
     verdict = checks.every(c => c.ok)
       ? {ok: true, text: t('Verified. Recomputed {result}, which matches the published settlement.', {result: plain})}
       // A copy edited on purpose here is a cheat caught, not a fault: say so.
-      : {ok: false, text: mode !== 'published'
+      : {ok: false, text: mode === 'settlement'
+        ? t('Tampering caught. The edited result claims “{claim}”, but the signed records give {result}.', {claim: claimed, result: plain})
+        : mode !== 'published'
         ? t('Tampering caught. The relay signed “{claim}”, but the edited records give {result}.', {claim: claimed, result: plain})
         : t('Verification failed. The relay published “{claim}”; the records as checked give {result}.', {claim: claimed, result: plain})};
   } else {
@@ -280,8 +282,8 @@ async function load(id) {
   const offer = view.offer;
   const settlement = log.settlements.find(s => s.offer_id === offer.offer_id) || null;
   const entries = log.entries.filter(({record}) => record.type === 'accord.approval' &&
-    record.offer_id === offer.offer_id && record.coalition_id === summary.coalition_id);
-  published = {id, summary, offer, settlement, entries, relaySigner: summary.relay_signer, logUrl: relay + route + '/log'};
+    record.offer_id === offer.offer_id && record.coalition_id === id);
+  published = {id, coalitionId: id, summary, offer, settlement, entries, relaySigner: summary.relay_signer, logUrl: relay + route + '/log'};
   el('source').hidden = false;
   el('coalition').textContent = id;
   el('raw-log').href = published.logUrl;
@@ -350,7 +352,7 @@ async function evidenceFor(report) {
 
 function restore() {
   mode = 'published';
-  working = structuredClone({offer: published.offer, entries: published.entries,
+  working = structuredClone({offer: published.offer, entries: published.entries, coalitionId: published.coalitionId,
     settlement: published.settlement, relaySigner: published.relaySigner});
   el('tamper-note').textContent = t('Showing the records exactly as the relay published them.');
   return check();
@@ -374,9 +376,12 @@ const TAMPER = {
   settlement() {
     if (!working.settlement) throw new Error(t('There is no settlement to change.'));
     const top = [...working.offer.tiers].sort((a, b) => b.min_group - a.min_group)[0];
-    working.settlement.size = top.min_group;
+    // Always more than the real result: a street already at the best tier gains a household.
+    const size = Math.max(top.min_group, working.settlement.size + 1);
+    working.settlement.outcome = 'SETTLED';
+    working.settlement.size = size;
     working.settlement.price_minor = top.price_minor;
-    const claim = {n: top.min_group, price: money.format(top.price_minor / 100)};
+    const claim = {n: size, price: money.format(top.price_minor / 100)};
     return perPerson(working.offer)
       ? t('Changed the published settlement to claim {n} people at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.', claim)
       : t('Changed the published settlement to claim {n} households at {price}, in this browser only. The relay’s signature no longer verifies, and the approvals don’t support it.', claim);
@@ -384,7 +389,7 @@ const TAMPER = {
 };
 
 async function tamper(kind) {
-  working = structuredClone({offer: published.offer, entries: published.entries,
+  working = structuredClone({offer: published.offer, entries: published.entries, coalitionId: published.coalitionId,
     settlement: published.settlement, relaySigner: published.relaySigner});
   mode = kind;
   el('tamper-note').textContent = TAMPER[kind]();

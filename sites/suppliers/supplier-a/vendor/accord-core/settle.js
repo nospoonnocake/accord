@@ -3,10 +3,11 @@
 //
 // The pure functions (validateOffer, tierPrice, selectApprovals, settle) take no clock and
 // no randomness, so the relay, a browser and an independent verifier always agree.
-// verifyAndSettle adds signature checks and an input hash on top.
+// verifyAndSettle adds schema, signature and coalition checks and an input hash on top.
 
 import { canonicalize } from "./canonical.js";
 import { sha256, verifyRecord } from "./crypto.js";
+import { validateRecord } from "./schemas.js";
 
 const isPosInt = (n) => Number.isSafeInteger(n) && n > 0;
 const time = (iso) => (typeof iso === "string" ? Date.parse(iso) : NaN);
@@ -81,15 +82,19 @@ export function approvalProblem(approval, offer) {
  *
  * :param offer: The offer.
  * :param entries: [{ record, received_at }] in log order.
+ * :param options: { coalitionId }: when given, approvals signed for another coalition don't count.
  * :return: { approvals, rejected: [{ index, reason }] }.
  */
-export function selectApprovals(offer, entries) {
+export function selectApprovals(offer, entries, { coalitionId } = {}) {
   const deadline = time(offer.expires_at);
   const bySigner = new Map();
   const rejected = [];
   entries.forEach((entry, index) => {
     const problem = approvalProblem(entry.record, offer);
     if (problem) return rejected.push({ index, reason: problem });
+    if (coalitionId !== undefined && entry.record.coalition_id !== coalitionId) {
+      return rejected.push({ index, reason: "wrong_coalition" });
+    }
     if (!(time(entry.received_at) <= deadline)) return rejected.push({ index, reason: "late" });
     bySigner.set(entry.record.signer, entry.record);
   });
@@ -171,34 +176,51 @@ export function projectFromPledges(offer, pledges) {
   return settle(offer, asApprovals);
 }
 
+const MISSING_SIGNATURE = /^\$\.(signer|signer_key|signature): required$/;
+
 /**
  * Full settlement as the relay and verifiers run it: validate the offer, check every
- * signature, select approvals, settle, and hash the inputs that were used.
+ * record's signature and closed schema, select approvals, settle, and hash the inputs used.
+ *
+ * One signed offer can serve many coalitions, so an approval counts only in the coalition it
+ * names. Pass coalitionId whenever you know which coalition you are checking. Without it,
+ * approvals that name more than one coalition are refused rather than added together.
  *
  * :param offer: The offer record.
  * :param entries: [{ record, received_at }] in log order.
- * :param options: { requireOfferSignature = true }.
- * :return: The settle() result plus offer_id, inputs_hash and rejected entries.
+ * :param options: { coalitionId, requireOfferSignature = true }.
+ * :return: The settle() result plus offer_id, inputs_hash and rejected entries; or
+ *   { outcome: "INVALID_OFFER" | "MIXED_COALITIONS", errors }.
  */
-export async function verifyAndSettle(offer, entries, { requireOfferSignature = true } = {}) {
+export async function verifyAndSettle(offer, entries, { coalitionId, requireOfferSignature = true } = {}) {
   const check = validateOffer(offer);
   if (!check.ok) return { outcome: "INVALID_OFFER", errors: check.errors };
+  const shape = validateRecord(offer).errors.filter((e) => requireOfferSignature || !MISSING_SIGNATURE.test(e));
+  if (shape.length) return { outcome: "INVALID_OFFER", errors: shape };
   if (requireOfferSignature && !(await verifyRecord(offer))) {
     return { outcome: "INVALID_OFFER", errors: ["offer signature does not verify"] };
   }
   const signed = [];
-  const badSignature = [];
+  const unusable = [];
   for (const [index, entry] of entries.entries()) {
-    if (await verifyRecord(entry.record)) signed.push({ ...entry, index });
-    else badSignature.push({ index, reason: "bad_signature" });
+    if (!(await verifyRecord(entry.record))) unusable.push({ index, reason: "bad_signature" });
+    else if (!validateRecord(entry.record).ok) unusable.push({ index, reason: "malformed" });
+    else signed.push({ ...entry, index });
   }
-  const { approvals, rejected } = selectApprovals(offer, signed);
+  const { approvals, rejected } = selectApprovals(offer, signed, { coalitionId });
+  if (coalitionId === undefined) {
+    const dropped = new Set(rejected.map((r) => r.index));
+    const named = new Set(signed.filter((_, i) => !dropped.has(i)).map((e) => e.record.coalition_id));
+    if (named.size > 1) {
+      return { outcome: "MIXED_COALITIONS", errors: [`approvals name ${named.size} coalitions; pass coalitionId`] };
+    }
+  }
   const result = settle(offer, approvals);
   const used = [...approvals].sort((a, b) => (a.signer < b.signer ? -1 : 1));
   return {
     offer_id: offer.offer_id,
     ...result,
     inputs_hash: await sha256(canonicalize({ offer, approvals: used })),
-    rejected: [...badSignature, ...rejected.map((r) => ({ index: signed[r.index].index, reason: r.reason }))],
+    rejected: [...unusable, ...rejected.map((r) => ({ index: signed[r.index].index, reason: r.reason }))],
   };
 }

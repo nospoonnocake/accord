@@ -23,8 +23,8 @@ async function signedOffer(supplier, tiers = [
   return signRecord({
     type: "accord.offer",
     version: "0.1",
-    coalition_id: "demo-1",
     offer_id: "offer-1",
+    supplier: { name: "Test Supplier", origin: "https://supplier.example" },
     package: { id: "solar-4kw-battery-5kwh" },
     currency: "GBP",
     tiers,
@@ -33,15 +33,16 @@ async function signedOffer(supplier, tiers = [
   }, supplier);
 }
 
-async function approval(household, offer, maxPrice, minGroup, receivedAt = ON_TIME) {
+async function approval(household, offer, maxPrice, minGroup, receivedAt = ON_TIME, extra = {}) {
   const record = await signRecord({
     type: "accord.approval",
     version: "0.1",
-    coalition_id: offer.coalition_id,
+    coalition_id: "demo-1",
     offer_id: offer.offer_id,
     expires_at: offer.expires_at,
     max_price_minor: maxPrice,
     min_group: minGroup,
+    ...extra,
   }, household);
   return { record, received_at: receivedAt };
 }
@@ -171,6 +172,52 @@ test("offer tampered after the supplier signed it is rejected", async () => {
   const tampered = { ...offer, tiers: [{ min_group: 20, price_minor: 100 }, { min_group: 15, price_minor: 890000 }] };
   const r = await verifyAndSettle(tampered, entries);
   assert.equal(r.outcome, "INVALID_OFFER");
+});
+
+test("a signed offer with a field the schema doesn't allow is refused", async () => {
+  const { offer, entries } = await setup(Array(20).fill([850000, 20]));
+  const { signer, signer_key, signature, ...body } = offer;
+  const extra = await signRecord({ ...body, coalition_id: "demo-1" }, await generateIdentity());
+  assert.equal(await verifyRecord(extra), true);
+  const r = await verifyAndSettle(extra, entries);
+  assert.equal(r.outcome, "INVALID_OFFER");
+  assert.deepEqual(r.errors, ["$.coalition_id: not allowed"]);
+});
+
+test("an unsigned offer settles only when its signature isn't required", async () => {
+  const { offer, entries } = await setup(Array(20).fill([850000, 20]));
+  const { signer, signer_key, signature, ...body } = offer;
+  assert.equal((await verifyAndSettle(body, entries)).outcome, "INVALID_OFFER");
+  assert.equal((await verifyAndSettle(body, entries, { requireOfferSignature: false })).outcome, "SETTLED");
+  const extra = { ...body, coalition_id: "demo-1" };
+  assert.equal((await verifyAndSettle(extra, entries, { requireOfferSignature: false })).outcome, "INVALID_OFFER");
+});
+
+test("a signed approval carrying an extra field doesn't count", async () => {
+  const { offer, entries } = await setup(Array(19).fill([850000, 20]));
+  const extra = await approval(await generateIdentity(), offer, 850000, 20, ON_TIME, { address: "12 Harbour Row" });
+  assert.equal(await verifyRecord(extra.record), true);
+  const r = await verifyAndSettle(offer, [...entries, extra]);
+  assert.equal(r.outcome, "NO_DEAL");
+  assert.deepEqual(r.rejected, [{ index: 19, reason: "malformed" }]);
+});
+
+test("an approval signed for another coalition can't turn 19 into 20", async () => {
+  const { offer, people, entries } = await setup(Array(19).fill([890000, 15]));
+  const foreign = await approval(await generateIdentity(), offer, 890000, 15, ON_TIME, { coalition_id: "demo-2" });
+  const r = await verifyAndSettle(offer, [...entries, foreign], { coalitionId: "demo-1" });
+  assert.equal(r.size, 19);
+  assert.equal(r.price_minor, 890000);
+  assert.deepEqual(r.rejected, [{ index: 19, reason: "wrong_coalition" }]);
+
+  // Nor can a household's approval elsewhere replace the one it gave here.
+  const elsewhere = await approval(people[0], offer, 850000, 20, ON_TIME, { coalition_id: "demo-2" });
+  assert.equal((await verifyAndSettle(offer, [...entries, elsewhere], { coalitionId: "demo-1" })).size, 19);
+
+  // Without a coalitionId the mixture is refused, whatever order it arrives in.
+  for (const log of [[...entries, foreign], [foreign, ...entries], [...entries, elsewhere]]) {
+    assert.equal((await verifyAndSettle(offer, log)).outcome, "MIXED_COALITIONS");
+  }
 });
 
 // ---- Determinism ---------------------------------------------------------------

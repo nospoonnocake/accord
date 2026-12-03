@@ -28,7 +28,7 @@ Every record is a JSON object, canonicalised (RFC 8785 JCS) before signing, with
 
 ## 3. Rules
 
-**R1. Validity.** A record is valid only if its signature verifies, its `coalition_id` exists, and (for approvals) its `offer_id` exists and it arrives before `expires_at`. Invalid records are rejected and never counted.
+**R1. Validity.** A record is valid only if its signature verifies, its `coalition_id` exists, and (for approvals) its `offer_id` exists and it arrives before `expires_at`. It must also match the closed schema for its type, and it counts only in the coalition it names: one offer can serve many coalitions, so a verifier must check `coalition_id` as well as `offer_id`. Invalid records are rejected and never counted.
 
 **R2. One per key.** At most one pledge per key per coalition, and at most one approval per key per offer. Exact replays are ignored. A second, *different* record from the same key replaces the first until the relevant deadline (pledges: until the provisional offer; approvals: until expiry). The counter always shows distinct keys.
 

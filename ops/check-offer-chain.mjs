@@ -91,7 +91,7 @@ try {
   check(Boolean(settlement) && settlement.signer === street.relay_signer && await verifyRecord(settlement),
     "the published settlement is signed by the relay");
   const entries = log.entries.filter(({ record }) => record.type === "accord.approval" && record.offer_id === published.offer_id);
-  const recomputed = await verifyAndSettle(published, entries);
+  const recomputed = await verifyAndSettle(published, entries, { coalitionId: street.coalition_id });
   check(recomputed.inputs_hash === settlement?.inputs_hash && recomputed.size === settlement?.size &&
     recomputed.price_minor === settlement?.price_minor,
     "recomputing the public log with the discovered offer reproduces the settlement and its inputs_hash",

@@ -106,13 +106,15 @@ All functions are named exports of `src/index.js`. Amounts are integers in minor
 | `validateOffer(offer)` | `{ ok, errors }` | Structure plus the tier rule: prices never rise with group size, and the smallest tier starts at `min_group` |
 | `tierPrice(offer, size)` | `price_minor` or `null` | The tier price for a group of `size` |
 | `approvalProblem(approval, offer)` | reason or `null` | Why an approval can't count (structure only) |
-| `selectApprovals(offer, entries)` | `{ approvals, rejected }` | Rule 1 above, on `[{ record, received_at }]` in log order. Signatures must already be checked |
+| `selectApprovals(offer, entries, { coalitionId })` | `{ approvals, rejected }` | Rule 1 above, on `[{ record, received_at }]` in log order. Signatures must already be checked. With `coalitionId`, approvals signed for another coalition are rejected |
 | `settle(offer, approvals)` | `{ outcome, size, price_minor, included }` | Rule 2 above. Pure |
 | `settleTrace(offer, approvals)` | `{ n, min_group, steps, result }` | The same search as `settle`, with each group size tried: its tier price and who accepts the price, the size, and both. `result` always equals `settle`. Pure; for explaining or animating a settlement |
 | `projectFromPledges(offer, pledges)` | as `settle` | The provisional price if pledges became approvals. Commits nobody |
-| `verifyAndSettle(offer, entries, { requireOfferSignature = true })` async | settle result + `offer_id`, `inputs_hash`, `rejected` | Everything at once: validates the offer, checks every signature, selects, settles, and hashes the inputs used |
+| `verifyAndSettle(offer, entries, { coalitionId, requireOfferSignature = true })` async | settle result + `offer_id`, `inputs_hash`, `rejected` | Everything at once: validates the offer, checks every signature and closed schema, selects, settles, and hashes the inputs used |
 
-`outcome` is `"SETTLED"`, `"NO_DEAL"` or, from `verifyAndSettle`, `"INVALID_OFFER"` (with `errors`).
+`outcome` is `"SETTLED"`, `"NO_DEAL"` or, from `verifyAndSettle`, `"INVALID_OFFER"` or `"MIXED_COALITIONS"` (both with `errors`).
+
+One signed offer can serve many coalitions, and an approval counts only in the one it names. **Pass `coalitionId` when you check a coalition's log.** Without it, approvals that name different coalitions give `"MIXED_COALITIONS"` instead of being added together.
 
 ## What it does and doesn't prove
 

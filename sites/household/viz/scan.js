@@ -357,8 +357,9 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       const kx = x(claimed.size), ky = y(claimed.price_minor);
       claimRing.setAttribute('cx', kx); claimRing.setAttribute('cy', ky);
       // On the right of the plot the label would run into cluster tags ("You") and the edge: hang it left.
+      // A false claim goes under the line, clear of the tier labels above it.
       const flip = kx > W * 0.55;
-      claimText.setAttribute('x', flip ? kx - 16 : kx + 16); claimText.setAttribute('y', ky - (flip ? 17 : 14));
+      claimText.setAttribute('x', flip ? kx - 16 : kx + 16); claimText.setAttribute('y', claimDiffers ? ky + 26 : ky - (flip ? 17 : 14));
       claimText.setAttribute('text-anchor', flip ? 'end' : 'start');
       claimText.textContent = claimDiffers ? t('relay claims {size} at {price}', {size: claimed.size, price: model.format(claimed.price_minor)}) : t('relay signed the same');
       claimLine.setAttribute('x1', kx); claimLine.setAttribute('y1', ky);

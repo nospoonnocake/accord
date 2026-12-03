@@ -1,6 +1,6 @@
 // Data shaping between accord-core results and the visual widgets. No DOM here.
 
-import {selectApprovals, settleTrace, verifyRecord} from '../vendor/accord-core/index.js';
+import {selectApprovals, settleTrace, validateRecord, verifyRecord} from '../vendor/accord-core/index.js';
 
 /**
  * Signature-checked, R1/R2-selected approvals, plus the records that can't count and why.
@@ -16,8 +16,9 @@ export async function countingApprovals(offer, entries) {
     signer: record?.signer || 'unknown', max_price_minor: record?.max_price_minor, min_group: record?.min_group, reason,
   });
   for (const entry of entries) {
-    if (await verifyRecord(entry.record)) signed.push({record: entry.record, received_at: entry.received_at});
-    else note(entry.record, 'bad_signature');
+    if (!(await verifyRecord(entry.record))) note(entry.record, 'bad_signature');
+    else if (!validateRecord(entry.record).ok) note(entry.record, 'malformed');
+    else signed.push({record: entry.record, received_at: entry.received_at});
   }
   const selected = selectApprovals(offer, signed);
   for (const r of selected.rejected) note(signed[r.index].record, r.reason);

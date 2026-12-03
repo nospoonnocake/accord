@@ -128,6 +128,12 @@ try {
   check(sample?.pass === true && sample.checks === 9 && /Verified\. Recomputed 20 households at £8,500/.test(sample.verdict || ""),
     "the example street verifies on load, before any click: 20 households at £8,500", sample);
 
+  // 0a. That street already sits at the best tier, so inflating it must claim more than is real.
+  const sampleInflated = await clickAndRead('[data-tamper="settlement"]', "report");
+  check(sampleInflated?.pass === false && sampleInflated.failed.length === 2 &&
+    /edited result claims “21 households at £8,500”, but the signed records give 20 households at £8,500/.test(sampleInflated.verdict),
+    "tamper: inflating the example street, already at the best tier, is caught too", sampleInflated);
+
   // 1. A fresh demo street, settled by the relay, verifies.
   const fresh = await clickAndRead("#create", "report");
   check(fresh?.pass === true && fresh.checks === 9 && fresh.failed.length === 0,

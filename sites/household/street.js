@@ -967,7 +967,8 @@ async function whatIf(kind) {
   if (kind === 'dropped') {
     removed = mine;
     // What an honest-looking relay would then have published. Unsigned: only the relay can sign it.
-    claim = await verifyAndSettle(offer, without(checkedLog, removed).entries.filter((e) => e.record.type === 'accord.approval' && e.record.offer_id === offer.offer_id));
+    claim = await verifyAndSettle(offer, without(checkedLog, removed).entries.filter((e) => e.record.type === 'accord.approval' && e.record.offer_id === offer.offer_id),
+      {coalitionId: coalition.coalition_id});
     claimSigned = false;
     hypothetical = {title: t('Suppose the relay had dropped your approval before settling.'), note: t('your approval left out; the claim is unsigned, since only the relay could sign it')};
   }

@@ -9,7 +9,7 @@
 import { canonicalize, sha256, verifyAndSettle, verifyRecord } from "../src/index.js";
 
 const [id, base = "https://accord-relay.accord-relay.workers.dev"] = process.argv.slice(2);
-if (!id || !/^[A-Za-z0-9-]{8,64}$/.test(id)) {
+if (!id || !/^[A-Za-z0-9_-]{8,64}$/.test(id)) {
   console.error("Usage: node verify-coalition.mjs <coalition id> [relay base URL]");
   process.exit(2);
 }
@@ -32,20 +32,24 @@ for (const offer of log.entries.filter((e) => e.record.type === "accord.offer").
   const entries = log.entries.filter((e) => e.record.type === "accord.approval" && e.record.offer_id === offer.offer_id);
   let acksOk = true;
   for (const { record, received_at, seq, ack } of entries) {
-    acksOk &&= ack.signer === relaySigner && ack.seq === seq && ack.received_at === received_at &&
+    acksOk &&= ack.signer === relaySigner && ack.coalition_id === id && ack.seq === seq && ack.received_at === received_at &&
       ack.record_hash === (await sha256(canonicalize(record))) && (await verifyRecord(ack));
   }
   report(acksOk, `${entries.length} approvals match the relay's signed acknowledgements`);
 
-  const computed = await verifyAndSettle(offer, entries.map(({ record, received_at }) => ({ record, received_at })));
-  report(computed.rejected.length === 0, `${entries.length - computed.rejected.length} of ${entries.length} approvals have valid signatures`);
+  const computed = await verifyAndSettle(offer, entries.map(({ record, received_at }) => ({ record, received_at })), { coalitionId: id });
+  if (computed.outcome === "INVALID_OFFER") {
+    report(false, `the offer is invalid: ${computed.errors.join("; ")}`);
+    continue;
+  }
+  report(computed.rejected.length === 0, `${entries.length - computed.rejected.length} of ${entries.length} approvals are valid and signed for this coalition`);
 
   const published = log.settlements.find((s) => s.offer_id === offer.offer_id);
   if (!published) {
     console.log(`      not settled yet (expires ${offer.expires_at}); recomputed so far: ${computed.outcome} ${computed.size}`);
     continue;
   }
-  report(published.signer === relaySigner && (await verifyRecord(published)), "settlement signed by the relay");
+  report(published.signer === relaySigner && published.coalition_id === id && (await verifyRecord(published)), "settlement for this coalition signed by the relay");
   const same = ["outcome", "size", "price_minor", "inputs_hash"].every((k) => computed[k] === published[k]) &&
     canonicalize(computed.included) === canonicalize(published.included);
   report(same, `recomputed ${computed.outcome}, ${computed.size} at ${computed.price_minor} (minor units) matches the published settlement`);

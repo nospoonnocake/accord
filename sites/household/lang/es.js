@@ -948,6 +948,7 @@ export default {
   "Check a settled street": "Comprobar una calle liquidada",
   "Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above should catch it. Nothing is sent to the relay.": "Haga de relé o web deshonestos. Cada botón edita una copia en este navegador, y las comprobaciones de arriba deberían detectarlo. No se envía nada al relé.",
   "No record carries extra, hidden fields: each matches its fixed format": "Ningún registro lleva campos extra ocultos: cada uno sigue su formato fijo",
+  "Tampering caught. The edited result claims “{claim}”, but the signed records give {result}.": "Manipulación detectada. El resultado editado afirma «{claim}», pero los registros firmados dan {result}.",
   "Tampering caught. The relay signed “{claim}”, but the edited records give {result}.": "Manipulación detectada. El relé firmó «{claim}», pero los registros editados dan {result}.",
   "Approval {number} · log entry #{seq}": "Aprobación {number} · entrada n.º {seq} del registro",
   "Fingerprint": "Huella",

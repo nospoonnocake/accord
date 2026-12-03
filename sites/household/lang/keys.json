@@ -4823,6 +4823,12 @@
   ]
  },
  {
+  "key": "Tampering caught. The edited result claims “{claim}”, but the signed records give {result}.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "Tampering caught. The relay signed “{claim}”, but the edited records give {result}.",
   "where": [
    "verify.js"

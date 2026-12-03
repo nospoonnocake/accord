@@ -56,7 +56,7 @@ export async function audit({coalition, offer, log, claim, claimSigned = true, r
   if (report.ackBad) fail(3, t('An approval does not match its signed acknowledgement.'));
 
   // 4. Recompute with the function the relay runs, and keep every step of the search.
-  const computed = await verifyAndSettle(offer, approvals);
+  const computed = await verifyAndSettle(offer, approvals, {coalitionId: coalition.coalition_id});
   const {approvals: counted, rejected} = await countingApprovals(offer, approvals);
   const trace = settleTrace(offer, counted);
   report.computed = computed;

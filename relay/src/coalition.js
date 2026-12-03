@@ -267,7 +267,7 @@ export class Coalition extends DurableObject {
     const entries = (await this.entries())
       .filter((e) => e.record.type === "accord.approval" && e.record.offer_id === offer.offer_id && e.record.coalition_id === meta.coalition_id)
       .map((e) => ({ record: e.record, received_at: e.received_at }));
-    const result = await verifyAndSettle(offer, entries);
+    const result = await verifyAndSettle(offer, entries, { coalitionId: meta.coalition_id });
     const record = await signRecord({
       type: "accord.settlement",
       version: VERSION,
