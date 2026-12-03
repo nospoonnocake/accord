@@ -67,7 +67,7 @@ Lumenfold is a simulated supplier, and the neighbours on the demo street are sim
 <crowd-checkout offer="offer.json" signer="…your signer ID…"></crowd-checkout>
 ```
 
-[![The Larkspur Hall example page: "Book the band together", and a CrowdCheckout basket showing a signed group offer checked in the browser: £120 per person once 40 join, £95 at 60, how many have joined, and a button to try joining a demo group.](sites/images/accord-dark-cut-crowdcheckout.png)](https://accord-venue.pages.dev/)
+[![The Larkspur Hall example page: “Book the band together.” over a photo of a concert crowd, and a CrowdCheckout basket with a demo group of 59 simulated people: £120 each is reached, £95 each needs one more, and the button says “Join as number 60”.](sites/images/accord-dark-cut-crowdcheckout.png)](https://accord-venue.pages.dev/)
 
 The basket checks the offer's signature in the visitor's browser, then shows the tiers, how many have joined (from the relay's public record), what the next tier needs and the time left. **Join never happens inside the vendor's page.** Script on a vendor's site could read anything typed into it, so Join opens the buyer's own page, where they choose the most they'd pay; only a tier price is sent. They can close the tab and come back later: the same browser remembers their place, and a receipt link opens the result on any other device. Until the group closes, they can sign new terms or withdraw. Agents join the same group through the relay.
 
