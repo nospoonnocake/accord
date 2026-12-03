@@ -85,6 +85,16 @@ async function load() {
   el('status').textContent = 'Call checked in this browser: signed by Emberwick Raiders’ key. Nothing is signed or sent from this page. You sign on your own.';
 }
 
+// Scale the photo, and the keep on its monitor, to the space there is: beside the call on a wide
+// page, with the monitor at the left; above it on a narrow one, from the monitor to the player.
+function fit() {
+  const {width, height} = el('keep').getBoundingClientRect();
+  const wide = matchMedia('(min-width: 60rem)').matches;
+  const scale = wide ? Math.max(height / 1333, width / 2600) : Math.max(width / 1190, height / 1000);
+  el('photo').style.transform = wide ? `scale(${scale}) translate(-160px, ${(height / scale - 1333) / 2}px)` : `scale(${scale}) translate(-150px, -200px)`;
+}
+new ResizeObserver(fit).observe(el('keep'));
+
 el('play').addEventListener('submit', (event) => event.preventDefault());
 draw(DEMO);
 load().catch((error) => { el('status').textContent = error.message; el('status').dataset.failed = 'true'; });

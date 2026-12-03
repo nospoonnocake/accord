@@ -2,10 +2,10 @@
 :root {
   color-scheme: light;
   --mist: #d3e2de; --sky: #bcd3cf; --stone: #173f45; --deep: #0e2c31; --water: #8fb3b1;
-  --ink: #0e2c31; --muted: #335359; --light: #ffb341; --green: #7be0a6; --paper: #f1f6f4;
+  --ink: #0e2c31; --night: #0c1029; --muted: #335359; --light: #ffb341; --green: #7be0a6; --paper: #f1f6f4;
 }
 * { box-sizing: border-box }
-body { margin: 0; background: var(--mist); color: var(--ink); font: 400 1.0625rem/1.6 Inter, system-ui, sans-serif }
+body { margin: 0; background: var(--night); color: var(--ink); font: 400 1.0625rem/1.6 Inter, system-ui, sans-serif }
 .wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto }
 h1, h2, h3 { line-height: 1.1; text-wrap: balance; margin: 0 }
 h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); letter-spacing: -.035em; font-weight: 700 }
@@ -16,15 +16,16 @@ a { color: inherit; text-underline-offset: .2em }
 .skip { position: absolute; left: -99rem }
 .skip:focus { left: 1rem; top: 1rem; background: #fff; padding: .6rem 1rem; z-index: 2 }
 
-header { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; align-items: center; justify-content: space-between; padding: 1.1rem 0 }
+header { color: #fff; display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; align-items: center; justify-content: space-between; padding: 1.1rem 0 }
 header p { margin: 0 }
 .name { display: flex; align-items: center; gap: .6rem; font-weight: 700 }
-.sim { color: var(--muted); font-size: .92rem }
+.sim { color: #c3c9e4; font-size: .92rem }
 
-.hero { position: relative; background: linear-gradient(var(--mist), var(--sky)); overflow: hidden }
-.call { position: relative; z-index: 1; width: min(31rem, 100%); padding: clamp(1.5rem, 4vw, 3.5rem) 0 3rem }
+.hero { position: relative; color: #fff; overflow: hidden }
+.hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #0c102900 calc(50% - 9rem), #0c1029d9 calc(50% + 6rem), #0c1029 calc(50% + 16rem)), linear-gradient(#0c1029 3px, #0c102900 5rem) }
+.call { position: relative; z-index: 1; width: min(31rem, 100%); margin-left: auto; padding: clamp(1.5rem, 4vw, 3.5rem) 0 3rem }
 .lead { font-size: 1.15rem; margin: 1.1rem 0 1.6rem }
-.play { background: var(--paper); border-radius: 10px; padding: 1.25rem 1.35rem }
+.play { color: var(--ink); background: var(--paper); border-radius: 10px; padding: 1.25rem 1.35rem }
 fieldset { border: 0; margin: 0; padding: 0; min-width: 0 }
 legend { padding: 0; font-weight: 600; margin-bottom: .75rem }
 .roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; min-height: 5.6rem }
@@ -46,9 +47,15 @@ legend { padding: 0; font-weight: 600; margin-bottom: .75rem }
 .button[aria-hidden] { visibility: hidden }
 h1 span { display: block }
 
-.keep { position: absolute; right: max(0px, calc(50% - 38rem)); bottom: 0; width: min(44rem, 100% - 36rem); margin: 0 }
-.keep svg { display: block; overflow: visible; width: 100%; height: auto }
-.keep figcaption { position: absolute; inset: auto 0 1.1rem; text-align: center; font-size: .92rem; font-weight: 600 }
+.keep { position: absolute; inset: 0; margin: 0; overflow: hidden }
+.photo { position: absolute; left: 0; top: 0; width: 2000px; height: 1333px; transform-origin: 0 0 }
+.photo img { display: block }
+/* The curved edge of the monitor in the photo, then the corners its picture is pulled to. */
+.screen { position: absolute; inset: 0; clip-path: polygon(191px 400px, 245px 372px, 300px 350px, 350px 333px, 400px 318px, 475px 299px, 550px 283px, 640px 271px, 737px 262px, 736px 785px, 660px 808px, 605px 826px, 550px 848px, 500px 872px, 450px 900px, 400px 934px, 350px 972px, 300px 1014px, 232px 1084px) }
+.screen svg { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: matrix3d(1.283701,-0.1012917,0,0.0005366768,0.1280136,1.733331,0,0.0001773025,0,0,1,0,189,364,0,1) }
+.screen::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, #fff0 18%, #ffffff26 24%, #fff0 31%) }
+.keep figcaption { position: absolute; z-index: 1; left: max(1.25rem, calc(50% - 36rem)); bottom: 1.25rem; padding: .35rem .8rem; border-radius: 6px; background: #0c1029d9; font-size: .92rem; font-weight: 600 }
+.sky { fill: #a9cfd0 }
 .hill { fill: #8fb0ab }
 .stone { fill: var(--stone) }
 .water { fill: var(--water) }
@@ -67,8 +74,8 @@ h1 span { display: block }
 #windows .you { stroke: #fff; stroke-width: 3; animation: light .6s ease-out }
 @keyframes light { from { fill: var(--deep) } 50% { fill: #fff } }
 
-.why { padding: clamp(3.5rem, 8vw, 6rem) 0 }
-.why > p { max-width: 62ch; margin: 0 }
+.why { background: var(--mist); padding: clamp(3.5rem, 8vw, 6rem) 0 }
+.why .wrap > p { max-width: 62ch; margin: 0 }
 .cases { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 3rem; margin: 2rem 0 }
 .cases p { margin: .5rem 0 0; max-width: 46ch }
 .builders { background: var(--deep); color: #dcebe8; padding: clamp(3.5rem, 8vw, 5.5rem) 0 }
@@ -81,12 +88,15 @@ pre { margin: 1.5rem 0; padding: 1.1rem 1.3rem; background: #071d21; border-radi
 .builders .button { background: var(--light); color: var(--deep) }
 .builders .button:hover { background: #ffc871 }
 .builders :focus-visible { outline-color: var(--light) }
-footer { padding: 1.8rem 0 2.2rem; font-size: .92rem; color: var(--muted) }
-footer p { margin: 0 }
+footer { background: var(--mist); padding: 1.8rem 0 2.2rem; font-size: .92rem; color: var(--muted) }
+footer p { margin: 0 0 .4rem }
 
-@media (max-width: 60rem) {
-  .call { width: 100%; padding-bottom: 1.5rem }
-  .keep { position: static; width: 100%; max-width: 40rem; margin-inline: auto; position: relative }
+@media (max-width: 59.99rem) {
+  .hero { display: flex; flex-direction: column-reverse }
+  .hero::after { display: none }
+  .call { width: 100%; margin: 0; padding: 1.75rem 0 2.5rem }
+  .keep { position: relative; inset: auto; height: min(84vw, 32rem) }
+  .keep figcaption { left: 1.25rem; bottom: .75rem }
   .cases { grid-template-columns: 1fr }
 }
 @media (max-width: 26rem) { .roles small { display: none } .roles { min-height: 0 } }
