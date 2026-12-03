@@ -31,11 +31,11 @@ export default {
   "Agents (AI assistants that can shop for someone) read this offer without scraping the page. A household’s assistant asks ours through a read-only action, after its own user allows the contact.": "Los agentes (asistentes de IA que pueden comprar por alguien) leen esta oferta sin extraer la página. El asistente de un hogar consulta al nuestro mediante una acción de solo lectura, después de que su propio usuario permita el contacto.",
   "Rooftop solar, engineered for the whole street": "Solar en tejado, diseñado para toda la calle",
   "On your own": "Por su cuenta",
-  "In a group, from": "En grupo, desde",
   "You save up to": "Ahorra hasta",
   "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Por vivienda, con instalación. Comprar por su cuenta es nuestro precio de tienda; la oferta firmada solo fija precios de grupo.",
   "← Back to the Accord demo": "← Volver a la demo de Accord",
   "5 kWh": "5 kWh",
   "An agent can compare this signed offer with Sunmere’s. You set your limit on your own household page, never here.": "Un agente puede comparar esta oferta firmada con la de Sunmere. Usted fija su límite en su propia página de hogar, nunca aquí.",
-  "<1>Demo note:</1> this box counts sign-ups from this shop only, so it starts at 0. Joining puts you on a demo street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price.": "<1>Nota de la demo:</1> este recuadro solo cuenta las inscripciones de esta tienda, así que empieza en 0. Al unirse entra en una calle de demo que ya tiene 19 preinscripciones simuladas: usted sería la 20.ª, suficiente para nuestro precio de £8,500."
+  "<1>Demo note:</1> you would join a street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price. This box counts this shop’s own sign-ups only, so it shows 0.": "<1>Nota de la demo:</1> se uniría a una calle que ya tiene 19 preinscripciones simuladas: usted sería la 20.ª, suficiente para nuestro precio de £8,500. Este recuadro solo cuenta las inscripciones de esta tienda, así que muestra 0.",
+  "Group price from": "Precio de grupo desde"
 };

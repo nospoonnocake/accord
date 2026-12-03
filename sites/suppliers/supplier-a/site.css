@@ -131,3 +131,7 @@ crowd-checkout { --cc-line: #9ea3ad }
 @media (max-width: 40rem) { .array-art { max-width: 15rem; font-size: 17px } }
 /* Critic round 24: the demo note reads as a labelled callout */
 .box-note b { font-weight: 800 }
+/* Critic round 25: a balanced headline; the offer box on the drawing's surface */
+.solar-hero h1 { font-size: clamp(2.4rem, 4.2vw, 3.6rem); text-wrap: balance }
+.solar-hero { padding-bottom: 1.5rem }
+crowd-checkout { --cc-card: #f4f5f8 }

@@ -31,11 +31,11 @@ export default {
   "Agents (AI assistants that can shop for someone) read this offer without scraping the page. A household’s assistant asks ours through a read-only action, after its own user allows the contact.": "Les agents (des assistants IA qui peuvent faire des achats pour quelqu’un) lisent cette offre sans extraire la page. L’assistant d’un foyer interroge le nôtre par une action en lecture seule, après que son utilisateur a autorisé le contact.",
   "Rooftop solar, engineered for the whole street": "Le solaire en toiture, conçu pour toute la rue",
   "On your own": "Seul",
-  "In a group, from": "En groupe, dès",
   "You save up to": "Vous économisez jusqu’à",
   "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Par logement, pose comprise. L’achat seul est notre prix boutique ; l’offre signée ne fixe que les prix de groupe.",
   "← Back to the Accord demo": "← Retour à la démo Accord",
   "5 kWh": "5 kWh",
   "An agent can compare this signed offer with Sunmere’s. You set your limit on your own household page, never here.": "Un agent peut comparer cette offre signée à celle de Sunmere. Vous fixez votre limite sur votre propre page de foyer, jamais ici.",
-  "<1>Demo note:</1> this box counts sign-ups from this shop only, so it starts at 0. Joining puts you on a demo street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price.": "<1>Note de démo :</1> ce module ne compte que les inscriptions de cette boutique, il commence donc à 0. En rejoignant, vous arrivez dans une rue de démo qui compte déjà 19 intentions simulées : vous seriez la 20e, assez pour notre prix de £8,500."
+  "<1>Demo note:</1> you would join a street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price. This box counts this shop’s own sign-ups only, so it shows 0.": "<1>Note de démo :</1> vous rejoindriez une rue qui compte déjà 19 intentions simulées : vous seriez la 20e, assez pour notre prix de £8,500. Ce module ne compte que les inscriptions de cette boutique, il affiche donc 0.",
+  "Group price from": "Prix de groupe dès"
 };

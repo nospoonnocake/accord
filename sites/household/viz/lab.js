@@ -59,9 +59,9 @@ export function createLab(mount, {offer, prices, presets, format}) {
     const last = trace.steps[trace.steps.length - 1];
     mount.result.textContent = r.outcome === 'SETTLED'
       ? (r.size < approvals.length
-        ? t('SETTLED: {n} households at {price} each, and {left} left out because their conditions aren’t met.',
+        ? t('Settles: {n} households at {price} each, and {left} left out because their conditions aren’t met.',
           {n: r.size, price: format(r.price_minor), left: approvals.length - r.size})
-        : t('SETTLED: {n} households at {price} each.', {n: r.size, price: format(r.price_minor)}))
+        : t('Settles: {n} households at {price} each.', {n: r.size, price: format(r.price_minor)}))
       : !last ? t('NO DEAL: {n} households is below the supplier’s minimum of {minimum}.', {n: approvals.length, minimum: offer.min_group})
       : t('NO DEAL: tried every size from {from} down to {minimum}. At {n} households and {price}, only {accepting} accept both.',
         {from: approvals.length, minimum: offer.min_group, n: last.size, price: format(last.price_minor), accepting: last.qualifying.length});

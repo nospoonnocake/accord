@@ -6,7 +6,7 @@
   ]
  },
  {
-  "key": "<1>Demo note:</1> this box counts sign-ups from this shop only, so it starts at 0. Joining puts you on a demo street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price.",
+  "key": "<1>Demo note:</1> you would join a street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price. This box counts this shop’s own sign-ups only, so it shows 0.",
   "where": [
    "index.html"
   ]
@@ -54,7 +54,7 @@
   ]
  },
  {
-  "key": "In a group, from",
+  "key": "Group price from",
   "where": [
    "index.html"
   ]

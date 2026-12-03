@@ -364,7 +364,7 @@ function restore() {
   mode = 'published';
   working = structuredClone({offer: published.offer, entries: published.entries, coalitionId: published.coalitionId,
     settlement: published.settlement, relaySigner: published.relaySigner});
-  el('tamper-note').textContent = t('Showing the records exactly as the relay published them.');
+  el('tamper-note').textContent = t('Records: unedited, exactly as the relay published them.');
   el('restore').hidden = true;
   return check();
 }

@@ -31,11 +31,11 @@ export default {
   "Agents (AI assistants that can shop for someone) read this offer without scraping the page. A household’s assistant asks ours through a read-only action, after its own user allows the contact.": "Agenci (asystenci AI, którzy mogą robić zakupy za kogoś) czytają tę ofertę bez parsowania strony. Asystent gospodarstwa pyta naszego przez akcję tylko do odczytu, gdy jego użytkownik zezwoli na kontakt.",
   "Rooftop solar, engineered for the whole street": "Fotowoltaika dachowa zaprojektowana dla całej ulicy",
   "On your own": "Samodzielnie",
-  "In a group, from": "W grupie, od",
   "You save up to": "Oszczędzasz do",
   "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Za dom, z montażem. Zakup samodzielny to nasza cena sklepowa; podpisana oferta wycenia tylko grupy.",
   "← Back to the Accord demo": "← Wróć do demo Accord",
   "5 kWh": "5 kWh",
   "An agent can compare this signed offer with Sunmere’s. You set your limit on your own household page, never here.": "Agent może porównać tę podpisaną ofertę z ofertą Sunmere. Swój limit ustalasz na własnej stronie gospodarstwa, nigdy tutaj.",
-  "<1>Demo note:</1> this box counts sign-ups from this shop only, so it starts at 0. Joining puts you on a demo street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price.": "<1>Uwaga demo:</1> to pole liczy tylko zapisy z tego sklepu, więc zaczyna od 0. Dołączając, trafiasz na ulicę demo, która ma już 19 symulowanych deklaracji: byłbyś dwudziesty, co wystarcza do naszej ceny £8,500."
+  "<1>Demo note:</1> you would join a street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price. This box counts this shop’s own sign-ups only, so it shows 0.": "<1>Uwaga demo:</1> dołączysz do ulicy, która ma już 19 symulowanych deklaracji: byłbyś dwudziesty, co wystarcza do naszej ceny £8,500. To pole liczy tylko zapisy z tego sklepu, więc pokazuje 0.",
+  "Group price from": "Cena grupowa od"
 };

@@ -30,12 +30,12 @@ export default {
   "Can an AI assistant read this offer?": "Un assistant IA peut-il lire cette offre ?",
   "Yes. Agents (AI assistants that can shop for someone) read our signed offer straight from <1>offer.json</1>, and ask our own assistant through one read-only action described in <2>agent-manifest.json</2> and <3>agent-mcp.json</3>. They only make contact after their own user allows it.": "Oui. Les agents (des assistants IA qui peuvent faire des achats pour quelqu’un) lisent notre offre signée directement dans <1>offer.json</1>, et interrogent notre assistant par une seule action en lecture seule décrite dans <2>agent-manifest.json</2> et <3>agent-mcp.json</3>. Ils ne prennent contact qu’après l’accord de leur propre utilisateur.",
   "On your own": "Seul",
-  "In a group, from": "En groupe, dès",
   "You save up to": "Vous économisez jusqu’à",
   "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone.": "Sunmere pose des panneaux en toiture et une batterie domestique. Plus il y a de voisins inscrits, plus le prix baisse pour tout le monde.",
   "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Par logement, pose comprise. L’achat seul est notre prix boutique ; l’offre signée ne fixe que les prix de groupe.",
   "← Back to the Accord demo": "← Retour à la démo Accord",
   "An agent can compare this signed offer with Lumenfold’s. You set your limit on your own household page, never here.": "Un agent peut comparer cette offre signée à celle de Lumenfold. Vous fixez votre limite sur votre propre page de foyer, jamais ici.",
   "One square per home · dark squares mark a price drop": "Un carré par logement · les carrés foncés marquent une baisse de prix",
-  "<1>Demo note:</1> this box counts sign-ups from this shop only, so it starts at 0. Joining puts you on a demo street that already has 19 simulated pledges: past our 12-home price, and 11 short of £8,300.": "<1>Note de démo :</1> ce module ne compte que les inscriptions de cette boutique, il commence donc à 0. En rejoignant, vous arrivez dans une rue de démo qui compte déjà 19 intentions simulées : au-delà de notre prix pour 12 logements, et à 11 de £8,300."
+  "<1>Demo note:</1> you would join a street that already has 19 simulated pledges: past our 12-home price, and 11 short of £8,300. This box counts this shop’s own sign-ups only, so it shows 0.": "<1>Note de démo :</1> vous rejoindriez une rue qui compte déjà 19 intentions simulées : au-delà de notre prix pour 12 logements, et à 11 de £8,300. Ce module ne compte que les inscriptions de cette boutique, il affiche donc 0.",
+  "Group price from": "Prix de groupe dès"
 };

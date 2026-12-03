@@ -676,7 +676,7 @@
   ]
  },
  {
-  "key": "<1>Why not just count sign-ups?</1> Say 19 neighbours sign up, but five of them only at £8,500, the 20-home price. A counter would show “19 in at £8,900”. Only 14 accept £8,900, one short of the 15 that price needs. The rule checks every household’s own terms: no deal, and nobody is committed.",
+  "key": "<1>Why not just count sign-ups?</1> Say 19 neighbours sign up. A counter would show “19 in at £8,900”. But if five of them signed only at £8,500, the 20-home price, just 14 accept £8,900: one short of the 15 that price needs. The rule checks every household’s own terms: no deal, and nobody is committed.",
   "where": [
    "index.html"
   ]
@@ -901,19 +901,19 @@
   ]
  },
  {
-  "key": "Searches a public agent directory, fetches each supplier’s offer and checks its signature. No AI key needed.",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "See a venue booking a band →",
+  "key": "Searches a public agent directory, finds Lumenfold and Sunmere (both simulated) and checks each signed offer. No AI key needed.",
   "where": [
    "index.html"
   ]
  },
  {
   "key": "See it for yourself",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "See the gig demo →",
   "where": [
    "index.html"
   ]
@@ -4726,6 +4726,12 @@
   ]
  },
  {
+  "key": "Records: unedited, exactly as the relay published them.",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "Removed the last approval, as a relay hiding one would. Every remaining signature still verifies, but the result no longer matches. If a relay dropped an approval before settling, the result would be consistent, and only the omitted household’s signed acknowledgement would prove it.",
   "where": [
    "verify.js"
@@ -4782,12 +4788,6 @@
  },
  {
   "key": "Settles",
-  "where": [
-   "verify.js"
-  ]
- },
- {
-  "key": "Showing the records exactly as the relay published them.",
   "where": [
    "verify.js"
   ]
@@ -5211,15 +5211,16 @@
   ]
  },
  {
-  "key": "SETTLED: {n} households at {price} each, and {left} left out because their conditions aren’t met.",
+  "key": "Settles: {n} households at {price} each, and {left} left out because their conditions aren’t met.",
   "where": [
    "viz/lab.js"
   ]
  },
  {
-  "key": "SETTLED: {n} households at {price} each.",
+  "key": "Settles: {n} households at {price} each.",
   "where": [
-   "viz/lab.js"
+   "viz/lab.js",
+   "viz/scan.js"
   ]
  },
  {
@@ -5447,6 +5448,12 @@
   ]
  },
  {
+  "key": "result · matches the relay",
+  "where": [
+   "viz/scan.js"
+  ]
+ },
+ {
   "key": "SETTLED · {size} at {price}",
   "where": [
    "viz/scan.js"
@@ -5459,7 +5466,7 @@
   ]
  },
  {
-  "key": "Settles: {n} households at {price} each.",
+  "key": "settled size and price",
   "where": [
    "viz/scan.js"
   ]
@@ -5484,12 +5491,6 @@
  },
  {
   "key": "The relay’s claim of {size} at {price} does not follow from these records.",
-  "where": [
-   "viz/scan.js"
-  ]
- },
- {
-  "key": "the relay’s result matches",
   "where": [
    "viz/scan.js"
   ]

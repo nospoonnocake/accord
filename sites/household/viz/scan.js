@@ -276,7 +276,9 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       s('svg', {viewBox: '-7 -7 14 14', width: 14, height: 14, 'aria-hidden': 'true'}, s('circle', {r: 4.5, class: 'scan-dot ' + cls})), text)),
       // The hatched band is the group sizes below the supplier's smallest tier.
       h('li', null, s('svg', {viewBox: '0 0 14 14', width: 14, height: 14, 'aria-hidden': 'true'},
-        s('rect', {width: 14, height: 14, fill: `url(#${idPrefix}-hatch)`, class: 'scan-below'})), t('too small for any tier')));
+        s('rect', {width: 14, height: 14, fill: `url(#${idPrefix}-hatch)`, class: 'scan-below'})), t('too small for any tier')),
+      // The ringed point where the search stops: the settled size and price.
+      h('li', null, s('svg', {viewBox: '-7 -7 14 14', width: 14, height: 14, 'aria-hidden': 'true'}, s('circle', {r: 4.5, class: 'scan-legend-result'})), t('settled size and price')));
   }
 
   // ---- States ---------------------------------------------------------------------
@@ -369,7 +371,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       const flip = kx > W * 0.55;
       claimText.setAttribute('x', flip ? kx - 16 : kx + 16); claimText.setAttribute('y', claimDiffers ? ky + 26 : ky - (flip ? 17 : 14));
       claimText.setAttribute('text-anchor', flip ? 'end' : 'start');
-      claimText.textContent = claimDiffers ? t('relay claims {size} at {price}', {size: claimed.size, price: model.format(claimed.price_minor)}) : geo.narrow ? '' : t('the relay’s result matches');
+      claimText.textContent = claimDiffers ? t('relay claims {size} at {price}', {size: claimed.size, price: model.format(claimed.price_minor)}) : geo.narrow ? '' : t('result · matches the relay');
       claimLine.setAttribute('x1', kx); claimLine.setAttribute('y1', ky);
       claimLine.setAttribute('x2', claimDiffers ? cx : kx); claimLine.setAttribute('y2', claimDiffers ? cy : ky);
     }

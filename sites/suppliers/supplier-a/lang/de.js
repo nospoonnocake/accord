@@ -31,11 +31,11 @@ export default {
   "Agents (AI assistants that can shop for someone) read this offer without scraping the page. A household’s assistant asks ours through a read-only action, after its own user allows the contact.": "Agenten (KI-Assistenten, die für jemanden einkaufen können) lesen dieses Angebot, ohne die Seite auszulesen. Der Assistent eines Haushalts fragt unseren über eine Nur-Lese-Aktion, nachdem sein eigener Nutzer den Kontakt erlaubt hat.",
   "Rooftop solar, engineered for the whole street": "Solar auf dem Dach, geplant für die ganze Straße",
   "On your own": "Allein",
-  "In a group, from": "In der Gruppe, ab",
   "You save up to": "Sie sparen bis zu",
   "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Pro Haus, inklusive Montage. Der Einzelkauf ist unser Ladenpreis; das signierte Angebot gilt nur für Gruppen.",
   "← Back to the Accord demo": "← Zurück zur Accord-Demo",
   "5 kWh": "5 kWh",
   "An agent can compare this signed offer with Sunmere’s. You set your limit on your own household page, never here.": "Ein Agent kann dieses signierte Angebot mit dem von Sunmere vergleichen. Ihr Limit legen Sie auf Ihrer eigenen Haushaltsseite fest, nie hier.",
-  "<1>Demo note:</1> this box counts sign-ups from this shop only, so it starts at 0. Joining puts you on a demo street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price.": "<1>Demo-Hinweis:</1> Dieses Feld zählt nur Anmeldungen aus diesem Shop, es beginnt also bei 0. Wer beitritt, landet in einer Demo-Straße mit bereits 19 simulierten Vormerkungen: Sie wären das 20. Haus, genug für unseren Preis von £8,500."
+  "<1>Demo note:</1> you would join a street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price. This box counts this shop’s own sign-ups only, so it shows 0.": "<1>Demo-Hinweis:</1> Sie kämen in eine Straße mit bereits 19 simulierten Vormerkungen: Sie wären das 20. Haus, genug für unseren Preis von £8,500. Dieses Feld zählt nur die Anmeldungen dieses Shops, deshalb zeigt es 0.",
+  "Group price from": "Gruppenpreis ab"
 };

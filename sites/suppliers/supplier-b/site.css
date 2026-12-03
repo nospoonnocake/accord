@@ -214,3 +214,10 @@ h2 { line-height: 1.12; text-wrap: balance }
 .solar-hero { padding-left: max(1.25rem, calc((100% - 66rem) / 2 - .75rem)) }
 @media (max-width: 48rem) { .solar-hero { margin-inline: 1.25rem; padding: 0 1rem } }
 @media (max-width: 40rem) { section[aria-labelledby="offer-heading"] { padding: 1.2rem 0 1.4rem; background: none } }
+/* Critic round 25: the hero shares the 66rem column with the offer panel */
+@media (min-width: 48.01rem) {
+  .solar-hero { width: min(66rem, calc(100% - 2.5rem)) !important; margin: .75rem auto 0; padding-inline: 2rem }
+  .tally-hero { padding-right: 0 }
+}
+@media (max-width: 48rem) { .tally-hero svg { max-width: none } }
+@media (max-width: 40rem) { section[aria-labelledby="offer-heading"] .solo-compare > div:not(.save) { background: #d6ece0 } }

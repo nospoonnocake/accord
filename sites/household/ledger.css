@@ -639,8 +639,8 @@ main.verify { padding-top: 0 }
 .xr-truth[data-truth="private"] { font-style: normal }
 .xr-board .scan-controls { display: none }
 /* Dark mode: one navy family, a softer yellow band */
-:root[data-theme="dark"] { --page: #0f2033 }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #0f2033 } }
+:root[data-theme="dark"] { --page: #13263b }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page: #13263b } }
 :root[data-theme="dark"] .home .trust { --bandbg: #d9a531 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .trust { --bandbg: #d9a531 } }
 /* Header: the motion toggle is a quiet control */
@@ -1006,4 +1006,13 @@ body:has(main.verify) { --band: #071b2b }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scan-hatch-line { stroke: rgb(255 255 255 / .16) } }
 @media (max-width: 48rem) {
   .site .group-table #g-save { grid-column: 1 / -1; padding-top: .7rem; border-top: 1px solid var(--line) }
+}
+/* Critic round 25 */
+.scan-legend-result { fill: var(--cyan); stroke: var(--cyan); stroke-width: 1.5 }
+.verify .scan:not(.compact) .scan-stamp { display: none }
+.verify details.scan-table { margin-bottom: 2.5rem }
+.verify #report > h3 { margin: 2.5rem 0 .35rem; font-size: 1.35rem }
+.home .hero .eyebrow { text-wrap: balance }
+@media (max-width: 40rem) {
+  #lab-presets { grid-template-columns: 1fr }
 }
