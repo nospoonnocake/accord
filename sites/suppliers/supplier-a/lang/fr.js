@@ -32,10 +32,10 @@ export default {
   "Rooftop solar, engineered for the whole street": "Le solaire en toiture, conçu pour toute la rue",
   "On your own": "Seul",
   "You save up to": "Vous économisez jusqu’à",
-  "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Par logement, pose comprise. L’achat seul est notre prix boutique ; l’offre signée ne fixe que les prix de groupe.",
   "← Back to the Accord demo": "← Retour à la démo Accord",
   "5 kWh": "5 kWh",
   "An agent can compare this signed offer with Sunmere’s. You set your limit on your own household page, never here.": "Un agent peut comparer cette offre signée à celle de Sunmere. Vous fixez votre limite sur votre propre page de foyer, jamais ici.",
   "<1>Demo note:</1> you would join a street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price. This box counts this shop’s own sign-ups only, so it shows 0.": "<1>Note de démo :</1> vous rejoindriez une rue qui compte déjà 19 intentions simulées : vous seriez la 20e, assez pour notre prix de £8,500. Ce module ne compte que les inscriptions de cette boutique, il affiche donc 0.",
-  "Group price from": "Prix de groupe dès"
+  "Group price from": "Prix de groupe dès",
+  "Per home, installed. “On your own” is our price for a single home; the signed offer covers groups only.": "Par logement, pose comprise. « Seul » est notre prix pour un logement isolé ; l’offre signée ne couvre que les groupes."
 };

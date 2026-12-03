@@ -1016,3 +1016,10 @@ body:has(main.verify) { --band: #071b2b }
 @media (max-width: 40rem) {
   #lab-presets { grid-template-columns: 1fr }
 }
+/* Critic round 26 */
+.home .tour-shot:last-child img { -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent) }
+.verify .scan-legend { display: grid; grid-template-columns: repeat(3, max-content); gap: .35rem 2rem }
+.verify .scan-legend li:has(.scan-legend-result) { order: -1 }
+@media (max-width: 44rem) { .verify .scan-legend { grid-template-columns: 1fr } }
+.verify #report h3 + .explain { margin-top: .35rem }
+body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-path: inset(0 -100vmax -1px) }

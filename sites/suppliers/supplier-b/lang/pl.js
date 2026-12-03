@@ -32,10 +32,10 @@ export default {
   "On your own": "Samodzielnie",
   "You save up to": "Oszczędzasz do",
   "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone.": "Sunmere montuje panele dachowe i domowy magazyn energii. Im więcej sąsiadów się zapisze, tym niższa cena dla wszystkich.",
-  "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Za dom, z montażem. Zakup samodzielny to nasza cena sklepowa; podpisana oferta wycenia tylko grupy.",
   "← Back to the Accord demo": "← Wróć do demo Accord",
   "An agent can compare this signed offer with Lumenfold’s. You set your limit on your own household page, never here.": "Agent może porównać tę podpisaną ofertę z ofertą Lumenfold. Swój limit ustalasz na własnej stronie gospodarstwa, nigdy tutaj.",
   "One square per home · dark squares mark a price drop": "Jeden kwadrat na dom · ciemne kwadraty oznaczają spadek ceny",
   "<1>Demo note:</1> you would join a street that already has 19 simulated pledges: past our 12-home price, and 11 short of £8,300. This box counts this shop’s own sign-ups only, so it shows 0.": "<1>Uwaga demo:</1> dołączysz do ulicy, która ma już 19 symulowanych deklaracji: ponad naszą cenę dla 12 domów i o 11 mniej niż do £8,300. To pole liczy tylko zapisy z tego sklepu, więc pokazuje 0.",
-  "Group price from": "Cena grupowa od"
+  "Group price from": "Cena grupowa od",
+  "Per home, installed. “On your own” is our price for a single home; the signed offer covers groups only.": "Za dom, z montażem. „Samodzielnie” to nasza cena za pojedynczy dom; podpisana oferta obejmuje tylko grupy."
 };

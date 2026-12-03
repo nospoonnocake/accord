@@ -74,7 +74,7 @@
   <section id="tamper-section" aria-labelledby="tamper-heading" hidden>
     <p class="kicker">Part 2 · Try to cheat</p>
     <h2 id="tamper-heading">Try to cheat</h2>
-    <p>Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above should catch it. Nothing is sent to the relay.</p>
+    <p>Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above catch it. Nothing is sent to the relay.</p>
     <p class="watch"><b>Watch for</b>The result line above turns red, and one link in the evidence chain below breaks. Editing a signed record breaks its hash. Hiding one changes the inputs. Faking the result breaks the relay’s signature.</p>
     <div class="actions choices">
       <button data-tamper="price">Secretly edit a neighbour’s signed approval</button>
@@ -92,7 +92,6 @@
 
   <details class="more-scenarios" id="more-scenarios" open><summary><span>Part 3 · More scenarios</span> <small>A changed deal, community broadband, and a street you build</small></summary>
   <section id="part-changes" aria-labelledby="sc-heading">
-    <p class="kicker">When the deal changes</p>
     <h2 id="sc-heading">What happens when the deal changes?</h2>
     <p>A separate example, not your street. Twenty neighbours approve the same solar offer, but not on the same terms: 15 accept £8,900 in any group of 15 or more, and 5 joined only for £8,500 with all 20. Each case signs every record in your browser and settles it with the relay’s own code. Nothing is sent.</p>
     <div class="actions choices">
@@ -107,10 +106,9 @@
   </section>
 
   <section id="part-broadband" aria-labelledby="bb-heading">
-    <p class="kicker">Another deal</p>
     <h2 id="bb-heading">Same rule, different deal: community broadband</h2>
     <p>A fibre provider offers £33 a month per home if 25 join, and £28 if 40 join. The homes’ conditions conflict. This example signs every record in your browser and settles it with exactly the same code as the solar street.</p>
-    <p class="watch"><b>Watch for</b>With 38 homes, every group size fails. Two more homes don’t just join: they make the whole group of 40 work at £28.</p>
+    <p class="watch"><b>Watch for</b>With 38 homes, every group size fails. Add two more and the whole group of 40 settles at £28.</p>
     <div class="actions choices">
       <button id="bb-38">38 homes sign up</button>
       <button id="bb-40">40 homes sign up</button>
@@ -122,7 +120,6 @@
   </section>
 
   <section id="part-lab" aria-labelledby="lab-heading" class="lab">
-    <p class="kicker">Your own street</p>
     <h2 id="lab-heading">Change the street yourself</h2>
     <p>Set up groups of households with conflicting conditions for the same solar offer (£8,900 each at 15 or more, £8,500 at 20 or more), and watch the settlement rule decide. This is an unsigned what-if: nothing is sent, and it runs the same settlement function as the relay.</p>
     <div class="actions choices" id="lab-presets"></div>

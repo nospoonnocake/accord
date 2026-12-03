@@ -547,7 +547,7 @@
   ]
  },
  {
-  "key": "<1/> homes pledged, projected price per home",
+  "key": "<1/> homes pledged to Lumenfold’s offer, projected price per home",
   "where": [
    "index.html"
   ]
@@ -993,7 +993,7 @@
   ]
  },
  {
-  "key": "The same rule works for any deal that only works at volume: a gig that goes ahead once 40 fans sign up, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group basket to their own website with CrowdCheckout, a small checkout widget built on Accord.",
+  "key": "The same rule works for any deal that only works at volume: a gig that goes ahead once 40 fans sign up, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group offer to their own website with CrowdCheckout, a small widget built on Accord: the offer boxes on the Lumenfold and Sunmere pages are CrowdCheckout.",
   "where": [
    "index.html"
   ]
@@ -4001,7 +4001,7 @@
   ]
  },
  {
-  "key": "<1>Watch for</1>With 38 homes, every group size fails. Two more homes don’t just join: they make the whole group of 40 work at £28.",
+  "key": "<1>Watch for</1>With 38 homes, every group size fails. Add two more and the whole group of 40 settles at £28.",
   "where": [
    "verify.html"
   ]
@@ -4050,12 +4050,6 @@
  },
  {
   "key": "All 20 approve",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Another deal",
   "where": [
    "verify.html"
   ]
@@ -4177,7 +4171,7 @@
   ]
  },
  {
-  "key": "Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above should catch it. Nothing is sent to the relay.",
+  "key": "Play a dishonest relay or website. Each button edits a copy in this browser, and the checks above catch it. Nothing is sent to the relay.",
   "where": [
    "verify.html"
   ]
@@ -4286,19 +4280,7 @@
   ]
  },
  {
-  "key": "When the deal changes",
-  "where": [
-   "verify.html"
-  ]
- },
- {
   "key": "Your browser re-checked every signature and re-ran the rule itself: nine checks, all of which must pass.",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Your own street",
   "where": [
    "verify.html"
   ]

@@ -135,3 +135,6 @@ crowd-checkout { --cc-line: #9ea3ad }
 .solar-hero h1 { font-size: clamp(2.4rem, 4.2vw, 3.6rem); text-wrap: balance }
 .solar-hero { padding-bottom: 1.5rem }
 crowd-checkout { --cc-card: #f4f5f8 }
+/* Critic round 26: a crisp offer box with a black rule; a larger drawing on phones */
+crowd-checkout { --cc-card: #fff; display: block; border-top: 3px solid #0b0d12 }
+@media (max-width: 40rem) { .array-art { max-width: 18rem } }

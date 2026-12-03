@@ -221,3 +221,5 @@ h2 { line-height: 1.12; text-wrap: balance }
 }
 @media (max-width: 48rem) { .tally-hero svg { max-width: none } }
 @media (max-width: 40rem) { section[aria-labelledby="offer-heading"] .solo-compare > div:not(.save) { background: #d6ece0 } }
+/* Critic round 26: the tally caption keeps to the grid's width */
+@media (min-width: 48.01rem) { .tally-hero > * { max-width: 26rem; margin-left: auto !important } }
