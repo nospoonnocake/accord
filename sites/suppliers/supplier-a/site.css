@@ -155,3 +155,4 @@ crowd-checkout { --cc-card: #fff; display: block; border-top: 3px solid #0b0d12 
 /* Critic round 14: the note's bar is blue, apart from the box's black top rule. */
 .box-note { border-left-color: #1f45ff }
 .box-note + crowd-checkout { margin-top: 1.25rem }
+@media (min-width: 60rem) { section[aria-labelledby="offer-heading"] > .solo { margin-top: 1.25rem } }

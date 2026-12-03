@@ -36,6 +36,6 @@ export default {
   "One square per home · dark squares mark a price drop": "Jeden kwadrat na dom · ciemne kwadraty oznaczają spadek ceny",
   "Group price from": "Cena grupowa od",
   "Per home, installed. “On your own” is our price for a single home; the signed offer covers groups only.": "Za dom, z montażem. „Samodzielnie” to nasza cena za pojedynczy dom; podpisana oferta obejmuje tylko grupy.",
-  "An agent can compare this signed offer with Lumenfold’s. You set your private budget on your own household page; this site never sees it.": "Agent może porównać tę podpisaną ofertę z ofertą Lumenfold. Swój prywatny budżet ustalasz na własnej stronie gospodarstwa; ta strona nigdy go nie widzi.",
-  "<1>Demo note:</1> joining opens a separate demo street for this offer, with 19 simulated pledges. You would be the 20th: past our 12-home price, and 10 short of £8,300. Those 19 are on the street, not in the box below.": "<1>Uwaga demo:</1> dołączenie otwiera osobną ulicę demo dla tej oferty, z 19 symulowanymi deklaracjami. Byłbyś 20.: ponad naszą cenę dla 12 domów i o 10 mniej niż do £8,300. Tych 19 jest na ulicy, nie w polu poniżej."
+  "<1>Demo note:</1> joining opens a separate demo street for this offer, with 19 simulated pledges. You would be the 20th: past our 12-home price, and 10 short of £8,300. Those 19 are on the street, not in the box below.": "<1>Uwaga demo:</1> dołączenie otwiera osobną ulicę demo dla tej oferty, z 19 symulowanymi deklaracjami. Byłbyś 20.: ponad naszą cenę dla 12 domów i o 10 mniej niż do £8,300. Tych 19 jest na ulicy, nie w polu poniżej.",
+  "An agent can compare this signed offer with Lumenfold’s.": "Agent może porównać tę podpisaną ofertę z ofertą Lumenfold."
 };

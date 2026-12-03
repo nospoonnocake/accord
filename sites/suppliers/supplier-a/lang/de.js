@@ -36,6 +36,6 @@ export default {
   "5 kWh": "5 kWh",
   "Group price from": "Gruppenpreis ab",
   "Per home, installed. “On your own” is our price for a single home; the signed offer covers groups only.": "Pro Haus, inklusive Montage. „Allein“ ist unser Preis für ein einzelnes Haus; das signierte Angebot gilt nur für Gruppen.",
-  "An agent can compare this signed offer with Sunmere’s. You set your private budget on your own household page; this site never sees it.": "Ein Agent kann dieses signierte Angebot mit dem von Sunmere vergleichen. Ihr privates Budget legen Sie auf Ihrer eigenen Haushaltsseite fest; diese Website sieht es nie.",
-  "<1>Demo note:</1> joining opens a demo street for this offer, with 19 simulated pledges. You would be the 20th: enough for our £8,500 price. Those 19 are on the street, not in the box below.": "<1>Demo-Hinweis:</1> Beitreten öffnet eine Demo-Straße für dieses Angebot mit 19 simulierten Vormerkungen. Sie wären das 20. Haus: genug für unseren Preis von £8,500. Diese 19 liegen in der Straße, nicht im Feld unten."
+  "<1>Demo note:</1> joining opens a demo street for this offer, with 19 simulated pledges. You would be the 20th: enough for our £8,500 price. Those 19 are on the street, not in the box below.": "<1>Demo-Hinweis:</1> Beitreten öffnet eine Demo-Straße für dieses Angebot mit 19 simulierten Vormerkungen. Sie wären das 20. Haus: genug für unseren Preis von £8,500. Diese 19 liegen in der Straße, nicht im Feld unten.",
+  "An agent can compare this signed offer with Sunmere’s.": "Ein Agent kann dieses signierte Angebot mit dem von Sunmere vergleichen."
 };

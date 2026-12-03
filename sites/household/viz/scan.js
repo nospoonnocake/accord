@@ -296,6 +296,8 @@ export function createScan({compact = false, tally: withTally = true, idPrefix =
     el.dataset.size = String(result.size);
     el.dataset.price = result.price_minor == null ? '' : String(result.price_minor);
     scrub.max = String(last);
+    // A search that settles at its first size has nothing to step through: no slider, no replay.
+    if (controls) controls.hidden = model.trace.steps.length <= 1;
 
     const {x, y} = geo;
     const fallbackPrice = model.tiers[0]?.price_minor;
@@ -395,6 +397,7 @@ export function createScan({compact = false, tally: withTally = true, idPrefix =
     }
     // A whole sentence of its own, added after the verdict when the relay's claim is false.
     const claimNote = falseClaim ? ' ' + t('The relay’s claim of {size} at {price} does not follow from these records.', {size: falseClaim.size, price: f(falseClaim.price_minor)}) : '';
+    if (result.outcome === 'SETTLED' && model.trace.steps.length === 1) return t('Settles at the first size tried: all {n} accept {price}, so the search stops there.', {n: result.size, price: f(result.price_minor)}) + claimNote;
     if (result.outcome === 'SETTLED') return t('Settles: {n} households at {price} each.', {n: result.size, price: f(result.price_minor)}) + claimNote;
     if (!model.trace.steps.length) return t('Fewer approvals than the offer’s minimum group of {minimum}, so no size can settle.', {minimum: model.offer.min_group}) + claimNote;
     return t('No deal. No group size from {from} down to {minimum} has enough households, so nobody is committed.', {from: n, minimum: model.offer.min_group}) + claimNote;

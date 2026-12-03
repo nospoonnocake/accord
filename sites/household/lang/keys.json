@@ -993,7 +993,7 @@
   ]
  },
  {
-  "key": "The same rule works for any deal that only works at volume: a gig that goes ahead once 40 fans sign up, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group offer to their own website with CrowdCheckout, a small widget built on Accord: the offer boxes on the Lumenfold and Sunmere pages are CrowdCheckout.",
+  "key": "The same rule works for any deal that only works at volume: a gig that goes ahead once 40 fans sign up, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group offer to their own website with a small widget built on Accord, CrowdCheckout: it is the offer box on the Lumenfold and Sunmere pages.",
   "where": [
    "index.html"
   ]
@@ -3117,6 +3117,12 @@
   ]
  },
  {
+  "key": "✓ Signed offer, checked in your browser",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "✓ this browser computes the same from the signed log",
   "where": [
    "street.js"
@@ -3539,7 +3545,7 @@
   ]
  },
  {
-  "key": "Sold and installed by {supplier} · signed offer, checked in your browser",
+  "key": "Sold and installed by {supplier}",
   "where": [
    "street.js"
   ]
@@ -3995,7 +4001,7 @@
   ]
  },
  {
-  "key": "<1>An example street, not yours.</1> Its records are read from the relay, not written. Your own street’s receipt links here with its own records.",
+  "key": "<1>An example street, not yours.</1> This page only reads its records. Your own street’s receipt links here with its own records.",
   "where": [
    "verify.html"
   ]
@@ -4250,12 +4256,6 @@
   ]
  },
  {
-  "key": "The four steps at the top of the page, run as nine checks in this browser. All must pass.",
-  "where": [
-   "verify.html"
-  ]
- },
- {
   "key": "The relay is the server that collects everyone’s signed records and announces the result. This page recomputes that result in your browser as it opens. Then try to cheat, and watch verification fail.",
   "where": [
    "verify.html"
@@ -4263,6 +4263,12 @@
  },
  {
   "key": "This page opens on a street the relay settled earlier: 19 simulated neighbours and a simulated 20th home, settled at £8,500, checked below in this browser.",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "Those four steps ran as nine checks in this browser when the page opened. All nine must pass.",
   "where": [
    "verify.html"
   ]
@@ -5473,6 +5479,12 @@
  },
  {
   "key": "settled size and price",
+  "where": [
+   "viz/scan.js"
+  ]
+ },
+ {
+  "key": "Settles at the first size tried: all {n} accept {price}, so the search stops there.",
   "where": [
    "viz/scan.js"
   ]

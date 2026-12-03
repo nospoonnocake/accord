@@ -650,8 +650,8 @@ async function openStreet() {
   const upcoming = tiers.find((tier) => tier.min_group > count);
   const more = upcoming ? upcoming.min_group - count : 0;
   el('offer-heading').textContent = data(offer.package.description);
-  // A no-break space keeps the dot on the first line when the note wraps.
-  el('pdp-by').textContent = t('Sold and installed by {supplier} · signed offer, checked in your browser', {supplier: data(offer.supplier.name)}).replace(' · ', '\u00a0· ');
+  el('pdp-by').replaceChildren(t('Sold and installed by {supplier}', {supplier: data(offer.supplier.name)}),
+    h('span', {class: 'pdp-signed', text: t('✓ Signed offer, checked in your browser')}));
   el('pdp-price').textContent = coalition.offers[0].projection?.price_minor == null ? '' : poundsApprox(coalition.offers[0].projection.price_minor);
   el('pdp-terms').textContent = t('per home, with the {n} homes pledged so far', {n: count});
   el('offer-lede').textContent = t('The package costs less the more homes on a street buy it together. Join the group on your street: if enough neighbours join, every home in it pays the lower price.');

@@ -1079,3 +1079,15 @@ body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-p
 @media (max-width: 40rem) { .home .tour-shot img { object-view-box: inset(0 38% 38% 0) } }
 @media (max-width: 48rem) { .site .group-table #g-save { padding-top: .8rem; border-top: 1px solid var(--line) } }
 .site .pdp-by { text-wrap: balance }
+/* Critic round 32: the signed-offer line sits on its own under the seller. */
+.site .pdp-signed { display: block; margin-top: .15rem; color: var(--good, #2f6b3f); font-weight: 600; font-size: .92rem }
+/* Critic round 32 (design): notes under How it works keep the three-column rhythm; a tidier result block. */
+@media (min-width: 60.01rem) {
+  .home .how { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  .home .how .how-after:first-of-type { grid-column: span 2 }
+}
+.verify h2 + .explain { margin-top: .6rem }
+.verify #report-section { border-top: 0; padding-top: 0; margin-top: 2.2rem }
+.verify #report-head .verdict { text-wrap: pretty }
+.verify .scan-legend { margin-top: 1.2rem; padding-top: .7rem; border-top: 1px solid var(--line) }
+.verify .scan-controls { margin-top: 1rem }
