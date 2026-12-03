@@ -1045,3 +1045,15 @@ body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-p
 .site .group-table .g-join small { font-size: .78rem }
 .home .tour-shot img { box-shadow: none; border: 1px solid var(--line) }
 @media (max-width: 40rem) { .home .tour-shot b { font-size: 1.05rem } }
+/* Critic round 29 */
+.watch b { display: block; margin: 0 0 .15rem }
+@media (max-width: 40rem) { .home header > span:not(.brand) { display: none } }
+@media (min-width: 60.01rem) { .trust-points b { display: flex; align-items: flex-end } }
+.more-scenarios > summary::after { align-self: start; margin-top: .15em }
+@media (max-width: 40rem) {
+  .lab-row { display: grid; grid-template-columns: 1fr 1fr }
+  .lab-row :is(input, select) { width: 100% }
+  .lab-row label:nth-of-type(3) { grid-column: 1 / -1 }
+  .lab-row label:nth-of-type(3) input { width: calc(50% - .5rem) }
+}
+@media (max-width: 48rem) { .site .group-table #g-save { border-top: 0; padding-top: 0 } }

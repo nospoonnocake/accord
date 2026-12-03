@@ -108,7 +108,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
     if (!model) return;
     measure();
     const narrow = W < 480;
-    const m = {l: narrow ? 60 : 76, r: 22, t: compact ? 34 : narrow ? 42 : 66, b: 36};
+    const m = {l: narrow ? 60 : 76, r: 22, t: compact ? 34 : narrow ? 30 : 66, b: 36};
     const [lo, hi] = model.xDomain;
     const x = (v) => m.l + (v - lo) / Math.max(1, hi - lo) * (W - m.l - m.r);
     const ys = model.yValues;

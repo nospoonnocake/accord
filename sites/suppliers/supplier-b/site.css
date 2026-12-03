@@ -236,3 +236,6 @@ h2 { line-height: 1.12; text-wrap: balance }
 /* Critic round 28: a lighter tally outline; a smaller tally on phones */
 .tally-hero .tile { stroke-width: 1.5 }
 @media (max-width: 40rem) { .tally-hero svg { max-width: 18rem } }
+/* Critic round 29: captions break evenly */
+.eyebrow, .tally-hero .tally-label { text-wrap: balance }
+@media (max-width: 40rem) { .eyebrow, .tally-hero .tally-label { letter-spacing: .07em } }

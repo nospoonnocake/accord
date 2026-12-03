@@ -34,8 +34,8 @@ export default {
   "You save up to": "Oszczędzasz do",
   "← Back to the Accord demo": "← Wróć do demo Accord",
   "5 kWh": "5 kWh",
-  "<1>Demo note:</1> you would join a street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price. This box counts this shop’s own sign-ups only, so it shows 0.": "<1>Uwaga demo:</1> dołączysz do ulicy, która ma już 19 symulowanych deklaracji: byłbyś dwudziesty, co wystarcza do naszej ceny £8,500. To pole liczy tylko zapisy z tego sklepu, więc pokazuje 0.",
   "Group price from": "Cena grupowa od",
   "Per home, installed. “On your own” is our price for a single home; the signed offer covers groups only.": "Za dom, z montażem. „Samodzielnie” to nasza cena za pojedynczy dom; podpisana oferta obejmuje tylko grupy.",
-  "An agent can compare this signed offer with Sunmere’s. You set your private budget on your own household page; this site never sees it.": "Agent może porównać tę podpisaną ofertę z ofertą Sunmere. Swój prywatny budżet ustalasz na własnej stronie gospodarstwa; ta strona nigdy go nie widzi."
+  "An agent can compare this signed offer with Sunmere’s. You set your private budget on your own household page; this site never sees it.": "Agent może porównać tę podpisaną ofertę z ofertą Sunmere. Swój prywatny budżet ustalasz na własnej stronie gospodarstwa; ta strona nigdy go nie widzi.",
+  "<1>Demo note:</1> joining opens a demo street for this offer, with 19 simulated pledges. You would be the 20th: enough for our £8,500 price. This box counts this shop’s own sign-ups only, so it shows 0.": "<1>Uwaga demo:</1> dołączenie otwiera ulicę demo dla tej oferty, z 19 symulowanymi deklaracjami. Byłbyś 20.: to wystarczy do naszej ceny £8,500. To pole liczy tylko zapisy z tego sklepu, więc pokazuje 0."
 };
