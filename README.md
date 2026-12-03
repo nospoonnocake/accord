@@ -84,6 +84,8 @@ A raid needs 40 players, at least 4 of them healers. 39 simulated players have s
 - **As damage:** 40 people have said yes, and there is no raid. It is still a healer short, and nobody is committed.
 - **As a healer:** the raid is on, and anyone can check why.
 
+[![The raid organiser’s page: “Forty players. Four healers. Or nobody goes.” beside a player at a monitor showing an invented fantasy game. 39 simulated players have said yes, “Healer” is chosen, and the page says “The raid is on: 40 players, 4 of them healers.”](sites/images/accord-raid.png)](https://accord-raid.pages.dev/)
+
 A poll would say “40 yes” both times. The organiser’s page publishes a signed call with no price in it, and you sign your role and conditions on your own page. From there it is the same receipt, withdrawal, public log and verifier as the solar street. The group and the game are invented. Roles are self-declared, and Accord settles who agreed, not who turned up. This is the raid the [agent page](https://accord-household.pages.dev/agent/) joins for you. ([Site](sites/raid/), [rules R3a and R6](protocol/semantics.md).)
 
 ## What you could build on it
