@@ -2,7 +2,7 @@
 
 A drop-in group basket for a vendor's own website, built on the [Accord Coalition Protocol](../../README.md).
 
-Some prices only work at volume: a private gig, a bulk order, a seat-based service sold to enterprises. CrowdCheckout lets a vendor offer that price to a group of individuals instead. The vendor publishes a signed offer with price tiers by group size and a deadline. People, or their agents, join. If enough join by the deadline, everyone in the group pays the best price the group reached. If not, nobody is committed.
+Some prices only work at volume: a private gig, a bulk order, a seat-based service sold to enterprises. CrowdCheckout lets a vendor offer that price to a group of individuals instead. The vendor publishes a signed offer with price tiers by group size and a deadline. People, or their agents, join. If enough join by the deadline, everyone in the group is committed at the best price the group reached. If not, nobody is. Version 0.1 records the commitment; it doesn’t take payment.
 
 **Try it:** [Larkspur Hall](https://accord-venue.pages.dev/), a simulated venue: £120 each once 40 people join, £95 at 60.
 

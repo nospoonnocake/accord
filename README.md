@@ -4,7 +4,7 @@
 
 > **When AI agents act for different people, those people should be able to agree on something together without handing a platform, a broker or a model more than the terms they chose to sign.**
 
-**Accord is an open protocol for that: a commitment layer for agents on independent websites.** Each person signs a conditional commitment (“I’m in at up to £8,500 if at least 20 join”), a neutral relay only keeps the signed records, and a fixed rule that anyone can rerun decides who is in.
+**Accord is an open protocol for that: a commitment layer for agents on independent websites.** Each person signs a conditional commitment (“I’m in at up to £8,500 if at least 20 join”), a relay only keeps the signed records, and a fixed rule that anyone can rerun decides who is in.
 
 **Agents discover opportunities. People authorise commitments. Accord verifies agreements.**
 
@@ -12,7 +12,7 @@
 
 ## Why Accord is different
 
-Agents usually act for one person. Agreements between many people usually run through a middleman: a platform or organiser who sees everyone’s limits, decides the outcome and asks to be trusted. Accord removes that middleman. Each person’s limit stays on their own device, only the condition they accept is published, and anyone can recompute the outcome from the signed records. When conditions conflict (one will pay £8,900, another only £8,500, a third joins only if 20 homes do), Accord settles the largest group that satisfies everyone included, or there’s no deal.
+Agents usually act for one person. Agreements between many people usually run through a middleman: a platform or organiser who sees everyone’s limits, decides the outcome and asks to be trusted. With Accord, no middleman makes that decision. Each person’s limit stays on their own device, only the condition they accept is published, and anyone can recompute the outcome from the signed records. When conditions conflict (one will pay £8,900, another only £8,500, a third joins only if 20 homes do), Accord settles the largest group that satisfies everyone included, or there’s no deal.
 
 **The first demonstration is neighbourhood solar.** With 19 simulated households, the projected price is £8,900 per installation. Join as the twentieth and it drops to £8,500. Your exact budget stays in a private field in your browser, and you decide whether to approve the advertised price and group size. The same code settles a community broadband deal. Version 0.1 covers agreements where each commitment depends on how many others join, on terms you can state as numbers: group orders, community energy tariffs, shared bookings.
 
