@@ -29,20 +29,23 @@ for (const offer of log.entries.filter((e) => e.record.type === "accord.offer").
   console.log(`\nOffer ${offer.offer_id} from ${offer.supplier.name}`);
   report(await verifyRecord(offer), `offer signature (supplier key ${offer.signer})`);
 
-  const entries = log.entries.filter((e) => e.record.type === "accord.approval" && e.record.offer_id === offer.offer_id);
+  const entries = log.entries.filter(({ record }) => ["accord.approval", "accord.withdrawal"].includes(record.type) && record.offer_id === offer.offer_id);
   let acksOk = true;
   for (const { record, received_at, seq, ack } of entries) {
     acksOk &&= ack.signer === relaySigner && ack.coalition_id === id && ack.seq === seq && ack.received_at === received_at &&
       ack.record_hash === (await sha256(canonicalize(record))) && (await verifyRecord(ack));
   }
-  report(acksOk, `${entries.length} approvals match the relay's signed acknowledgements`);
+  report(acksOk, `${entries.length} approvals and withdrawals match the relay's signed acknowledgements`);
 
   const computed = await verifyAndSettle(offer, entries.map(({ record, received_at }) => ({ record, received_at })), { coalitionId: id });
   if (computed.outcome === "INVALID_OFFER") {
     report(false, `the offer is invalid: ${computed.errors.join("; ")}`);
     continue;
   }
-  report(computed.rejected.length === 0, `${entries.length - computed.rejected.length} of ${entries.length} approvals are valid and signed for this coalition`);
+  // Withdrawn and replayed approvals are valid records that no longer count; anything else is a fault.
+  const superseded = computed.rejected.filter((r) => ["withdrawn", "replayed"].includes(r.reason)).length;
+  const faulty = computed.rejected.length - superseded;
+  report(faulty === 0, `${entries.length - faulty} of ${entries.length} records are valid and signed for this coalition${superseded ? ` (${superseded} withdrawn or replaced)` : ""}`);
 
   const published = log.settlements.find((s) => s.offer_id === offer.offer_id);
   if (!published) {

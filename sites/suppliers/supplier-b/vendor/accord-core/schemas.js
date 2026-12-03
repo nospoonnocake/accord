@@ -29,6 +29,20 @@ const defs = {
   version: { const: "0.1" },
   simulated: { type: "boolean", description: "True for demo households; part of the signed record" },
   label: { type: "string", minLength: 1, maxLength: 80 },
+  role: { $ref: "#/$defs/shortId" },
+  needs: {
+    type: "array",
+    minItems: 1,
+    maxItems: 12,
+    description: "At least this many people in each named role",
+    items: {
+      type: "object",
+      required: ["role", "min"],
+      additionalProperties: false,
+      properties: { role: { $ref: "#/$defs/shortId" }, min: { $ref: "#/$defs/groupSize" } },
+    },
+  },
+  revision: { type: "integer", minimum: 1, maximum: 1000000, description: "Makes a changed record different from every earlier one, so going back to earlier terms isn't mistaken for a replay" },
 };
 
 const signed = {
@@ -54,7 +68,7 @@ function schema(name, title, description, properties, required) {
 
 export const SCHEMAS = {
   "accord.pledge": schema("pledge", "Accord pledge",
-    "A household's conditional commitment: in for this package if at least min_group join and the price is within its band. Reveals only the band maximum and min_group.",
+    "A household's conditional commitment: in for this package if at least min_group join and, where there is a price, it is within its band. Reveals only the band maximum, min_group and any role and needs.",
     {
       type: { const: "accord.pledge" },
       version: { $ref: "#/$defs/version" },
@@ -62,13 +76,16 @@ export const SCHEMAS = {
       package_id: { $ref: "#/$defs/shortId" },
       band_max_minor: { $ref: "#/$defs/minor" },
       min_group: { $ref: "#/$defs/groupSize" },
+      role: { $ref: "#/$defs/role" },
+      needs: { $ref: "#/$defs/needs" },
+      revision: { $ref: "#/$defs/revision" },
       simulated: { $ref: "#/$defs/simulated" },
       label: { $ref: "#/$defs/label" },
     },
-    ["type", "version", "coalition_id", "package_id", "band_max_minor", "min_group"]),
+    ["type", "version", "coalition_id", "package_id", "min_group"]),
 
   "accord.offer": schema("offer", "Accord supplier offer",
-    "A supplier's signed price tiers by group size. Not bound to a coalition. Prices must not rise as min_group grows (checked by validateOffer, which a schema can't express).",
+    "What someone signs to invite a group: the smallest group, and optionally price tiers by group size, roles, and how many of a role the group needs. Not bound to a coalition. validateOffer checks what a schema can't: prices must not rise as min_group grows, currency and tiers come together or not at all, and needs name listed roles.",
     {
       type: { const: "accord.offer" },
       version: { $ref: "#/$defs/version" },
@@ -104,13 +121,25 @@ export const SCHEMAS = {
         },
       },
       min_group: { $ref: "#/$defs/groupSize" },
+      roles: {
+        type: "array",
+        minItems: 1,
+        maxItems: 12,
+        items: {
+          type: "object",
+          required: ["id", "name"],
+          additionalProperties: false,
+          properties: { id: { $ref: "#/$defs/shortId" }, name: { type: "string", minLength: 1, maxLength: 40 } },
+        },
+      },
+      needs: { $ref: "#/$defs/needs" },
       issued_at: { $ref: "#/$defs/time" },
       expires_at: { $ref: "#/$defs/time" },
     },
-    ["type", "version", "offer_id", "supplier", "package", "currency", "tiers", "min_group", "expires_at"]),
+    ["type", "version", "offer_id", "supplier", "package", "min_group", "expires_at"]),
 
   "accord.approval": schema("approval", "Accord approval",
-    "A household's acceptance of one offer: buy at up to max_price_minor if at least min_group households confirm by expires_at. Never contains the private ceiling.",
+    "One person's acceptance of one offer: in if at least min_group confirm by expires_at, at up to max_price_minor where the offer has prices, in the named role where it has roles, and only with the role counts in needs. Never contains the private ceiling.",
     {
       type: { const: "accord.approval" },
       version: { $ref: "#/$defs/version" },
@@ -119,10 +148,23 @@ export const SCHEMAS = {
       expires_at: { $ref: "#/$defs/time" },
       max_price_minor: { $ref: "#/$defs/minor" },
       min_group: { $ref: "#/$defs/groupSize" },
+      role: { $ref: "#/$defs/role" },
+      needs: { $ref: "#/$defs/needs" },
+      revision: { $ref: "#/$defs/revision" },
       simulated: { $ref: "#/$defs/simulated" },
       label: { $ref: "#/$defs/label" },
     },
-    ["type", "version", "coalition_id", "offer_id", "expires_at", "max_price_minor", "min_group"]),
+    ["type", "version", "coalition_id", "offer_id", "expires_at", "min_group"]),
+
+  "accord.withdrawal": schema("withdrawal", "Accord withdrawal",
+    "A household leaves one offer in one coalition before it closes. Final for the signing key: none of its pledges or approvals for that offer count, whatever their order in the log.",
+    {
+      type: { const: "accord.withdrawal" },
+      version: { $ref: "#/$defs/version" },
+      coalition_id: { $ref: "#/$defs/shortId" },
+      offer_id: { $ref: "#/$defs/shortId" },
+    },
+    ["type", "version", "coalition_id", "offer_id"]),
 
   "accord.ack": schema("ack", "Accord relay acknowledgement",
     "The relay's signed receipt for one record: proof that the relay had it at received_at.",
@@ -145,7 +187,7 @@ export const SCHEMAS = {
       offer_id: { $ref: "#/$defs/shortId" },
       outcome: { enum: ["SETTLED", "NO_DEAL"] },
       size: { type: "integer", minimum: 0 },
-      price_minor: { type: ["integer", "null"], minimum: 1 },
+      price_minor: { type: ["integer", "null"], minimum: 1, description: "null when there is no deal, or when the offer has no prices" },
       included: { type: "array", items: { $ref: "#/$defs/b64id" }, maxItems: 100000 },
       inputs_hash: { $ref: "#/$defs/b64id" },
       deadline: { enum: ["expiry", "demo_close"] },

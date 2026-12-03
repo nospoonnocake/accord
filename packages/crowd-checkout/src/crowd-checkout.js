@@ -16,7 +16,9 @@
 //   relay    the Accord relay (default: the public demo relay)
 //   join     the buyer's join page (default: the Accord household site's /join)
 //   demo     present: Join opens a demo group with simulated members, which the visitor
-//            completes, instead of the real basket
+//            completes, instead of the real basket. Give it that group's size (demo="59")
+//            to show the basket as the visitor will find it, labelled as simulated
+//   crowd    present: draw one figure per place up to the last tier (200 at most), not a bar
 //   chart    present: also draw joins over time
 //   one, many   what one buyer is called (default "person", "people")
 //   locale   for numbers, money and dates (default: the page's lang)
@@ -24,9 +26,11 @@
 // Style it with CSS custom properties on the element: --cc-accent, --cc-on-accent, --cc-ink,
 // --cc-muted, --cc-line, --cc-card, --cc-good, --cc-font, --cc-radius.
 
-import { DEFAULT_JOIN, DEFAULT_RELAY, basketView, joinUrl, joinsOverTime, readBasket } from "./basket.js";
+import { DEFAULT_JOIN, DEFAULT_RELAY, basketView, demoSummary, joinUrl, joinsOverTime, readBasket } from "./basket.js";
 
 const REFRESH_MS = 30_000;
+const CROWD_MAX = 200;
+const CROWD_COLUMNS = 20;
 const SVG = "http://www.w3.org/2000/svg";
 
 // Internal custom properties are named --cc_* so a page that sets --cc-line: var(--line) (its
@@ -50,6 +54,9 @@ h3 { margin: .15rem 0 .2rem; font-size: 1.25rem; line-height: 1.25 }
 .bar { position: relative; height: .7rem; border-radius: 1rem; background: color-mix(in srgb, var(--cc_line) 60%, transparent); overflow: hidden }
 .bar > span { position: absolute; inset: 0 auto 0 0; background: var(--cc_a); border-radius: inherit; transition: width .4s }
 @media (prefers-reduced-motion: reduce) { .bar > span { transition: none } }
+.crowd { margin: .2rem 0 0 }
+.crowd .in { fill: var(--cc_a) } .crowd .free { fill: none; stroke: var(--cc_muted); stroke-width: 1; opacity: .55 }
+.crowd .you { fill: none; stroke: var(--cc_a); stroke-width: 1.6; stroke-dasharray: 2.4 1.8 }
 ul { list-style: none; margin: 1rem 0; padding: 0; display: grid; gap: .4rem }
 li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem 1rem; padding: .55rem .7rem; border: 1px solid var(--cc_line); border-radius: calc(var(--cc_r) * .7) }
 li b { font-size: 1.05rem }
@@ -86,7 +93,7 @@ function svg(tag, attributes = {}) {
 }
 
 export class CrowdCheckout extends HTMLElement {
-  static observedAttributes = ["offer", "signer", "relay", "join", "demo", "chart", "one", "many", "locale"];
+  static observedAttributes = ["offer", "signer", "relay", "join", "demo", "crowd", "chart", "one", "many", "locale"];
 
   constructor() {
     super();
@@ -135,8 +142,18 @@ export class CrowdCheckout extends HTMLElement {
     this.state = state;
     this.draw(state);
     this.dispatchEvent(new CustomEvent("crowd-checkout:update", { bubbles: true, composed: true,
-      detail: state.error || !state.check?.ok ? { ok: false } : { ok: true, ...basketView(state.offer, state.summary) } }));
+      detail: state.error || !state.check?.ok ? { ok: false } : { ok: true, ...basketView(state.offer, this.summaryFor(state)) } }));
     return state;
+  }
+
+  /** How many simulated members the page says the demo group starts with, or null. */
+  get demoSize() {
+    const size = this.getAttribute("demo");
+    return size && /^[1-9]\d{0,2}$/.test(size) ? Number(size) : null;
+  }
+
+  summaryFor(state) {
+    return this.demoSize ? demoSummary(state.offer, this.demoSize) : state.summary;
   }
 
   draw(state) {
@@ -160,12 +177,13 @@ export class CrowdCheckout extends HTMLElement {
       return;
     }
 
-    const view = basketView(offer, state.summary);
+    const view = basketView(offer, this.summaryFor(state));
+    const simulated = this.demoSize;
     const goal = view.next ?? view.tiers.at(-1);
     const shownPrice = view.price ?? view.tiers[0].price_minor;
     const demo = this.hasAttribute("demo");
     const parts = [
-      node("p", { class: "kicker", text: "Group offer · signature checked in your browser" }),
+      node("p", { class: "kicker", text: `${simulated ? "Demo group" : "Group offer"} · signature checked in your browser` }),
       node("h3", { text: offer.package.description }),
       node("p", { class: "from", text: `from ${offer.supplier.name}` }),
       node("p", { class: "price" }, money(shownPrice, offer.currency), node("small", { text: ` per ${one}${view.price ? "" : `, once ${view.tiers[0].min_group} join`}` })),
@@ -176,10 +194,16 @@ export class CrowdCheckout extends HTMLElement {
         ? "The group's progress can't be read right now. The offer above is still checked."
         : "The group hasn't opened yet." }));
     } else {
-      const bar = node("span");
-      bar.style.width = `${Math.min(100, (view.count / goal.min_group) * 100)}%`;
-      parts.push(node("p", { class: "count", text: `${people(view.count)} joined so far` }),
-        node("div", { class: "bar", role: "img", "aria-label": `${view.count} of ${goal.min_group}` }, bar));
+      const places = view.tiers.at(-1).min_group;
+      parts.push(node("p", { class: "count", text: simulated
+        ? `${simulated} simulated ${simulated === 1 ? one : many} joined so far` : `${people(view.count)} joined so far` }));
+      if (this.hasAttribute("crowd") && places <= CROWD_MAX) {
+        parts.push(this.crowd(view.count, places));
+      } else {
+        const bar = node("span");
+        bar.style.width = `${Math.min(100, (view.count / goal.min_group) * 100)}%`;
+        parts.push(node("div", { class: "bar", role: "img", "aria-label": `${view.count} of ${goal.min_group}` }, bar));
+      }
     }
 
     parts.push(node("ul", { "aria-label": "Price tiers" }, ...view.tiers.map((tier) => node("li", { class: tier.reached ? "reached" : null },
@@ -200,17 +224,30 @@ export class CrowdCheckout extends HTMLElement {
           : `${view.next.need} more and the deal is on at ${money(view.next.price_minor, offer.currency)} each.` }));
       }
       parts.push(node("a", { class: "join", part: "join", href: joinUrl(this.getAttribute("join") || DEFAULT_JOIN,
-        { offer_id: offer.offer_id, hash: check.hash, demo }), text: demo ? "Try joining (demo group)" : "Join the group" }));
+        { offer_id: offer.offer_id, hash: check.hash, demo }), text: simulated ? `Join as number ${simulated + 1}` : demo ? "Try joining (demo group)" : "Join the group" }));
       parts.push(node("p", { class: "note", text: `Nobody pays unless at least ${offer.min_group} join by ${date(view.closesAt)}. ` +
         "You choose the most you'd pay on your own page; this site never sees it." }));
     }
 
-    if (this.hasAttribute("chart") && state.log && joinsOverTime(state.log).length) parts.push(this.chart(joinsOverTime(state.log), goal.min_group));
+    if (this.hasAttribute("chart") && !simulated && state.log && joinsOverTime(state.log).length) parts.push(this.chart(joinsOverTime(state.log), goal.min_group));
 
     const meta = node("p", { class: "meta" }, `Offer ${offer.offer_id} · hash ${check.hash.slice(0, 12)}…`);
-    if (state.logUrl) meta.append(" · ", node("a", { href: state.logUrl, text: "public record" }));
+    if (state.logUrl) meta.append(" · ", node("a", { href: state.logUrl, text: simulated ? "the real group's public record" : "public record" }));
     parts.push(meta);
     this.body.replaceChildren(...parts);
+  }
+
+  /** One figure per place up to the last tier: joined, the next one to join, and still free. */
+  crowd(count, places) {
+    const cell = 16, row = 21, columns = Math.min(CROWD_COLUMNS, places);
+    const figure = svg("svg", { class: "crowd", viewBox: `0 0 ${columns * cell} ${Math.ceil(places / columns) * row}`, role: "img",
+      "aria-label": `${Math.min(count, places)} of ${places} places taken` });
+    for (let i = 0; i < places; i++) {
+      const x = (i % columns) * cell + cell / 2, y = Math.floor(i / columns) * row;
+      figure.append(svg("path", { class: i < count ? "in" : i === count ? "you" : "free",
+        d: `M${x - 3.4} ${y + 5.2}a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0z M${x - 6} ${y + 18}v-2.2a6 5.8 0 0 1 12 0v2.2z` }));
+    }
+    return figure;
   }
 
   /** Joins over time as a step line, with the next tier's size as a dashed goal. */
@@ -218,7 +255,7 @@ export class CrowdCheckout extends HTMLElement {
     const width = 320, height = 120, pad = 18;
     const figure = svg("svg", { viewBox: `0 0 ${width} ${height}`, role: "img",
       "aria-label": points.length ? `Joins over time: ${points.at(-1).count} so far, goal ${goal}` : "No joins yet" });
-    const top = Math.max(goal, points.at(-1)?.count ?? 0);
+    const top = Math.max(goal, ...points.map((point) => point.count));
     const y = (n) => height - pad - (n / top) * (height - 2 * pad);
     figure.append(svg("line", { class: "axis", x1: pad, x2: width - pad, y1: height - pad, y2: height - pad }),
       svg("line", { class: "goal", x1: pad, x2: width - pad, y1: y(goal), y2: y(goal) }));

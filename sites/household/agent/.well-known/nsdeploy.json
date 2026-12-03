@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "accord_agent",
+      "front_man": "player_agent",
+      "aliases": [
+        "accord_agent",
+        "player_agent"
+      ],
+      "url": "accord_agent"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -49,7 +49,7 @@ jobs:
 
       - name: Vendored accord-core and crowd-checkout are up to date
         run: |
-          for site in sites/household sites/suppliers/*/; do
+          for site in sites/household sites/raid sites/suppliers/*/; do
             if [ -d "$site/vendor/accord-core" ]; then
               node ops/sync-core.mjs "$site" --check
             fi
@@ -72,6 +72,12 @@ jobs:
           node .upstream/skills/agentify-website/scripts/build_network.mjs
           sites/household/accord_household.hocon
           --manifest sites/household/agent-manifest.json --check
+
+      - name: Organisers' build check, the agent page
+        run: >
+          node .upstream/skills/agentify-website/scripts/build_network.mjs
+          sites/household/agent/accord_agent.hocon
+          --manifest sites/household/agent/agent-manifest.json --runtime sites/household/runtime --check
 
       - name: Organisers' build check, supplier A
         run: >
@@ -111,6 +117,12 @@ jobs:
       - name: Walkthrough timeline (unit tests)
         run: node --test sites/timeline.test.mjs
 
+      - name: The check on terms the household agent prepares (unit tests)
+        run: node --test sites/prepare-terms.test.mjs
+
+      - name: What an agent may sign for a person (unit tests)
+        run: node --test sites/agent-limits.test.mjs
+
       - name: Settlement verifier page (this checkout, live relay, one demo street)
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
@@ -123,6 +135,16 @@ jobs:
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
           node ops/check-crowd-checkout.mjs
+
+      - name: Raid end to end, organiser's call to join page to verifier (live relay, four demo groups)
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          node ops/check-raid.mjs
+
+      - name: Agent page, from a person's words to a commitment inside their limits (scripted model, live relay, four demo groups)
+        run: |
+          export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
+          node ops/check-agent.mjs
 
       - name: Two-origin browser test, street flow and street status over MCP (scripted model, live relay)
         run: |
@@ -176,7 +198,7 @@ jobs:
       - name: Offer discovery through the NANDA Index (live index, vendor sites and relay; creates three demo coalitions)
         run: node ops/check-discovery.mjs
 
-      - name: Relay smoke test (17 checks, creates three demo coalitions and opens the venue basket)
+      - name: Relay smoke test (19 checks, creates four demo coalitions and opens the venue basket)
         run: node relay/test/smoke.mjs https://accord-relay.accord-relay.workers.dev
 
       - name: Deployed verifier page, checks from its deployed commit (creates one demo coalition)

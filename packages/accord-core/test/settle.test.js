@@ -231,3 +231,72 @@ test("same inputs in any order give the same result and inputs_hash", async () =
     { outcome: b.outcome, size: b.size, price: b.price_minor, included: b.included, hash: b.inputs_hash },
   );
 });
+
+// ---- Withdrawing and changing terms (R2, R2a) ---------------------------------------
+
+async function withdrawal(household, offer, receivedAt = ON_TIME, extra = {}) {
+  const record = await signRecord({ type: "accord.withdrawal", version: "0.1", coalition_id: "demo-1", offer_id: offer.offer_id, ...extra }, household);
+  return { record, received_at: receivedAt };
+}
+
+/** A second valid signature for the same record, made without the private key: (r, n - s). */
+function resign(entry) {
+  const n = 0xffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551n;
+  const bytes = Buffer.from(entry.record.signature, "base64url");
+  const s = BigInt(`0x${bytes.subarray(32).toString("hex")}`);
+  const flipped = Buffer.from((n - s).toString(16).padStart(64, "0"), "hex");
+  return { ...entry, record: { ...entry.record, signature: Buffer.concat([bytes.subarray(0, 32), flipped]).toString("base64url") } };
+}
+
+test("a withdrawal takes the household out, wherever it is in the log", async () => {
+  const { offer, people, entries } = await setup(Array(20).fill([890000, 15]));
+  const left = await withdrawal(people[0], offer);
+  for (const log of [[...entries, left], [left, ...entries]]) {
+    const r = await verifyAndSettle(offer, log, { coalitionId: "demo-1" });
+    assert.equal(r.outcome, "SETTLED");
+    assert.equal(r.size, 19);
+    assert.equal(r.price_minor, 890000);
+    assert.ok(!r.included.includes(people[0].id));
+    assert.deepEqual(r.rejected.map((x) => x.reason), ["withdrawn"]);
+  }
+  const without = await verifyAndSettle(offer, entries.slice(1), { coalitionId: "demo-1" });
+  assert.equal((await verifyAndSettle(offer, [...entries, left], { coalitionId: "demo-1" })).inputs_hash, without.inputs_hash);
+});
+
+test("nobody can undo a withdrawal with the old approval, even under a rewritten signature", async () => {
+  const { offer, people, entries } = await setup(Array(20).fill([890000, 15]));
+  const copy = resign(entries[0]);
+  assert.ok(await verifyRecord(copy.record), "the rewritten signature is valid, so this is a real attack");
+  assert.notEqual(copy.record.signature, entries[0].record.signature);
+  const r = await verifyAndSettle(offer, [...entries, await withdrawal(people[0], offer), entries[0], copy], { coalitionId: "demo-1" });
+  assert.equal(r.size, 19);
+});
+
+test("nobody can bring back replaced terms with a copy of the old approval", async () => {
+  const { offer, people, entries } = await setup(Array(20).fill([890000, 15]));
+  const strict = await approval(people[0], offer, 850000, 25);
+  for (const copy of [entries[0], resign(entries[0])]) {
+    const r = await verifyAndSettle(offer, [...entries, strict, copy], { coalitionId: "demo-1" });
+    assert.equal(r.size, 19, "household 0's latest terms need a group of 25");
+    assert.deepEqual(r.rejected, [{ index: 21, reason: "replayed" }]);
+  }
+  const back = await approval(people[0], offer, 890000, 15, ON_TIME, { revision: 2 });
+  assert.equal((await verifyAndSettle(offer, [...entries, strict, back], { coalitionId: "demo-1" })).size, 20);
+});
+
+test("a withdrawal that is late, forged, for another offer or for another group changes nothing", async () => {
+  const { offer, people, entries } = await setup(Array(20).fill([850000, 20]));
+  const stranger = await withdrawal(await generateIdentity(), offer);
+  const forged = { ...stranger, record: { ...stranger.record, signer: people[0].id } };
+  const cases = [
+    [await withdrawal(people[0], offer, LATE), "late"],
+    [forged, "bad_signature"],
+    [await withdrawal(people[0], offer, ON_TIME, { offer_id: "offer-2" }), "wrong_offer"],
+    [await withdrawal(people[0], offer, ON_TIME, { coalition_id: "demo-2" }), "wrong_coalition"],
+  ];
+  for (const [entry, reason] of cases) {
+    const r = await verifyAndSettle(offer, [...entries, entry], { coalitionId: "demo-1" });
+    assert.equal(r.size, 20, reason);
+    assert.deepEqual(r.rejected, [{ index: 20, reason }]);
+  }
+});

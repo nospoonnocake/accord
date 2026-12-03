@@ -8,13 +8,17 @@ import {
   canonicalize,
   generateIdentity,
   importIdentity,
+  isPriced,
+  pledgeProblem,
   projectFromPledges,
+  settlementEntries,
   sha256,
   signRecord,
   validateOffer,
   validateRecord,
   verifyAndSettle,
   verifyRecord,
+  withdrawnSigners,
 } from "../../packages/accord-core/src/index.js";
 
 const VERSION = "0.1";
@@ -23,7 +27,18 @@ const MAX_ENTRIES = 1200;
 const SIMULATED_HOUSEHOLDS = 19;
 const SOLAR_PACKAGE = "solar-4kw-battery-5kwh";
 const MAX_SIMULATED = 99;
-const isPosInt = (n) => Number.isSafeInteger(n) && n > 0;
+
+/**
+ * The roles a demo group's simulated members take: one fewer than the offer needs of each role
+ * it needs, four of every other role, and everyone else in the last of those. So one more person
+ * reaches the group size, and only the right role makes the group work.
+ */
+function demoRoles(offer, count) {
+  const need = new Map((offer.needs || []).map(({ role, min }) => [role, min]));
+  const free = offer.roles.filter(({ id }) => !need.has(id)).map(({ id }) => id);
+  const taken = offer.roles.flatMap(({ id }) => Array(need.has(id) ? need.get(id) - 1 : 4).fill(id));
+  return Array.from({ length: count }, (_, i) => taken[i] ?? free.at(-1) ?? offer.roles.at(-1).id);
+}
 
 export class Coalition extends DurableObject {
   constructor(ctx, env) {
@@ -52,12 +67,14 @@ export class Coalition extends DurableObject {
    * own throwaway key, a signed pledge and a signed approval, all labelled simulated.
    *
    * The solar street has 19 households, so the visitor is the 20th. Any other offer gets one
-   * fewer member than its largest tier needs, so the visitor's join reaches that tier.
+   * fewer member than its largest tier (or, without prices, its smallest group) needs, so the
+   * visitor's join reaches it. Members take roles where the offer has them.
    */
   async initDemo(coalitionId, offer) {
     if (await this.meta()) throw new Error("coalition already exists");
     const solar = offer.package.id === SOLAR_PACKAGE;
-    const tiers = [...offer.tiers].sort((a, b) => a.min_group - b.min_group);
+    const priced = isPriced(offer);
+    const tiers = priced ? [...offer.tiers].sort((a, b) => a.min_group - b.min_group) : [{ min_group: offer.min_group }];
     const seed = solar
       ? { count: SIMULATED_HOUSEHOLDS, band: 900000, price: 890000, group: 15, label: "Simulated household" }
       : { count: Math.min(MAX_SIMULATED, tiers.at(-1).min_group - 1), band: tiers[0].price_minor,
@@ -71,14 +88,16 @@ export class Coalition extends DurableObject {
     await this.ctx.storage.put("meta", meta);
     await this.ctx.storage.put("seq", 0);
     await this.append(offer);
+    const roles = offer.roles ? demoRoles(offer, seed.count) : [];
     for (let i = 1; i <= seed.count; i++) {
       const member = await generateIdentity();
-      const common = { version: VERSION, coalition_id: coalitionId, simulated: true, label: `${seed.label} ${i}` };
+      const common = { version: VERSION, coalition_id: coalitionId, simulated: true, label: `${seed.label} ${i}`,
+        ...(offer.roles ? { role: roles[i - 1] } : {}) };
       await this.append(await signRecord({
         ...common,
         type: "accord.pledge",
         package_id: meta.package_id,
-        band_max_minor: seed.band,
+        ...(priced ? { band_max_minor: seed.band } : {}),
         min_group: seed.group,
       }, member));
       await this.append(await signRecord({
@@ -86,7 +105,7 @@ export class Coalition extends DurableObject {
         type: "accord.approval",
         offer_id: offer.offer_id,
         expires_at: offer.expires_at,
-        max_price_minor: seed.price,
+        ...(priced ? { max_price_minor: seed.price } : {}),
         min_group: seed.group,
       }, member));
     }
@@ -162,7 +181,8 @@ export class Coalition extends DurableObject {
       const entry = await this.ctx.storage.get(`e:${String(known).padStart(6, "0")}`);
       return { ack: entry.ack, duplicate: true };
     }
-    if (((await this.ctx.storage.get("seq")) || 0) >= MAX_ENTRIES) return { error: "coalition_full", status: 409 };
+    // Leaving must stay possible in a full group. It adds at most one entry per member.
+    if (record?.type !== "accord.withdrawal" && ((await this.ctx.storage.get("seq")) || 0) >= MAX_ENTRIES) return { error: "coalition_full", status: 409 };
     const shape = validateRecord(record);
     if (!shape.ok) return { error: "schema", details: shape.errors.slice(0, 10), status: 400 };
     if (!(await verifyRecord(record))) return { error: "bad_signature", status: 400 };
@@ -180,7 +200,9 @@ export class Coalition extends DurableObject {
     const now = Date.now();
     if (record.type === "accord.pledge") {
       if (record.package_id !== meta.package_id) return "wrong_package";
-      if (!isPosInt(record.band_max_minor) || !isPosInt(record.min_group)) return "malformed";
+      const problems = (await this.offers()).map((offer) => pledgeProblem(record, offer));
+      if (problems.length && !problems.includes(null)) return problems[0];
+      if (await this.hasLeft(record.signer)) return "withdrawn";
       return null;
     }
     if (record.type === "accord.approval") {
@@ -188,7 +210,18 @@ export class Coalition extends DurableObject {
       if (!offer) return "unknown_offer";
       if (await this.ctx.storage.get(`s:${offer.offer_id}`)) return "already_settled";
       if (now > Date.parse(offer.expires_at)) return "late";
+      if (withdrawnSigners(offer, await this.entries()).has(record.signer)) return "withdrawn";
       return approvalProblem(record, offer);
+    }
+    if (record.type === "accord.withdrawal") {
+      const entries = await this.entries();
+      const offer = entries.map((e) => e.record).find((r) => r.type === "accord.offer" && r.offer_id === record.offer_id);
+      if (!offer) return "unknown_offer";
+      if (await this.ctx.storage.get(`s:${offer.offer_id}`)) return "already_settled";
+      if (now > Date.parse(offer.expires_at)) return "late";
+      if (withdrawnSigners(offer, entries).has(record.signer)) return "withdrawn";
+      const joined = entries.some(({ record: r }) => r.signer === record.signer && (r.type === "accord.pledge" || r.type === "accord.approval"));
+      return joined ? null : "not_a_member";
     }
     if (record.type === "accord.offer") {
       const allowed = String(this.env.SUPPLIER_IDS || "").split(",").map((s) => s.trim());
@@ -208,11 +241,22 @@ export class Coalition extends DurableObject {
     return (await this.entries()).filter((e) => e.record.type === "accord.offer").map((e) => e.record);
   }
 
-  /** Latest pledge per signer, in log order. */
-  async pledges() {
+  /** Signers who withdrew from every offer here, so their pledges no longer count. */
+  leavers(entries) {
+    const left = entries.filter((e) => e.record.type === "accord.offer").map((e) => withdrawnSigners(e.record, entries));
+    return new Set([...(left[0] || [])].filter((signer) => left.every((set) => set.has(signer))));
+  }
+
+  async hasLeft(signer) {
+    return this.leavers(await this.entries()).has(signer);
+  }
+
+  /** Latest pledge per signer, in log order, without those who have left. */
+  pledges(entries) {
+    const left = this.leavers(entries);
     const bySigner = new Map();
-    for (const e of await this.entries()) {
-      if (e.record.type === "accord.pledge") bySigner.set(e.record.signer, e.record);
+    for (const { record } of entries) {
+      if (record.type === "accord.pledge" && !left.has(record.signer)) bySigner.set(record.signer, record);
     }
     return [...bySigner.values()];
   }
@@ -220,11 +264,13 @@ export class Coalition extends DurableObject {
   async summary() {
     const meta = await this.meta();
     if (!meta) return null;
-    const pledges = await this.pledges();
+    const entries = await this.entries();
+    const pledges = this.pledges(entries);
     const offers = [];
     for (const offer of await this.offers()) {
       const settlement = (await this.ctx.storage.get(`s:${offer.offer_id}`)) || null;
-      const projection = projectFromPledges(offer, pledges);
+      const left = withdrawnSigners(offer, entries);
+      const projection = projectFromPledges(offer, pledges.filter((p) => !left.has(p.signer)));
       const expired = Date.now() > Date.parse(offer.expires_at);
       const status = settlement ? "settled" : expired ? "expired" : projection.outcome === "SETTLED" ? "provisional" : "open";
       offers.push({ offer, status, projection, settlement });
@@ -232,7 +278,11 @@ export class Coalition extends DurableObject {
     return {
       ...meta,
       relay_signer: (await this.relayIdentity()).id,
-      pledges: { count: pledges.length, simulated: pledges.filter((p) => p.simulated === true).length },
+      pledges: {
+        count: pledges.length,
+        simulated: pledges.filter((p) => p.simulated === true).length,
+        ...(pledges.some((p) => p.role) ? { roles: pledges.reduce((all, p) => ({ ...all, [p.role]: (all[p.role] || 0) + 1 }), {}) } : {}),
+      },
       offers,
     };
   }
@@ -264,8 +314,7 @@ export class Coalition extends DurableObject {
     const existing = await this.ctx.storage.get(`s:${offer.offer_id}`);
     if (existing) return existing;
     const meta = await this.meta();
-    const entries = (await this.entries())
-      .filter((e) => e.record.type === "accord.approval" && e.record.offer_id === offer.offer_id && e.record.coalition_id === meta.coalition_id)
+    const entries = settlementEntries(await this.entries(), offer, meta.coalition_id)
       .map((e) => ({ record: e.record, received_at: e.received_at }));
     const result = await verifyAndSettle(offer, entries, { coalitionId: meta.coalition_id });
     const record = await signRecord({

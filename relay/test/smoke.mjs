@@ -2,10 +2,12 @@
 // Usage: node relay/test/smoke.mjs [base URL]   (default http://127.0.0.1:8787)
 
 import assert from "node:assert/strict";
-import { generateIdentity, offerHash, signRecord, validateRecord, verifyAndSettle, verifyRecord } from "../../packages/accord-core/src/index.js";
+import { generateIdentity, offerHash, settlementEntries, signRecord, validateRecord, verifyAndSettle, verifyRecord } from "../../packages/accord-core/src/index.js";
 import { readFileSync } from "node:fs";
 
 const venueOffer = JSON.parse(readFileSync(new URL("../../protocol/examples/offer-venue.signed.json", import.meta.url), "utf8"));
+
+const raidOffer = JSON.parse(readFileSync(new URL("../../protocol/examples/offer-raid.signed.json", import.meta.url), "utf8"));
 
 const BASE = (process.argv[2] || "http://127.0.0.1:8787").replace(/\/$/, "");
 const ORIGIN = "http://127.0.0.1:8081";
@@ -183,7 +185,62 @@ assert.equal(gig.data.outcome, "SETTLED");
 assert.equal(gig.data.size, 60);
 assert.equal(gig.data.price_minor, 9500);
 assert.ok(gig.data.included.includes(fan.id));
-ok("venue demo: 59 simulated members, the visitor is the 60th, everyone settles at �95");
+ok("venue demo: 59 simulated members, the visitor is the 60th, everyone settles at £95");
+
+// Withdrawing: the count and price move back, nothing from that key counts again, and the
+// settlement leaves it out.
+const open = (await call("POST", "/v0/demo-coalitions")).data;
+const records = `/v0/coalitions/${open.coalition_id}/records`;
+const leaver = await generateIdentity();
+const street = { version: "0.1", coalition_id: open.coalition_id };
+const approve = (max_price_minor, min_group, extra = {}) => signRecord({ ...street, type: "accord.approval", offer_id: offer.offer_id, expires_at: offer.expires_at, max_price_minor, min_group, ...extra }, leaver);
+const early = await call("POST", records, { record: await signRecord({ ...street, type: "accord.withdrawal", offer_id: offer.offer_id }, leaver) });
+assert.equal(early.data.error, "not_a_member");
+const joinedAs = [await signRecord({ ...street, type: "accord.pledge", package_id: offer.package.id, band_max_minor: 900000, min_group: 15 }, leaver), await approve(890000, 15)];
+for (const record of joinedAs) assert.equal((await call("POST", records, { record })).status, 201);
+assert.equal((await call("POST", records, { record: await approve(850000, 20, { revision: 2 }) })).status, 201, "changed terms are accepted");
+s = (await call("GET", `/v0/coalitions/${open.coalition_id}`)).data;
+assert.deepEqual([s.pledges.count, s.offers[0].projection.price_minor], [20, 850000]);
+const leaving = await signRecord({ ...street, type: "accord.withdrawal", offer_id: offer.offer_id }, leaver);
+const gone = await call("POST", records, { record: leaving });
+assert.equal(gone.status, 201, JSON.stringify(gone.data));
+assert.ok(await verifyRecord(gone.data.ack));
+assert.equal((await call("POST", records, { record: leaving })).data.duplicate, true);
+s = (await call("GET", `/v0/coalitions/${open.coalition_id}`)).data;
+assert.deepEqual([s.pledges.count, s.offers[0].projection.size, s.offers[0].projection.price_minor], [19, 19, 890000]);
+assert.equal((await call("POST", records, { record: await approve(890000, 15, { revision: 3 }) })).data.error, "withdrawn");
+const afterwards = await call("POST", `/v0/coalitions/${open.coalition_id}/demo-close/${offer.offer_id}`);
+assert.deepEqual([afterwards.data.size, afterwards.data.included.includes(leaver.id)], [19, false]);
+const tooLate = await call("POST", records, { record: await signRecord({ ...street, type: "accord.withdrawal", offer_id: offer.offer_id }, leaver) });
+assert.equal(tooLate.data.error, "already_settled");
+const leftLog = (await call("GET", `/v0/coalitions/${open.coalition_id}/log`)).data;
+const recomputed = await verifyAndSettle(offer, settlementEntries(leftLog.entries, offer, open.coalition_id), { coalitionId: open.coalition_id });
+assert.equal(recomputed.inputs_hash, afterwards.data.inputs_hash);
+ok("withdrawal: 20 back to 19 at £8,900, final for that key, refused after settling, and the log recomputes to the same result");
+
+// No price, and roles: 39 simulated players with 3 healers of the 4 the raid needs.
+for (const [role, outcome] of [["damage", "NO_DEAL"], ["healer", "SETTLED"]]) {
+  const raid = await call("POST", "/v0/demo-coalitions", { offer_id: raidOffer.offer_id });
+  assert.equal(raid.status, 201, JSON.stringify(raid.data));
+  assert.equal(raid.data.pledges.count, 39);
+  assert.deepEqual(raid.data.pledges.roles, { tank: 4, healer: 3, damage: 32 });
+  const player = await generateIdentity();
+  const path = `/v0/coalitions/${raid.data.coalition_id}`;
+  const terms = { version: "0.1", coalition_id: raid.data.coalition_id, min_group: 40, role };
+  const yes = { ...terms, type: "accord.approval", offer_id: raidOffer.offer_id, expires_at: raidOffer.expires_at };
+  const send = async (record) => (await call("POST", `${path}/records`, { record: await signRecord(record, player) })).data;
+  assert.equal((await send({ ...yes, role: "bard" })).error, "unknown_role");
+  assert.equal((await send({ ...yes, max_price_minor: 100 })).error, "malformed");
+  assert.ok((await send({ ...terms, type: "accord.pledge", package_id: raidOffer.package.id })).ack);
+  assert.ok((await send(yes)).ack);
+  const result = (await call("POST", `${path}/demo-close/${raidOffer.offer_id}`)).data;
+  assert.deepEqual([result.outcome, result.size, result.price_minor, result.included.includes(player.id)], [outcome, outcome === "SETTLED" ? 40 : 0, null, outcome === "SETTLED"]);
+  assert.ok(validateRecord(result).ok && await verifyRecord(result));
+  const raidLog = (await call("GET", `${path}/log`)).data;
+  const again = await verifyAndSettle(raidOffer, settlementEntries(raidLog.entries, raidOffer, raid.data.coalition_id), { coalitionId: raid.data.coalition_id });
+  assert.equal(again.inputs_hash, result.inputs_hash);
+}
+ok("raid demo, no price: as damage the 40th player makes no raid, as a healer all 40 are in, and the log recomputes to both");
 
 const stranger = await call("POST", `/v0/coalitions/${id}/records`, { record: pledge }, "https://evil.example");
 assert.equal(stranger.headers.get("access-control-allow-origin"), null);

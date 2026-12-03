@@ -24,7 +24,8 @@ const HEX = (() => {
   return pts.map(([x, y]) => [x, y]);
 })();
 const KIND_ORDER = {approval: 0, missing: 1, rejected: 2};
-const REASON = {bad_signature: t('bad signature'), late: t('arrived late'), wrong_offer: t('other offer'), wrong_expiry: t('wrong expiry'), malformed: t('malformed')};
+const REASON = {bad_signature: t('bad signature'), late: t('arrived late'), wrong_offer: t('other offer'), wrong_expiry: t('wrong expiry'), malformed: t('malformed'),
+  withdrawn: t('withdrew'), replayed: t('old terms')};
 
 /**
  * Create a scan widget. Append `.el` where it should appear, then call update(model).

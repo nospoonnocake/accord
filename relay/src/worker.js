@@ -4,10 +4,11 @@
 import offerA from "../../protocol/examples/offer-supplier-a.signed.json";
 import offerB from "../../protocol/examples/offer-supplier-b.signed.json";
 import offerVenue from "../../protocol/examples/offer-venue.signed.json";
+import offerRaid from "../../protocol/examples/offer-raid.signed.json";
 
 // Signed offers a demo group can be created for. The first is the default, so a request
 // with no body keeps working as before.
-const DEMO_OFFERS = new Map([offerA, offerB, offerVenue].map((offer) => [offer.offer_id, offer]));
+const DEMO_OFFERS = new Map([offerA, offerB, offerVenue, offerRaid].map((offer) => [offer.offer_id, offer]));
 const DEFAULT_DEMO_OFFER = offerA.offer_id;
 import { offerHash, sha256 } from "../../packages/accord-core/src/index.js";
 import { handleMcp } from "./mcp.js";

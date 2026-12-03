@@ -20,7 +20,7 @@ import { generatePrivateJwk, importIdentity, signRecord, validateOffer } from ".
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SECRETS = path.join(ROOT, ".secrets");
-const KEYS = ["relay", "supplier-a", "supplier-b", "venue"];
+const KEYS = ["relay", "supplier-a", "supplier-b", "venue", "raid"];
 
 async function loadKey(name) {
   return JSON.parse(await readFile(path.join(SECRETS, `${name}.jwk`), "utf8"));

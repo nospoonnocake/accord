@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/nospoonnocake/accord/protocol/schemas/offer.schema.json",
   "title": "Accord supplier offer",
-  "description": "A supplier's signed price tiers by group size. Not bound to a coalition. Prices must not rise as min_group grows (checked by validateOffer, which a schema can't express).",
+  "description": "What someone signs to invite a group: the smallest group, and optionally price tiers by group size, roles, and how many of a role the group needs. Not bound to a coalition. validateOffer checks what a schema can't: prices must not rise as min_group grows, currency and tiers come together or not at all, and needs name listed roles.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -11,8 +11,6 @@
     "offer_id",
     "supplier",
     "package",
-    "currency",
-    "tiers",
     "min_group",
     "expires_at",
     "signer",
@@ -91,6 +89,32 @@
     },
     "min_group": {
       "$ref": "#/$defs/groupSize"
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/shortId"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40
+          }
+        }
+      }
+    },
+    "needs": {
+      "$ref": "#/$defs/needs"
     },
     "issued_at": {
       "$ref": "#/$defs/time"
@@ -176,6 +200,37 @@
       "type": "string",
       "minLength": 1,
       "maxLength": 80
+    },
+    "role": {
+      "$ref": "#/$defs/shortId"
+    },
+    "needs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12,
+      "description": "At least this many people in each named role",
+      "items": {
+        "type": "object",
+        "required": [
+          "role",
+          "min"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "$ref": "#/$defs/shortId"
+          },
+          "min": {
+            "$ref": "#/$defs/groupSize"
+          }
+        }
+      }
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000000,
+      "description": "Makes a changed record different from every earlier one, so going back to earlier terms isn't mistaken for a replay"
     }
   }
 }

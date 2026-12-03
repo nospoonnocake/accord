@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { generateIdentity, signRecord } from "../../accord-core/src/index.js";
-import { basketId, basketView, checkOffer, joinUrl, joinsOverTime, readBasket } from "../src/basket.js";
+import { basketId, basketView, checkOffer, demoSummary, joinUrl, joinsOverTime, readBasket } from "../src/basket.js";
 
 const venue = JSON.parse(readFileSync(new URL("../../../protocol/examples/offer-venue.signed.json", import.meta.url), "utf8"));
 const NOW = Date.parse("2026-12-10T12:00:00Z");
@@ -42,6 +42,12 @@ test("basketView: between tiers, the price is the reached tier and next says how
   assert.deepEqual(view.tiers.map((t) => t.reached), [true, false]);
 });
 
+test("demoSummary shows the offer with that many simulated members, and says they are simulated", () => {
+  const summary = demoSummary(venue, 59);
+  assert.deepEqual([summary.demo, summary.pledges.simulated], [true, 59]);
+  assert.equal(basketView(venue, summary, NOW).next.need, 1);
+});
+
 test("basketView: not open yet, past the deadline, and settled", () => {
   assert.equal(basketView(venue, null, NOW).open, false);
   assert.equal(basketView(venue, summaryWith(3), Date.parse("2027-02-01T00:00:00Z")).closed, true);
@@ -58,6 +64,12 @@ test("joinsOverTime counts each member once, at their first pledge", () => {
     entry("b", "2026-12-03T00:00:00Z"), entry("a", "2026-12-04T00:00:00Z"),
   ] });
   assert.deepEqual(points.map((p) => p.count), [1, 2]);
+});
+
+test("joinsOverTime steps down when a member withdraws, and up when someone joins after", () => {
+  const entry = (signer, type = "accord.pledge") => ({ record: { type, signer }, received_at: "2026-12-02T00:00:00Z" });
+  const points = joinsOverTime({ entries: [entry("a"), entry("b"), entry("a", "accord.withdrawal"), entry("a", "accord.withdrawal"), entry("z", "accord.withdrawal"), entry("c")] });
+  assert.deepEqual(points.map((p) => p.count), [1, 2, 1, 2]);
 });
 
 test("joinUrl carries only the offer ID, its hash and the demo flag", () => {

@@ -132,6 +132,8 @@ try {
       await checkRejectedOffers({household, supplier, openHousehold, requestOffer, call, evaluate, until});
       const {checkFoundOffers} = await import('./check-found-offers.mjs');
       await checkFoundOffers({call, evaluate, until, openHousehold});
+      const {checkPreparedTerms} = await import('./check-prepared-terms.mjs');
+      await checkPreparedTerms({call, evaluate, until, openHousehold});
     }
   }
   if (process.argv.includes('--street') || publicStreet) {

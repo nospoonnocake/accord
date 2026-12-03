@@ -72,6 +72,6 @@ test("verify-coalition: 20 approvals for this street verify", async () => {
 test("verify-coalition: a relay that counts another street's approval is caught", async () => {
   const { code, output } = await verifyStreet("street_b-0001");
   assert.equal(code, 1, output);
-  assert.match(output, /FAIL {2}19 of 20 approvals are valid and signed for this coalition/);
+  assert.match(output, /FAIL {2}19 of 20 records are valid and signed for this coalition/);
   assert.match(output, /FAIL {2}recomputed SETTLED, 19 at 890000/);
 });

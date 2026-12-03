@@ -69,9 +69,10 @@ async function readManifest(siteDir, plain = false) {
 
 // Fixed, CORS-enabled origins a site may read besides its peers, the relay and the LLM
 // routers. The household reads the NANDA Index to discover offers (protocol rule R11);
-// offers themselves are only fetched from pinned supplier origins, which are already peers.
+// offers themselves are only fetched from pinned supplier origins, which are already peers, and
+// from the raid's organiser, whose site has no agent to be a peer with.
 // Never a wildcard: widening connect-src would let an injected script send the key anywhere.
-const EXTRA_CONNECT = { "accord-household": ["https://api.nandaindex.org"] };
+const EXTRA_CONNECT = { "accord-household": ["https://api.nandaindex.org", "https://accord-raid.pages.dev"] };
 
 const LOOPBACK = /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/;
 
