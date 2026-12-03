@@ -34,7 +34,7 @@ export default {
   "On your own": "Allein",
   "In a group, from": "In der Gruppe, ab",
   "You save up to": "Sie sparen bis zu",
-  "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.": "Pro Haus, inklusive Montage. Der Einzelkauf ist unser Ladenpreis; das signierte Angebot unten gilt nur für Gruppen.",
-  "Simulated terms, for the demo. You choose your own limit on the Accord household site.": "Simulierte Bedingungen, für die Demo. Ihr eigenes Limit legen Sie auf der Accord-Haushaltsseite fest.",
-  "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges, one short of our £8,500 price.": "Dieses Feld zählt nur Anmeldungen aus diesem Shop und beginnt daher bei 0. Beitreten öffnet eine Demo-Straße mit bereits 19 simulierten Vormerkungen, eine weniger als für unseren Preis von £8,500 nötig."
+  "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges, one short of our £8,500 price.": "Dieses Feld zählt nur Anmeldungen aus diesem Shop und beginnt daher bei 0. Beitreten öffnet eine Demo-Straße mit bereits 19 simulierten Vormerkungen, eine weniger als für unseren Preis von £8,500 nötig.",
+  "One of two simulated shops in the Accord demo. An agent can compare this signed offer with Sunmere’s; you set your own limit on the household site.": "Einer von zwei simulierten Shops in der Accord-Demo. Ein Agent kann dieses signierte Angebot mit dem von Sunmere vergleichen; Ihr eigenes Limit legen Sie auf der Haushaltsseite fest.",
+  "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Pro Haus, inklusive Montage. Der Einzelkauf ist unser Ladenpreis; das signierte Angebot gilt nur für Gruppen."
 };

@@ -28,12 +28,12 @@
   <div class="solar-hero compact">
     <div><p class="kicker">Verifier</p><h1>Don’t trust the relay. Check it.</h1>
     <p class="intro">The relay is the server that collects everyone’s signed records and announces the result. This page recomputes that result in your browser as it opens. Then try to cheat, and watch verification fail.</p></div>
-    <ol class="verify-flow">
+    <div class="verify-card"><ol class="verify-flow">
       <li>Download the log</li>
       <li>Check every signature</li>
       <li>Run the settlement rule</li>
       <li>Compare with the relay’s result</li>
-    </ol>
+    </ol><p class="flow-result" id="flow-result" hidden></p></div>
   </div>
 
   <nav class="part-nav" aria-label="Parts of this page">
@@ -48,7 +48,7 @@
   <section id="part-recompute" aria-labelledby="start-heading">
     <p class="kicker">Part 1 · Recompute</p>
     <h2 id="start-heading">Check a settled street</h2>
-    <p>This page opens on a street the relay settled earlier: 19 simulated neighbours and a simulated 20th home, settled at £8,500. It is checked below, in this browser. A street’s receipt also links here, to check that street instead.</p>
+    <p>This page opens on a street the relay settled earlier: 19 simulated neighbours and a simulated 20th home, settled at £8,500, checked below in this browser.</p>
     <p class="note own-note" id="own-note" hidden><strong>Your street from the demo.</strong> These are the records your receipt points to, checked below in this browser.</p>
     <p class="note sample-note" id="sample-note" hidden><strong>An example street, not yours.</strong> Its records are read from the relay, not written. Your own street’s receipt links here with its own records.</p>
     <div id="source" hidden>
@@ -90,7 +90,7 @@
     <div id="report"></div>
   </section>
 
-  <details class="more-scenarios" id="more-scenarios" open><summary><span>Part 3 · More scenarios</span> <small>When the deal changes, another kind of deal, and a street you build</small></summary>
+  <details class="more-scenarios" id="more-scenarios" open><summary><span>Part 3 · More scenarios</span> <small>A changed deal, community broadband, and a street you build</small></summary>
   <section id="part-changes" aria-labelledby="sc-heading">
     <p class="kicker">When the deal changes</p>
     <h2 id="sc-heading">What happens when the deal changes?</h2>

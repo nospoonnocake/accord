@@ -754,7 +754,7 @@
   ]
  },
  {
-  "key": "An open protocol for group deals: agents find them, people sign them",
+  "key": "An open protocol for group deals. Agents find the deal; people sign it.",
   "where": [
    "index.html"
   ]
@@ -975,7 +975,7 @@
   ]
  },
  {
-  "key": "The price it accepts and the smallest group it will join. A free pledge first, to see the price move; then an approval, the real commitment. Its budget never leaves its own device.",
+  "key": "The price it accepts and the smallest group it will join. First a pledge, which commits it to nothing and moves the price; then an approval, the real commitment. Its budget never leaves its own device.",
   "where": [
    "index.html"
   ]
@@ -2571,13 +2571,6 @@
   ]
  },
  {
-  "key": "Minimum top price",
-  "where": [
-   "street.html",
-   "street.js"
-  ]
- },
- {
   "key": "Neigh­bours",
   "where": [
    "street.html"
@@ -2622,6 +2615,13 @@
  },
  {
   "key": "Price per home",
+  "where": [
+   "street.html",
+   "street.js"
+  ]
+ },
+ {
+  "key": "Price you must accept",
   "where": [
    "street.html",
    "street.js"
@@ -3424,6 +3424,12 @@
   ]
  },
  {
+  "key": "or more, to count at today’s price",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "over the {n} needed",
   "where": [
    "street.js"
@@ -3730,12 +3736,6 @@
   ]
  },
  {
-  "key": "to count at today’s price",
-  "where": [
-   "street.js"
-  ]
- },
- {
   "key": "today, vs. {price} bought alone",
   "where": [
    "street.js"
@@ -4018,6 +4018,12 @@
   ]
  },
  {
+  "key": "A changed deal, community broadband, and a street you build",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
   "key": "A fibre provider offers £33 a month per home if 25 join, and £28 if 40 join. The homes’ conditions conflict. This example signs every record in your browser and settles it with exactly the same code as the solar street.",
   "where": [
    "verify.html"
@@ -4231,7 +4237,7 @@
   ]
  },
  {
-  "key": "This page opens on a street the relay settled earlier: 19 simulated neighbours and a simulated 20th home, settled at £8,500. It is checked below, in this browser. A street’s receipt also links here, to check that street instead.",
+  "key": "This page opens on a street the relay settled earlier: 19 simulated neighbours and a simulated 20th home, settled at £8,500, checked below in this browser.",
   "where": [
    "verify.html"
   ]
@@ -4268,12 +4274,6 @@
  },
  {
   "key": "When the deal changes",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "When the deal changes, another kind of deal, and a street you build",
   "where": [
    "verify.html"
   ]

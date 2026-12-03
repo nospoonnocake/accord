@@ -332,6 +332,11 @@ async function check() {
     claimed: working.settlement,
     evidence: await evidenceFor(report),
   });
+  // The hero's card shows the live result, so the payoff is visible before any scrolling.
+  const flow = document.querySelector('.verify-card');
+  if (flow) flow.dataset.state = report.verdict.ok === true ? 'pass' : report.verdict.ok === false ? 'fail' : 'info';
+  el('flow-result').hidden = false;
+  el('flow-result').textContent = report.verdict.text;
   el('report-section').hidden = false;
   el('tamper-section').hidden = false;
   el('detail-section').hidden = false;

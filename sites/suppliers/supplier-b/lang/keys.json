@@ -78,6 +78,12 @@
   ]
  },
  {
+  "key": "One of two simulated shops in the Accord demo. An agent can compare this signed offer with Lumenfold’s; you set your own limit on the household site.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "One square per home on the street",
   "where": [
    "index.html"
@@ -90,7 +96,7 @@
   ]
  },
  {
-  "key": "Per home, installed. Buying on your own is our shop price; the signed offer below prices groups only.",
+  "key": "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.",
   "where": [
    "index.html"
   ]
@@ -103,12 +109,6 @@
  },
  {
   "key": "Simulated supplier",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "Simulated terms, for the demo. You choose your own limit on the Accord household site.",
   "where": [
    "index.html"
   ]

@@ -938,3 +938,36 @@ body:has(main.verify) { --band: #071b2b }
 .verify .verify-flow { margin-top: 3.2rem }
 .verify .create-row { margin-top: 1.4rem }
 @media (max-width: 52rem) { .verify .verify-flow { margin-top: 0 } }
+/* Critic round 21: the hero card shows the live result */
+.verify .verify-flow { margin: 0 !important; padding: 0; border-top: 0; background: none }
+.verify .verify-card { margin-top: 3.2rem; padding: 1.1rem 1.3rem 1.2rem; border-top: 2px solid var(--sun); background: rgb(255 255 255 / .05) }
+.verify-card[data-state] .verify-flow li { gap: .6rem }
+.verify-card[data-state="pass"] .verify-flow li::before { content: "✓"; min-width: 1rem; color: #5fd39a; font: 700 1rem/1 var(--sans) }
+.verify-card .flow-result { margin: .9rem 0 0; padding-top: .8rem; border-top: 1px solid color-mix(in srgb, var(--band-ink) 22%, transparent); color: var(--band-ink); font: 500 1.05rem/1.4 var(--serif) }
+.verify-card[data-state="pass"] .flow-result { color: #8be3b6 }
+.verify-card[data-state="fail"] .flow-result { color: #ff9a8c }
+@media (max-width: 52rem) { .verify .verify-card { margin-top: 0 } }
+/* Dark mode: the solid result block keeps dark text on its light tint */
+:root[data-theme="dark"] .verify #report-head .verdict.pass, :root[data-theme="dark"] .verify #report-head .verdict.pass::before { color: #06261a !important }
+:root[data-theme="dark"] .verify #report-head .verdict.fail, :root[data-theme="dark"] .verify #report-head .verdict.fail::before { color: #2a0703 !important }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .verify #report-head .verdict.pass, :root:not([data-theme="light"]) .verify #report-head .verdict.pass::before { color: #06261a !important }
+  :root:not([data-theme="light"]) .verify #report-head .verdict.fail, :root:not([data-theme="light"]) .verify #report-head .verdict.fail::before { color: #2a0703 !important }
+}
+/* Verifier controls: one border weight; the search table drops two columns on phones */
+.verify .create-row button { border-width: 2px }
+@media (max-width: 44rem) {
+  .verify .create-row button { width: 100% }
+  .verify .scan-table table :is(th, td):is(:nth-child(3), :nth-child(4)) { display: none }
+}
+.lab-row { align-items: start }
+.lab-row :is(input, select) { height: 2.4rem; box-sizing: border-box }
+/* Home previews keep their own shape; the light shop page is dimmed a little in dark mode */
+.home .tour-shot img { aspect-ratio: 1056 / 624; object-fit: contain }
+:root[data-theme="dark"] .home .tour-shot img.only-dark[src*="website"] { filter: brightness(.85) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .tour-shot img.only-dark[src*="website"] { filter: brightness(.85) } }
+/* Product step: the three stats run the full height of the product column */
+@media (min-width: 48.01rem) {
+  .pdp-spec { display: flex; flex-direction: column; align-self: stretch }
+  .pdp-spec > div { flex: 1; display: flex; flex-direction: column-reverse; justify-content: center }
+}

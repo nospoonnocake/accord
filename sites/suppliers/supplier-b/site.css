@@ -199,3 +199,6 @@ section[aria-labelledby="offer-heading"] .solo-compare > .save { background: #a6
   section[aria-labelledby="offer-heading"] > .box-note { grid-column: 1 }
   section[aria-labelledby="offer-heading"] > .solo { grid-row: span 2 }
 }
+.dev h2 { font-size: 1.6rem }
+.dev { border-top-color: var(--line) !important }
+@media (max-width: 48rem) { .tally-hero svg { max-width: 18rem } }

@@ -121,3 +121,7 @@ crowd-checkout { --cc-line: #9ea3ad }
   section[aria-labelledby="offer-heading"] > .box-note { grid-column: 1 }
   section[aria-labelledby="offer-heading"] > .solo { grid-row: span 2 }
 }
+@media (max-width: 40rem) {
+  .solo-compare dt { white-space: nowrap; letter-spacing: .04em }
+  .solar-hero { padding-bottom: 1rem }
+}
