@@ -993,7 +993,7 @@
   ]
  },
  {
-  "key": "The same rule works for any deal that only works at volume: a gig that goes ahead once 40 fans sign up, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group offer to their own website with a small widget built on Accord, CrowdCheckout: it is the offer box on the Lumenfold and Sunmere pages.",
+  "key": "The same rule works for any deal that only works at volume: a gig that goes ahead once 40 fans sign up, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group offer to their own website with CrowdCheckout, a small widget built on Accord: it is the offer box on the Lumenfold and Sunmere pages.",
   "where": [
    "index.html"
   ]
@@ -4178,6 +4178,12 @@
  },
  {
   "key": "Part 4 · Limits",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "Parts 1 and 2 · The evidence",
   "where": [
    "verify.html"
   ]

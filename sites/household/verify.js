@@ -251,7 +251,6 @@ function render(target, report, extras = {}) {
   wrap.append(table);
   const details = document.createElement('details');
   details.className = 'scan-table';
-  details.open = true;
   const summary = document.createElement('summary');
   summary.textContent = t('The same search as a table');
   details.append(summary, wrap);

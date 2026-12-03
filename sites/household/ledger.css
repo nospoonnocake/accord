@@ -1091,3 +1091,14 @@ body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-p
 .verify #report-head .verdict { text-wrap: pretty }
 .verify .scan-legend { margin-top: 1.2rem; padding-top: .7rem; border-top: 1px solid var(--line) }
 .verify .scan-controls { margin-top: 1rem }
+/* Critic round 33: on phones the product name and price come first, the spec tiles after. */
+@media (max-width: 48rem) { .site .pdp-info { order: -1 } .site .pdp-spec { margin-top: .6rem } }
+/* Critic round 33 (design): a calmer phone verdict, a roomier trust band, a steadier part nav. */
+@media (max-width: 40rem) { .verify #report-head .verdict { font-size: 1.12rem; line-height: 1.3 } }
+.home .trust { padding: 4rem 0 4.5rem; margin-top: 4.5rem }
+.home .deal-result { text-wrap: balance }
+.verify .part-nav { padding: 1rem 0 }
+.verify #part-recompute { margin-top: 1.5rem }
+@media (max-width: 40rem) { .verify .part-nav ol { display: flex !important; flex-wrap: nowrap; overflow-x: auto; gap: 1.5rem !important } .verify .part-nav li { flex: none } }
+@media (min-width: 48.01rem) { .site .pdp-spec > div { justify-content: flex-end; padding-top: 1rem } }
+@media (max-width: 40rem) { .verify .part-nav ol { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); padding-right: 2rem } }

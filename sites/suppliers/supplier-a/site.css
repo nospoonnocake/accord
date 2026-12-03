@@ -156,3 +156,5 @@ crowd-checkout { --cc-card: #fff; display: block; border-top: 3px solid #0b0d12 
 .box-note { border-left-color: #1f45ff }
 .box-note + crowd-checkout { margin-top: 1.25rem }
 @media (min-width: 60rem) { section[aria-labelledby="offer-heading"] > .solo { margin-top: 1.25rem } }
+.assistant-fold > summary { padding-left: 1.15em; text-indent: -1.15em }
+@media (max-width: 40rem) { .solar-hero { padding-bottom: .25rem } section[aria-labelledby="offer-heading"] { margin-top: 1.5rem } }

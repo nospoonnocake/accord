@@ -261,13 +261,36 @@ export function createScan({compact = false, tally: withTally = true, idPrefix =
     updateLegend();
   }
 
+  // The dot states this chart actually draws: a search that stops at its first size shows only
+  // its end state, a longer one every step's. The legend lists only those.
+  function drawnStates() {
+    const drawn = new Set();
+    const {steps, result} = model.trace;
+    const included = new Set(result.outcome === 'SETTLED' ? result.included : []);
+    const active = model.members.filter((m) => m.kind !== 'rejected' && m.kind !== 'missing');
+    for (const step of steps.length > 1 ? steps : steps.slice(-1)) {
+      const q = new Set(step.qualifying), price = new Set(step.accept_price), size = new Set(step.accept_size);
+      for (const m of active) {
+        if (steps.length <= 1 && included.has(m.signer)) continue;
+        if (q.has(m.signer)) drawn.add('is-in');
+        else {
+          if (!price.has(m.signer)) drawn.add('is-out-price');
+          if (!size.has(m.signer)) drawn.add('is-out-size');
+        }
+      }
+    }
+    if (included.size) drawn.add('is-locked');
+    return drawn;
+  }
+
   function updateLegend() {
     const kinds = new Set(model.members.map((m) => m.kind));
+    const drawn = drawnStates();
     const items = [
-      ['is-in', t('accepts the price and the size')],
-      ['is-out-price', t('won’t pay this tier')],
-      ['is-out-size', t('needs a bigger group')],
-      ['is-locked', t('in the settled group')],
+      drawn.has('is-in') ? ['is-in', t('accepts the price and the size')] : null,
+      drawn.has('is-out-price') ? ['is-out-price', t('won’t pay this tier')] : null,
+      drawn.has('is-out-size') ? ['is-out-size', t('needs a bigger group')] : null,
+      drawn.has('is-locked') ? ['is-locked', t('in the settled group')] : null,
       model.you ? ['is-you', t('you')] : null,
       kinds.has('rejected') ? ['is-rejected', t('can’t count')] : null,
       kinds.has('missing') ? ['is-missing', t('missing from this copy')] : null,
@@ -278,7 +301,7 @@ export function createScan({compact = false, tally: withTally = true, idPrefix =
       h('li', null, s('svg', {viewBox: '0 0 14 14', width: 14, height: 14, 'aria-hidden': 'true'},
         s('rect', {width: 14, height: 14, fill: `url(#${idPrefix}-hatch)`, class: 'scan-below'})), t('too small for any tier')),
       // The ringed point where the search stops: the settled size and price.
-      h('li', null, s('svg', {viewBox: '-7 -7 14 14', width: 14, height: 14, 'aria-hidden': 'true'}, s('circle', {r: 4.5, class: 'scan-legend-result'})), t('settled size and price')));
+      model.trace.result.outcome !== 'SETTLED' ? '' : h('li', null, s('svg', {viewBox: '-7 -7 14 14', width: 14, height: 14, 'aria-hidden': 'true'}, s('circle', {r: 4.5, class: 'scan-legend-result'})), t('settled size and price')));
   }
 
   // ---- States ---------------------------------------------------------------------

@@ -54,7 +54,19 @@
   ]
  },
  {
+  "key": "Dark squares mark a price drop",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Group price from",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Home batteries",
   "where": [
    "index.html"
   ]
@@ -72,13 +84,7 @@
   ]
  },
  {
-  "key": "Neighbourhood solar · Home batteries",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "Neighbours sign up with the price they’ll accept. Nobody pays a penny unless the group closes at a price every member agreed to.",
+  "key": "Neighbourhood solar",
   "where": [
    "index.html"
   ]
@@ -90,7 +96,7 @@
   ]
  },
  {
-  "key": "One square per home · dark squares mark a price drop",
+  "key": "One square per home",
   "where": [
    "index.html"
   ]

@@ -227,10 +227,9 @@ h2 { line-height: 1.12; text-wrap: balance }
 @media (min-width: 60rem) {
   section[aria-labelledby="offer-heading"] > .box-note { grid-column: 1 / -1; max-width: 62ch }
   section[aria-labelledby="offer-heading"] > h2 { grid-row: 1 }
-  section[aria-labelledby="offer-heading"] > .lede:nth-of-type(1) { grid-row: 2 }
-  section[aria-labelledby="offer-heading"] > .lede:nth-of-type(2) { grid-row: 3 }
-  section[aria-labelledby="offer-heading"] > .box-note { grid-row: 4 }
-  section[aria-labelledby="offer-heading"] > :is(crowd-checkout, .solo) { grid-row: 5 }
+  section[aria-labelledby="offer-heading"] > .lede { grid-row: 2 }
+  section[aria-labelledby="offer-heading"] > .box-note { grid-row: 3 }
+  section[aria-labelledby="offer-heading"] > :is(crowd-checkout, .solo) { grid-row: 4 }
   section[aria-labelledby="offer-heading"] > .solo { margin-top: .8rem }
 }
 /* Critic round 28: a lighter tally outline; a smaller tally on phones */
@@ -241,3 +240,8 @@ h2 { line-height: 1.12; text-wrap: balance }
 @media (max-width: 40rem) { .eyebrow, .tally-hero .tally-label { letter-spacing: .07em } }
 /* Critic round 14: an empty progress track reads as empty; the eyebrow keeps "Neighbourhood solar" together. */
 crowd-checkout { --cc-line: #a9d3be }
+/* Critic round 16: label parts on their own lines, never a dot at a line end. */
+.eyebrow span + span::before { content: "· " }
+.tally-hero .tally-label span { display: block }
+@media (max-width: 40rem) { .eyebrow span { display: block } .eyebrow span + span::before { content: none } }
+.assistant-fold > summary { padding-left: 1.15em; text-indent: -1.15em }
