@@ -9,22 +9,33 @@
   <meta property="og:description" content="A simulated venue using CrowdCheckout: £120 each once 40 people join, £95 each at 60.">
   <meta property="og:image" content="https://accord-venue.pages.dev/hero.jpg">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script src="lang.js"></script>
   <link rel="stylesheet" href="site.css">
   <script type="module" src="vendor/crowd-checkout/crowd-checkout.js"></script>
+  <script type="module" src="site.js"></script>
 </head>
 <body>
 <a class="skip" href="#basket">Skip to the group offer</a>
 <div class="stage">
   <header class="wrap">
-    <p class="name"><img src="favicon.svg" alt="" width="30" height="30"> Larkspur Hall</p>
+    <p class="name" translate="no"><img src="favicon.svg" alt="" width="30" height="30"> Larkspur Hall</p>
     <p class="sim">Simulated venue, a CrowdCheckout demo</p>
-    <nav aria-label="Page"><a href="#how">How it works</a><a href="#venues">For venues</a></nav>
+    <nav aria-label="Page"><a href="#how">How it works</a><a href="#venues">For venues</a><a href="https://accord-household.pages.dev/">← Accord demo</a></nav>
+    <select class="lang-select" id="lang-select" aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="pl">Polski</option><option value="es">Español</option></select>
   </header>
   <main class="wrap hero">
     <div class="pitch">
       <h1>Book the band together.</h1>
-      <p>One private evening, one touring band, and a room full of people you’d actually want there. The more of you join, the less each of you pays.</p>
-      <p class="fine">You’d be joining a demo group of 59 simulated fans. Nothing is bought and nobody pays.</p>
+      <p>One private evening, one touring band, and a room full of people you’d want there. The more of you join, the less each of you pays.</p>
+      <div class="ticket">
+        <p class="stub"><span>Sat</span> <b translate="no">13</b> <span>Feb 2027</span></p>
+        <dl>
+          <div><dt>Doors</dt><dd>7.30pm · music 8.30 to 11pm</dd></div>
+          <div><dt>Where</dt><dd>Larkspur Hall, main room</dd></div>
+          <div><dt>Who</dt><dd>Only the group that books it</dd></div>
+        </dl>
+      </div>
+      <p class="fine"><b>Demo:</b> 59 fans are already in. Join as number 60: you set your limit on Accord’s join page, a separate site, then the group settles at £95 each and you can check the result yourself. Nothing is bought.</p>
     </div>
     <div id="basket">
       <crowd-checkout offer="offer.json" signer="dR20fPQguwC21tvO6FQAj7oTAjjZTq9nHnJcXLS2ZOc" theme="light" demo="59" crowd></crowd-checkout>
@@ -36,9 +47,10 @@
 <section id="how" class="wrap how" aria-labelledby="how-heading">
   <h2 id="how-heading">It’s on when enough of you say yes</h2>
   <ol>
-    <li><h3>Set your own limit</h3><p>Join opens your side of the deal, on a page that isn’t ours. Choose the most you’d pay. We never see that number, only the advertised price you accept.</p></li>
-    <li><h3>Bring the room with you</h3><p>At 40 people the gig is on at £120 each. At 60 it drops to £95 for everyone, including those who joined first.</p></li>
-    <li><h3>No crowd, no commitment</h3><p>If fewer than 40 join by the deadline, the deal doesn’t happen and nobody owes anything.</p></li>
+    <li><h3>Set your own limit</h3><p>Join opens Accord’s join page, where you choose the most you’d pay. We never see that number, only the advertised price you accept.</p></li>
+    <li><h3>Bring the room with you</h3><p>At 60 people the price drops to £95 for everyone, including those who joined first.</p></li>
+    <li><h3>No crowd, no commitment</h3><p>If fewer than 40 join by 31 Jan 2027, the gig doesn’t happen and nobody owes anything.</p></li>
+    <li><h3>Check it yourself</h3><p>When sign-ups close, anyone can recompute who is in, and at what price, from the signed records.</p></li>
   </ol>
 </section>
 
@@ -51,7 +63,7 @@
 
     <table>
       <caption>What this offer is worth at each size</caption>
-      <thead><tr><th scope="col">Group</th><th scope="col">Each person pays</th><th scope="col">The venue takes</th></tr></thead>
+      <thead><tr><th scope="col">Group</th><th scope="col">Each pays</th><th scope="col">Venue gets</th></tr></thead>
       <tbody>
         <tr><th scope="row">39 people</th><td>Nothing</td><td>No deal</td></tr>
         <tr><th scope="row">40 people</th><td>£120</td><td>£4,800</td></tr>
@@ -63,16 +75,16 @@
     <div class="install">
       <div>
         <h3>Two lines on your page</h3>
-        <p>The basket at the top of this page runs on the same code. Sign your prices, publish the file, and once the relay trusts your key, add these lines. This page has no agent, customer accounts or payment system.</p>
+        <p>The basket above runs on this same code. Sign your price list with your own key, publish it as offer.json, register the key with the Accord relay, then add these two lines.</p>
       </div>
-      <pre tabindex="0" aria-label="Install code"><code>&lt;script type="module" src="vendor/crowd-checkout/crowd-checkout.js"&gt;&lt;/script&gt;
+      <pre tabindex="0" aria-label="Install code" translate="no"><code>&lt;script type="module" src="vendor/crowd-checkout/crowd-checkout.js"&gt;&lt;/script&gt;
 &lt;crowd-checkout offer="offer.json" signer="dR20fPQ…"&gt;&lt;/crowd-checkout&gt;</code></pre>
     </div>
 
-    <dl>
+    <dl class="points">
       <div><dt>A changed price gets caught</dt><dd>You sign the offer with your own key. Each visitor’s browser checks the signature, and refuses an offer that was altered.</dd></div>
       <div><dt>Customers can check the count</dt><dd>The Accord relay keeps the signed record of who joined, under keys rather than names. Anyone can recompute the result.</dd></div>
-      <div><dt>AI agents can find you</dt><dd>List the offer in the NANDA Index and a customer’s agent can discover it. The customer still decides.</dd></div>
+      <div><dt>AI agents can find you</dt><dd>List the offer in the NANDA Index, an open registry that AI agents search, and a customer’s agent can find it. The customer still decides.</dd></div>
     </dl>
 
     <p class="links"><a class="button" href="https://github.com/nospoonnocake/accord/tree/main/packages/crowd-checkout">Get CrowdCheckout on GitHub</a> <a href="https://accord-household.pages.dev/">What is Accord?</a></p>

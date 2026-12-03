@@ -103,6 +103,7 @@ jobs:
           node ops/l10n-keys.mjs --check
           node ops/l10n-keys.mjs --check --site sites/suppliers/supplier-a
           node ops/l10n-keys.mjs --check --site sites/suppliers/supplier-b
+          node ops/l10n-keys.mjs --check --site sites/suppliers/venue
 
       - name: Security headers and CSP (staged sites in headless Chrome)
         run: |

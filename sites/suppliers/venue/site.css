@@ -24,7 +24,8 @@ p { text-wrap: pretty }
 .stage header { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; padding: 1.1rem 0 }
 .name { display: flex; align-items: center; gap: .6rem; margin: 0; font: 700 1.45rem/1 var(--display); letter-spacing: -.01em }
 .sim { margin: 0; padding: .15rem .6rem; border: 1px solid #fff4ea80; border-radius: 1rem; font-size: .85rem }
-nav { margin-left: auto; display: flex; gap: 1.5rem }
+nav { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.5rem }
+.stage header .lang-select { margin-left: .5rem }
 nav a { padding: .4rem 0; text-decoration: none; font-weight: 550 }
 nav a:hover { text-decoration: underline }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: clamp(2rem, 5vw, 5rem); align-items: center; padding: clamp(1.2rem, 3vh, 2.5rem) 0 clamp(2rem, 5vh, 4rem); min-height: min(46rem, calc(100vh - 4.5rem)) }
@@ -38,7 +39,7 @@ crowd-checkout::part(join) { display: block; text-align: center; font-size: 1.1r
 
 .how { padding: clamp(3.5rem, 8vw, 6rem) 0 }
 .how h2 { max-width: 18ch }
-.how ol { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin: 2.5rem 0 0; padding: 0 }
+.how ol { list-style: none; counter-reset: step; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2rem; margin: 2.5rem 0 0; padding: 0 }
 .how li { counter-increment: step; padding-top: 1.1rem; border-top: 3px solid var(--accent) }
 .how li::before { content: counter(step); display: block; margin-bottom: .5rem; color: var(--accent); font: 700 2.4rem/1 var(--display) }
 .how li p { margin: 0; color: var(--muted) }
@@ -56,9 +57,9 @@ thead th { border: 0; padding-block: .3rem; font-size: .95rem; color: var(--mute
 .install { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem clamp(2rem, 5vw, 4rem); align-items: center; margin-top: 4rem }
 .install p { margin: 0; color: var(--muted) }
 pre { min-width: 0; margin: 0; padding: 1.3rem 1.4rem; overflow-x: auto; background: #2b130e; border: 1px solid #5a342a; border-radius: .7rem; font-size: .87rem; line-height: 1.8 }
-dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; margin: 3.5rem 0 0 }
-dt { font-weight: 650; font-size: 1.1rem }
-dd { margin: .4rem 0 0; color: var(--muted) }
+.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; margin: 3.5rem 0 0 }
+.points dt { font-weight: 650; font-size: 1.1rem }
+.points dd { margin: .4rem 0 0; color: var(--muted) }
 .links { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; margin: 3rem 0 0 }
 .venues .button { padding: .85rem 1.4rem; border-radius: .6rem; background: var(--lamp); color: #2a0d06; font-weight: 650; text-decoration: none }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 2rem; padding: 1.6rem 0 2.2rem; color: var(--muted); font-size: .92rem }
@@ -68,10 +69,43 @@ footer p { margin: 0 }
   .stage { background: linear-gradient(#7a3826, #7a3826), url(hero.jpg) 62% 30% / cover var(--night); background-blend-mode: multiply, normal }
   .hero, .lead, .install { grid-template-columns: minmax(0, 1fr) }
   .hero { min-height: 0; padding-top: 2rem }
-  .how ol, dl { grid-template-columns: 1fr; gap: 2rem }
+  .how ol { grid-template-columns: repeat(2, 1fr); gap: 2rem }
+  .points { grid-template-columns: 1fr; gap: 2rem }
 }
 @media (max-width: 34rem) {
   nav { margin-left: 0; width: 100% }
   th, td { font-size: 1rem; padding-right: .5rem }
   .best th, .best td { font-size: 1.3rem; white-space: nowrap }
+  .how ol { grid-template-columns: 1fr }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem }
+}
+
+/* The evening, as a ticket: date stub, then the details. */
+.lang-select { padding: .3rem .5rem; border: 1px solid #fff4ea80; border-radius: .4rem; background: #2b130ecc; color: #fff4ea; font: inherit; font-size: .85rem }
+.ticket { display: grid; grid-template-columns: auto 1fr; max-width: 31rem; margin: 1.8rem 0 0; background: #180907b3; border: 1px solid #fff4ea40; border-radius: .8rem; box-shadow: 0 10px 40px #18090780; backdrop-filter: blur(6px) }
+.ticket .stub { display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; padding: .9rem 1.2rem; border-right: 2px dashed #fff4ea55; color: var(--glow); text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; font-weight: 650; line-height: 1.2; text-shadow: none }
+.ticket .stub b { font: 750 2.3rem/1 var(--display); letter-spacing: -.02em; color: #fff4ea }
+.ticket dl { display: grid; gap: .35rem; margin: 0; padding: .9rem 1.2rem }
+.ticket dl div { display: grid; grid-template-columns: 4.2rem 1fr; gap: .6rem; align-items: baseline }
+.ticket dt { color: var(--glow); font-size: .78rem; font-weight: 650; text-transform: uppercase; letter-spacing: .08em }
+.ticket dd { margin: 0; font-size: .98rem; line-height: 1.4 }
+.pitch .fine b { color: #fff4ea }
+@media (max-width: 34rem) {
+  .ticket { grid-template-columns: 1fr }
+  .ticket .stub { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: .5rem; padding: .7rem 1.1rem; border-right: 0; border-bottom: 2px dashed #fff4ea55 }
+  .ticket .stub b { font-size: 1.6rem }
+}
+@media (max-width: 34rem) {
+  .stage header { gap: .5rem 1rem }
+  .stage header .lang-select { order: 1; margin-left: auto }
+  .sim { order: 2 }
+  nav { order: 3; gap: .3rem 1.2rem; font-size: .95rem }
+  .best th, .best td { font-size: 1.15rem }
+}
+@media (max-width: 56rem) {
+  /* Phones and tablets: the price box comes before the demo note. */
+  .hero { row-gap: 0 }
+  .pitch { display: contents }
+  .pitch .fine { order: 2; margin-top: 1.4rem }
+  #basket { order: 1; margin-top: 2rem }
 }
