@@ -987,7 +987,7 @@
   ]
  },
  {
-  "key": "The relay, the server that collects the signed records, runs one rule: the largest group whose members all accept its size and price goes ahead. If all 20 accept £8,500, all 20 pay £8,500; if only 19 do, they pay £8,900. Anyone can re-run it, so nobody has to trust the relay.",
+  "key": "The relay, the server that collects the signed records, runs one rule: the largest group whose members all accept its size and price goes ahead. If 20 homes accept £8,500, all 20 pay £8,500. If only 19 join, £8,900 applies to every home whose limit reaches it. Anyone can re-run it, so nobody has to trust the relay.",
   "where": [
    "index.html"
   ]
@@ -1030,13 +1030,13 @@
   ]
  },
  {
-  "key": "Who takes part in this request",
+  "key": "What stops anyone cheating",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "Why you can trust the result",
+  "key": "Who takes part in this request",
   "where": [
    "index.html"
   ]

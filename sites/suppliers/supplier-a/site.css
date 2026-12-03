@@ -129,3 +129,5 @@ crowd-checkout { --cc-line: #9ea3ad }
 .array-art .pv-line { stroke: #2a3a7a; stroke-width: 1 }
 /* Critic round 23: a smaller roof drawing on phones */
 @media (max-width: 40rem) { .array-art { max-width: 15rem; font-size: 17px } }
+/* Critic round 24: the demo note reads as a labelled callout */
+.box-note b { font-weight: 800 }

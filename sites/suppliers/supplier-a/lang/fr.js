@@ -33,9 +33,9 @@ export default {
   "On your own": "Seul",
   "In a group, from": "En groupe, dès",
   "You save up to": "Vous économisez jusqu’à",
-  "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges, one short of our £8,500 price.": "Ce cadre ne compte que les inscriptions faites dans cette boutique, il part donc de 0. Rejoindre ouvre une rue de démo qui a déjà 19 engagements simulés, à un près de notre prix de £8,500.",
   "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Par logement, pose comprise. L’achat seul est notre prix boutique ; l’offre signée ne fixe que les prix de groupe.",
   "← Back to the Accord demo": "← Retour à la démo Accord",
   "5 kWh": "5 kWh",
-  "An agent can compare this signed offer with Sunmere’s. You set your limit on your own household page, never here.": "Un agent peut comparer cette offre signée à celle de Sunmere. Vous fixez votre limite sur votre propre page de foyer, jamais ici."
+  "An agent can compare this signed offer with Sunmere’s. You set your limit on your own household page, never here.": "Un agent peut comparer cette offre signée à celle de Sunmere. Vous fixez votre limite sur votre propre page de foyer, jamais ici.",
+  "<1>Demo note:</1> this box counts sign-ups from this shop only, so it starts at 0. Joining puts you on a demo street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price.": "<1>Note de démo :</1> ce module ne compte que les inscriptions de cette boutique, il commence donc à 0. En rejoignant, vous arrivez dans une rue de démo qui compte déjà 19 intentions simulées : vous seriez la 20e, assez pour notre prix de £8,500."
 };

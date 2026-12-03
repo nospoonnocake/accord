@@ -209,3 +209,8 @@ crowd-checkout { --cc-line: #5fae8b }
 /* Critic round 23: the hero floats like the offer panel; headings set tight */
 .solar-hero { width: auto !important; margin: .75rem .75rem 0; border-radius: 28px }
 h2 { line-height: 1.12; text-wrap: balance }
+/* Critic round 24: the demo note reads as a labelled callout */
+.box-note b { font-weight: 800 }
+.solar-hero { padding-left: max(1.25rem, calc((100% - 66rem) / 2 - .75rem)) }
+@media (max-width: 48rem) { .solar-hero { margin-inline: 1.25rem; padding: 0 1rem } }
+@media (max-width: 40rem) { section[aria-labelledby="offer-heading"] { padding: 1.2rem 0 1.4rem; background: none } }

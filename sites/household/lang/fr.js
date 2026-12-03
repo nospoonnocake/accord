@@ -962,7 +962,6 @@ export default {
   "See it for yourself": "Voyez par vous-même",
   "The supplier signs an offer": "Le fournisseur signe une offre",
   "Try the demo street": "Essayer la rue de démonstration",
-  "Why you can trust the result": "Pourquoi vous pouvez faire confiance au résultat",
   "Ask the supplier through an AI assistant": "Demander au fournisseur via un assistant IA",
   "<1>Your street from the demo.</1> These are the records your receipt points to, checked below in this browser.": "<1>Votre rue de la démo.</1> Voici les enregistrements auxquels renvoie votre reçu, vérifiés ci-dessous dans ce navigateur.",
   "More scenarios": "Autres scénarios",
@@ -1013,7 +1012,6 @@ export default {
   "<1/> homes pledged, projected price per home": "<1/> logements engagés, prix prévu par logement",
   "A working demo<1>: group deals anyone can check</1>": "Une démo fonctionnelle<1> : des achats groupés que chacun peut vérifier</1>",
   "Accord lets households buy together, like solar panels for a whole street, without having to trust the organiser. An AI agent can find the offer for you, but only you sign your terms. A public rule then decides who is in, and anyone can check the result.": "Accord permet aux foyers d’acheter ensemble, par exemple des panneaux solaires pour toute une rue, sans devoir faire confiance à l’organisateur. Un agent IA peut trouver l’offre pour vous, mais vous seul signez vos conditions. Une règle publique décide ensuite qui en fait partie, et chacun peut vérifier le résultat.",
-  "The relay, the server that collects the signed records, runs one rule: the largest group whose members all accept its size and price goes ahead. If all 20 accept £8,500, all 20 pay £8,500; if only 19 do, they pay £8,900. Anyone can re-run it, so nobody has to trust the relay.": "Le relais, le serveur qui recueille les enregistrements signés, applique une seule règle : le plus grand groupe dont tous les membres acceptent sa taille et son prix se fait. Si les 20 acceptent £8,500, les 20 paient £8,500 ; si seulement 19 acceptent, ils paient £8,900. Chacun peut la rejouer, donc personne n’a à faire confiance au relais.",
   "Saving per home": "Économie par logement",
   "{more} more for {price}": "encore {more} pour {price}",
   "1 more for {price}": "encore 1 pour {price}",
@@ -1048,5 +1046,7 @@ export default {
   "Back to 19 homes": "Revenir à 19 maisons",
   "With 20 homes, every household pays £8,500 instead of £8,900. Just a preview: nothing is signed.": "Avec 20 maisons, chaque foyer paie £8,500 au lieu de £8,900. Simple aperçu : rien n’est signé.",
   "Home": "Accueil",
-  "settled group: {n}": "groupe conclu : {n}"
+  "settled group: {n}": "groupe conclu : {n}",
+  "The relay, the server that collects the signed records, runs one rule: the largest group whose members all accept its size and price goes ahead. If 20 homes accept £8,500, all 20 pay £8,500. If only 19 join, £8,900 applies to every home whose limit reaches it. Anyone can re-run it, so nobody has to trust the relay.": "Le relais, le serveur qui recueille les enregistrements signés, applique une seule règle : le plus grand groupe dont tous les membres acceptent sa taille et son prix se conclut. Si 20 maisons acceptent £8,500, les 20 paient £8,500. Si seules 19 rejoignent, £8,900 s’applique à chaque maison dont la limite l’atteint. Tout le monde peut la rejouer, donc personne n’a à faire confiance au relais.",
+  "What stops anyone cheating": "Ce qui empêche quiconque de tricher"
 };

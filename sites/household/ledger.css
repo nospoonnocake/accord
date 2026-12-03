@@ -996,3 +996,14 @@ body:has(main.verify) { --band: #071b2b }
 .verify .home-foot b { color: var(--ink) }
 .verify .home-foot nav { display: flex; flex-wrap: wrap; gap: .4rem 1.3rem }
 .explore > summary::after { align-self: start; margin-top: .3rem }
+/* Critic round 24 */
+.scan[data-phase="verdict"][data-outcome="SETTLED"] .scan-corner { fill: var(--cyan) }
+.home #deal-join, .home #deal-join:hover, .home #deal-join[aria-pressed="true"] { padding: .55rem .95rem; border: 1px solid var(--sun); border-radius: 0; background: none; color: var(--band-ink) }
+.home #deal-join:hover { background: rgb(255 255 255 / .08) }
+.verify h3 + .explain { margin-top: .35rem }
+.more-label { padding-bottom: .6rem }
+:root[data-theme="dark"] .scan-hatch-line { stroke: rgb(255 255 255 / .16) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scan-hatch-line { stroke: rgb(255 255 255 / .16) } }
+@media (max-width: 48rem) {
+  .site .group-table #g-save { grid-column: 1 / -1; padding-top: .7rem; border-top: 1px solid var(--line) }
+}

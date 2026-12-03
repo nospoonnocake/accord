@@ -170,7 +170,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       const next = model.tiers[i + 1];
       const end = next ? x(next.min_group) : W - m.r;
       const roomy = end - x(tier.min_group) > 150;
-      return s('text', {x: roomy ? (x(tier.min_group) + end) / 2 : end - 8, y: y(tier.price_minor) + (roomy ? -9 : 31),
+      return s('text', {x: roomy ? (x(tier.min_group) + end) / 2 : end - 8, y: y(tier.price_minor) + (roomy ? -9 : 42),
         class: 'scan-tier-label' + (roomy ? '' : ' end'),
         text: compact ? tier.min_group + '+' : t('tier: {price} at {size}+', {price: model.format(tier.price_minor), size: tier.min_group})});
     }));
@@ -349,7 +349,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       // Named under its bottom-left corner, so a cluster's own count is not read as the group's size.
       bracketLabel.setAttribute('x', Math.min(...xs) - pad);
       bracketLabel.setAttribute('y', Math.max(...ys) + pad + 17);
-      bracketLabel.textContent = t('settled group: {n}', {n: result.size});
+      bracketLabel.textContent = geo.narrow ? '' : t('settled group: {n}', {n: result.size});
     }
     bracket.classList.toggle('is-on', settled);
     bracketLabel.classList.toggle('is-on', settled);

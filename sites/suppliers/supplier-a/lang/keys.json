@@ -6,6 +6,12 @@
   ]
  },
  {
+  "key": "<1>Demo note:</1> this box counts sign-ups from this shop only, so it starts at 0. Joining puts you on a demo street that already has 19 simulated pledges, so you would be the 20th: enough for our £8,500 price.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "<1>Lumenfold Solar</1> is simulated: a supplier for the <2>Accord</2> demo. The other simulated supplier is <3>Sunmere Solar</3>.",
   "where": [
    "index.html"
@@ -139,12 +145,6 @@
  },
  {
   "key": "The signed offer record",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges, one short of our £8,500 price.",
   "where": [
    "index.html"
   ]

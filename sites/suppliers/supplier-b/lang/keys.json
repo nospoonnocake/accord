@@ -18,6 +18,12 @@
   ]
  },
  {
+  "key": "<1>Demo note:</1> this box counts sign-ups from this shop only, so it starts at 0. Joining puts you on a demo street that already has 19 simulated pledges: past our 12-home price, and 11 short of £8,300.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "<1>Sunmere Solar</1> is simulated: a supplier for the <2>Accord</2> demo. The other simulated supplier is <3>Lumenfold Solar</3>.",
   "where": [
    "index.html"
@@ -139,12 +145,6 @@
  },
  {
   "key": "Sunshine, shared by the street",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges: past our 12-home price, and 11 short of £8,300.",
   "where": [
    "index.html"
   ]
