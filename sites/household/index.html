@@ -32,11 +32,11 @@
   <li><h3>The supplier signs an offer</h3>
     <p>A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can quietly change it.</p></li>
   <li><h3>Each household signs its terms</h3>
-    <p>The price it accepts and the smallest group it will join. First a pledge: not binding, but it counts toward the projected price. Then an approval: the binding commitment. Its budget never leaves its own device.</p></li>
+    <p>The price it accepts and the smallest group it will join. First a pledge: not binding, but it counts toward the projected price. Then an approval: the binding commitment. Each budget stays on the household’s own device.</p></li>
   <li><h3>A public rule settles it</h3>
     <p>The relay, the server that collects the signed records, runs one rule: the largest group whose members all accept its size and price goes ahead. If all 20 accept £8,500, all 20 pay £8,500; if only 19 do, they pay £8,900. Anyone can re-run it, so nobody has to trust the relay.</p></li>
 </ol>
-<p class="how-after"><strong>Why not just count sign-ups?</strong> Say five neighbours only agreed to £8,500, the price for a group of 20. If someone else drops out, a counter still says “19 in” at £8,900, but those five never agreed to that. The rule checks every household’s own terms: only 14 accept £8,900, one short of the 15 that price needs. No deal, and nobody is committed.</p>
+<p class="how-after"><strong>Why not just count sign-ups?</strong> Twenty neighbours sign up, but five only at £8,500, the 20-home price. One of the others drops out. A counter would show “19 in at £8,900”, but only 14 accept £8,900, one short of the 15 that price needs. The rule checks every household’s own terms: no deal, and nobody is committed.</p>
 <p class="how-after"><strong>After it settles.</strong> Every household keeps a signed receipt, and the supplier gets one list: who is in, at one price. No money moves in this demo.</p>
 </section>
 
@@ -61,7 +61,7 @@
 
 
 <p class="more-label">More to explore</p>
-<details class="explore find" id="find"><summary><h2 id="discovery-heading">Compare signed offers from two suppliers</h2><span class="explore-note">How a household finds offers to join: from a public directory, checked in your browser.</span></summary>
+<details class="explore find" id="find"><summary><h2 id="discovery-heading">Find two signed offers, the way an agent does</h2><span class="explore-note">Searches a public agent directory, fetches each supplier’s offer and checks its signature. No AI key needed.</span></summary>
 <p class="lede">Suppliers advertise signed group offers in the NANDA Index, a public directory that agents (AI assistants that can shop for you) search. This page reads those adverts, fetches each offer from the supplier’s own website, and checks its signature before it shows a price.</p>
 <ol class="find-steps">
   <li><b>Search</b> the public index for group solar adverts.</li>
@@ -71,7 +71,7 @@
 <p class="find-actions"><button id="find-offers" type="button">Find offers</button> <span class="hero-note">Two simulated suppliers. No account and no AI key needed. Sunmere is cheaper below 20 homes and from 30; Lumenfold is cheaper from 20 to 29. The guided demo uses Lumenfold to show the price drop. Either card below opens a street for its own offer.</span></p>
 <p id="find-status" role="status"></p><div id="offer-compare"></div><div id="found-offers" class="found-offers"></div>
 </details>
-<details class="explore" id="get-offer"><summary><h2 id="offer-heading">Ask the supplier through an AI assistant</h2><span class="explore-note">Offers are signed and machine-readable, so an AI assistant can fetch and check one for you. Needs your own AI provider key.</span></summary>
+<details class="explore" id="get-offer"><summary><h2 id="offer-heading">Ask the supplier through an AI assistant</h2><span class="explore-note">Optional: your own AI assistant asks the supplier’s assistant for its offer, on your AI provider key.</span></summary>
 <p class="lede">A second route to the same offer. An assistant that runs in this page asks Lumenfold Solar, a simulated supplier on another website, for its signed group offer. It asks you before it makes contact, and your browser checks the supplier’s signature before any price is shown.</p>
 <details class="assistant-fold" id="assistant-fold"><summary><span class="fold-open">Set up the assistant</span><span class="fold-close">Hide the assistant</span></summary>
 <ol class="steps" id="offer-steps" aria-label="Progress">
@@ -116,7 +116,7 @@
 </div></details></details>
 
 <section class="beyond" aria-labelledby="beyond-heading"><h2 id="beyond-heading">Not just solar</h2>
-<p class="lede">The same rule works for any deal that only works at volume: a gig that needs 60 fans, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group basket to their own website with CrowdCheckout, a small checkout widget built on Accord.</p>
+<p class="lede">The same rule works for any deal that only works at volume: a gig that goes ahead once 40 fans sign up, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group basket to their own website with CrowdCheckout, a small checkout widget built on Accord.</p>
 <p class="hero-actions"><a class="text-link" href="https://accord-venue.pages.dev/">See a venue booking a band →</a> <a class="text-link" href="https://github.com/nospoonnocake/accord/blob/main/packages/crowd-checkout/README.md">Add Accord to a seller’s site →</a></p>
 </section>
 <footer class="home-foot"><p><b translate="no">Accord.</b> A demo: the suppliers and neighbours are simulated and nothing is bought.</p>

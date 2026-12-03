@@ -974,3 +974,14 @@ body:has(main.verify) { --band: #071b2b }
 #tamper-section .actions.choices #restore[hidden] { display: none !important }
 /* At the verdict the settled group has its own bracket: drop the cursor lines and the region edge that ran beside it */
 .scan[data-phase="verdict"][data-outcome="SETTLED"] :is(.scan-vline, .scan-hline, .scan-region) { opacity: 0 }
+/* Critic round 22 */
+@media (max-width: 40rem) {
+  .home .hero { padding-top: 10rem; row-gap: 1.5rem }
+  .home .hero::before {
+    background: linear-gradient(180deg, rgba(7,27,43,0) 0%, rgba(7,27,43,.2) 6rem, rgba(7,27,43,.97) 10rem, #071b2b 100%),
+                var(--hero-pic) 62% top / auto 13rem no-repeat, #071b2b;
+  }
+}
+.verify #tamper-section .actions.choices { max-width: 58rem }
+.evidence .ev-row { margin-bottom: .6rem }
+.verify .create-row button, .verify .create-row button:hover { width: auto !important; padding: .3rem 0 !important; border: 0 !important; border-bottom: 1px solid var(--ink) !important; background: none !important; box-shadow: none !important; color: var(--ink); font-weight: 600; text-align: left }

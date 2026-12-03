@@ -34,8 +34,8 @@ export default {
   "In a group, from": "In der Gruppe, ab",
   "You save up to": "Sie sparen bis zu",
   "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges, one short of our £8,500 price.": "Dieses Feld zählt nur Anmeldungen aus diesem Shop und beginnt daher bei 0. Beitreten öffnet eine Demo-Straße mit bereits 19 simulierten Vormerkungen, eine weniger als für unseren Preis von £8,500 nötig.",
-  "One of two simulated shops in the Accord demo. An agent can compare this signed offer with Sunmere’s; you set your own limit on the household site.": "Einer von zwei simulierten Shops in der Accord-Demo. Ein Agent kann dieses signierte Angebot mit dem von Sunmere vergleichen; Ihr eigenes Limit legen Sie auf der Haushaltsseite fest.",
   "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Pro Haus, inklusive Montage. Der Einzelkauf ist unser Ladenpreis; das signierte Angebot gilt nur für Gruppen.",
   "← Back to the Accord demo": "← Zurück zur Accord-Demo",
-  "5 kWh": "5 kWh"
+  "5 kWh": "5 kWh",
+  "An agent can compare this signed offer with Sunmere’s. You set your limit on your own household page, never here.": "Ein Agent kann dieses signierte Angebot mit dem von Sunmere vergleichen. Ihr Limit legen Sie auf Ihrer eigenen Haushaltsseite fest, nie hier."
 };

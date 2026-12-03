@@ -362,7 +362,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       const flip = kx > W * 0.55;
       claimText.setAttribute('x', flip ? kx - 16 : kx + 16); claimText.setAttribute('y', claimDiffers ? ky + 26 : ky - (flip ? 17 : 14));
       claimText.setAttribute('text-anchor', flip ? 'end' : 'start');
-      claimText.textContent = claimDiffers ? t('relay claims {size} at {price}', {size: claimed.size, price: model.format(claimed.price_minor)}) : t('the relay’s result matches');
+      claimText.textContent = claimDiffers ? t('relay claims {size} at {price}', {size: claimed.size, price: model.format(claimed.price_minor)}) : geo.narrow ? '' : t('the relay’s result matches');
       claimLine.setAttribute('x1', kx); claimLine.setAttribute('y1', ky);
       claimLine.setAttribute('x2', claimDiffers ? cx : kx); claimLine.setAttribute('y2', claimDiffers ? cy : ky);
     }

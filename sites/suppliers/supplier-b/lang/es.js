@@ -29,13 +29,13 @@ export default {
   "Neighbours sign up with the price they’ll accept. Nobody pays a penny unless the group closes at a price every member agreed to.": "Los vecinos se apuntan con el precio que aceptan. Nadie paga un céntimo si el grupo no se cierra a un precio que aceptó cada miembro.",
   "Can an AI assistant read this offer?": "¿Puede un asistente de IA leer esta oferta?",
   "Yes. Agents (AI assistants that can shop for someone) read our signed offer straight from <1>offer.json</1>, and ask our own assistant through one read-only action described in <2>agent-manifest.json</2> and <3>agent-mcp.json</3>. They only make contact after their own user allows it.": "Sí. Los agentes (asistentes de IA que pueden comprar por alguien) leen nuestra oferta firmada directamente de <1>offer.json</1> y consultan a nuestro asistente mediante una sola acción de solo lectura descrita en <2>agent-manifest.json</2> y <3>agent-mcp.json</3>. Solo contactan cuando su propio usuario lo permite.",
-  "One square per home on the street": "Un cuadrado por vivienda de la calle",
   "On your own": "Por su cuenta",
   "In a group, from": "En grupo, desde",
   "You save up to": "Ahorra hasta",
   "Sunmere fits rooftop panels and a home battery. The more neighbours who sign up, the lower the price for everyone.": "Sunmere instala paneles en el tejado y una batería doméstica. Cuantos más vecinos se apuntan, más baja el precio para todos.",
   "This box counts sign-ups from this shop only, so it starts at 0. Joining opens a demo street that already has 19 simulated pledges: past our 12-home price, and 11 short of £8,300.": "Este recuadro solo cuenta las inscripciones de esta tienda, así que empieza en 0. Unirse abre una calle de demo que ya tiene 19 compromisos simulados: por encima de nuestro precio de 12 viviendas, y a 11 de £8,300.",
-  "One of two simulated shops in the Accord demo. An agent can compare this signed offer with Lumenfold’s; you set your own limit on the household site.": "Una de las dos tiendas simuladas de la demo de Accord. Un agente puede comparar esta oferta firmada con la de Lumenfold; usted fija su propio límite en el sitio para hogares.",
   "Per home, installed. Buying on your own is our shop price; the signed offer prices groups only.": "Por vivienda, con instalación. Comprar por su cuenta es nuestro precio de tienda; la oferta firmada solo fija precios de grupo.",
-  "← Back to the Accord demo": "← Volver a la demo de Accord"
+  "← Back to the Accord demo": "← Volver a la demo de Accord",
+  "An agent can compare this signed offer with Lumenfold’s. You set your limit on your own household page, never here.": "Un agente puede comparar esta oferta firmada con la de Lumenfold. Usted fija su límite en su propia página de hogar, nunca aquí.",
+  "One square per home · dark squares mark a price drop": "Un cuadrado por vivienda · los cuadrados oscuros marcan una bajada de precio"
 };
