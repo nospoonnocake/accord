@@ -74,7 +74,8 @@ async function until(expression, ms = 30000) {
 }
 
 const STATE = (target) => `(() => {
-  const root = document.getElementById(${JSON.stringify(target)});
+  // The main report shows its verdict and checks above the tamper buttons, in #report-head.
+  const root = document.getElementById(${JSON.stringify(target + "-head")}) || document.getElementById(${JSON.stringify(target)});
   const v = root.querySelector('.verdict');
   if (!v || document.querySelector('button:disabled')) return null;
   return { verdict: v.textContent, pass: v.classList.contains('pass'),
@@ -85,7 +86,7 @@ const STATE = (target) => `(() => {
 
 /** Click a button and wait for the report in `target` to be re-rendered (a new verdict element). */
 async function clickAndRead(selector, target) {
-  await evaluate(`document.querySelector('#${target} .verdict')?.setAttribute('data-stale', '1')`);
+  await evaluate(`(document.querySelector('#${target}-head .verdict') || document.querySelector('#${target} .verdict'))?.setAttribute('data-stale', '1')`);
   await evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
   return until(`(() => { const s = ${STATE(target)}; return s && !s.stale ? s : null; })()`);
 }

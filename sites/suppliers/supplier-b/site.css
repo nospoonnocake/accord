@@ -2,9 +2,12 @@
    with deep green ink, and flat colour. Nothing like the household site's navy, paper and serif. */
 
 :root { --ink: #0f3b33; --muted: #4c6660; --line: #d5e4dc; --sun: #bfe3cf; --sun-deep: #0f8a6a; --navy: #0f3b33; --white: #fbfdfb; --cream: #e8f4ed; --good: #0f8a6a }
+/* Nunito, self-hosted from Google Fonts (SIL Open Font License 1.1: see fonts/OFL-Nunito.txt) */
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./fonts/nunito-latin-ext.woff2') format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 400 800; font-display: swap; src: url('./fonts/nunito-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 * { box-sizing: border-box }
 html[data-l10n="pending"] body { visibility: hidden }
-body { margin: 0; background: var(--white); color: var(--ink); font: 1.02rem/1.6 "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", system-ui, sans-serif }
+body { margin: 0; background: var(--white); color: var(--ink); font: 1.02rem/1.6 Nunito, "Avenir Next", Avenir, "Century Gothic", system-ui, sans-serif }
 .top, main > *, .foot { width: min(calc(100% - 2.5rem), 66rem); margin-left: auto; margin-right: auto }
 a { color: var(--ink); text-decoration-color: var(--sun-deep); text-decoration-thickness: 2px; text-underline-offset: .2em }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid var(--sun-deep); outline-offset: 3px }
@@ -113,7 +116,7 @@ code { font: .88rem/1.4 ui-monospace, Consolas, monospace; color: var(--ink) }
 .tally-hero svg { display: block; width: 100%; max-width: 26rem; height: auto }
 .tally-hero .tile { fill: none; stroke: var(--ink); stroke-width: 3 }
 .tally-hero .tile.mark { fill: var(--ink) }
-.tally-hero text { fill: var(--sun); font: 800 22px "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif; text-anchor: middle }
+.tally-hero text { fill: var(--sun); font: 800 22px Nunito, "Avenir Next", Avenir, "Century Gothic", sans-serif; text-anchor: middle }
 
 .tally-hero .tally-key { display: flex; gap: 2rem; justify-content: flex-start; margin-top: 1rem; padding: 0 }
 .tally-hero .tally-key span { padding: 0 !important }
@@ -142,7 +145,7 @@ code { font: .88rem/1.4 ui-monospace, Consolas, monospace; color: var(--ink) }
 @media (max-width: 48rem) { .tiers li + li { border-left: 0 !important; border-top: 2px solid var(--ink) } }
 
 /* The offer is drawn by <crowd-checkout>; it takes the brand through its custom properties. */
-crowd-checkout { margin-top: 1.4rem; --cc-accent: #0f3b33; --cc-on-accent: #bfe3cf; --cc-ink: #0f3b33; --cc-muted: #4c6660; --cc-line: #d5e4dc; --cc-card: #e8f4ed; --cc-good: #0f8a6a; --cc-radius: 0; --cc-font: "Avenir Next", Avenir, "Century Gothic", "Trebuchet MS", sans-serif }
+crowd-checkout { margin-top: 1.4rem; --cc-accent: #0f3b33; --cc-on-accent: #bfe3cf; --cc-ink: #0f3b33; --cc-muted: #4c6660; --cc-line: #d5e4dc; --cc-card: #e8f4ed; --cc-good: #0f8a6a; --cc-radius: 0; --cc-font: Nunito, "Avenir Next", Avenir, "Century Gothic", sans-serif }
 
 .tally-hero text { fill: var(--sun) }
 .tally-hero .tally-key { flex-wrap: wrap; gap: .4rem 2rem }
@@ -158,3 +161,26 @@ crowd-checkout { margin-top: 1.4rem; --cc-accent: #0f3b33; --cc-on-accent: #bfe3
 .solo-compare > div:first-child dd { color: var(--muted) }
 .solo-note { margin: .6rem 0 0; color: var(--muted); font-size: .88rem }
 @media (max-width: 30rem) { .solo-compare { gap: .4rem } .solo-compare > div { padding: .7rem .7rem } .solo-compare dt { font-size: .74rem } }
+
+/* Critic round 19: the signed offer on the left, alone-vs-group beside it */
+@media (min-width: 60rem) {
+  section[aria-labelledby="offer-heading"] { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 2.4rem; align-items: start; grid-auto-flow: row dense }
+  section[aria-labelledby="offer-heading"] > :is(h2, .lede) { grid-column: 1 / -1 }
+  section[aria-labelledby="offer-heading"] > crowd-checkout { grid-column: 1 }
+  section[aria-labelledby="offer-heading"] > .solo { grid-column: 2; margin-top: 1.4rem }
+  section[aria-labelledby="offer-heading"] .solo-compare { grid-template-columns: 1fr; margin-top: 0 }
+}
+@media (max-width: 40rem) { .top nav { margin-left: 0; width: 100%; justify-content: space-between } }
+
+/* Critic round 19: Sunmere is rounded all the way through, with firmer mint lines */
+:root { --line: #a9d3be }
+.cta { border-radius: 999px }
+.sim { border-radius: 999px; padding: .15rem .65rem }
+.lang-select { border-radius: 10px }
+.tally-hero .tile { rx: 8px }
+.solar-hero { border-radius: 0 0 28px 28px }
+crowd-checkout { --cc-radius: 14px; --cc-card: #fff; --cc-line: #8fc4ab }
+@media (min-width: 60rem) { section[aria-labelledby="offer-heading"] .solo-compare { gap: .5rem } }
+#agent-app { border-radius: 14px; overflow: hidden }
+.record pre { border-radius: 10px }
+.foot { border-top-width: 3px }

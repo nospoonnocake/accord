@@ -652,9 +652,7 @@ async function openStreet() {
   el('offer-heading').textContent = data(offer.package.description);
   el('pdp-by').textContent = t('Sold and installed by {supplier}', {supplier: data(offer.supplier.name)});
   el('pdp-price').textContent = coalition.offers[0].projection?.price_minor == null ? '' : poundsApprox(coalition.offers[0].projection.price_minor);
-  el('pdp-terms').textContent = !upcoming ? t('per home as the group stands')
-    : more === 1 ? t('per home as the group stands · {price} if {n} more home joins', {price: pounds(upcoming.price_minor), n: more})
-      : t('per home as the group stands · {price} if {n} more homes join', {price: pounds(upcoming.price_minor), n: more});
+  el('pdp-terms').textContent = t('per home, with the {n} homes pledged so far', {n: count});
   el('offer-lede').textContent = t('{supplier} sells this package for less the more homes on a street buy it together. Join the group on your street: if enough neighbours join, every home in it pays the lower price.', {supplier: data(offer.supplier.name)});
   // The group this visitor can join. In the demo there is exactly one, opened a moment ago.
   el('groups-heading').textContent = t('Groups open for this package');
@@ -669,12 +667,12 @@ async function openStreet() {
   };
   cell('g-count', t('Homes pledged'), String(count), count >= tiers[0].min_group
     ? t('over the {n} needed', {n: tiers[0].min_group})
-    : t('needs {n} to go ahead', {n: tiers[0].min_group}));
-  cell('g-min', t('Top price needed'), pounds(floor), now == null ? t('pledge at least this, if the group goes ahead') : t('pledge at least this to count today'));
-  cell('g-next', t('Next price'), upcoming ? pounds(upcoming.price_minor) : '—',
-    ...(upcoming ? [t('at {n} homes', {n: upcoming.min_group}), t('{more} more needed', {more})] : [t('lowest price reached')]));
+    : t('needs {n} to go ahead', {n: tiers[0].min_group}),
+    upcoming ? (more === 1 ? t('1 more for {price}', {price: pounds(upcoming.price_minor)}) : t('{more} more for {price}', {more, price: pounds(upcoming.price_minor)}))
+      : t('lowest price reached'));
+  cell('g-min', t('To count today'), pounds(floor), t('your top price must be this or more'));
   if (solo === null) el('g-save').replaceChildren();
-  else cell('g-save', t('Saving today'), pounds(solo - floor), t('per home, vs. {price} bought alone', {price: pounds(solo)}));
+  else cell('g-save', t('Saving per home'), pounds(solo - floor), t('today, vs. {price} bought alone', {price: pounds(solo)}));
   el('group-table').classList.toggle('no-solo', solo === null);
   el('price-heading').textContent = t('Price per home · offer open until {date}', {date: closes()});
   el('finish-lede').textContent = t('A real group closes when the supplier’s offer expires, on {date}. In this demo you can close it now. The relay then finds the largest group whose members all accept its size and price, and signs the result.', {date: closes()});

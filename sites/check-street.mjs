@@ -102,7 +102,7 @@ export async function checkStreet({call, evaluate, until, publicSite, discovered
   try {
     const {sessionId} = await call('Target.attachToTarget', {targetId, flatten:true});
     await call('Page.navigate', {url:verifierUrl.href}, sessionId);
-    await until(() => evaluate('Boolean(document.querySelector("#report .verdict.pass"))', sessionId), 'fresh-tab settlement');
+    await until(() => evaluate('Boolean(document.querySelector("#report-head .verdict.pass"))', sessionId), 'fresh-tab settlement');
     assert.equal(await evaluate('window.opener === null', sessionId), true);
     assert.equal(await evaluate('document.querySelector("#offer-match").dataset.match', sessionId), 'true');
     assert.equal(await evaluate('document.querySelector("#offer-hash").textContent', sessionId), approvedHash);

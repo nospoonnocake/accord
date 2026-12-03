@@ -547,7 +547,7 @@
   ]
  },
  {
-  "key": "<1/> homes pledged · projected price per home",
+  "key": "<1/> homes pledged, projected price per home",
   "where": [
    "index.html"
   ]
@@ -669,7 +669,7 @@
   ]
  },
  {
-  "key": "<1>The organiser can’t cheat.</1> The organiser runs the relay, the server that collects the signed records and runs the rule. It can’t alter a signed record, hide an approval or inflate the result without anyone’s browser catching it.",
+  "key": "<1>The relay can’t rig it.</1> Whoever runs the relay can’t alter a signed record or inflate the result without any browser catching it. If it hides your approval, the receipt it signed for you proves it.",
   "where": [
    "index.html"
   ]
@@ -723,7 +723,7 @@
   ]
  },
  {
-  "key": "A working demo<1> · group deals, checked by anyone</1>",
+  "key": "A working demo<1>: group deals anyone can check</1>",
   "where": [
    "index.html"
   ]
@@ -735,7 +735,7 @@
   ]
  },
  {
-  "key": "Accord lets households buy together, like solar panels for a whole street, without having to trust the organiser. Everyone signs their own terms, a public rule decides who is in, and anyone can check the result.",
+  "key": "Accord lets households buy together, like solar panels for a whole street, without having to trust the organiser. An AI agent can find the offer for you, but only you sign your terms. A public rule then decides who is in, and anyone can check the result.",
   "where": [
    "index.html"
   ]
@@ -754,7 +754,7 @@
   ]
  },
  {
-  "key": "An open protocol for group buying",
+  "key": "An open protocol for group deals made by AI agents",
   "where": [
    "index.html"
   ]
@@ -981,7 +981,7 @@
   ]
  },
  {
-  "key": "The relay, a shared server, runs one rule: the largest group whose members all accept its size and price goes ahead. If all 20 accept £8,500, all 20 pay £8,500; if only 19 do, they pay £8,900. Anyone can re-run it, so nobody has to trust the relay.",
+  "key": "The relay, the server that collects the signed records, runs one rule: the largest group whose members all accept its size and price goes ahead. If all 20 accept £8,500, all 20 pay £8,500; if only 19 do, they pay £8,900. Anyone can re-run it, so nobody has to trust the relay.",
   "where": [
    "index.html"
   ]
@@ -2584,13 +2584,6 @@
   ]
  },
  {
-  "key": "Next price",
-  "where": [
-   "street.html",
-   "street.js"
-  ]
- },
- {
   "key": "Next you set your top price and smallest group. Nothing is charged.",
   "where": [
    "street.html"
@@ -2673,7 +2666,7 @@
   ]
  },
  {
-  "key": "Saving today",
+  "key": "Saving per home",
   "where": [
    "street.html",
    "street.js"
@@ -2821,7 +2814,7 @@
   ]
  },
  {
-  "key": "Top price needed",
+  "key": "To count today",
   "where": [
    "street.html",
    "street.js"
@@ -2983,7 +2976,7 @@
   ]
  },
  {
-  "key": "{more} more needed",
+  "key": "{more} more for {price}",
   "where": [
    "street.js"
   ]
@@ -3123,6 +3116,12 @@
   ]
  },
  {
+  "key": "1 more for {price}",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "A pledge says “count me in at up to this price, if the group is at least this big”. It’s public, and it commits you to nothing.",
   "where": [
    "street.js"
@@ -3154,12 +3153,6 @@
  },
  {
   "key": "Approve the purchase",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "at {n} homes",
   "where": [
    "street.js"
   ]
@@ -3449,37 +3442,7 @@
   ]
  },
  {
-  "key": "per home as the group stands",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "per home as the group stands · {price} if {n} more home joins",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "per home as the group stands · {price} if {n} more homes join",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "per home, vs. {price} bought alone",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "pledge at least this to count today",
-  "where": [
-   "street.js"
-  ]
- },
- {
-  "key": "pledge at least this, if the group goes ahead",
+  "key": "per home, with the {n} homes pledged so far",
   "where": [
    "street.js"
   ]
@@ -3767,6 +3730,12 @@
   ]
  },
  {
+  "key": "today, vs. {price} bought alone",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "Up to {price}",
   "where": [
    "street.js"
@@ -3977,6 +3946,12 @@
   ]
  },
  {
+  "key": "your top price must be this or more",
+  "where": [
+   "street.js"
+  ]
+ },
+ {
   "key": "Supplier offer verification failed: {problem}",
   "where": [
    "trusted-offer.js"
@@ -4013,7 +3988,7 @@
   ]
  },
  {
-  "key": "<1>Watch for</1>Which link in the evidence chain breaks. Editing a signed record breaks its hash. Hiding one changes the inputs. Faking the result breaks the relay’s signature.",
+  "key": "<1>Watch for</1>The result line above turns red, and one link in the evidence chain below breaks. Editing a signed record breaks its hash. Hiding one changes the inputs. Faking the result breaks the relay’s signature.",
   "where": [
    "verify.html"
   ]
@@ -4118,6 +4093,12 @@
  },
  {
   "key": "Hide one approval",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "How it was checked",
   "where": [
    "verify.html"
   ]
@@ -4250,7 +4231,7 @@
   ]
  },
  {
-  "key": "This page opens on a street the relay settled earlier: 19 simulated neighbours and a simulated 20th home, all at £8,500. It is checked below, in this browser. You can also create a fresh street, or open this page from a street’s receipt to check that one.",
+  "key": "This page opens on a street the relay settled earlier: 19 simulated neighbours and a simulated 20th home, settled at £8,500. It is checked below, in this browser. A street’s receipt also links here, to check that street instead.",
   "where": [
    "verify.html"
   ]
@@ -5337,6 +5318,12 @@
   ]
  },
  {
+  "key": "{n} approvals",
+  "where": [
+   "viz/scan.js"
+  ]
+ },
+ {
   "key": "{n} approvals count",
   "where": [
    "viz/scan.js"
@@ -5452,12 +5439,6 @@
   ]
  },
  {
-  "key": "relay signed the same",
-  "where": [
-   "viz/scan.js"
-  ]
- },
- {
   "key": "Replay",
   "where": [
    "viz/scan.js"
@@ -5495,6 +5476,12 @@
  },
  {
   "key": "The relay’s claim of {size} at {price} does not follow from these records.",
+  "where": [
+   "viz/scan.js"
+  ]
+ },
+ {
+  "key": "the relay’s result matches",
   "where": [
    "viz/scan.js"
   ]

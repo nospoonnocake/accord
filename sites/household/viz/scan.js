@@ -235,7 +235,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       });
       // Clear of the relay's claim ring (r 12) that can circle the settled point.
       const right = ax + Math.max(radius + r, 12) + 7;
-      if (members.length > 6) labels.push(s('text', {x: ax, y: ay - radius - r - 7, class: 'scan-count', text: '×' + members.length}));
+      if (members.length > 6) labels.push(s('text', {x: ax, y: ay - radius - r - 7, class: 'scan-count', text: t('{n} approvals', {n: members.length})}));
       const you = members.find((mm) => mm.signer === model.you);
       // Under the dots, centred: clear of the tier line and its label, which sit above and to the right.
       if (you) labels.push(s('text', {x: ax, y: ay + radius + r + 16, class: 'scan-tag is-you', 'text-anchor': 'middle', text: t('You')}));
@@ -361,7 +361,7 @@ export function createScan({compact = false, idPrefix = 'scan', onStep = null} =
       const flip = kx > W * 0.55;
       claimText.setAttribute('x', flip ? kx - 16 : kx + 16); claimText.setAttribute('y', claimDiffers ? ky + 26 : ky - (flip ? 17 : 14));
       claimText.setAttribute('text-anchor', flip ? 'end' : 'start');
-      claimText.textContent = claimDiffers ? t('relay claims {size} at {price}', {size: claimed.size, price: model.format(claimed.price_minor)}) : t('relay signed the same');
+      claimText.textContent = claimDiffers ? t('relay claims {size} at {price}', {size: claimed.size, price: model.format(claimed.price_minor)}) : t('the relay’s result matches');
       claimLine.setAttribute('x1', kx); claimLine.setAttribute('y1', ky);
       claimLine.setAttribute('x2', claimDiffers ? cx : kx); claimLine.setAttribute('y2', claimDiffers ? cy : ky);
     }

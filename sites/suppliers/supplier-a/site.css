@@ -98,3 +98,18 @@ crowd-checkout { margin-top: 1.4rem; --cc-accent: #1f45ff; --cc-on-accent: #fff;
 .solo-compare .save dd { color: var(--blue) }
 .solo-note { margin: .6rem 0 0; color: var(--muted); font-size: .85rem }
 @media (max-width: 30rem) { .solo-compare > div { padding-right: .5rem } .solo-compare > div + div { padding-left: .6rem } .solo-compare dt { font-size: .66rem } }
+
+/* Critic round 19: the signed offer on the left, alone-vs-group beside it */
+@media (min-width: 60rem) {
+  section[aria-labelledby="offer-heading"] { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; column-gap: 2.4rem; align-items: start; grid-auto-flow: row dense }
+  section[aria-labelledby="offer-heading"] > :is(h2, .lede) { grid-column: 1 / -1 }
+  section[aria-labelledby="offer-heading"] > crowd-checkout { grid-column: 1 }
+  section[aria-labelledby="offer-heading"] > .solo { grid-column: 2; margin-top: 1.4rem }
+  section[aria-labelledby="offer-heading"] .solo-compare { grid-template-columns: 1fr; margin-top: 0 }
+}
+@media (max-width: 40rem) { .top nav { margin-left: 0; width: 100%; justify-content: space-between } }
+@media (min-width: 60rem) {
+  section[aria-labelledby="offer-heading"] .solo-compare > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line) }
+}
+crowd-checkout { --cc-line: #0b0d12 }
+@media (max-width: 52rem) { .array-art { max-width: 20rem; margin-inline: auto; display: block } }

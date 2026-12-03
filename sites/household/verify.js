@@ -265,7 +265,10 @@ function render(target, report, extras = {}) {
     summary.textContent = t('All {n} checks passed: show them', {n: report.checks.length});
     checks.append(summary, list);
   }
-  root.append(verdict, checks, ...(extras.evidence ? [evidence.el] : []), heading, explain, ...(report.trace ? [scan.el] : []), details);
+  // The main report puts its verdict above the tamper buttons, and the workings below them.
+  const top = document.getElementById(target + '-head');
+  if (top) top.replaceChildren(verdict, checks);
+  root.append(...(top ? [] : [verdict, checks]), ...(extras.evidence ? [evidence.el] : []), heading, explain, ...(report.trace ? [scan.el] : []), details);
   if (report.trace) {
     scan.update(scanModel({offer: report.offer, approvals: report.approvals, rejected: report.rejected,
       missing: extras.missing || [], claimed: extras.claimed || null, trace: report.trace, format: report.format}));
@@ -311,6 +314,7 @@ async function load(id) {
     el('close').hidden = !summary.demo;
     el('report-section').hidden = true;
     el('tamper-section').hidden = true;
+    el('detail-section').hidden = true;
     el('status').textContent = '';
     return;
   }
@@ -330,6 +334,7 @@ async function check() {
   });
   el('report-section').hidden = false;
   el('tamper-section').hidden = false;
+  el('detail-section').hidden = false;
   el('status').textContent = '';
   return report;
 }

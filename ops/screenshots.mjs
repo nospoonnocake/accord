@@ -181,12 +181,12 @@ try {
     // check out, then a tamper fails, then the deal-changes example.
     const ownStreet = await evaluate(`document.getElementById('verify-link').href`);
     await open(ownStreet);
-    await until(`document.querySelector('#report .verdict.pass') && ${idle}`, "verified street");
+    await until(`document.querySelector('#report-head .verdict.pass') && ${idle}`, "verified street");
     await show("#report-section");
     await shot("08-verify-all-checks-pass", size);
 
     await click('[data-tamper="price"]');
-    await until(`document.querySelector('#report .verdict.fail') && ${idle}`, "tamper fails");
+    await until(`document.querySelector('#report-head .verdict.fail') && ${idle}`, "tamper fails");
     await show("#report-section");
     await shot("09-verify-tamper-fails", size);
 
