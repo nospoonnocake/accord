@@ -88,6 +88,50 @@ function offerCard(offer, hash, prefix = '') {
 }
 
 /**
+ * Terms the assistant prepared, as a card to review. The comparison is this page's own, so it
+ * says when the assistant's choice isn't the cheapest. Signing happens on the join page.
+ *
+ * :param review: What reviewChoice() returned, with the offer's hash.
+ */
+export function displayPrepared({offer, hash, min_group, expected_group, price_minor, expected_price_minor, others, cheaper, unlikely}) {
+  const card = node('article', undefined, {className: 'offer-card prepared-card'});
+  card.setAttribute('aria-labelledby', 'prepared-title');
+  const head = node('div', undefined, {className: 'offer-head'}, card);
+  node('p', t('Prepared by your assistant, not signed'), {className: 'offer-kicker'}, head);
+  node('h4', data(offer.supplier.name), {id: 'prepared-title', tabIndex: -1}, head);
+  node('p', t('✓ Signature checked in your browser'), {className: 'offer-verified'}, head);
+  node('p', data(offer.package.description), {className: 'offer-product'}, card);
+  node('p', t('Up to {price} each, only if at least {n} homes join.', {price: poundsApprox(price_minor), n: min_group}),
+    {className: 'prepared-terms', id: 'prepared-terms'}, card);
+
+  const facts = node('dl', undefined, {className: 'offer-facts'}, card);
+  const supplier = (name, price) => {
+    const row = node('div', undefined, undefined, facts);
+    node('dt', t('{supplier} at {n} homes', {supplier: data(name), n: expected_group}), undefined, row);
+    node('dd', price === null ? t('below its minimum') : pounds(price), undefined, row);
+  };
+  supplier(offer.supplier.name, expected_price_minor);
+  for (const other of others) supplier(other.offer.supplier.name, other.price_minor);
+
+  const warnings = [];
+  if (cheaper) warnings.push(t('{supplier} is cheaper at {n} homes: {price} each. Ask your assistant why it chose this one, or compare the offers yourself.',
+    {supplier: data(cheaper.offer.supplier.name), n: expected_group, price: pounds(cheaper.price_minor)}));
+  if (unlikely) warnings.push(t('These terms need {min} homes, more than the {n} you expect, so there may be no deal.', {min: min_group, n: expected_group}));
+  node('p', warnings.length ? warnings.join(' ') : t('This page compared the signed offers itself: none is cheaper at {n} homes.', {n: expected_group}),
+    {className: warnings.length ? 'prepared-check is-warning' : 'prepared-check', id: 'prepared-check'}, card);
+  if (rateNote()) node('p', rateNote(), {className: 'offer-note'}, card);
+
+  const action = node('p', undefined, {className: 'offer-action'}, card);
+  node('a', t('Review and sign'), {id: 'review-terms',
+    href: (location.hostname === '127.0.0.1' ? './join.html?' : './join?') +
+      new URLSearchParams({offer: offer.offer_id, h: hash, demo: '1', min: min_group})}, action);
+  action.append(' ');
+  node('span', t('Opens a demo group with simulated neighbours. You enter the most you’d pay there, where your assistant can’t see it. Only you can sign.'),
+    {className: 'offer-note'}, action);
+  document.querySelector('#prepared').replaceChildren(card);
+}
+
+/**
  * A table of the joinable offers' prices at each group size any of them names, cheapest
  * marked, so two suppliers can be compared at a glance before reading their cards.
  */

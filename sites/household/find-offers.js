@@ -9,6 +9,11 @@ async function readJson(url) {
 }
 
 let pending;
+let verified = [];
+
+/** The offers that passed every check in the last search, as [{ offer, hash }]. */
+export const verifiedOffers = () => verified;
+
 async function search() {
   const index = await readJson('https://api.nandaindex.org/api/v1/search?q=' + OFFER_TAG);
   if (!Array.isArray(index?.results)) throw new Error('Missing index results.');
@@ -24,12 +29,14 @@ async function search() {
   }
   const results = await Promise.all([...ads.values()].map(ad =>
     classifyAdvertisedOffer(ad, {trusted: trustedSuppliers, fetchOffer: readJson})));
+  verified = results.filter((result) => result.state === 'joinable').map(({offer, hash}) => ({offer, hash}));
   document.dispatchEvent(new CustomEvent('accord:offers', {detail: results}));
   return agentView(results);
 }
 
 export function findOffers() {
   if (!pending) {
+    verified = [];
     document.dispatchEvent(new Event('accord:searching'));
     pending = search().catch(() => {
       document.dispatchEvent(new Event('accord:search-error'));

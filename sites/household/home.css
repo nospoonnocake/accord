@@ -302,3 +302,14 @@
 .optional-tag { border-radius: 0; border-color: currentColor }
 .assistant-fold > summary { border-color: var(--ink); color: var(--ink) }
 .assistant-fold > summary:hover { background: var(--ink); color: var(--page) }
+
+/* Terms the assistant prepared, for the visitor to review (#step-prepare). */
+#prepare-form { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; margin: .8rem 0 }
+#prepare-form input { width: 6rem; padding: .6rem .7rem; border: 1px solid #b3ab9b; border-radius: var(--r); background: #fff; color: #1c1a16; font: inherit }
+#prepare { padding: .8rem 1.3rem; border: 1px solid var(--cyan); border-radius: var(--r); background: var(--cyan); color: var(--on-accent); font: inherit; font-weight: 650; cursor: pointer }
+#prepare:disabled { opacity: .65 }
+#prepare-status:empty { display: none }
+.prepared-terms { margin: 1rem 0; font: 500 1.35rem/1.35 var(--serif) }
+.prepared-check { margin: 1rem 0; padding-left: .8rem; border-left: 3px solid currentColor }
+.prepared-check.is-warning { color: #8a1f11; font-weight: 600 }
+.prepared-reply { margin: 1rem 0; color: #5e584d }

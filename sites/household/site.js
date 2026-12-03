@@ -1,6 +1,7 @@
 import {connectSupplier, requestText} from './peer.js';
-import {displayOffer, displayDiscoveredOffers} from './offer-view.js';
+import {displayOffer, displayDiscoveredOffers, displayPrepared} from './offer-view.js';
 import {findOffers} from './find-offers.js';
+import {setExpectedHomes} from './site-actions.js';
 import {pounds, t} from './l10n.js';
 
 const status = document.querySelector('#status');
@@ -22,6 +23,12 @@ document.addEventListener('accord:offers', ({detail}) => {
 document.addEventListener('accord:search-error', () => {
   document.querySelector('#find-status').textContent = t('The offer index could not be read. Try again.');
   searchButton.disabled = false;
+});
+const prepared = document.querySelector('#prepared');
+const prepareStatus = document.querySelector('#prepare-status');
+document.addEventListener('accord:prepared', ({detail}) => {
+  displayPrepared(detail);
+  prepareStatus.textContent = t('Terms ready for you to review. Nothing has been signed.');
 });
 searchButton.addEventListener('click', () => findOffers().catch(() => {}));
 // The assistant is optional and needs a key, so its panel stays folded until asked for: from
@@ -183,30 +190,68 @@ try {
     }
   }
 
+  /** Without a provider, say so beside the button used and bring step 1 into view. */
+  function needsProvider(note) {
+    progress('connect');
+    note.textContent = t('This needs an AI provider first: connect one in step 1. The guided demo at the top of the page needs none.');
+    settings.open = true;
+    const block = document.querySelector('#step-connect');
+    block.classList.add('is-nudged');
+    setTimeout(() => block.classList.remove('is-nudged'), 2600);
+    block.scrollIntoView({block: 'start', behavior: calm() ? 'auto' : 'smooth'});
+    app.querySelector('#ns-key')?.focus({preventScroll: true});
+  }
+
+  const says = (reply) => t('Your assistant says: “{reply}”', {reply: reply.trim().slice(0, 600)});
+
+  // Let the assistant compare the offers and prepare terms. It only fills in a suggestion:
+  // the price, the comparison and the link come from this page (site-actions.js).
+  const prepare = document.querySelector('#prepare');
+  prepare.disabled = false;
+  document.querySelector('#prepare-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!hasKey()) return needsProvider(prepareStatus);
+    const homes = document.querySelector('#expected').valueAsNumber;
+    prepare.disabled = request.disabled = true;
+    prepared.replaceChildren();
+    if (app.dataset.step === 'connect') progress('request');
+    prepareStatus.textContent = t('Your assistant is comparing the signed offers…');
+    setExpectedHomes(homes);
+    let failed = false, reply = '';
+    try {
+      reply = await engine.run('I expect about ' + homes + ' homes to join. Compare the group solar offers and prepare the best terms for me to review.');
+    } catch {
+      failed = true;
+    } finally {
+      setExpectedHomes(null);
+      prepare.disabled = request.disabled = false;
+    }
+    const card = prepared.querySelector('.prepared-card');
+    if (card) {
+      // The assistant's own words, marked as such. The comparison above them is the page's.
+      if (reply) card.querySelector('#prepared-check').after(Object.assign(document.createElement('p'),
+        {className: 'prepared-reply', textContent: says(reply)}));
+      reveal(card.querySelector('h4'), 'start');
+    } else {
+      prepareStatus.textContent = failed ? t('The request failed. Check ⚙ AI model settings in step 1 and try again.')
+        : t('Your assistant didn’t prepare any terms. You can ask again.') + (reply ? ' ' + says(reply) : '');
+    }
+  });
+
   request.disabled = false;
   request.addEventListener('click', async () => {
-    if (!hasKey()) {
-      progress('connect');
-      offerStatus.textContent = t('This needs an AI provider first: connect one in step 1. The guided demo at the top of the page needs none.');
-      settings.open = true;
-      const block = document.querySelector('#step-connect');
-      block.classList.add('is-nudged');
-      setTimeout(() => block.classList.remove('is-nudged'), 2600);
-      block.scrollIntoView({block: 'start', behavior: calm() ? 'auto' : 'smooth'});
-      app.querySelector('#ns-key')?.focus({preventScroll: true});
-      return;
-    }
-    request.disabled = true;
+    if (!hasKey()) return needsProvider(offerStatus);
+    prepare.disabled = request.disabled = true;
     request.textContent = t('Asking…');
     declined = false;
     offerPanel.replaceChildren();
     progress('request');
     offerStatus.textContent = t('Asking your assistant to contact {supplier}…', {supplier: supplierName});
     try {
-      await engine.run(requestText);
+      const reply = await engine.run(requestText);
       if (!offerPanel.childElementCount && !declined) {
         progress('request');
-        offerStatus.textContent = t('No supplier offer came back. The assistant’s reply is in step 3. You can request it again.');
+        offerStatus.textContent = t('No supplier offer came back. You can request it again.') + (reply ? ' ' + says(reply) : '');
       }
     } catch {
       if (!offerPanel.childElementCount) {
@@ -214,7 +259,7 @@ try {
         offerStatus.textContent = t('The request failed. Check ⚙ AI model settings in step 1 and try again.');
       }
     } finally {
-      request.disabled = false;
+      prepare.disabled = request.disabled = false;
       request.textContent = offerPanel.querySelector('#join-offer') ? t('Request the offer again') : t('Request group offer');
     }
   });

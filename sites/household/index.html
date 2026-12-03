@@ -86,6 +86,14 @@
     <p id="status" role="status">Loading the assistant…</p>
     <details id="ai-settings"><summary>⚙ AI model settings</summary><div data-ns-slot="settings"></div></details>
   </div>
+  <div class="step-block" id="step-prepare">
+    <h3 class="step-title">Let it choose, then you sign</h3>
+    <p class="block-note">Your assistant compares the signed offers from both suppliers for the size of group you expect, picks one and prepares the terms. It can’t sign or join. You do that on the next page, where you enter your own limit.</p>
+    <form id="prepare-form"><label for="expected">Homes you expect to join</label> <input id="expected" type="number" inputmode="numeric" min="2" max="1000" step="1" value="20" required> <button id="prepare" disabled>Compare and prepare terms</button></form>
+    <p role="status" id="prepare-status"></p>
+    <div id="prepared"></div>
+    <p class="block-note">Or follow steps 2 to 4 to ask one supplier’s agent directly.</p>
+  </div>
   <div class="step-block" id="step-request">
     <h3 class="step-title"><span>Step 2</span> Ask the supplier</h3>
     <p class="block-note">One fixed request goes to the supplier: the group offer for a 4 kWp solar and 5 kWh battery installation. Nothing else is sent to it.</p>

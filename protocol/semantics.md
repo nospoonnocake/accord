@@ -86,6 +86,13 @@ Because of R3, the first `s` that succeeds has `|Q| = s`, so every qualifying ho
 - **Index text never reaches the model.** Names, descriptions and other free text in an index entry are untrusted input. The household agent receives only fields derived from verified records (`agentView`): state, offer ID, supplier name and tiers from the **verified** offer, expiry, hash and problem codes. Untrusted and invalid entries are counted, not described.
 - **Limit (stated):** an index or a relay can leave an offer out of its results. Discovery can't prove completeness; it can only make what it does show checkable.
 
+**R12. Agents prepare, people sign.** An agent may choose an offer and suggest terms. It never holds a signing key or the household's private limit.
+
+- **What an agent supplies.** An offer ID and the smallest group to join, which must be one of that offer's tier sizes. The price is that tier's price, read from the verified offer (R10, R11), never from the agent.
+- **Handover link.** `/join?offer=<offer_id>&h=<offer hash>&min=<group size>` (with `&demo=1` for a demo group). It carries only public terms, so any agent may build one. The join page checks the offer and the hash itself, preselects the group size, and ignores a `min` the offer doesn't have.
+- **The person decides.** The limit is entered on the join page, which runs no agent. Nothing can be signed until it is entered, and the terms signed are the ones chosen there, whether or not they match the suggestion. The page shows which.
+- **Limit (stated):** an agent can leave out an offer or suggest poor terms. The household page compares its choice with the other verified offers it found and says when one is cheaper, but it can't know about offers nobody advertised.
+
 ## 4. Frozen acceptance tests
 
 All run with every household browser closed (relay-only):
@@ -101,6 +108,8 @@ Withdrawal tests (R2, R2a): a withdrawal counts wherever it is in the log; a cop
 Offer tests (R10): the published offer verifies against its pinned signer; an altered offer fails its signature; a validly signed offer from an untrusted key is refused; an unsigned offer is refused; an expired offer can't be approved but still verifies for a deal settled on time; a re-signed offer, or a different offer under the same `offer_id` signed by the same trusted key, verifies on its own but has a different hash.
 
 Discovery tests (R11): a pinned, valid advertised offer is joinable; an unpinned one is untrusted and never fetched; a pinned one whose record is altered, re-signed, expired, from another origin, for another package or under a different hash is invalid; a malformed advertisement is ignored; the agent's view contains no index free text.
+
+Prepared-terms tests (R12): the price comes from the signed offer; the best choice changes with the expected size; a dearer choice and one that needs more homes than expected are flagged; an unverified offer or a made-up group size is refused; the person's limit is in no request and overrides the suggestion.
 
 ## 5. Out of scope (stated in the threat model)
 

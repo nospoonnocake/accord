@@ -8,6 +8,7 @@
 .join .money { display: flex; align-items: center; gap: .4rem }
 .join .money input { width: 9rem }
 .join .preview:not(:empty) { border-left: 3px solid var(--cyan); padding: .3rem 0 .3rem .8rem; max-width: 62ch }
+.join .suggested { max-width: 62ch; font-weight: 650 }
 .join #group-now { font-weight: 650 }
 .join .receipt-link { max-width: 44rem; margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--line) }
 .join .receipt-link h3 { margin: 0 0 .4rem }

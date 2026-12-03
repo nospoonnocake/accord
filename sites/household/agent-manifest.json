@@ -13,7 +13,8 @@
         "Request the group offer for solar-4kw-battery-5kwh.",
         "How many neighbours have pledged in my street, and what is the projected price?",
         "Can I book an installation?",
-        "Find and compare solar group offers."
+        "Find and compare solar group offers.",
+        "I expect about 20 homes to join. Prepare the best terms for me to review."
       ]
     }
   ],
@@ -76,7 +77,8 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "get_street_state",
-      "find_offers"
+      "find_offers",
+      "prepare_terms"
     ]
   }
 }

@@ -778,6 +778,12 @@
   ]
  },
  {
+  "key": "Compare and prepare terms",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Compare signed offers from two suppliers",
   "where": [
    "index.html"
@@ -814,6 +820,12 @@
   ]
  },
  {
+  "key": "Homes you expect to join",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "How a household finds offers to join: from a public directory, checked in your browser.",
   "where": [
    "index.html"
@@ -838,6 +850,12 @@
    "join.html",
    "street.html",
    "verify.html"
+  ]
+ },
+ {
+  "key": "Let it choose, then you sign",
+  "where": [
+   "index.html"
   ]
  },
  {
@@ -897,6 +915,12 @@
  },
  {
   "key": "or check a settled street yourself →",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Or follow steps 2 to 4 to ask one supplier’s agent directly.",
   "where": [
    "index.html"
   ]
@@ -1037,6 +1061,12 @@
  },
  {
   "key": "Why you can trust the result",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Your assistant compares the signed offers from both suppliers for the size of group you expect, picks one and prepares the terms. It can’t sign or join. You do that on the next page, where you enter your own limit.",
   "where": [
    "index.html"
   ]
@@ -1415,6 +1445,12 @@
   ]
  },
  {
+  "key": "Suggested: up to {price} each, only if at least {n} join. Enter your own limit to check it.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "The demo relay is busy. Please try again in a few minutes.",
   "where": [
    "join.js",
@@ -1482,6 +1518,18 @@
   ]
  },
  {
+  "key": "These are not the suggested terms. What you choose here is what you sign.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "These are the suggested terms.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "This browser couldn’t save your place. Keep this link: it’s your way back to this receipt. It doesn’t contain your limit.",
   "where": [
    "join.js"
@@ -1507,6 +1555,12 @@
  },
  {
   "key": "This link is incomplete. Open the offer again from the vendor’s site.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "This link suggests terms for you to review. You choose the most you’d pay on this page, in your own browser. Whoever prepared the link can’t see it, and can’t sign for you.",
   "where": [
    "join.js"
   ]
@@ -1672,6 +1726,18 @@
   ]
  },
  {
+  "key": "{supplier} at {n} homes",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "{supplier} is cheaper at {n} homes: {price} each. Ask your assistant why it chose this one, or compare the offers yourself.",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
   "key": "✓ Signature checked in your browser",
   "where": [
    "offer-view.js"
@@ -1750,6 +1816,12 @@
   ]
  },
  {
+  "key": "Opens a demo group with simulated neighbours. You enter the most you’d pay there, where your assistant can’t see it. Only you can sign.",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
   "key": "Opens the demo street, which checks it is using this exact signed offer. Nothing is bought.",
   "where": [
    "offer-view.js"
@@ -1762,6 +1834,12 @@
   ]
  },
  {
+  "key": "Prepared by your assistant, not signed",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
   "key": "Price per home, by how many homes join",
   "where": [
    "offer-view.js"
@@ -1769,6 +1847,12 @@
  },
  {
   "key": "Price per household",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Review and sign",
   "where": [
    "offer-view.js"
   ]
@@ -1796,7 +1880,25 @@
   ]
  },
  {
+  "key": "These terms need {min} homes, more than the {n} you expect, so there may be no deal.",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
   "key": "This offer was not shown",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "This page compared the signed offers itself: none is cheaper at {n} homes.",
+  "where": [
+   "offer-view.js"
+  ]
+ },
+ {
+  "key": "Up to {price} each, only if at least {n} homes join.",
   "where": [
    "offer-view.js"
   ]
@@ -2404,7 +2506,7 @@
   ]
  },
  {
-  "key": "No supplier offer came back. The assistant’s reply is in step 3. You can request it again.",
+  "key": "No supplier offer came back. You can request it again.",
   "where": [
    "site.js"
   ]
@@ -2458,6 +2560,12 @@
   ]
  },
  {
+  "key": "Terms ready for you to review. Nothing has been signed.",
+  "where": [
+   "site.js"
+  ]
+ },
+ {
   "key": "The assistant could not load. Reload the page to try again. The guided demo does not need it.",
   "where": [
    "site.js"
@@ -2495,6 +2603,24 @@
  },
  {
   "key": "You declined, so nothing was sent to {supplier}. Request again when you are ready.",
+  "where": [
+   "site.js"
+  ]
+ },
+ {
+  "key": "Your assistant didn’t prepare any terms. You can ask again.",
+  "where": [
+   "site.js"
+  ]
+ },
+ {
+  "key": "Your assistant is comparing the signed offers…",
+  "where": [
+   "site.js"
+  ]
+ },
+ {
+  "key": "Your assistant says: “{reply}”",
   "where": [
    "site.js"
   ]

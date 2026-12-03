@@ -16,6 +16,10 @@
 // ID>): opened on another device, it shows the same receipt from the public record alone.
 // With no offer in the address, the page lists the groups joined in this browser.
 //
+// Terms prepared by an agent. &min=<group size> preselects one of the offer's own tiers, and
+// that is all a link can do: the price comes from the signed offer, the limit is typed here,
+// and nothing is signed until the buyer confirms. The agent isn't on this page.
+//
 // Changing and leaving, until the group closes. New terms are a new pledge and approval from
 // the same key, with a revision number so they can't be confused with a copy of old ones (R2).
 // A withdrawal is final for its key (R2a), so joining again afterwards uses a new one.
@@ -174,23 +178,42 @@ function showOffer(summary) {
 
 // ---- 2. The visitor's terms -------------------------------------------------------------
 
+/** The tier a link suggests, if it is one of this offer's and the buyer hasn't joined. */
+function suggestion() {
+  if (member || query.getAll('min').length !== 1) return null;
+  return tiers().find((tier) => tier.min_group >= offer.min_group && String(tier.min_group) === query.get('min')) || null;
+}
+
 function setUpTerms() {
+  const suggested = suggestion();
+  el('suggested').hidden = el('suggested-check').hidden = !suggested;
   el('minimum').replaceChildren();
   for (const tier of tiers().filter((tier) => tier.min_group >= offer.min_group)) {
     el('minimum').add(new Option(t('{n} people', {n: tier.min_group}), tier.min_group));
   }
   el('ceiling').placeholder = String(tiers()[0].price_minor / 100);
   for (const id of ['ceiling', 'minimum']) el(id).addEventListener('input', preview);
+  if (suggested) {
+    el('minimum').value = String(suggested.min_group);
+    el('intro').textContent = t('This link suggests terms for you to review. You choose the most you’d pay on this page, in your own browser. Whoever prepared the link can’t see it, and can’t sign for you.');
+    el('suggested').textContent = t('Suggested: up to {price} each, only if at least {n} join. Enter your own limit to check it.',
+      {price: pounds(suggested.price_minor), n: suggested.min_group});
+  }
   el('choose-section').hidden = false;
   preview();
 }
 
-/** What would be sent: the highest tier price at or under the private limit, or null. */
+/**
+ * What would be sent: the highest tier price at or under the private limit, or null. Never more
+ * than the price at the smallest group they'd join: no larger group pays more than that, so a
+ * higher figure would only tell the public record about their limit.
+ */
 function terms() {
   const ceiling = Math.round(el('ceiling').valueAsNumber * 100);
   if (!Number.isFinite(ceiling) || ceiling <= 0) return null;
   const prices = tiers().map((tier) => tier.price_minor).filter((price) => price <= ceiling);
-  return {ceiling, max: prices.length ? Math.max(...prices) : null, min: Number(el('minimum').value)};
+  const min = Number(el('minimum').value);
+  return {ceiling, max: prices.length ? Math.min(Math.max(...prices), tierPrice(offer, min)) : null, min};
 }
 
 function preview() {
@@ -200,6 +223,10 @@ function preview() {
     : chosen.max === null ? t('{limit} is below every price in this offer, so there is nothing to join at that limit.', {limit: pounds(chosen.ceiling)})
       : t('Sent to the relay, signed: up to {price} each, only if at least {n} join by {date}. Kept here: your limit of {limit}.',
         {price: pounds(chosen.max), n: chosen.min, date: closes(), limit: pounds(chosen.ceiling)});
+  const suggested = suggestion();
+  el('suggested-check').textContent = !suggested || !chosen || chosen.max === null ? ''
+    : chosen.max === suggested.price_minor && chosen.min === suggested.min_group ? t('These are the suggested terms.')
+      : t('These are not the suggested terms. What you choose here is what you sign.');
 }
 
 // ---- 3. Join -----------------------------------------------------------------------------

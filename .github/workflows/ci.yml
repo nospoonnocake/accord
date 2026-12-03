@@ -111,6 +111,9 @@ jobs:
       - name: Walkthrough timeline (unit tests)
         run: node --test sites/timeline.test.mjs
 
+      - name: The check on terms the household agent prepares (unit tests)
+        run: node --test sites/prepare-terms.test.mjs
+
       - name: Settlement verifier page (this checkout, live relay, one demo street)
         run: |
           export CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable)"
