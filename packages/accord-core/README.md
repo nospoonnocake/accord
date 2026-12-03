@@ -107,6 +107,8 @@ All functions are named exports of `src/index.js`. Amounts are integers in minor
 | `tierPrice(offer, size)` | `price_minor` or `null` | The tier price for a group of `size` |
 | `approvalProblem(approval, offer)` | reason or `null` | Why an approval can't count (structure only) |
 | `selectApprovals(offer, entries, { coalitionId })` | `{ approvals, rejected }` | Rule 1 above, on `[{ record, received_at }]` in log order. Signatures must already be checked. With `coalitionId`, approvals signed for another coalition are rejected |
+| `settlementEntries(entries, offer, coalitionId)` | entries | The log entries settlement depends on: the offer's approvals and withdrawals. Pass these to `verifyAndSettle` |
+| `withdrawnSigners(offer, entries, { coalitionId })` | `Set` of signer IDs | Who withdrew in time. Signatures must already be checked |
 | `settle(offer, approvals)` | `{ outcome, size, price_minor, included }` | Rule 2 above. Pure |
 | `settleTrace(offer, approvals)` | `{ n, min_group, steps, result }` | The same search as `settle`, with each group size tried: its tier price and who accepts the price, the size, and both. `result` always equals `settle`. Pure; for explaining or animating a settlement |
 | `projectFromPledges(offer, pledges)` | as `settle` | The provisional price if pledges became approvals. Commits nobody |

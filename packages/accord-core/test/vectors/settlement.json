@@ -1,6 +1,6 @@
 {
  "version": "0.1",
- "generated": "2026-11-30",
+ "generated": "2026-12-03",
  "cases": [
   {
    "name": "solar: 20 approve at £8,500 → 20 at £8,500",
@@ -4848,6 +4848,1497 @@
      "zc69LYkzhdBk8OmMa0-0vFLaPteB4Wlsn-OyryAeX80"
     ],
     "inputs_hash": "_mIBJj6U_fRaP-jmFwy4llzpsiOTp04uXNrteN_L8sw",
+    "rejected": []
+   }
+  },
+  {
+   "name": "solar: a signed withdrawal, then a copy of the old approval → still withdrawn, no deal",
+   "offer": {
+    "type": "accord.offer",
+    "version": "0.1",
+    "offer_id": "vector-solar",
+    "supplier": {
+     "name": "Vector Supplier (test)",
+     "origin": "https://supplier.example"
+    },
+    "package": {
+     "id": "vector-package"
+    },
+    "currency": "GBP",
+    "tiers": [
+     {
+      "min_group": 15,
+      "price_minor": 890000
+     },
+     {
+      "min_group": 20,
+      "price_minor": 850000
+     }
+    ],
+    "min_group": 15,
+    "expires_at": "2030-01-01T00:00:00Z",
+    "signer": "EVvDaMNwOJ9gbr4wxA-HYrQd3FMnfVACi1x1pA12KEQ",
+    "signer_key": {
+     "crv": "P-256",
+     "kty": "EC",
+     "x": "j2rSb3clAvgiAiUmZOyp76_hFvkltf2gTtrM_K8JIVg",
+     "y": "T00Fgi76yzsHImJDZEbI4EgQDC9YOvWiffYm8cs8Zy4"
+    },
+    "signature": "xZQd_F-sjfXcdDbGS4lt3d8UhVE44oVbXLd2Mq-qOI0WVUkVzxdjeVT4Twt55cXVdKQbYrCjCqQJlhlvhKp67g"
+   },
+   "entries": [
+    {
+     "record": {
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "type": "accord.approval",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "BF9rrhyD-TwsL7tDslXAjusqvXmAW0cpWs0wQeBQLSE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "fnBjs28JDysjomf2tpvYmiVy72hmRUPnkqu8DS2Yyjg",
+       "y": "g84aqDhEs2qfPH04edzu2qxovyLt74Wke2DlNH4vFxQ"
+      },
+      "signature": "SoMbhMHjlE6M5dBMEY24HJUojDA6n-jC3WHdckaojuhYS-BDI0IVumvKDQvjxcl9PYaNmQ12woEIy31kiEf7TQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "up_Y4gWLgRT4nrFD4U5CaudpLrSq-rVKvB-wIr85NS4",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "-xiIRQca61xEX6A_-lRjNERbGWGx7X153pLRp_gLtgo",
+       "y": "Rb0FOM0D1cfSbMzqz3GVKt_vnfHtEsxroayoccpnAUM"
+      },
+      "signature": "1CJVgb9vpQ9TPmvqVkNQl3YVW8kxHH9ZoYyqUXBROPB_DC29A_X2U9lPyMk5iN-nztQwWo3sHpGBnv_LOeLWCg"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "S1s4ypVhH2HJSQYFJICzfeMGbfvJrGonLcghoV0VJQg",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "GWbUSW7RjEz-C-nrQNZhGCoBTyBhurUl3ULnW-Duckw",
+       "y": "vr8Z7Pr0Q_mDvhM3_B_G8itENicjCs4yUPBGp8pe748"
+      },
+      "signature": "bJjnPiI8JSeOMOa7o3BzVLUhn0E7TyiQYgRdZSuyDbQFiyCHQ9DM4_rAYCjUtLTTziWAmmb0W7cA_Yns5VzzBQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "w5L2dQh2hIQNdRcoRNtM9BKLFwrbD1zr4_E92CL9YMY",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "cKlUf8ZHzbTZFy73joZrHCFdomYM18sis4OnfVgaIPA",
+       "y": "Rg5mnpdI8mGj9WSZeOVumc5Z3BiHYuDExMfBpVHKXi4"
+      },
+      "signature": "oNKZvlf5Y4Ewwbarjqvu5TtKoaVXhr5PMoFmJIj59r4fiD449lKWfjMtMCRz2UbszrFW0dbWyl7RNmQpjqZ2AA"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "ChqG3HouTX1rpobqNQQ3dGkFaajXW_i6-OqRXsiNfRA",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "V8J0hmEyq1WaQCdr4SJOHgiA-r1nEvsTMog5rjxrlDo",
+       "y": "Zk6N6wMBV3N-8fT-t54yMbsEj2XNvPw4tYj7UsO4rZE"
+      },
+      "signature": "3mNvwlSclYFpMCteokljF9wYf2WG1mlys3zG-88IEX3zQNwjOs6r0QVpSusZkEPryJqJ3F6UYp7E--opXAFNRA"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "qQn9iUPPrDb1PjkqUNX1XqcdJhT8ARmWPG7eUTdYJJE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "SwWcbVodenlceZTUWPLz3KXHscvjyBSrnZCLqJ_znRE",
+       "y": "C6o-5kMpNs_oyMc2UdMrOUI9WFLmsMrI0rpoQM-qTCs"
+      },
+      "signature": "78h57eO2CoE_yURo6-GVfq-hg9Ep8WmTmj5BhYICnynTEr0rgX6wBlcXXBInN2qVBM_ZlfR-0yiG-6TjaDnz3g"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "Bv3Wyd6tUqnNSC4JyeJwnFmAGNQbVzP42Z1lKnWfsSQ",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "yQLXrK21RPLm71p9EdMUJdqaBU2ZtqTJhkhzd_mvo-8",
+       "y": "NiZUpgpAhcdtLRqecOjbWdPWPhcdh4XuKUAcbJiOkXg"
+      },
+      "signature": "DtVnKv-k1_uZu3Pdy3jzLP22UEw8FoOxc3Oaf8liZY3LBZwSx75ViXYwOi9vzonivFpwmw_VoM7FSjjPMYQstw"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "XcFikjgqSyT-BvDMncUuwzmZ759K8Uz_7P1V4SggeeU",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "HJMtfqLjV8WLJkP5k1uPHPMiuHPnUKGkPgp61MsxUag",
+       "y": "CCNR-KOAY5QMru4bz8C18bqt78ROAvRHcZdlUq6dWYg"
+      },
+      "signature": "NxpoTgN_s3NWYjV9EHUMoMHAt3hmAUj_mkm9yocQ2WEDsGai7JigQpGStCBuGnUW0K8alKshHAfo-8SevyO6wg"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "TRJj6Scx_l_R8KASmv2wsLmJYlDlQ_6--q4gheX0ghY",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "C-MQWhxZyBusuNfdcLVSF9-KAYT8N8B2tZdoaKjY1Ao",
+       "y": "B7ob1pR8JcCCNqh2XSPByj-SIyyLc8xQjFt3qNX8ifc"
+      },
+      "signature": "l5AXI_gFePXASqnL_BDO-xrrpAZqwnvOpvEJLbo4tabfQPh2FWftFzYNzPkTTWjFB324APSZ4iIVpSDqAFiTtQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "cnEnYAJfIdfLmXNyldxYsNyljafVPSpWUA3MRmozvbo",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "RuN3rV6Y-jst_nghV_fWsnSRHYSrKND-mPg8Ye3mo1o",
+       "y": "RV_kfUqmdSEe3ujggEWXZ150HOLtz3bvreniQ3TtEeA"
+      },
+      "signature": "DQdUuCNorBQznkSwYRIEKK5DAGdUt0Gt1P4EKXpUXsD0c_nQqcJbKuri_-nwEMFxB-YSUNXvcJXKf3i5FLIbYQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "fdgKRvjeq7RAyEJJoUaqf2zA-pY6boPXO3GH9b0e1Cw",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "WToJnXlsRbBmch0TXC-6eLqVgGme_mSlrt_rPvBO9K0",
+       "y": "ZamUOqojY32iNaoNQBfp1jD9hY-3AC9UNawCS08O0v4"
+      },
+      "signature": "jniIzbpxYPiiXXwK27kdI2VHGD-81q6ew1XVTQJYkD8CCzg5xGvDRNWjCyqilPSSe3xjZ49Ka1YjqXX7X-z9XQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "EoMWGx4yQo0uZUyfytVa1I3dDiZNC2x2HY22sUZp3j8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "3FcLbq7a5CoU2oXvRIQFuoO_IG3_bMdjRzsw-OujA_0",
+       "y": "4vzTmYoHnrnYmFkIIaXCnhSkaXf_FeByz73jA51Mwf4"
+      },
+      "signature": "1UkpO0DqyMRuBy4osDlpJWJaVrr9y37bS1BJ1cV-L2jjVkSA6q253_dFrR7tfjsZzJ1iB3xpbmdIixl75LFhVw"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "kU8SL6DawIQ_cbWVGCJWzmSpioqA2DbrcqVnHYKZcVA",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "oLt4RZ69nSixIouuXlO71DcXPxn4KtEgGfAbnKg6ko4",
+       "y": "gasff9CZR8V_6rkrfyq77CfReHYrQOdra4nwZBAYOGo"
+      },
+      "signature": "EdjoL84mjjs1CW0CnLgZrx936DEeHW5Nfix-fJB5M-zSr1Y5HxBhFqi1jwc24UIKQ2JLX6Gz40M0byCKllTXvg"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "7zb_GSs8LSwksjdC18Win5NKdghFTTB1IGcN0LyU6P8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "Ur7fmPmFGrKGkAPIm8g7bqypqYx3VLWuCxlsNmpsZFw",
+       "y": "JlqpQfxjEvHnpLcx5Tt_MX0jwzE5g4dPzpatoLuE5po"
+      },
+      "signature": "1z0Qgk5JSuIUcJR8Q8tcLtmzlzxhlFILpwxHUn2f9PcuoNsBleyTDMOm7OV2mcYLYj91cuiiMwICLo8Dkej5-Q"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "RpBCnILDuELW_asIXHqInrcfDv6PxGd6WmDXn5EX2E8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "Vb2joP2B8WvMDWQ7887paD_lAgfBpAh92Z5vmzo1B1Q",
+       "y": "yeLaGLogwTd8jwLz91oTTD9MW6P1RD9cD1onsmBPBdI"
+      },
+      "signature": "1B4W9jYdFouSSifZPjqXyvl_lX62dethpdIuHZKr9iw2_-u1p55s2JQPHJzO5W61cn3k3TgOh6s09dOcxs4tjA"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "W3Xz4PyuKIuDaktCm16-ftG05JaSBA6g2ozhPSYKC8s",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "Cea13dSP90XM-nrnreLhr6kfeuYts-r9RAFR4syNsS8",
+       "y": "PfOzjXci9VUoID60Hpq1TC_-xt76eZ8yxIB8nOVV-UQ"
+      },
+      "signature": "I24zP3241j_YN5IKLO-g3waeDqnkNli_j14CLzRFn10-VrIhVNKOUlRFlT3oWK89G0pOhpX5X6enbbZzpPu69g"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "QC_Dd-DXaRAJ8TTDXZC7MtIMRzkeKS2mbdbk2Tv0XZE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "iQCpRWVcoKcQJuauU5XKRF4JyVjztD2Mn-J3qFhCdgc",
+       "y": "-sy7gtOPO8rj-Vbm1M2Dn2vvd9xw6KidMHJzLm9x3c8"
+      },
+      "signature": "s68OyT5N2JO8CyWqsYYvZhaqjeweQAtc8IoF3I-wzu3zqqxJZVfeeYK1PUFpTQ8zkSyDsoyhcF17SgozrWA_AQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "ZoEadtpd-rbH2jDGl6tHjHByEIwtVwp2prXxuOwthnw",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "ZgMR5BmlEJ2_ImWhJqzmkekq4qMEup5vmknIgQtkr4s",
+       "y": "Y18HNVqgG3oQvQjQTWz1B8m4xUQkKTLSuLxZQR5YMwk"
+      },
+      "signature": "GTvnYUY1CHNY4I296Ezq12qZCwFGx_MEkboyqquHWa-TYH33DYZR2AtF-IkksE8JAHOfjEZlq7NCNzf17IRCrA"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "o_2HsqDp9m9CKnOgGIzz2SMk14KCULfN4_lXS0G0xsQ",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "24uOXkUl58W2z37HbMrwmJJIlbzKBvc1gxdbspzjMNc",
+       "y": "5Q0SAkdU7XqwY3jCgyHiimM0bMA9mYerAzncuaOXcyU"
+      },
+      "signature": "HBZTrEgQcyMbu4paINg23gfJ285ttuK3Kao1tKDTWyOn1jZtuHFRSNt98VAJLbCmarfgN9MTzfMOd97JvGFTkw"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "MYGQ_X5S_ONV1qbNhRzxlX7CJRqViezOOLORwcvmdV8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "yTNJ9lbYKU7AK4JlAQaF8DHOGBxPDtJZNxEWpVPR0LA",
+       "y": "4g9VW0slAs6p8mljE2wisRycaqB15MyDpSEKERXTTAc"
+      },
+      "signature": "PacY1ixvH-qJOIuCx1yQ1HnBXCfQEaXNYQJCm7n_YdpHPWclN3bWnCNOiVZ-vh0fjokIk2-C7zg2r-rNT6zu8w"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "type": "accord.withdrawal",
+      "signer": "BF9rrhyD-TwsL7tDslXAjusqvXmAW0cpWs0wQeBQLSE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "fnBjs28JDysjomf2tpvYmiVy72hmRUPnkqu8DS2Yyjg",
+       "y": "g84aqDhEs2qfPH04edzu2qxovyLt74Wke2DlNH4vFxQ"
+      },
+      "signature": "7NDIMKuqHcElRLdzB0xeDxCnN92X4zXXCUp0B7RuNRMEKzfQ1u-beDqtDU202akoAK7A8DwOVolvnLgrL4AL3g"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "type": "accord.approval",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "BF9rrhyD-TwsL7tDslXAjusqvXmAW0cpWs0wQeBQLSE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "fnBjs28JDysjomf2tpvYmiVy72hmRUPnkqu8DS2Yyjg",
+       "y": "g84aqDhEs2qfPH04edzu2qxovyLt74Wke2DlNH4vFxQ"
+      },
+      "signature": "SoMbhMHjlE6M5dBMEY24HJUojDA6n-jC3WHdckaojuhYS-BDI0IVumvKDQvjxcl9PYaNmQ12woEIy31kiEf7TQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    }
+   ],
+   "expected": {
+    "outcome": "NO_DEAL",
+    "size": 0,
+    "price_minor": null,
+    "included": [],
+    "inputs_hash": "aOfwkN_QIEDiiTVP7-KU4Gs6_XU-rKjLaJ-LZCDy0Z0",
+    "rejected": [
+     {
+      "index": 0,
+      "reason": "withdrawn"
+     },
+     {
+      "index": 21,
+      "reason": "withdrawn"
+     }
+    ]
+   }
+  },
+  {
+   "name": "solar: terms changed, then a copy of the old approval → the changed terms stand, no deal",
+   "offer": {
+    "type": "accord.offer",
+    "version": "0.1",
+    "offer_id": "vector-solar",
+    "supplier": {
+     "name": "Vector Supplier (test)",
+     "origin": "https://supplier.example"
+    },
+    "package": {
+     "id": "vector-package"
+    },
+    "currency": "GBP",
+    "tiers": [
+     {
+      "min_group": 15,
+      "price_minor": 890000
+     },
+     {
+      "min_group": 20,
+      "price_minor": 850000
+     }
+    ],
+    "min_group": 15,
+    "expires_at": "2030-01-01T00:00:00Z",
+    "signer": "EVvDaMNwOJ9gbr4wxA-HYrQd3FMnfVACi1x1pA12KEQ",
+    "signer_key": {
+     "crv": "P-256",
+     "kty": "EC",
+     "x": "j2rSb3clAvgiAiUmZOyp76_hFvkltf2gTtrM_K8JIVg",
+     "y": "T00Fgi76yzsHImJDZEbI4EgQDC9YOvWiffYm8cs8Zy4"
+    },
+    "signature": "xZQd_F-sjfXcdDbGS4lt3d8UhVE44oVbXLd2Mq-qOI0WVUkVzxdjeVT4Twt55cXVdKQbYrCjCqQJlhlvhKp67g"
+   },
+   "entries": [
+    {
+     "record": {
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "type": "accord.approval",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "BF9rrhyD-TwsL7tDslXAjusqvXmAW0cpWs0wQeBQLSE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "fnBjs28JDysjomf2tpvYmiVy72hmRUPnkqu8DS2Yyjg",
+       "y": "g84aqDhEs2qfPH04edzu2qxovyLt74Wke2DlNH4vFxQ"
+      },
+      "signature": "SoMbhMHjlE6M5dBMEY24HJUojDA6n-jC3WHdckaojuhYS-BDI0IVumvKDQvjxcl9PYaNmQ12woEIy31kiEf7TQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "up_Y4gWLgRT4nrFD4U5CaudpLrSq-rVKvB-wIr85NS4",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "-xiIRQca61xEX6A_-lRjNERbGWGx7X153pLRp_gLtgo",
+       "y": "Rb0FOM0D1cfSbMzqz3GVKt_vnfHtEsxroayoccpnAUM"
+      },
+      "signature": "1CJVgb9vpQ9TPmvqVkNQl3YVW8kxHH9ZoYyqUXBROPB_DC29A_X2U9lPyMk5iN-nztQwWo3sHpGBnv_LOeLWCg"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "S1s4ypVhH2HJSQYFJICzfeMGbfvJrGonLcghoV0VJQg",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "GWbUSW7RjEz-C-nrQNZhGCoBTyBhurUl3ULnW-Duckw",
+       "y": "vr8Z7Pr0Q_mDvhM3_B_G8itENicjCs4yUPBGp8pe748"
+      },
+      "signature": "bJjnPiI8JSeOMOa7o3BzVLUhn0E7TyiQYgRdZSuyDbQFiyCHQ9DM4_rAYCjUtLTTziWAmmb0W7cA_Yns5VzzBQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "w5L2dQh2hIQNdRcoRNtM9BKLFwrbD1zr4_E92CL9YMY",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "cKlUf8ZHzbTZFy73joZrHCFdomYM18sis4OnfVgaIPA",
+       "y": "Rg5mnpdI8mGj9WSZeOVumc5Z3BiHYuDExMfBpVHKXi4"
+      },
+      "signature": "oNKZvlf5Y4Ewwbarjqvu5TtKoaVXhr5PMoFmJIj59r4fiD449lKWfjMtMCRz2UbszrFW0dbWyl7RNmQpjqZ2AA"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "ChqG3HouTX1rpobqNQQ3dGkFaajXW_i6-OqRXsiNfRA",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "V8J0hmEyq1WaQCdr4SJOHgiA-r1nEvsTMog5rjxrlDo",
+       "y": "Zk6N6wMBV3N-8fT-t54yMbsEj2XNvPw4tYj7UsO4rZE"
+      },
+      "signature": "3mNvwlSclYFpMCteokljF9wYf2WG1mlys3zG-88IEX3zQNwjOs6r0QVpSusZkEPryJqJ3F6UYp7E--opXAFNRA"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "qQn9iUPPrDb1PjkqUNX1XqcdJhT8ARmWPG7eUTdYJJE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "SwWcbVodenlceZTUWPLz3KXHscvjyBSrnZCLqJ_znRE",
+       "y": "C6o-5kMpNs_oyMc2UdMrOUI9WFLmsMrI0rpoQM-qTCs"
+      },
+      "signature": "78h57eO2CoE_yURo6-GVfq-hg9Ep8WmTmj5BhYICnynTEr0rgX6wBlcXXBInN2qVBM_ZlfR-0yiG-6TjaDnz3g"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "Bv3Wyd6tUqnNSC4JyeJwnFmAGNQbVzP42Z1lKnWfsSQ",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "yQLXrK21RPLm71p9EdMUJdqaBU2ZtqTJhkhzd_mvo-8",
+       "y": "NiZUpgpAhcdtLRqecOjbWdPWPhcdh4XuKUAcbJiOkXg"
+      },
+      "signature": "DtVnKv-k1_uZu3Pdy3jzLP22UEw8FoOxc3Oaf8liZY3LBZwSx75ViXYwOi9vzonivFpwmw_VoM7FSjjPMYQstw"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "XcFikjgqSyT-BvDMncUuwzmZ759K8Uz_7P1V4SggeeU",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "HJMtfqLjV8WLJkP5k1uPHPMiuHPnUKGkPgp61MsxUag",
+       "y": "CCNR-KOAY5QMru4bz8C18bqt78ROAvRHcZdlUq6dWYg"
+      },
+      "signature": "NxpoTgN_s3NWYjV9EHUMoMHAt3hmAUj_mkm9yocQ2WEDsGai7JigQpGStCBuGnUW0K8alKshHAfo-8SevyO6wg"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "TRJj6Scx_l_R8KASmv2wsLmJYlDlQ_6--q4gheX0ghY",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "C-MQWhxZyBusuNfdcLVSF9-KAYT8N8B2tZdoaKjY1Ao",
+       "y": "B7ob1pR8JcCCNqh2XSPByj-SIyyLc8xQjFt3qNX8ifc"
+      },
+      "signature": "l5AXI_gFePXASqnL_BDO-xrrpAZqwnvOpvEJLbo4tabfQPh2FWftFzYNzPkTTWjFB324APSZ4iIVpSDqAFiTtQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "cnEnYAJfIdfLmXNyldxYsNyljafVPSpWUA3MRmozvbo",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "RuN3rV6Y-jst_nghV_fWsnSRHYSrKND-mPg8Ye3mo1o",
+       "y": "RV_kfUqmdSEe3ujggEWXZ150HOLtz3bvreniQ3TtEeA"
+      },
+      "signature": "DQdUuCNorBQznkSwYRIEKK5DAGdUt0Gt1P4EKXpUXsD0c_nQqcJbKuri_-nwEMFxB-YSUNXvcJXKf3i5FLIbYQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "fdgKRvjeq7RAyEJJoUaqf2zA-pY6boPXO3GH9b0e1Cw",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "WToJnXlsRbBmch0TXC-6eLqVgGme_mSlrt_rPvBO9K0",
+       "y": "ZamUOqojY32iNaoNQBfp1jD9hY-3AC9UNawCS08O0v4"
+      },
+      "signature": "jniIzbpxYPiiXXwK27kdI2VHGD-81q6ew1XVTQJYkD8CCzg5xGvDRNWjCyqilPSSe3xjZ49Ka1YjqXX7X-z9XQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "EoMWGx4yQo0uZUyfytVa1I3dDiZNC2x2HY22sUZp3j8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "3FcLbq7a5CoU2oXvRIQFuoO_IG3_bMdjRzsw-OujA_0",
+       "y": "4vzTmYoHnrnYmFkIIaXCnhSkaXf_FeByz73jA51Mwf4"
+      },
+      "signature": "1UkpO0DqyMRuBy4osDlpJWJaVrr9y37bS1BJ1cV-L2jjVkSA6q253_dFrR7tfjsZzJ1iB3xpbmdIixl75LFhVw"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "kU8SL6DawIQ_cbWVGCJWzmSpioqA2DbrcqVnHYKZcVA",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "oLt4RZ69nSixIouuXlO71DcXPxn4KtEgGfAbnKg6ko4",
+       "y": "gasff9CZR8V_6rkrfyq77CfReHYrQOdra4nwZBAYOGo"
+      },
+      "signature": "EdjoL84mjjs1CW0CnLgZrx936DEeHW5Nfix-fJB5M-zSr1Y5HxBhFqi1jwc24UIKQ2JLX6Gz40M0byCKllTXvg"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "7zb_GSs8LSwksjdC18Win5NKdghFTTB1IGcN0LyU6P8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "Ur7fmPmFGrKGkAPIm8g7bqypqYx3VLWuCxlsNmpsZFw",
+       "y": "JlqpQfxjEvHnpLcx5Tt_MX0jwzE5g4dPzpatoLuE5po"
+      },
+      "signature": "1z0Qgk5JSuIUcJR8Q8tcLtmzlzxhlFILpwxHUn2f9PcuoNsBleyTDMOm7OV2mcYLYj91cuiiMwICLo8Dkej5-Q"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "RpBCnILDuELW_asIXHqInrcfDv6PxGd6WmDXn5EX2E8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "Vb2joP2B8WvMDWQ7887paD_lAgfBpAh92Z5vmzo1B1Q",
+       "y": "yeLaGLogwTd8jwLz91oTTD9MW6P1RD9cD1onsmBPBdI"
+      },
+      "signature": "1B4W9jYdFouSSifZPjqXyvl_lX62dethpdIuHZKr9iw2_-u1p55s2JQPHJzO5W61cn3k3TgOh6s09dOcxs4tjA"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "W3Xz4PyuKIuDaktCm16-ftG05JaSBA6g2ozhPSYKC8s",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "Cea13dSP90XM-nrnreLhr6kfeuYts-r9RAFR4syNsS8",
+       "y": "PfOzjXci9VUoID60Hpq1TC_-xt76eZ8yxIB8nOVV-UQ"
+      },
+      "signature": "I24zP3241j_YN5IKLO-g3waeDqnkNli_j14CLzRFn10-VrIhVNKOUlRFlT3oWK89G0pOhpX5X6enbbZzpPu69g"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "QC_Dd-DXaRAJ8TTDXZC7MtIMRzkeKS2mbdbk2Tv0XZE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "iQCpRWVcoKcQJuauU5XKRF4JyVjztD2Mn-J3qFhCdgc",
+       "y": "-sy7gtOPO8rj-Vbm1M2Dn2vvd9xw6KidMHJzLm9x3c8"
+      },
+      "signature": "s68OyT5N2JO8CyWqsYYvZhaqjeweQAtc8IoF3I-wzu3zqqxJZVfeeYK1PUFpTQ8zkSyDsoyhcF17SgozrWA_AQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "ZoEadtpd-rbH2jDGl6tHjHByEIwtVwp2prXxuOwthnw",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "ZgMR5BmlEJ2_ImWhJqzmkekq4qMEup5vmknIgQtkr4s",
+       "y": "Y18HNVqgG3oQvQjQTWz1B8m4xUQkKTLSuLxZQR5YMwk"
+      },
+      "signature": "GTvnYUY1CHNY4I296Ezq12qZCwFGx_MEkboyqquHWa-TYH33DYZR2AtF-IkksE8JAHOfjEZlq7NCNzf17IRCrA"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "o_2HsqDp9m9CKnOgGIzz2SMk14KCULfN4_lXS0G0xsQ",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "24uOXkUl58W2z37HbMrwmJJIlbzKBvc1gxdbspzjMNc",
+       "y": "5Q0SAkdU7XqwY3jCgyHiimM0bMA9mYerAzncuaOXcyU"
+      },
+      "signature": "HBZTrEgQcyMbu4paINg23gfJ285ttuK3Kao1tKDTWyOn1jZtuHFRSNt98VAJLbCmarfgN9MTzfMOd97JvGFTkw"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "MYGQ_X5S_ONV1qbNhRzxlX7CJRqViezOOLORwcvmdV8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "yTNJ9lbYKU7AK4JlAQaF8DHOGBxPDtJZNxEWpVPR0LA",
+       "y": "4g9VW0slAs6p8mljE2wisRycaqB15MyDpSEKERXTTAc"
+      },
+      "signature": "PacY1ixvH-qJOIuCx1yQ1HnBXCfQEaXNYQJCm7n_YdpHPWclN3bWnCNOiVZ-vh0fjokIk2-C7zg2r-rNT6zu8w"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "type": "accord.approval",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 25,
+      "signer": "BF9rrhyD-TwsL7tDslXAjusqvXmAW0cpWs0wQeBQLSE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "fnBjs28JDysjomf2tpvYmiVy72hmRUPnkqu8DS2Yyjg",
+       "y": "g84aqDhEs2qfPH04edzu2qxovyLt74Wke2DlNH4vFxQ"
+      },
+      "signature": "Tl1N_QRENRcq7IgPzRl_hDSO7PHrt-sxsvhdqKTgddvtYKMF1N6XTdNQtkGgopLOgg7yOwrAA_NCZdxQkgKADg"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "type": "accord.approval",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "BF9rrhyD-TwsL7tDslXAjusqvXmAW0cpWs0wQeBQLSE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "fnBjs28JDysjomf2tpvYmiVy72hmRUPnkqu8DS2Yyjg",
+       "y": "g84aqDhEs2qfPH04edzu2qxovyLt74Wke2DlNH4vFxQ"
+      },
+      "signature": "SoMbhMHjlE6M5dBMEY24HJUojDA6n-jC3WHdckaojuhYS-BDI0IVumvKDQvjxcl9PYaNmQ12woEIy31kiEf7TQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    }
+   ],
+   "expected": {
+    "outcome": "NO_DEAL",
+    "size": 0,
+    "price_minor": null,
+    "included": [],
+    "inputs_hash": "tbjqbeSIHBfZPeR0q9WqxFnrWffBdvrjIFEnoeFP_FU",
+    "rejected": [
+     {
+      "index": 21,
+      "reason": "replayed"
+     }
+    ]
+   }
+  },
+  {
+   "name": "solar: terms changed and changed back with a new revision → 20 at £8,500",
+   "offer": {
+    "type": "accord.offer",
+    "version": "0.1",
+    "offer_id": "vector-solar",
+    "supplier": {
+     "name": "Vector Supplier (test)",
+     "origin": "https://supplier.example"
+    },
+    "package": {
+     "id": "vector-package"
+    },
+    "currency": "GBP",
+    "tiers": [
+     {
+      "min_group": 15,
+      "price_minor": 890000
+     },
+     {
+      "min_group": 20,
+      "price_minor": 850000
+     }
+    ],
+    "min_group": 15,
+    "expires_at": "2030-01-01T00:00:00Z",
+    "signer": "EVvDaMNwOJ9gbr4wxA-HYrQd3FMnfVACi1x1pA12KEQ",
+    "signer_key": {
+     "crv": "P-256",
+     "kty": "EC",
+     "x": "j2rSb3clAvgiAiUmZOyp76_hFvkltf2gTtrM_K8JIVg",
+     "y": "T00Fgi76yzsHImJDZEbI4EgQDC9YOvWiffYm8cs8Zy4"
+    },
+    "signature": "xZQd_F-sjfXcdDbGS4lt3d8UhVE44oVbXLd2Mq-qOI0WVUkVzxdjeVT4Twt55cXVdKQbYrCjCqQJlhlvhKp67g"
+   },
+   "entries": [
+    {
+     "record": {
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "type": "accord.approval",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "BF9rrhyD-TwsL7tDslXAjusqvXmAW0cpWs0wQeBQLSE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "fnBjs28JDysjomf2tpvYmiVy72hmRUPnkqu8DS2Yyjg",
+       "y": "g84aqDhEs2qfPH04edzu2qxovyLt74Wke2DlNH4vFxQ"
+      },
+      "signature": "SoMbhMHjlE6M5dBMEY24HJUojDA6n-jC3WHdckaojuhYS-BDI0IVumvKDQvjxcl9PYaNmQ12woEIy31kiEf7TQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "up_Y4gWLgRT4nrFD4U5CaudpLrSq-rVKvB-wIr85NS4",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "-xiIRQca61xEX6A_-lRjNERbGWGx7X153pLRp_gLtgo",
+       "y": "Rb0FOM0D1cfSbMzqz3GVKt_vnfHtEsxroayoccpnAUM"
+      },
+      "signature": "1CJVgb9vpQ9TPmvqVkNQl3YVW8kxHH9ZoYyqUXBROPB_DC29A_X2U9lPyMk5iN-nztQwWo3sHpGBnv_LOeLWCg"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "S1s4ypVhH2HJSQYFJICzfeMGbfvJrGonLcghoV0VJQg",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "GWbUSW7RjEz-C-nrQNZhGCoBTyBhurUl3ULnW-Duckw",
+       "y": "vr8Z7Pr0Q_mDvhM3_B_G8itENicjCs4yUPBGp8pe748"
+      },
+      "signature": "bJjnPiI8JSeOMOa7o3BzVLUhn0E7TyiQYgRdZSuyDbQFiyCHQ9DM4_rAYCjUtLTTziWAmmb0W7cA_Yns5VzzBQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "w5L2dQh2hIQNdRcoRNtM9BKLFwrbD1zr4_E92CL9YMY",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "cKlUf8ZHzbTZFy73joZrHCFdomYM18sis4OnfVgaIPA",
+       "y": "Rg5mnpdI8mGj9WSZeOVumc5Z3BiHYuDExMfBpVHKXi4"
+      },
+      "signature": "oNKZvlf5Y4Ewwbarjqvu5TtKoaVXhr5PMoFmJIj59r4fiD449lKWfjMtMCRz2UbszrFW0dbWyl7RNmQpjqZ2AA"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "ChqG3HouTX1rpobqNQQ3dGkFaajXW_i6-OqRXsiNfRA",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "V8J0hmEyq1WaQCdr4SJOHgiA-r1nEvsTMog5rjxrlDo",
+       "y": "Zk6N6wMBV3N-8fT-t54yMbsEj2XNvPw4tYj7UsO4rZE"
+      },
+      "signature": "3mNvwlSclYFpMCteokljF9wYf2WG1mlys3zG-88IEX3zQNwjOs6r0QVpSusZkEPryJqJ3F6UYp7E--opXAFNRA"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "qQn9iUPPrDb1PjkqUNX1XqcdJhT8ARmWPG7eUTdYJJE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "SwWcbVodenlceZTUWPLz3KXHscvjyBSrnZCLqJ_znRE",
+       "y": "C6o-5kMpNs_oyMc2UdMrOUI9WFLmsMrI0rpoQM-qTCs"
+      },
+      "signature": "78h57eO2CoE_yURo6-GVfq-hg9Ep8WmTmj5BhYICnynTEr0rgX6wBlcXXBInN2qVBM_ZlfR-0yiG-6TjaDnz3g"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "Bv3Wyd6tUqnNSC4JyeJwnFmAGNQbVzP42Z1lKnWfsSQ",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "yQLXrK21RPLm71p9EdMUJdqaBU2ZtqTJhkhzd_mvo-8",
+       "y": "NiZUpgpAhcdtLRqecOjbWdPWPhcdh4XuKUAcbJiOkXg"
+      },
+      "signature": "DtVnKv-k1_uZu3Pdy3jzLP22UEw8FoOxc3Oaf8liZY3LBZwSx75ViXYwOi9vzonivFpwmw_VoM7FSjjPMYQstw"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "XcFikjgqSyT-BvDMncUuwzmZ759K8Uz_7P1V4SggeeU",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "HJMtfqLjV8WLJkP5k1uPHPMiuHPnUKGkPgp61MsxUag",
+       "y": "CCNR-KOAY5QMru4bz8C18bqt78ROAvRHcZdlUq6dWYg"
+      },
+      "signature": "NxpoTgN_s3NWYjV9EHUMoMHAt3hmAUj_mkm9yocQ2WEDsGai7JigQpGStCBuGnUW0K8alKshHAfo-8SevyO6wg"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "TRJj6Scx_l_R8KASmv2wsLmJYlDlQ_6--q4gheX0ghY",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "C-MQWhxZyBusuNfdcLVSF9-KAYT8N8B2tZdoaKjY1Ao",
+       "y": "B7ob1pR8JcCCNqh2XSPByj-SIyyLc8xQjFt3qNX8ifc"
+      },
+      "signature": "l5AXI_gFePXASqnL_BDO-xrrpAZqwnvOpvEJLbo4tabfQPh2FWftFzYNzPkTTWjFB324APSZ4iIVpSDqAFiTtQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "cnEnYAJfIdfLmXNyldxYsNyljafVPSpWUA3MRmozvbo",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "RuN3rV6Y-jst_nghV_fWsnSRHYSrKND-mPg8Ye3mo1o",
+       "y": "RV_kfUqmdSEe3ujggEWXZ150HOLtz3bvreniQ3TtEeA"
+      },
+      "signature": "DQdUuCNorBQznkSwYRIEKK5DAGdUt0Gt1P4EKXpUXsD0c_nQqcJbKuri_-nwEMFxB-YSUNXvcJXKf3i5FLIbYQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "fdgKRvjeq7RAyEJJoUaqf2zA-pY6boPXO3GH9b0e1Cw",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "WToJnXlsRbBmch0TXC-6eLqVgGme_mSlrt_rPvBO9K0",
+       "y": "ZamUOqojY32iNaoNQBfp1jD9hY-3AC9UNawCS08O0v4"
+      },
+      "signature": "jniIzbpxYPiiXXwK27kdI2VHGD-81q6ew1XVTQJYkD8CCzg5xGvDRNWjCyqilPSSe3xjZ49Ka1YjqXX7X-z9XQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "EoMWGx4yQo0uZUyfytVa1I3dDiZNC2x2HY22sUZp3j8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "3FcLbq7a5CoU2oXvRIQFuoO_IG3_bMdjRzsw-OujA_0",
+       "y": "4vzTmYoHnrnYmFkIIaXCnhSkaXf_FeByz73jA51Mwf4"
+      },
+      "signature": "1UkpO0DqyMRuBy4osDlpJWJaVrr9y37bS1BJ1cV-L2jjVkSA6q253_dFrR7tfjsZzJ1iB3xpbmdIixl75LFhVw"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "kU8SL6DawIQ_cbWVGCJWzmSpioqA2DbrcqVnHYKZcVA",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "oLt4RZ69nSixIouuXlO71DcXPxn4KtEgGfAbnKg6ko4",
+       "y": "gasff9CZR8V_6rkrfyq77CfReHYrQOdra4nwZBAYOGo"
+      },
+      "signature": "EdjoL84mjjs1CW0CnLgZrx936DEeHW5Nfix-fJB5M-zSr1Y5HxBhFqi1jwc24UIKQ2JLX6Gz40M0byCKllTXvg"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "7zb_GSs8LSwksjdC18Win5NKdghFTTB1IGcN0LyU6P8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "Ur7fmPmFGrKGkAPIm8g7bqypqYx3VLWuCxlsNmpsZFw",
+       "y": "JlqpQfxjEvHnpLcx5Tt_MX0jwzE5g4dPzpatoLuE5po"
+      },
+      "signature": "1z0Qgk5JSuIUcJR8Q8tcLtmzlzxhlFILpwxHUn2f9PcuoNsBleyTDMOm7OV2mcYLYj91cuiiMwICLo8Dkej5-Q"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "signer": "RpBCnILDuELW_asIXHqInrcfDv6PxGd6WmDXn5EX2E8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "Vb2joP2B8WvMDWQ7887paD_lAgfBpAh92Z5vmzo1B1Q",
+       "y": "yeLaGLogwTd8jwLz91oTTD9MW6P1RD9cD1onsmBPBdI"
+      },
+      "signature": "1B4W9jYdFouSSifZPjqXyvl_lX62dethpdIuHZKr9iw2_-u1p55s2JQPHJzO5W61cn3k3TgOh6s09dOcxs4tjA"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "W3Xz4PyuKIuDaktCm16-ftG05JaSBA6g2ozhPSYKC8s",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "Cea13dSP90XM-nrnreLhr6kfeuYts-r9RAFR4syNsS8",
+       "y": "PfOzjXci9VUoID60Hpq1TC_-xt76eZ8yxIB8nOVV-UQ"
+      },
+      "signature": "I24zP3241j_YN5IKLO-g3waeDqnkNli_j14CLzRFn10-VrIhVNKOUlRFlT3oWK89G0pOhpX5X6enbbZzpPu69g"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "QC_Dd-DXaRAJ8TTDXZC7MtIMRzkeKS2mbdbk2Tv0XZE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "iQCpRWVcoKcQJuauU5XKRF4JyVjztD2Mn-J3qFhCdgc",
+       "y": "-sy7gtOPO8rj-Vbm1M2Dn2vvd9xw6KidMHJzLm9x3c8"
+      },
+      "signature": "s68OyT5N2JO8CyWqsYYvZhaqjeweQAtc8IoF3I-wzu3zqqxJZVfeeYK1PUFpTQ8zkSyDsoyhcF17SgozrWA_AQ"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "ZoEadtpd-rbH2jDGl6tHjHByEIwtVwp2prXxuOwthnw",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "ZgMR5BmlEJ2_ImWhJqzmkekq4qMEup5vmknIgQtkr4s",
+       "y": "Y18HNVqgG3oQvQjQTWz1B8m4xUQkKTLSuLxZQR5YMwk"
+      },
+      "signature": "GTvnYUY1CHNY4I296Ezq12qZCwFGx_MEkboyqquHWa-TYH33DYZR2AtF-IkksE8JAHOfjEZlq7NCNzf17IRCrA"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "o_2HsqDp9m9CKnOgGIzz2SMk14KCULfN4_lXS0G0xsQ",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "24uOXkUl58W2z37HbMrwmJJIlbzKBvc1gxdbspzjMNc",
+       "y": "5Q0SAkdU7XqwY3jCgyHiimM0bMA9mYerAzncuaOXcyU"
+      },
+      "signature": "HBZTrEgQcyMbu4paINg23gfJ285ttuK3Kao1tKDTWyOn1jZtuHFRSNt98VAJLbCmarfgN9MTzfMOd97JvGFTkw"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "type": "accord.approval",
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 20,
+      "signer": "MYGQ_X5S_ONV1qbNhRzxlX7CJRqViezOOLORwcvmdV8",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "yTNJ9lbYKU7AK4JlAQaF8DHOGBxPDtJZNxEWpVPR0LA",
+       "y": "4g9VW0slAs6p8mljE2wisRycaqB15MyDpSEKERXTTAc"
+      },
+      "signature": "PacY1ixvH-qJOIuCx1yQ1HnBXCfQEaXNYQJCm7n_YdpHPWclN3bWnCNOiVZ-vh0fjokIk2-C7zg2r-rNT6zu8w"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "type": "accord.approval",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 850000,
+      "min_group": 25,
+      "signer": "BF9rrhyD-TwsL7tDslXAjusqvXmAW0cpWs0wQeBQLSE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "fnBjs28JDysjomf2tpvYmiVy72hmRUPnkqu8DS2Yyjg",
+       "y": "g84aqDhEs2qfPH04edzu2qxovyLt74Wke2DlNH4vFxQ"
+      },
+      "signature": "Tl1N_QRENRcq7IgPzRl_hDSO7PHrt-sxsvhdqKTgddvtYKMF1N6XTdNQtkGgopLOgg7yOwrAA_NCZdxQkgKADg"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    },
+    {
+     "record": {
+      "version": "0.1",
+      "coalition_id": "vectors",
+      "offer_id": "vector-solar",
+      "type": "accord.approval",
+      "expires_at": "2030-01-01T00:00:00Z",
+      "max_price_minor": 890000,
+      "min_group": 15,
+      "revision": 2,
+      "signer": "BF9rrhyD-TwsL7tDslXAjusqvXmAW0cpWs0wQeBQLSE",
+      "signer_key": {
+       "crv": "P-256",
+       "kty": "EC",
+       "x": "fnBjs28JDysjomf2tpvYmiVy72hmRUPnkqu8DS2Yyjg",
+       "y": "g84aqDhEs2qfPH04edzu2qxovyLt74Wke2DlNH4vFxQ"
+      },
+      "signature": "mzF5LwtWfTjl4mj_JKnA1MGuVrMYKSMf_OAd74JK1MQdRHG-bNjRg7b6SyvTcEnjn2vZd6OtXbPajmTPASfB1w"
+     },
+     "received_at": "2029-12-01T12:00:00Z"
+    }
+   ],
+   "expected": {
+    "outcome": "SETTLED",
+    "size": 20,
+    "price_minor": 850000,
+    "included": [
+     "7zb_GSs8LSwksjdC18Win5NKdghFTTB1IGcN0LyU6P8",
+     "BF9rrhyD-TwsL7tDslXAjusqvXmAW0cpWs0wQeBQLSE",
+     "Bv3Wyd6tUqnNSC4JyeJwnFmAGNQbVzP42Z1lKnWfsSQ",
+     "ChqG3HouTX1rpobqNQQ3dGkFaajXW_i6-OqRXsiNfRA",
+     "EoMWGx4yQo0uZUyfytVa1I3dDiZNC2x2HY22sUZp3j8",
+     "MYGQ_X5S_ONV1qbNhRzxlX7CJRqViezOOLORwcvmdV8",
+     "QC_Dd-DXaRAJ8TTDXZC7MtIMRzkeKS2mbdbk2Tv0XZE",
+     "RpBCnILDuELW_asIXHqInrcfDv6PxGd6WmDXn5EX2E8",
+     "S1s4ypVhH2HJSQYFJICzfeMGbfvJrGonLcghoV0VJQg",
+     "TRJj6Scx_l_R8KASmv2wsLmJYlDlQ_6--q4gheX0ghY",
+     "W3Xz4PyuKIuDaktCm16-ftG05JaSBA6g2ozhPSYKC8s",
+     "XcFikjgqSyT-BvDMncUuwzmZ759K8Uz_7P1V4SggeeU",
+     "ZoEadtpd-rbH2jDGl6tHjHByEIwtVwp2prXxuOwthnw",
+     "cnEnYAJfIdfLmXNyldxYsNyljafVPSpWUA3MRmozvbo",
+     "fdgKRvjeq7RAyEJJoUaqf2zA-pY6boPXO3GH9b0e1Cw",
+     "kU8SL6DawIQ_cbWVGCJWzmSpioqA2DbrcqVnHYKZcVA",
+     "o_2HsqDp9m9CKnOgGIzz2SMk14KCULfN4_lXS0G0xsQ",
+     "qQn9iUPPrDb1PjkqUNX1XqcdJhT8ARmWPG7eUTdYJJE",
+     "up_Y4gWLgRT4nrFD4U5CaudpLrSq-rVKvB-wIr85NS4",
+     "w5L2dQh2hIQNdRcoRNtM9BKLFwrbD1zr4_E92CL9YMY"
+    ],
+    "inputs_hash": "iOE8SI_IRwBD6cVMg3qKNcnOGhYoyMADWmL4Qs08TnU",
     "rejected": []
    }
   }

@@ -4,7 +4,7 @@
 
 import {
   canonicalize, generateIdentity, offerHash, settleTrace, sha256, signRecord,
-  validateOffer, validateRecord, verifyAndSettle, verifyRecord,
+  settlementEntries, validateOffer, validateRecord, verifyAndSettle, verifyRecord, withdrawnSigners,
 } from './vendor/accord-core/index.js';
 import {countingApprovals, scanModel} from './viz/model.js';
 import {createScan} from './viz/scan.js';
@@ -66,7 +66,8 @@ async function run(task, status) {
  * Re-check a settlement from its published records.
  *
  * :param input: { offer, entries: [{ record, received_at, seq?, ack? }], settlement?,
- *   relaySigner?, coalitionId?, supplierSigner?, unit? }. Entries are the approval entries for the offer.
+ *   relaySigner?, coalitionId?, supplierSigner?, unit? }. Entries are the offer's
+ *   approvals and withdrawals (settlementEntries).
  * :return: { checks: [{ ok, text }], search: rows, computed, verdict: { ok, text } }.
  */
 async function audit({offer, entries, settlement, relaySigner, coalitionId, supplierSigner: expectedSupplier, unit = ''}) {
@@ -88,16 +89,17 @@ async function audit({offer, entries, settlement, relaySigner, coalitionId, supp
   add(rule.ok, rule.ok ? t('Price tiers never rise as the group grows: {tiers}', {tiers: tierList}) : t('Invalid tiers: {tiers}', {tiers: tierList}));
 
   // 2. The approvals.
-  const signers = new Set(entries.map(e => e.record.signer));
+  const approvalEntries = entries.filter(e => e.record.type === 'accord.approval');
+  const signers = new Set(approvalEntries.map(e => e.record.signer));
   const simulated = entries.filter(e => e.record.simulated === true).length;
-  const replaced = entries.length - signers.size;
+  const replaced = approvalEntries.length - signers.size;
   // A later approval from the same key replaces its earlier one (protocol rule R1), so a
   // repeated key is a change of mind, not a double vote: it counts once.
   // One approval has one key, so three wordings cover every count; the notes in brackets
   // are whole remarks that follow the sentence.
-  const inLog = entries.length === 1 ? t('{n} approval in the log from 1 signing key', {n: entries.length})
-    : signers.size === 1 ? t('{n} approvals in the log from 1 signing key', {n: entries.length})
-    : t('{n} approvals in the log from {keys} different signing keys', {n: entries.length, keys: signers.size});
+  const inLog = approvalEntries.length === 1 ? t('{n} approval in the log from 1 signing key', {n: approvalEntries.length})
+    : signers.size === 1 ? t('{n} approvals in the log from 1 signing key', {n: approvalEntries.length})
+    : t('{n} approvals in the log from {keys} different signing keys', {n: approvalEntries.length, keys: signers.size});
   const replacedNote = !replaced ? ''
     : people ? (replaced === 1 ? t('({n} person changed their approval; only the latest counts)', {n: replaced})
       : t('({n} people changed their approval; only the latest counts)', {n: replaced}))
@@ -106,16 +108,25 @@ async function audit({offer, entries, settlement, relaySigner, coalitionId, supp
   const simulatedNote = simulated ? t('({n} marked simulated inside the signed record)', {n: simulated}) : '';
   add(true, [inLog, replacedNote, simulatedNote].filter(Boolean).join(' '));
   const {approvals, rejected} = await countingApprovals(offer, entries);
+  // Only validly signed withdrawals take anyone out (R2a).
+  const withdrawals = [];
+  for (const e of entries) if (e.record.type === 'accord.withdrawal' && await verifyRecord(e.record)) withdrawals.push(e);
+  const left = withdrawnSigners(offer, withdrawals, {coalitionId}).size;
+  if (left) add(true, people
+    ? (left === 1 ? t('{n} person signed a withdrawal before the offer closed, so their approval does not count', {n: left})
+      : t('{n} people signed withdrawals before the offer closed, so their approvals do not count', {n: left}))
+    : left === 1 ? t('{n} household signed a withdrawal before the offer closed, so its approval does not count', {n: left})
+    : t('{n} households signed withdrawals before the offer closed, so their approvals do not count', {n: left}));
   const badSignatures = rejected.filter(r => r.reason === 'bad_signature').length;
   add(badSignatures === 0, badSignatures === 0
-    ? (entries.length === 1 ? t('All {n} approval signature valid', {n: entries.length}) : t('All {n} approval signatures valid', {n: entries.length}))
+    ? (approvalEntries.length === 1 ? t('All {n} approval signature valid', {n: approvalEntries.length}) : t('All {n} approval signatures valid', {n: approvalEntries.length}))
     : badSignatures === 1 ? t('{n} approval has an invalid signature, so it cannot count', {n: badSignatures})
     : t('{n} approvals have an invalid signature, so they cannot count', {n: badSignatures}));
   const unschematic = [offer, ...entries.map(e => e.record)].filter(r => !validateRecord(r).ok).length;
   add(unschematic === 0, unschematic === 0
     ? t('No record carries extra, hidden fields: each matches its fixed format')
     : unschematic === 1 ? t('{n} record does not match the schema', {n: unschematic}) : t('{n} records do not match the schema', {n: unschematic}));
-  const late = entries.filter(e => !(Date.parse(e.received_at) <= Date.parse(offer.expires_at))).length;
+  const late = approvalEntries.filter(e => !(Date.parse(e.received_at) <= Date.parse(offer.expires_at))).length;
   add(late === 0, late === 0 ? t('Every approval arrived before the offer expired')
     : late === 1 ? t('{n} approval arrived late and cannot count', {n: late}) : t('{n} approvals arrived late and cannot count', {n: late}));
 
@@ -281,8 +292,7 @@ async function load(id) {
   if (!view) throw new Error(t('This coalition has no offer.'));
   const offer = view.offer;
   const settlement = log.settlements.find(s => s.offer_id === offer.offer_id) || null;
-  const entries = log.entries.filter(({record}) => record.type === 'accord.approval' &&
-    record.offer_id === offer.offer_id && record.coalition_id === id);
+  const entries = settlementEntries(log.entries, offer, id);
   published = {id, coalitionId: id, summary, offer, settlement, entries, relaySigner: summary.relay_signer, logUrl: relay + route + '/log'};
   el('source').hidden = false;
   el('coalition').textContent = id;
@@ -336,14 +346,14 @@ async function check() {
 
 /** The evidence chain inputs: approval 1 against its ack, and the recomputed result against the signed one. */
 async function evidenceFor(report) {
-  const entry = working.entries[0];
+  const entry = working.entries.find(isApproval);
   if (!working.settlement || !entry) return null;
   return {
     mode, entry, index: 0,
     recordHash: await sha256(canonicalize(entry.record)),
     recordSigOk: await verifyRecord(entry.record),
     ackSigOk: Boolean(entry.ack) && entry.ack.signer === working.relaySigner && await verifyRecord(entry.ack),
-    before: mode === 'price' ? published.entries[0].record.max_price_minor : null,
+    before: mode === 'price' ? published.entries.find(isApproval).record.max_price_minor : null,
     settlement: working.settlement,
     settlementSigOk: working.settlement.signer === working.relaySigner && await verifyRecord(working.settlement),
     computed: report.computed, approvals: report.approvals.length, format: report.format, people: perPerson(working.offer),
@@ -358,9 +368,10 @@ function restore() {
   return check();
 }
 
+const isApproval = e => e.record.type === 'accord.approval';
 const TAMPER = {
   price() {
-    const target = working.entries[0];
+    const target = working.entries.find(isApproval);
     if (!target) throw new Error(t('There is no approval to change.'));
     const lowest = Math.min(...working.offer.tiers.map(tier => tier.price_minor));
     const before = target.record.max_price_minor;
@@ -369,8 +380,9 @@ const TAMPER = {
       {before: money.format(before / 100), after: money.format(target.record.max_price_minor / 100)});
   },
   omit() {
-    if (!working.entries.length) throw new Error(t('There is no approval to remove.'));
-    working.entries.pop();
+    const last = working.entries.findLastIndex(isApproval);
+    if (last < 0) throw new Error(t('There is no approval to remove.'));
+    working.entries.splice(last, 1);
     return t('Removed the last approval, as a relay hiding one would. Every remaining signature still verifies, but the result no longer matches. If a relay dropped an approval before settling, the result would be consistent, and only the omitted household’s signed acknowledgement would prove it.');
   },
   settlement() {
@@ -444,6 +456,7 @@ const OFFERS = {
 // `who` words a whole group, count included, so each language can order the sentence its own way.
 const FLEXIBLE = {count: 15, max: 890000, min: 15, who: n => t('{n} households accept up to £8,900 in any group of 15+', {n})};
 const ONLY_AT_20 = {count: 5, max: 850000, min: 20, who: n => t('{n} households joined for £8,500 and only if all 20 do', {n})};
+const LEAVER = {count: 1, max: 890000, min: 15, withdraw: true, who: n => t('{n} flexible household approved, then signed a withdrawal', {n})};
 const BROADBAND_BASE = [
   {count: 20, max: 3300, min: 25, who: n => t('{n} homes accept up to £33 in any group of 25+', {n})},
   {count: 10, max: 2800, min: 25, who: n => t('{n} homes join only at £28', {n})},
@@ -458,12 +471,12 @@ const EXAMPLES = {
   },
   'sc-withdraw': {
     offer: 'solar', target: 'sc',
-    groups: [{...FLEXIBLE, count: 14}, ONLY_AT_20],
+    groups: [{...FLEXIBLE, count: 14}, ONLY_AT_20, LEAVER],
     why: t('One flexible neighbour withdraws. At 19 the price would be £8,900, but the five only accept £8,500 in a group of 20, so only 14 qualify, one short of the supplier’s minimum of 15. Nobody is committed. A simple group-buying counter would still show “19 in”.'),
   },
   'sc-revise': {
     offer: 'solar', target: 'sc',
-    groups: [{...FLEXIBLE, count: 14}, {...ONLY_AT_20, revise: {max: 890000, min: 15},
+    groups: [{...FLEXIBLE, count: 14}, LEAVER, {...ONLY_AT_20, revise: {max: 890000, min: 15},
       who: n => t('{n} households first approved £8,500 at 20+, then each signed a new approval accepting £8,900 at 15+', {n})}],
     why: t('After the withdrawal, the five each sign a new approval. A household’s latest approval replaces its earlier one, so all 19 now accept £8,900 in a group of 19, and the deal holds.'),
   },
@@ -484,13 +497,15 @@ async function example(id) {
   const entries = [];
   const first = new Date().toISOString();
   const later = new Date(Date.now() + 60000).toISOString();
-  for (const {count, max, min, revise} of groups) {
+  for (const {count, max, min, revise, withdraw} of groups) {
     for (let i = 0; i < count; i++) {
       const household = await generateIdentity();
       const approve = (max_price_minor, min_group) => signRecord({type: 'accord.approval', version: '0.1',
         coalition_id: offer.offer_id, offer_id: offer.offer_id, expires_at: offer.expires_at, max_price_minor, min_group}, household);
       entries.push({record: await approve(max, min), received_at: first});
       if (revise) entries.push({record: await approve(revise.max, revise.min), received_at: later});
+      if (withdraw) entries.push({received_at: later, record: await signRecord({type: 'accord.withdrawal', version: '0.1',
+        coalition_id: offer.offer_id, offer_id: offer.offer_id}, household)});
     }
   }
   el(target + '-groups').textContent = groups.map(g => g.who(g.count)).join(' · ');

@@ -256,7 +256,7 @@ export class CrowdCheckout extends HTMLElement {
     const width = 320, height = 120, pad = 18;
     const figure = svg("svg", { viewBox: `0 0 ${width} ${height}`, role: "img",
       "aria-label": points.length ? `Joins over time: ${points.at(-1).count} so far, goal ${goal}` : "No joins yet" });
-    const top = Math.max(goal, points.at(-1)?.count ?? 0);
+    const top = Math.max(goal, ...points.map((point) => point.count));
     const y = (n) => height - pad - (n / top) * (height - 2 * pad);
     figure.append(svg("line", { class: "axis", x1: pad, x2: width - pad, y1: height - pad, y2: height - pad }),
       svg("line", { class: "goal", x1: pad, x2: width - pad, y1: y(goal), y2: y(goal) }));

@@ -58,9 +58,12 @@ A real group can stay open for weeks, so the buyer's page keeps their place:
 - **On another device,** or if the browser's data is cleared, the receipt link shows the same result from the public record. It holds only public identifiers. Anyone who has it can tell which entry in the record is theirs, so it's worth keeping private.
 - **Before showing a result,** the page works it out again from the group's signed records. If the relay acknowledged the buyer's approval and the record doesn't contain it, the page says so.
 
+## Changing terms or leaving
+
+Until the group closes, a buyer can sign new terms or withdraw from their own page. New terms replace the old ones under the same key and receipt link. A withdrawal is a signed record: the basket's count and price move at once, and nobody can undo it with a copy of the old approval. Joining again afterwards uses a new key. The other members are never moved beyond the price and group size they signed for. After the group closes, nothing can change.
+
 ## Not in v0.1
 
-- **Changing or withdrawing terms** from the buyer's page after joining.
 
 - **Payment.** A joined pledge is a signed, conditional commitment, not money. The next step is a card hold that is only charged if the group closes.
 - **Hosted vendor accounts.** Vendors keep their own key, and joining the public relay's vendor list is manual.

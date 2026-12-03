@@ -31,12 +31,12 @@ All bodies are JSON. Coalition IDs match `^[A-Za-z0-9_-]{8,64}$`.
 | `GET /v0/coalitions/:id/log` | `{ coalition, entries: [{ seq, record, received_at, ack }], settlements }`, everything in order |
 | `GET /v0/coalitions/:id/settlements/:offer_id` | The signed `accord.settlement`, or `{ status: "pending", settles_at }` |
 | `GET /v0/coalitions/:id/receipts/:offer_id/:signer` | The settlement plus `included: true/false` for that signer |
-| `POST /v0/coalitions/:id/records` | `{ "record": <signed record> }` → `201 { ack }`. An identical resubmission → `200 { ack, duplicate: true }`. Otherwise `4xx { error, details? }` |
+| `POST /v0/coalitions/:id/records` | `{ "record": <signed pledge, approval, withdrawal or offer> }` → `201 { ack }`. An identical resubmission → `200 { ack, duplicate: true }`. Otherwise `4xx { error, details? }` |
 | `POST /v0/demo-coalitions` | `{ "offer_id"? }` → `201` summary of a new demo coalition for that bundled offer (default: Lumenfold). Rate-limited to 300 per IP per hour (`429 { error: "rate_limited" }`) |
 | `POST /v0/baskets` | `{ "offer": <signed offer> }` → `201` summary of the offer's basket, coalition ID `basket-<offer hash>`, or `200` if it is already open. Refused: `offer_required`, `malformed`, `schema`, `bad_signature`, `unknown_supplier` (403), `invalid_offer`, `late`. Rate-limited like demo coalitions |
 | `POST /v0/coalitions/:id/demo-close/:offer_id` | Demo only: close the approval window now and settle. The settlement says `deadline: "demo_close"` |
 
-**Submitting a record.** The relay checks, in order: the closed schema, the signature, the coalition, then type-specific rules (package, offer exists and isn't settled, on time, supplier allowed, tiers valid). Rejections are `schema`, `bad_signature`, `wrong_coalition`, `wrong_package`, `unknown_offer`, `already_settled`, `late`, `unknown_supplier`, `invalid_offer`, `duplicate_offer`, `coalition_full` and `unsupported_type`.
+**Submitting a record.** The relay checks, in order: the closed schema, the signature, the coalition, then type-specific rules (package, offer exists and isn't settled, on time, supplier allowed, tiers valid). Rejections are `schema`, `bad_signature`, `wrong_coalition`, `wrong_package`, `unknown_offer`, `already_settled`, `late`, `withdrawn` (this key has left the offer, which is final), `not_a_member` (a withdrawal from a key that never joined), `unknown_supplier`, `invalid_offer`, `duplicate_offer`, `coalition_full` and `unsupported_type`.
 
 **If a response is lost, resend the same signed bytes.** A resubmission is recognised by the hash of the whole record and returns the original `ack`. It's never counted twice.
 

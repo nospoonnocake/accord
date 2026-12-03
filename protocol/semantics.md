@@ -16,9 +16,10 @@ Every record is a JSON object, canonicalised (RFC 8785 JCS) before signing, with
 | Type | Signed by | Key fields | Reveals |
 |---|---|---|---|
 | `accord.coalition` | relay | package id, region (coarse, e.g. postcode district), price bands, pledge threshold | public |
-| `accord.pledge` | household | `package_id`, `band_max_minor` (top of the household's chosen price band), `min_group`; optional `simulated`, `label` | the band and min size only |
+| `accord.pledge` | household | `package_id`, `band_max_minor` (top of the household's chosen price band), `min_group`; optional `revision`, `simulated`, `label` | the band and min size only |
 | `accord.offer` | supplier | `offer_id`, package, `tiers[]` (min_group, price_minor), `min_group`, `expires_at`. **No `coalition_id`**: one signed offer can serve many coalitions. | public |
-| `accord.approval` | household | `offer_id`, `expires_at`, `max_price_minor`, `min_group` | the authorised price and min size; **never the private ceiling** |
+| `accord.approval` | household | `offer_id`, `expires_at`, `max_price_minor`, `min_group`; optional `revision` | the authorised price and min size; **never the private ceiling** |
+| `accord.withdrawal` | household | `offer_id` | that this key left the offer before it closed |
 | `accord.ack` | relay | hash of the received record, `received_at` | public |
 | `accord.settlement` | relay | `offer_id`, outcome (`SETTLED` / `NO_DEAL`), size, price, included signers, hash of the input set | public |
 
@@ -32,6 +33,10 @@ Every record is a JSON object, canonicalised (RFC 8785 JCS) before signing, with
 
 **R2. One per key.** At most one pledge per key per coalition, and at most one approval per key per offer. Exact replays are ignored. A second, *different* record from the same key replaces the first until the relevant deadline (pledges: until the provisional offer; approvals: until expiry). The counter always shows distinct keys.
 
+A replay is recognised by what was signed, not by the signature: an ECDSA signature can be rewritten into a second valid one without the key, and approvals are public. So an approval whose content (every field except `signature`) repeats one that the same key has since replaced is ignored, and can't bring the old terms back. A household that really does return to earlier terms adds or raises `revision`, which makes the content new. `revision` has no other meaning; log order decides which record is latest.
+
+**R2a. Withdrawal.** Until an offer expires, a household can sign an `accord.withdrawal` for it. A withdrawal received by `expires_at` is **final for that key, offer and coalition**: none of the key's pledges or approvals for the offer count, whether they come before or after it in the log. That makes the result independent of where the withdrawal sits, so neither a replay nor a reordering can undo it. The relay stops counting the key at once, refuses further records from it for the offer, and refuses a withdrawal once the offer has settled or expired. To join again, a household uses a new key. The other approvals are unchanged: the group is settled by R6 over those that remain, so nobody pays more, or joins a smaller group, than they signed for. `inputs_hash` covers the offer and the approvals used, not the withdrawals; a hidden withdrawal is exposed the same way as a hidden approval, by the household's `accord.ack` (R9).
+
 **R3. Tiers.** An offer's tiers, sorted by `min_group` descending, must have non-decreasing prices as `min_group` falls (i.e. bigger group → same or lower price). The relay rejects offers that break this.
 
 **R4. Provisional offer.** Run R6 over the pledges, treating each `band_max_minor` as an authorised price (`projectFromPledges` in accord-core). If that projection settles, the offer is provisional at the projected size and price and the approval window opens. A projection commits nobody.
@@ -43,7 +48,7 @@ Every record is a JSON object, canonicalised (RFC 8785 JCS) before signing, with
 **R6. Settlement at expiry** (relay, deterministic, no browser needed):
 
 ```
-N = distinct valid approvals for offer
+N = distinct valid approvals for offer, without withdrawn keys
 for s = N down to offer.min_group:
     p = price of the tier with the largest min_group <= s
     Q = approvals with max_price_minor >= p and min_group <= s
@@ -57,7 +62,7 @@ Because of R3, the first `s` that succeeds has `|Q| = s`, so every qualifying ho
 
 **R8. Receipts.** Each household can fetch the settlement and see the final size, price and whether its key is in `included`.
 
-**R9. Verification.** Anyone can take the published offer, approvals and settlement and re-run R6. Signatures expose altered records; re-running exposes a wrong result. **Limit:** omission of a valid approval is only detectable by the omitted household, through its `accord.ack`. The settlement's `inputs_hash` is `sha256(canonicalize({ offer, approvals }))` over the complete offer and the approvals used (sorted by signer), so it identifies the whole input set, not the approvals alone.
+**R9. Verification.** Anyone can take the published offer, approvals and settlement and re-run R6. Signatures expose altered records; re-running exposes a wrong result. **Limit:** omission of a valid approval or withdrawal is only detectable by the household it belongs to, through its `accord.ack`. The settlement's `inputs_hash` is `sha256(canonicalize({ offer, approvals }))` over the complete offer and the approvals used (sorted by signer), so it identifies the whole input set, not the approvals alone.
 
 **R10. Offer identity and trust.** The offer a household discovers, the offer it approves and the offer its receipt names must be the same record.
 
@@ -90,6 +95,8 @@ All run with every household browser closed (relay-only):
 3. 14 approvals eligible at the £8,900 tier (offer min group 15) → `NO_DEAL`.
 
 Additional tests: exact replay ignored; forged signature rejected; approval after expiry rejected; offer with rising tiers rejected; 5 of 19 authorising only £8,500 → `NO_DEAL` (worked example); all 19 requiring min group 20 → `NO_DEAL`.
+
+Withdrawal tests (R2, R2a): a withdrawal counts wherever it is in the log; a copy of the old approval, including one with a rewritten signature, neither undoes a withdrawal nor brings back replaced terms; returning to earlier terms with a new `revision` counts; a late or forged withdrawal, or one for another offer or coalition, changes nothing.
 
 Offer tests (R10): the published offer verifies against its pinned signer; an altered offer fails its signature; a validly signed offer from an untrusted key is refused; an unsigned offer is refused; an expired offer can't be approved but still verifies for a deal settled on time; a re-signed offer, or a different offer under the same `offer_id` signed by the same trusted key, verifies on its own but has a different hash.
 

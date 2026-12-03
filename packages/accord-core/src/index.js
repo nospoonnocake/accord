@@ -19,7 +19,9 @@ export {
   selectApprovals,
   settle,
   settleTrace,
+  settlementEntries,
   tierPrice,
   validateOffer,
   verifyAndSettle,
+  withdrawnSigners,
 } from "./settle.js";

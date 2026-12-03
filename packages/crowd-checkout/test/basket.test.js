@@ -66,6 +66,12 @@ test("joinsOverTime counts each member once, at their first pledge", () => {
   assert.deepEqual(points.map((p) => p.count), [1, 2]);
 });
 
+test("joinsOverTime steps down when a member withdraws, and up when someone joins after", () => {
+  const entry = (signer, type = "accord.pledge") => ({ record: { type, signer }, received_at: "2026-12-02T00:00:00Z" });
+  const points = joinsOverTime({ entries: [entry("a"), entry("b"), entry("a", "accord.withdrawal"), entry("a", "accord.withdrawal"), entry("z", "accord.withdrawal"), entry("c")] });
+  assert.deepEqual(points.map((p) => p.count), [1, 2, 1, 2]);
+});
+
 test("joinUrl carries only the offer ID, its hash and the demo flag", () => {
   const url = new URL(joinUrl("https://buyer.example/join", { offer_id: "offer-1", hash: "abc_-", demo: true }));
   assert.deepEqual([...url.searchParams.keys()].sort(), ["demo", "h", "offer"]);

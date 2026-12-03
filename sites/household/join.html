@@ -46,7 +46,11 @@
       <label>Only if at least this many join <select id="minimum"></select></label>
     </div>
     <p id="preview" class="preview" aria-live="polite"></p>
-    <button id="join" type="button" disabled>Sign and join</button>
+    <p class="note">You can change your terms or withdraw until the group closes.</p>
+    <div class="actions">
+      <button id="join" type="button" disabled>Sign and join</button>
+      <button id="keep" type="button" class="secondary" hidden>Go back</button>
+    </div>
   </section>
 
   <section id="joined-section" aria-labelledby="joined-heading" hidden>
@@ -59,6 +63,20 @@
     <div class="actions">
       <button id="close" type="button" hidden>Close the group now (demo)</button>
       <button id="refresh" type="button" class="secondary">Check the group again</button>
+      <button id="rejoin" type="button" class="secondary" hidden>Join again</button>
+    </div>
+    <div id="options" class="options" hidden>
+      <div class="actions">
+        <button id="change" type="button" class="secondary">Change my terms</button>
+        <button id="withdraw" type="button" class="secondary">Withdraw</button>
+      </div>
+      <div id="confirm-withdraw" hidden>
+        <p>Leave this group? You won’t be committed. If the group gets too small for its price, the others may pay more, up to what each of them agreed, or there may be no deal.</p>
+        <div class="actions">
+          <button id="withdraw-yes" type="button">Yes, withdraw</button>
+          <button id="stay" type="button" class="secondary">Stay in the group</button>
+        </div>
+      </div>
     </div>
     <div id="receipt" class="receipt-link" hidden>
       <h3>Come back to this receipt</h3>

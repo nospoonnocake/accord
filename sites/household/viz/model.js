@@ -3,10 +3,10 @@
 import {selectApprovals, settleTrace, validateRecord, verifyRecord} from '../vendor/accord-core/index.js';
 
 /**
- * Signature-checked, R1/R2-selected approvals, plus the records that can't count and why.
+ * Signature-checked approvals selected by rules R1, R2 and R2a, plus the records that can't count and why.
  *
  * :param offer: The offer.
- * :param entries: [{ record, received_at }] in log order.
+ * :param entries: [{ record, received_at }] in log order: approvals and withdrawals.
  * :return: { approvals: [record], rejected: [{ signer, max_price_minor, min_group, reason }] }.
  */
 export async function countingApprovals(offer, entries) {
@@ -27,12 +27,12 @@ export async function countingApprovals(offer, entries) {
 
 /**
  * Pledges as approvals, exactly as projectFromPledges maps them (R4): latest per signer,
- * matching package only.
+ * matching package only, without the signers who have withdrawn.
  */
-export function pledgesAsApprovals(offer, pledges) {
+export function pledgesAsApprovals(offer, pledges, withdrawn = new Set()) {
   const bySigner = new Map();
   for (const p of pledges) {
-    if (p.package_id === offer.package?.id) bySigner.set(p.signer, p);
+    if (p.package_id === offer.package?.id && !withdrawn.has(p.signer)) bySigner.set(p.signer, p);
   }
   return [...bySigner.values()].map((p) => ({signer: p.signer, max_price_minor: p.band_max_minor, min_group: p.min_group}));
 }

@@ -541,6 +541,12 @@
   ]
  },
  {
+  "key": "The relay acknowledged your withdrawal as #{seq}, but the published log does not contain it.",
+  "where": [
+   "audit.js"
+  ]
+ },
+ {
   "key": "The settlement’s signature does not verify.",
   "where": [
    "audit.js"
@@ -1054,6 +1060,12 @@
   ]
  },
  {
+  "key": "Change my terms",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
   "key": "Check the group again",
   "where": [
    "join.html"
@@ -1097,6 +1109,12 @@
   ]
  },
  {
+  "key": "Go back",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
   "key": "Groups you joined in this browser",
   "where": [
    "join.html"
@@ -1121,6 +1139,18 @@
   ]
  },
  {
+  "key": "Join again",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Leave this group? You won’t be committed. If the group gets too small for its price, the others may pay more, up to what each of them agreed, or there may be no deal.",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
   "key": "Link to your receipt",
   "where": [
    "join.html"
@@ -1134,6 +1164,13 @@
  },
  {
   "key": "Sign and join",
+  "where": [
+   "join.html",
+   "join.js"
+  ]
+ },
+ {
+  "key": "Stay in the group",
   "where": [
    "join.html"
   ]
@@ -1151,6 +1188,24 @@
   ]
  },
  {
+  "key": "Withdraw",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "Yes, withdraw",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
+  "key": "You can change your terms or withdraw until the group closes.",
+  "where": [
+   "join.html"
+  ]
+ },
+ {
   "key": "You’re in the group",
   "where": [
    "join.html",
@@ -1160,7 +1215,8 @@
  {
   "key": "Your terms",
   "where": [
-   "join.html"
+   "join.html",
+   "join.js"
   ]
  },
  {
@@ -1195,6 +1251,12 @@
  },
  {
   "key": "Checked just now: your signed approval is in the group’s public record.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Checked just now: your signed withdrawal is in the group’s public record.",
   "where": [
    "join.js"
   ]
@@ -1341,6 +1403,12 @@
   ]
  },
  {
+  "key": "Sign new terms",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "Something doesn’t add up. {reason}",
   "where": [
    "join.js"
@@ -1351,6 +1419,18 @@
   "where": [
    "join.js",
    "verify.js"
+  ]
+ },
+ {
+  "key": "The group has already closed, so nothing can change now.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "The group settled without you: {n} people at {price} each.",
+  "where": [
+   "join.js"
   ]
  },
  {
@@ -1456,13 +1536,37 @@
   ]
  },
  {
+  "key": "You changed this in another tab. Here is the latest.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "You had already joined this group in this browser, so your earlier terms stand.",
   "where": [
    "join.js"
   ]
  },
  {
+  "key": "You left this group before it closed, so you’re not committed to anything.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "You’ve withdrawn",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
   "key": "Your key for this group {key}…",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Your new terms",
   "where": [
    "join.js"
   ]
@@ -1476,6 +1580,12 @@
  },
  {
   "key": "Your signed terms are saved here, but the relay hasn’t confirmed them. Check again to send the same terms; you won’t be counted twice.",
+  "where": [
+   "join.js"
+  ]
+ },
+ {
+  "key": "Your withdrawal is signed, but the relay hasn’t confirmed it, so you may still be in the group. Check again to send it.",
   "where": [
    "join.js"
   ]
@@ -4537,6 +4647,12 @@
   ]
  },
  {
+  "key": "{n} flexible household approved, then signed a withdrawal",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "{n} homes accept £33, but only if at least 40 join",
   "where": [
    "verify.js"
@@ -4550,6 +4666,12 @@
  },
  {
   "key": "{n} homes join only at £28",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "{n} household signed a withdrawal before the offer closed, so its approval does not count",
   "where": [
    "verify.js"
   ]
@@ -4580,6 +4702,12 @@
   ]
  },
  {
+  "key": "{n} households signed withdrawals before the offer closed, so their approvals do not count",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
   "key": "{n} newcomers join only at £28",
   "where": [
    "verify.js"
@@ -4590,6 +4718,18 @@
   "where": [
    "verify.js",
    "viz/evidence.js"
+  ]
+ },
+ {
+  "key": "{n} people signed withdrawals before the offer closed, so their approvals do not count",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "{n} person signed a withdrawal before the offer closed, so their approval does not count",
+  "where": [
+   "verify.js"
   ]
  },
  {
@@ -5577,6 +5717,12 @@
   ]
  },
  {
+  "key": "old terms",
+  "where": [
+   "viz/scan.js"
+  ]
+ },
+ {
   "key": "other offer",
   "where": [
    "viz/scan.js"
@@ -5668,6 +5814,12 @@
  },
  {
   "key": "Trying {n} households at {price}: {accepting} accept both the price and the size. Need {need}, so try smaller.",
+  "where": [
+   "viz/scan.js"
+  ]
+ },
+ {
+  "key": "withdrew",
   "where": [
    "viz/scan.js"
   ]

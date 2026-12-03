@@ -11,7 +11,10 @@
 //      sends the same signed records, and the buyer is counted once.
 //   7. After settlement and after the offer's date, the buyer's place reopens with the result,
 //      from this browser's saved copy and from the receipt link in a browser that never joined.
-//   8. Nothing saved in the browser holds the private limit or an extractable key, and a
+//   8. Changing and leaving: new terms replace the old ones under the same key, a withdrawal
+//      takes the buyer out of the count, the price and the result, and joining again uses a new
+//      key and counts once. Copies of their old approval, sent by someone else, change nothing.
+//   9. Nothing saved in the browser holds the private limit or an extractable key, and a
 //      public log without the buyer's acknowledged approval is reported, not shown as a result.
 //
 // Usage (repo root, Node 22, Chrome; set CHROME_PATH outside Windows):
@@ -301,6 +304,63 @@ try {
   await chrome.until(`(${text("status")}).includes('Nobody can join it now')`, "the closed offer");
   assert.equal(await chrome.evaluate("document.getElementById('choose-section').hidden"), true);
   ok("after the offer's date, the result reopens from the saved copy and from the receipt link on a new device");
+
+  // ---- Changing and leaving ----
+
+  const state = (heading) => `${joined} && (${text("joined-heading")}) === "${heading}"`;
+  const click = (id) => chrome.evaluate(`document.getElementById('${id}').click()`);
+  const setLimit = (pounds) => chrome.evaluate(`(() => { const c = document.getElementById('ceiling'); c.value = '${pounds}'; c.dispatchEvent(new Event('input')); document.getElementById('join').click(); })()`);
+  const link60 = async () => new URL(await chrome.evaluate("document.getElementById('receipt-url').value"));
+  await chrome.open();
+  await join();
+  await chrome.until(state("You’re in the group"), "the join before a change");
+  const firstKey = (await link60()).searchParams.get("buyer");
+  const changing = (await link60()).searchParams.get("group");
+  const publicLog = async () => (await (await fetch(`${RELAY}/coalitions/${changing}/log`)).json()).entries;
+  const original = (await publicLog()).find((e) => e.record.type === "accord.approval" && e.record.signer === firstKey).record;
+  await click("change");
+  assert.equal(await chrome.evaluate("document.getElementById('ceiling').value"), "", "the old limit isn't kept on the page");
+  await setLimit(99);
+  await chrome.until(`${state("You’re in the group")} && (${text("joined-text")}).includes('up to £95')`, "the changed terms");
+  assert.equal((await link60()).searchParams.get("buyer"), firstKey, "the same key and receipt link");
+  assert.match(await chrome.evaluate(text("group-now")), /^60 joined/);
+  ok("changed terms replace the old ones under the same key, and the buyer is still counted once");
+
+  await click("withdraw");
+  assert.equal(await chrome.evaluate("document.getElementById('confirm-withdraw').hidden"), false, "withdrawing asks first");
+  await click("withdraw-yes");
+  await chrome.until(state("You’ve withdrawn"), "the withdrawal");
+  assert.match(await chrome.evaluate(text("group-now")), /^59 joined so far: £120 each/);
+  assert.match(await chrome.evaluate(text("joined-check")), /your signed withdrawal is in the group’s public record/);
+  // Anyone can read the old approval and send it again. The relay already has this one.
+  const copy = await fetch(`${RELAY}/coalitions/${changing}/records`, { method: "POST", headers: { "Content-Type": "application/json", Origin: HOUSEHOLD }, body: JSON.stringify({ record: original }) });
+  assert.equal((await copy.json()).duplicate, true);
+  const leftLink = (await link60()).href;
+  await chrome.open({ fresh: true });
+  await chrome.go(leftLink);
+  await chrome.until(state("You’ve withdrawn"), "the withdrawal from its link on a new device");
+  ok("a withdrawal takes the buyer out of the count and the price, and shows from the receipt link too");
+
+  await chrome.open();
+  await chrome.go(leftLink);
+  await chrome.until(state("You’ve withdrawn"), "the saved withdrawal");
+  await click("rejoin");
+  await setLimit(LIMIT);
+  await chrome.until(state("You’re in the group"), "joining again");
+  assert.notEqual((await link60()).searchParams.get("buyer"), firstKey, "a new key");
+  assert.match(await chrome.evaluate(text("group-now")), /^60 joined/);
+  await chrome.go(leftLink);
+  await chrome.until(state("You’re in the group"), "the old link to open the place they have now");
+  await click("withdraw");
+  await click("withdraw-yes");
+  await chrome.until(state("You’ve withdrawn"), "the second withdrawal");
+  await click("close");
+  await chrome.until("!document.getElementById('result').hidden", "the group to settle without them");
+  assert.match(await chrome.evaluate(text("result-text")), /settled without you: 59 people at £120 each/);
+  await chrome.go(await chrome.evaluate("document.getElementById('verify-link').href"));
+  await chrome.until("(document.querySelector('.verdict')?.textContent || '').startsWith('Verified')", "the verifier on a group with withdrawals", 45000);
+  assert.match(await chrome.evaluate("document.querySelector('#report-section').textContent"), /2 people signed withdrawals before the offer closed/);
+  ok("joining again uses a new key and counts once; after leaving for good the group settles at 59, and the verifier agrees");
 
   // A relay that leaves the buyer's acknowledged approval out of its public record.
   await chrome.open();

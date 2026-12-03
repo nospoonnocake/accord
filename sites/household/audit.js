@@ -7,7 +7,7 @@
 // gives the same result from the same inputs · 5 the records this browser holds
 // acknowledgements for are in the log.
 
-import {canonicalize, settleTrace, sha256, verifyAndSettle, verifyRecord} from './vendor/accord-core/index.js';
+import {canonicalize, settleTrace, settlementEntries, sha256, verifyAndSettle, verifyRecord} from './vendor/accord-core/index.js';
 import {countingApprovals, scanModel} from './viz/model.js';
 import {t} from './l10n.js';
 
@@ -38,14 +38,13 @@ export async function audit({coalition, offer, log, claim, claimSigned = true, r
   }
   if (good.size !== entries.length) fail(2, t('A record’s signature does not verify.'));
 
-  // 3. Approvals against the relay's acknowledgements. Replacement and expiry depend on the
+  // 3. Approvals and withdrawals against the relay's acknowledgements. Replacement and expiry depend on the
   // relay's acknowledged order and arrival time, so those are what the ack must pin down.
-  const approvals = entries.filter(({record}) => record.type === 'accord.approval' &&
-    record.offer_id === offer.offer_id && record.coalition_id === coalition.coalition_id);
-  report.approvals = approvals.length;
+  const deciding = settlementEntries(entries, offer, coalition.coalition_id);
+  report.approvals = deciding.filter(({record}) => record.type === 'accord.approval').length;
   report.ackBad = 0;
   let previous = 0;
-  for (const {ack, record, received_at, seq} of approvals) {
+  for (const {ack, record, received_at, seq} of deciding) {
     const ok = Number.isSafeInteger(seq) && seq > previous && ack?.type === 'accord.ack' &&
       ack.signer === coalition.relay_signer && ack.coalition_id === coalition.coalition_id &&
       ack.seq === seq && ack.received_at === received_at &&
@@ -56,8 +55,8 @@ export async function audit({coalition, offer, log, claim, claimSigned = true, r
   if (report.ackBad) fail(3, t('An approval does not match its signed acknowledgement.'));
 
   // 4. Recompute with the function the relay runs, and keep every step of the search.
-  const computed = await verifyAndSettle(offer, approvals, {coalitionId: coalition.coalition_id});
-  const {approvals: counted, rejected} = await countingApprovals(offer, approvals);
+  const computed = await verifyAndSettle(offer, deciding, {coalitionId: coalition.coalition_id});
+  const {approvals: counted, rejected} = await countingApprovals(offer, deciding);
   const trace = settleTrace(offer, counted);
   report.computed = computed;
   report.counted = counted.length;
@@ -71,7 +70,7 @@ export async function audit({coalition, offer, log, claim, claimSigned = true, r
     missing: removed.filter((e) => e.record.type === 'accord.approval').map((e) => e.record),
   });
 
-  // 5. Every record this browser holds an acknowledgement for, pledge and approval alike.
+  // 5. Every record this browser holds an acknowledgement for: pledge, approval and withdrawal.
   // A relay that left a record out could publish a log and a settlement that agree with each
   // other; only the ack shows it.
   const held = [];
@@ -79,8 +78,9 @@ export async function audit({coalition, offer, log, claim, claimSigned = true, r
     const entry = entries.find((e) => e.seq === ack.seq);
     const there = Boolean(entry) && ack.record_hash === await sha256(canonicalize(entry.record));
     held.push({kind, seq: ack.seq, there});
-    // `kind` is the record kind, 'pledge' or 'approval'; each has its own whole sentence.
+    // `kind` is the record kind, 'pledge', 'approval' or 'withdrawal'; each has its own whole sentence.
     if (!there) fail(5, kind === 'pledge' ? t('The relay acknowledged your pledge as #{seq}, but the published log does not contain it.', {seq: ack.seq})
+      : kind === 'withdrawal' ? t('The relay acknowledged your withdrawal as #{seq}, but the published log does not contain it.', {seq: ack.seq})
       : t('The relay acknowledged your approval as #{seq}, but the published log does not contain it.', {seq: ack.seq}));
   }
   const lost = held.find((r) => !r.there);

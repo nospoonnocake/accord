@@ -29,6 +29,7 @@ const defs = {
   version: { const: "0.1" },
   simulated: { type: "boolean", description: "True for demo households; part of the signed record" },
   label: { type: "string", minLength: 1, maxLength: 80 },
+  revision: { type: "integer", minimum: 1, maximum: 1000000, description: "Makes a changed record different from every earlier one, so going back to earlier terms isn't mistaken for a replay" },
 };
 
 const signed = {
@@ -62,6 +63,7 @@ export const SCHEMAS = {
       package_id: { $ref: "#/$defs/shortId" },
       band_max_minor: { $ref: "#/$defs/minor" },
       min_group: { $ref: "#/$defs/groupSize" },
+      revision: { $ref: "#/$defs/revision" },
       simulated: { $ref: "#/$defs/simulated" },
       label: { $ref: "#/$defs/label" },
     },
@@ -119,10 +121,21 @@ export const SCHEMAS = {
       expires_at: { $ref: "#/$defs/time" },
       max_price_minor: { $ref: "#/$defs/minor" },
       min_group: { $ref: "#/$defs/groupSize" },
+      revision: { $ref: "#/$defs/revision" },
       simulated: { $ref: "#/$defs/simulated" },
       label: { $ref: "#/$defs/label" },
     },
     ["type", "version", "coalition_id", "offer_id", "expires_at", "max_price_minor", "min_group"]),
+
+  "accord.withdrawal": schema("withdrawal", "Accord withdrawal",
+    "A household leaves one offer in one coalition before it closes. Final for the signing key: none of its pledges or approvals for that offer count, whatever their order in the log.",
+    {
+      type: { const: "accord.withdrawal" },
+      version: { $ref: "#/$defs/version" },
+      coalition_id: { $ref: "#/$defs/shortId" },
+      offer_id: { $ref: "#/$defs/shortId" },
+    },
+    ["type", "version", "coalition_id", "offer_id"]),
 
   "accord.ack": schema("ack", "Accord relay acknowledgement",
     "The relay's signed receipt for one record: proof that the relay had it at received_at.",

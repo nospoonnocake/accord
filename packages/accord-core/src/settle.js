@@ -4,7 +4,7 @@
 // no randomness, so the relay, a browser and an independent verifier always agree.
 // verifyAndSettle adds schema, signature and coalition checks and an input hash on top.
 
-import { canonicalize } from "./canonical.js";
+import { canonicalize, unsignedPart } from "./canonical.js";
 import { sha256, verifyRecord } from "./crypto.js";
 import { validateRecord } from "./schemas.js";
 
@@ -76,25 +76,74 @@ export function approvalProblem(approval, offer) {
 }
 
 /**
- * Choose the approvals that count (R1, R2): on time, well formed, one per signer, a later
- * record from the same signer replacing an earlier one. Signatures must already be checked.
+ * The log entries that settling an offer depends on: its approvals and its withdrawals.
+ * Use this rather than filtering for approvals, or withdrawals are missed.
+ *
+ * :param entries: A coalition's log entries.
+ * :param offer: The offer.
+ * :param coalitionId: The coalition.
+ * :return: The matching entries, in log order.
+ */
+export function settlementEntries(entries, offer, coalitionId) {
+  return entries.filter(({ record }) => (record.type === "accord.approval" || record.type === "accord.withdrawal") &&
+    record.offer_id === offer.offer_id && record.coalition_id === coalitionId);
+}
+
+/**
+ * The signers who withdrew from an offer in time (R2a). Signatures must already be checked.
  *
  * :param offer: The offer.
- * :param entries: [{ record, received_at }] in log order.
- * :param options: { coalitionId }: when given, approvals signed for another coalition don't count.
- * :return: { approvals, rejected: [{ index, reason }] }.
+ * :param entries: [{ record, received_at }]; records of other types are ignored.
+ * :param options: { coalitionId }: when given, withdrawals from another coalition don't count.
+ * :return: A Set of signer IDs.
+ */
+export function withdrawnSigners(offer, entries, { coalitionId } = {}) {
+  const deadline = time(offer.expires_at);
+  return new Set(entries.filter(({ record, received_at }) => record?.type === "accord.withdrawal" &&
+    record.offer_id === offer.offer_id && (coalitionId === undefined || record.coalition_id === coalitionId) &&
+    time(received_at) <= deadline).map(({ record }) => record.signer));
+}
+
+/**
+ * Choose the approvals that count (R1, R2, R2a): on time, well formed, one per signer, a later
+ * record from the same signer replacing an earlier one. Signatures must already be checked.
+ *
+ * Approvals are public, so anyone could submit a copy of one that has since been replaced, and
+ * an ECDSA signature can be rewritten into a second valid one without the key. A repeat is
+ * therefore recognised by what was signed, not by its signature, and never brings replaced
+ * terms back. A withdrawal is final for its signer, whatever the order of the log.
+ *
+ * :param offer: The offer.
+ * :param entries: [{ record, received_at }] in log order: approvals and withdrawals.
+ * :param options: { coalitionId }: when given, records signed for another coalition don't count.
+ * :return: { approvals, rejected: [{ index, reason }] }. Reasons "withdrawn" and "replayed" mark
+ *   valid records that no longer count; the others mark records that never could.
  */
 export function selectApprovals(offer, entries, { coalitionId } = {}) {
   const deadline = time(offer.expires_at);
+  const withdrawn = withdrawnSigners(offer, entries, { coalitionId });
   const bySigner = new Map();
+  const seen = new Set();
   const rejected = [];
   entries.forEach((entry, index) => {
+    if (entry.record?.type === "accord.withdrawal") {
+      const reason = entry.record.offer_id !== offer.offer_id ? "wrong_offer"
+        : coalitionId !== undefined && entry.record.coalition_id !== coalitionId ? "wrong_coalition"
+          : !(time(entry.received_at) <= deadline) ? "late" : null;
+      if (reason) rejected.push({ index, reason });
+      return;
+    }
     const problem = approvalProblem(entry.record, offer);
     if (problem) return rejected.push({ index, reason: problem });
     if (coalitionId !== undefined && entry.record.coalition_id !== coalitionId) {
       return rejected.push({ index, reason: "wrong_coalition" });
     }
     if (!(time(entry.received_at) <= deadline)) return rejected.push({ index, reason: "late" });
+    if (withdrawn.has(entry.record.signer)) return rejected.push({ index, reason: "withdrawn" });
+    const content = canonicalize(unsignedPart(entry.record));
+    const current = bySigner.get(entry.record.signer);
+    if (seen.has(content) && content !== canonicalize(unsignedPart(current))) return rejected.push({ index, reason: "replayed" });
+    seen.add(content);
     bySigner.set(entry.record.signer, entry.record);
   });
   return { approvals: [...bySigner.values()], rejected };
@@ -186,7 +235,8 @@ const MISSING_SIGNATURE = /^\$\.(signer|signer_key|signature): required$/;
  * approvals that name more than one coalition are refused rather than added together.
  *
  * :param offer: The offer record.
- * :param entries: [{ record, received_at }] in log order.
+ * :param entries: [{ record, received_at }] in log order: the offer's approvals and withdrawals
+ *   (settlementEntries).
  * :param options: { coalitionId, requireOfferSignature = true }.
  * :return: The settle() result plus offer_id, inputs_hash and rejected entries; or
  *   { outcome: "INVALID_OFFER" | "MIXED_COALITIONS", errors }.

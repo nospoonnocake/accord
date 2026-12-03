@@ -1,4 +1,4 @@
-import {canonicalize, generateIdentity, settleTrace, sha256, signRecord, tierPrice, validateRecord, verifyAndSettle, verifyRecord} from './vendor/accord-core/index.js';
+import {canonicalize, generateIdentity, settleTrace, settlementEntries, sha256, signRecord, tierPrice, validateRecord, verifyAndSettle, verifyRecord, withdrawnSigners} from './vendor/accord-core/index.js';
 import {checkJoinableOffer} from './trusted-offer.js';
 import {createAssistant} from './assistant.js';
 import {audit, without} from './audit.js';
@@ -478,7 +478,8 @@ async function signatureOk(record) {
  */
 function checkStreet(log, good) {
   const pledges = pledgesAsApprovals(offer, log.entries.filter((e) => e.record.type === 'accord.pledge' &&
-    e.record.coalition_id === coalition.coalition_id && good.has(e.seq)).map((e) => e.record));
+    e.record.coalition_id === coalition.coalition_id && good.has(e.seq)).map((e) => e.record),
+    withdrawnSigners(offer, log.entries.filter((e) => good.has(e.seq)), {coalitionId: coalition.coalition_id}));
   const trace = settleTrace(offer, pledges);
   const computed = trace.result;
   const relayView = latestSummary?.offers.find((item) => item.offer.offer_id === offer.offer_id)?.projection || null;
@@ -522,9 +523,10 @@ async function refreshNeighbours() {
     const others = log.entries.filter(({record}) => record.signer !== identity.id && record.coalition_id === coalition.coalition_id);
     if (phase === 'pledge') {
       neighbours = pledgesAsApprovals(offer, others.filter(({record}) => record.type === 'accord.pledge').map(({record}) => record)
-        .filter(record => record.signer && Number.isSafeInteger(record.band_max_minor)));
+        .filter(record => record.signer && Number.isSafeInteger(record.band_max_minor)),
+        withdrawnSigners(offer, others.filter((e) => good.has(e.seq)), {coalitionId: coalition.coalition_id}));
     } else {
-      neighbours = (await countingApprovals(offer, others.filter(({record}) => record.type === 'accord.approval' && record.offer_id === offer.offer_id))).approvals;
+      neighbours = (await countingApprovals(offer, settlementEntries(others, offer, coalition.coalition_id))).approvals;
     }
     updateWhatif();
   } catch {
@@ -967,7 +969,7 @@ async function whatIf(kind) {
   if (kind === 'dropped') {
     removed = mine;
     // What an honest-looking relay would then have published. Unsigned: only the relay can sign it.
-    claim = await verifyAndSettle(offer, without(checkedLog, removed).entries.filter((e) => e.record.type === 'accord.approval' && e.record.offer_id === offer.offer_id),
+    claim = await verifyAndSettle(offer, settlementEntries(without(checkedLog, removed).entries, offer, coalition.coalition_id),
       {coalitionId: coalition.coalition_id});
     claimSigned = false;
     hypothetical = {title: t('Suppose the relay had dropped your approval before settling.'), note: t('your approval left out; the claim is unsigned, since only the relay could sign it')};

@@ -96,20 +96,25 @@ export function demoSummary(offer, count) {
 }
 
 /**
- * How many people had joined over time, from the relay's public log: one step per new
- * member (their first pledge). Simulated members are counted too and flagged.
+ * How many people were in the group over time, from the relay's public log: one step up per
+ * new member (their first pledge) and one down per withdrawal. Simulated members are counted too and flagged.
  *
  * :param log: The relay's log (GET /coalitions/:id/log).
  * :return: [{ at, count, simulated }] in time order.
  */
 export function joinsOverTime(log) {
   const seen = new Set();
+  const left = new Set();
   const points = [];
   for (const entry of log?.entries ?? []) {
     const record = entry.record;
+    if (record?.type === "accord.withdrawal" && seen.has(record.signer) && !left.has(record.signer)) {
+      left.add(record.signer);
+      points.push({ at: Date.parse(entry.received_at), count: seen.size - left.size, simulated: false });
+    }
     if (record?.type !== "accord.pledge" || seen.has(record.signer)) continue;
     seen.add(record.signer);
-    points.push({ at: Date.parse(entry.received_at), count: seen.size, simulated: record.simulated === true });
+    points.push({ at: Date.parse(entry.received_at), count: seen.size - left.size, simulated: record.simulated === true });
   }
   return points;
 }
