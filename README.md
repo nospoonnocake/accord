@@ -8,7 +8,7 @@
 
 **Agents discover opportunities. People authorise commitments. Accord verifies agreements.**
 
-[![The household demo's home page: “Solar for your street”, a short explanation of Accord, and buttons to start the guided demo or check a settled street yourself.](sites/images/accord-dark-cut-header.png)](https://accord-household.pages.dev/)
+[![The household demo's home page: “Group deals your neighbours can trust”, a short explanation of Accord, links to try the demo street or check a settled one yourself, and a street with 19 homes pledged at £8,900, one short of £8,500.](sites/images/accord-dark-cut-header.png)](https://accord-household.pages.dev/)
 
 ## Why Accord is different
 
@@ -16,7 +16,7 @@ Agents usually act for one person. Agreements between many people usually run th
 
 **The first demonstration is neighbourhood solar.** With 19 simulated households, the projected price is £8,900 per installation. Join as the twentieth and it drops to £8,500. Your exact budget stays in a private field in your browser, and you decide whether to approve the advertised price and group size. The same code settles a community broadband deal. Version 0.1 covers agreements where each commitment depends on how many others join, on terms you can state as numbers: group orders, community energy tariffs, shared bookings.
 
-![How a group deal works in the demo: 19 neighbours have pledged, so the projected price is £8,900 per home; the £8,500 tier needs one more, and the twentieth home would save every household £400. Three steps follow: a supplier signs a group offer, each household signs its own terms, and a rule settles it that you can re-run.](sites/images/accord-dark-cut-group-deal.png)
+![How it works, in three steps: the supplier signs an offer with a price for every group size, each household signs the price and group size it accepts, and a public rule settles it that anyone can re-run. Below: why counting sign-ups isn't enough, and what each household keeps after it settles.](sites/images/accord-dark-cut-group-deal.png)
 
 ## Try the public demo
 
