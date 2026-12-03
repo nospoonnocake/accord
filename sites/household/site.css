@@ -89,6 +89,7 @@ main > section { margin: 3.2rem 0 0; padding: 1.4rem 0 0; border-top: 2px solid 
 /* The header's switches: motion, theme and language */
 .prefs { display: flex; align-items: center; gap: .55rem; margin-left: auto }
 header .brand { font-weight: 750; color: var(--header-ink) }
+header .mark { width: auto; height: 1.6em; margin-right: .45em; vertical-align: -.42em }
 .lang-select { padding: .15rem .35rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--page); color: var(--muted); font: 450 .85rem/1.5 inherit; font-family: inherit; cursor: pointer }
 .lang-select:hover { border-color: var(--cyan); color: var(--ink) }
 /* In another language the page waits, unseen, for its words (see lang.js). */

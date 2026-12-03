@@ -10,6 +10,8 @@ body.walk::before { background: linear-gradient(rgba(var(--veil),.933), rgba(var
 .walk header.bar { width: auto; margin: 0; padding: .35rem 1rem; display: flex; align-items: center; gap: .6rem 1rem; border-bottom: 1px solid var(--bar-edge); background: var(--bar-bg) }
 .walk header.bar h1 { margin: 0; font: 500 1rem/1.2 system-ui, sans-serif; letter-spacing: 0; color: var(--muted); white-space: nowrap }
 .walk header.bar h1::before { content: "/ " }
+/* Laptop widths: room for the logo, so the longer languages keep the header on as few rows. */
+@media (min-width: 60.01rem) and (max-width: 90rem) { .walk header.bar { column-gap: .35rem } }
 .walk .rail { flex: 1; max-width: 42rem; margin: 0 auto; padding: .15rem 0 0; background: none; border: 0; backdrop-filter: none }
 .walk .rail li { gap: .15rem; font-size: .72rem }
 .walk .rail .n { width: 1.45rem; height: 1.45rem; font-size: .74rem }
