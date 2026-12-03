@@ -152,3 +152,6 @@ crowd-checkout { --cc-card: #fff; display: block; border-top: 3px solid #0b0d12 
 @media (max-width: 40rem) { .solo-compare dt { white-space: normal; line-height: 1.25 } .solo-compare > div { padding-inline: .6rem } .solo-compare > div:first-child { padding-left: 0 } }
 /* Critic round 29: a tighter offer box and a wider price column */
 @media (min-width: 60rem) { section[aria-labelledby="offer-heading"] { grid-template-columns: minmax(0, 42rem) minmax(17rem, 1fr); column-gap: 3.5rem } }
+/* Critic round 14: the note's bar is blue, apart from the box's black top rule. */
+.box-note { border-left-color: #1f45ff }
+.box-note + crowd-checkout { margin-top: 1.25rem }

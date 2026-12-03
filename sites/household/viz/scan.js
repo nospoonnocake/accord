@@ -272,7 +272,7 @@ export function createScan({compact = false, tally: withTally = true, idPrefix =
       kinds.has('rejected') ? ['is-rejected', t('can’t count')] : null,
       kinds.has('missing') ? ['is-missing', t('missing from this copy')] : null,
     ].filter(Boolean);
-    legend.replaceChildren(...items.map(([cls, text]) => h('li', null,
+    legend.replaceChildren(...items.map(([cls, text]) => h('li', {class: 'lg-' + cls},
       s('svg', {viewBox: '-7 -7 14 14', width: 14, height: 14, 'aria-hidden': 'true'}, s('circle', {r: 4.5, class: 'scan-dot ' + cls})), text)),
       // The hatched band is the group sizes below the supplier's smallest tier.
       h('li', null, s('svg', {viewBox: '0 0 14 14', width: 14, height: 14, 'aria-hidden': 'true'},
@@ -351,7 +351,7 @@ export function createScan({compact = false, tally: withTally = true, idPrefix =
       // Named under its bottom-left corner, so a cluster's own count is not read as the group's size.
       bracketLabel.setAttribute('x', Math.min(...xs) - pad);
       bracketLabel.setAttribute('y', Math.max(...ys) + pad + 17);
-      bracketLabel.textContent = geo.narrow ? '' : t('settled group: {n}', {n: result.size});
+      bracketLabel.textContent = geo.narrow ? '' : t('dashed box: the settled group of {n}', {n: result.size});
     }
     bracket.classList.toggle('is-on', settled);
     bracketLabel.classList.toggle('is-on', settled);

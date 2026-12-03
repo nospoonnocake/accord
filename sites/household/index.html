@@ -10,7 +10,7 @@
 <main><div class="hero">
   <div class="hero-text"><p class="eyebrow">An open protocol for group deals. Agents find the deal; people sign it.</p>
   <h1>Group deals your neighbours can trust</h1>
-  <p class="intro">Accord lets households buy together, like solar panels for a whole street, without having to trust the organiser. An AI agent can find the offer for you, but only you sign your terms. A public rule then decides who is in, and anyone can check the result.</p>
+  <p class="intro">Accord lets households buy together, like solar panels for a whole street, without having to trust whoever collects the sign-ups. An AI agent can find the offer for you, but only you sign your terms. A public rule then decides who is in, and anyone can check the result.</p>
   <p class="hero-actions"><a class="primary-link" href="./street.html">Try the demo street</a> <a class="text-link" href="./verify.html">or check a settled street yourself →</a></p>
   <p class="hero-note">A few minutes, no account. The supplier and your 19 neighbours are simulated, and nothing is bought.</p></div>
   <figure class="deal" id="deal" data-joined="false">
@@ -30,7 +30,7 @@
 <section class="how" aria-labelledby="how-heading"><h2 id="how-heading">How it works</h2>
 <ol class="how-steps">
   <li><h3>The supplier signs an offer</h3>
-    <p>A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can change it unnoticed, and any agent can fetch and check it.</p></li>
+    <p>Prices that fall as the group grows: £8,900 each from 15 homes, £8,500 from 20, no deal below 15. The signature means nobody can change them unnoticed, and any agent can fetch and check the offer.</p></li>
   <li><h3>Each household signs its terms</h3>
     <p>The price it accepts and the smallest group it will join. First a pledge: not binding, but it counts toward the projected price. Then an approval: the binding commitment. Each budget stays on the household’s own device.</p></li>
   <li><h3>A public rule settles it</h3>
@@ -97,7 +97,7 @@
 
 <section class="trust" aria-labelledby="trust-heading"><h2 id="trust-heading">What stops anyone cheating</h2>
 <ul class="trust-points">
-  <li><b>The relay can’t quietly change the result.</b> If the relay alters a signed record or inflates the result, any browser that checks will catch it. If it hides your approval, the receipt it signed for you proves it.</li>
+  <li><b>The relay can’t fake the result.</b> If the relay alters a signed record or inflates the result, any browser that checks will catch it. If it hides your approval, the receipt it signed for you proves it.</li>
   <li><b>Your budget stays private.</b> Only the price you agree to is published; your real budget never leaves your browser.</li>
   <li><b>Anyone can check.</b> Your browser downloads the records and recomputes the result itself.</li>
 </ul>

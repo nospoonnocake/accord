@@ -186,7 +186,7 @@ async function audit({offer, entries, settlement, relaySigner, coalitionId, supp
   // The picture must never contradict the checked result.
   const agrees = trace.result.outcome === computed.outcome && trace.result.size === computed.size &&
     trace.result.price_minor === computed.price_minor;
-  return {checks, search, computed, verdict, outcome, offer, trace: agrees ? trace : null, approvals, rejected, format: price};
+  return {checks, search, computed, verdict, plain, outcome, offer, trace: agrees ? trace : null, approvals, rejected, format: price};
 }
 
 // ---- Rendering -------------------------------------------------------------------
@@ -263,7 +263,7 @@ function render(target, report, extras = {}) {
     checks = document.createElement('details');
     checks.className = 'checks-fold';
     const summary = document.createElement('summary');
-    summary.textContent = t('All {n} checks passed: show them', {n: report.checks.length});
+    summary.textContent = t('Show the {n} checks', {n: report.checks.length});
     checks.append(summary, list);
   }
   // The main report puts its verdict above the tamper buttons, and the workings below them.
@@ -337,7 +337,9 @@ async function check() {
   const flow = document.querySelector('.verify-card');
   if (flow) flow.dataset.state = report.verdict.ok === true ? 'pass' : report.verdict.ok === false ? 'fail' : 'info';
   el('flow-result').hidden = false;
-  el('flow-result').textContent = report.verdict.text;
+  // On a pass the hero says it briefly; the full verdict sits in Part 1, a screen below.
+  el('flow-result').textContent = report.verdict.ok === true
+    ? t('All {n} checks pass: {result}, as the relay published.', {n: report.checks.length, result: report.plain}) : report.verdict.text;
   el('report-section').hidden = false;
   el('tamper-section').hidden = false;
   el('detail-section').hidden = false;

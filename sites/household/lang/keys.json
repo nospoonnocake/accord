@@ -670,7 +670,7 @@
   ]
  },
  {
-  "key": "<1>The relay can’t quietly change the result.</1> If the relay alters a signed record or inflates the result, any browser that checks will catch it. If it hides your approval, the receipt it signed for you proves it.",
+  "key": "<1>The relay can’t fake the result.</1> If the relay alters a signed record or inflates the result, any browser that checks will catch it. If it hides your approval, the receipt it signed for you proves it.",
   "where": [
    "index.html"
   ]
@@ -706,12 +706,6 @@
   ]
  },
  {
-  "key": "A price for every group size: £8,900 each from 15 homes, £8,500 from 20. The signature means nobody can change it unnoticed, and any agent can fetch and check it.",
-  "where": [
-   "index.html"
-  ]
- },
- {
   "key": "A public rule settles it",
   "where": [
    "index.html"
@@ -736,7 +730,7 @@
   ]
  },
  {
-  "key": "Accord lets households buy together, like solar panels for a whole street, without having to trust the organiser. An AI agent can find the offer for you, but only you sign your terms. A public rule then decides who is in, and anyone can check the result.",
+  "key": "Accord lets households buy together, like solar panels for a whole street, without having to trust whoever collects the sign-ups. An AI agent can find the offer for you, but only you sign your terms. A public rule then decides who is in, and anyone can check the result.",
   "where": [
    "index.html"
   ]
@@ -885,6 +879,12 @@
   "where": [
    "index.html",
    "site.js"
+  ]
+ },
+ {
+  "key": "Prices that fall as the group grows: £8,900 each from 15 homes, £8,500 from 20, no deal below 15. The signature means nobody can change them unnoticed, and any agent can fetch and check the offer.",
+  "where": [
+   "index.html"
   ]
  },
  {
@@ -3539,7 +3539,7 @@
   ]
  },
  {
-  "key": "Sold and installed by {supplier}",
+  "key": "Sold and installed by {supplier} · signed offer, checked in your browser",
   "where": [
    "street.js"
   ]
@@ -4250,6 +4250,12 @@
   ]
  },
  {
+  "key": "The four steps at the top of the page, run as nine checks in this browser. All must pass.",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
   "key": "The relay is the server that collects everyone’s signed records and announces the result. This page recomputes that result in your browser as it opens. Then try to cheat, and watch verification fail.",
   "where": [
    "verify.html"
@@ -4287,12 +4293,6 @@
  },
  {
   "key": "What this proves, and what it doesn’t",
-  "where": [
-   "verify.html"
-  ]
- },
- {
-  "key": "Your browser ran the four steps at the top of the page as nine checks, all of which must pass.",
   "where": [
    "verify.html"
   ]
@@ -4534,7 +4534,7 @@
   ]
  },
  {
-  "key": "All {n} checks passed: show them",
+  "key": "All {n} checks pass: {result}, as the relay published.",
   "where": [
    "verify.js"
   ]
@@ -4782,6 +4782,12 @@
  },
  {
   "key": "Settles",
+  "where": [
+   "verify.js"
+  ]
+ },
+ {
+  "key": "Show the {n} checks",
   "where": [
    "verify.js"
   ]
@@ -5363,6 +5369,12 @@
   ]
  },
  {
+  "key": "dashed box: the settled group of {n}",
+  "where": [
+   "viz/scan.js"
+  ]
+ },
+ {
   "key": "everyone ({n})",
   "where": [
    "viz/scan.js"
@@ -5455,12 +5467,6 @@
  },
  {
   "key": "SETTLED · {size} at {price}",
-  "where": [
-   "viz/scan.js"
-  ]
- },
- {
-  "key": "settled group: {n}",
   "where": [
    "viz/scan.js"
   ]

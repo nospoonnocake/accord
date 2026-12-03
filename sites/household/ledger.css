@@ -1067,3 +1067,15 @@ body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-p
 .verify .part-nav { border-bottom: 0 }
 .site .group-table :is(#g-save, #g-count) small + small { margin-top: .35rem; color: var(--ink); font-weight: 600 }
 .verify #tamper-section .watch { margin-top: 1rem }
+/* Critic round 31: what the settled chart shows leads its legend. */
+.verify .scan-legend li:has(.scan-legend-result) { order: -2 }
+.verify .scan-legend li.lg-is-locked { order: -1 }
+.verify .more-scenarios:not([open]) { border-bottom: 0 }
+.verify .more-scenarios:not([open]) > summary { margin-bottom: 0; padding-bottom: .4rem }
+.scan-legend svg:has(.scan-below) { outline: 1px solid var(--line); outline-offset: -1px }
+:root[data-theme="dark"] .scan-legend .scan-hatch-line { stroke: rgb(255 255 255 / .22) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .scan-legend .scan-hatch-line { stroke: rgb(255 255 255 / .22) } }
+/* Phones: show the top-left of each preview larger, so its text can be read. */
+@media (max-width: 40rem) { .home .tour-shot img { object-view-box: inset(0 38% 38% 0) } }
+@media (max-width: 48rem) { .site .group-table #g-save { padding-top: .8rem; border-top: 1px solid var(--line) } }
+.site .pdp-by { text-wrap: balance }

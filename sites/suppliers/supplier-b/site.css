@@ -239,3 +239,5 @@ h2 { line-height: 1.12; text-wrap: balance }
 /* Critic round 29: captions break evenly */
 .eyebrow, .tally-hero .tally-label { text-wrap: balance }
 @media (max-width: 40rem) { .eyebrow, .tally-hero .tally-label { letter-spacing: .07em } }
+/* Critic round 14: an empty progress track reads as empty; the eyebrow keeps "Neighbourhood solar" together. */
+crowd-checkout { --cc-line: #a9d3be }
