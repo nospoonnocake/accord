@@ -239,6 +239,12 @@ body.home, .verify { font-family: var(--serif); font-size: 1.04rem }
   .guide-phase { display: none }
   .guide-text { font-size: .9rem; line-height: 1.35 }
   .walk .street #guide-next { padding: .45rem .9rem; font-size: .92rem }
+  /* Progress and the buttons share one row, so the bar takes two lines, not three. */
+  .guide-count { grid-column: 1; grid-row: 2 }
+  .guide-buttons { grid-column: 2; grid-row: 2 }
+  /* One header row: the page name is still read out, but not drawn beside the controls. */
+  .walk header.bar h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+  .walk header.bar .prefs { margin-left: auto }
 }
 :is(.home, .verify) :is(.primary-link, .ghost-link, .offer-action a, #deal-join, .more-label, .compare-tag, .find-steps b) { font-family: var(--sans) }
 @media (max-width: 44rem) {
@@ -443,6 +449,10 @@ h3 { font-weight: 600 }
 }
 .home main { padding-top: 0 }
 .home .hero { margin-top: 0 }
+
+/* The other pages' header: the wordmark reads as the brand, as on the home page, not as a link in the text. */
+header > a[translate="no"] { color: var(--header-ink); text-decoration: none; font-weight: 750 }
+header > a[translate="no"]:hover { color: var(--cyan) }
 
 /* The pictured website is the household site: the same navy header and orange accent as the home page. */
 .site-head { background: #13254d; border-bottom: 0 }
@@ -1251,10 +1261,10 @@ body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-p
 :root[data-theme="dark"] .home main > section.agents { --bandbg: #0b1a2b }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home main > section.agents { --bandbg: #0b1a2b } }
 .home main > section.agents + .trust { margin-top: 0 }
-.home .agents > h2 { margin: 0 0 1.8rem; font-size: clamp(1.9rem, 3vw, 2.5rem) }
-.home .agents-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.5rem 4.5rem; align-items: center; margin-bottom: 2.6rem }
+.home .agents > h2 { margin: 0 0 1.4rem; font-size: clamp(1.9rem, 3vw, 2.5rem) }
+.home .agents-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.5rem 4.5rem; align-items: start; margin-bottom: 2.6rem }
 .home .agents-text p { margin: 0 0 1rem; max-width: 52ch; color: var(--muted); line-height: 1.6 }
-.home .agents-text .agents-motto { max-width: 24ch; margin-bottom: 1.2rem; color: var(--ink); font: 500 clamp(1.45rem, 2.3vw, 1.9rem)/1.28 var(--display) }
+.home .agents-text .agents-motto { max-width: 24ch; margin-bottom: 1.2rem; color: var(--ink); font: 500 clamp(1.35rem, 2vw, 1.65rem)/1.3 var(--display) }
 .home .limits-mock { display: grid; gap: .8rem; margin: 0 }
 .home .lm-card { padding: 1.1rem 1.3rem 1rem; border: 1px solid var(--line); border-top: 3px solid var(--cyan); border-radius: 4px; background: var(--card); box-shadow: 0 16px 36px -22px rgb(7 27 43 / .35) }
 .home .lm-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 .9rem }
@@ -1282,8 +1292,9 @@ body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-p
 .home .also { max-width: none }
 :root[data-theme="dark"] .home main > section.tour { --bandbg: #1a2f47 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home main > section.tour { --bandbg: #1a2f47 } }
-:root[data-theme="dark"] .home .tour-shot:first-child img.only-dark { filter: brightness(.78) }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .tour-shot:first-child img.only-dark { filter: brightness(.78) } }
+/* The pictured shop page is light by design: shown as it is, in a thin frame, not dimmed to grey. */
+:root[data-theme="dark"] .home .tour-shot:first-child img.only-dark { filter: none; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 18px 40px -24px rgb(0 0 0 / .6) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .tour-shot:first-child img.only-dark { filter: none; box-shadow: 0 0 0 1px rgb(255 255 255 / .16), 0 18px 40px -24px rgb(0 0 0 / .6) } }
 @media (max-width: 40rem) {
   .home .tour-shot:last-child img { object-view-box: inset(0 0 40% 40.5%) }
   .home .tour-shot:last-child b { display: block; margin-top: .6rem }
@@ -1350,3 +1361,14 @@ body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-p
 @media (prefers-reduced-motion: no-preference) { .home .top-nav a::after { transition: transform .22s var(--ease-out) } }
 .home .demo-card { overflow: hidden }
 .home .deal-figure { transition: none !important }
+.home .explore > summary h3 { line-height: 1.2 }
+
+/* ---- Round 5 (demos) ---- */
+/* The product page's spec column: each figure centred in its cell, not stuck to the top. */
+.pdp-spec > div { justify-content: center }
+/* The verifier: the checks under the banner keep the banner's width, and every verdict is a banner. */
+.verify #report-head .checks, .verify :is(#sc-report, #bb-report) .verdict { max-width: 58rem }
+/* A verdict that changes (a cheat caught, the records restored) arrives, instead of swapping. */
+@media (prefers-reduced-motion: no-preference) {
+  .verify #report-head .verdict { animation: ch-rise .34s var(--ease-out, ease-out) backwards }
+}

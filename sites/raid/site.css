@@ -44,7 +44,7 @@ legend { padding: 0; font-weight: 600; margin-bottom: .75rem }
 .fine[data-failed] { color: #a13a0a; font-weight: 600 }
 .button { display: inline-block; background: var(--stone); color: #fff; font-weight: 600; text-decoration: none; padding: .7rem 1.15rem; border-radius: 7px }
 .button:hover { background: #0a5b62 }
-.button[aria-hidden] { visibility: hidden }
+.button[aria-hidden] { opacity: 0; transform: translateY(4px); pointer-events: none }
 h1 span { display: block }
 
 .scene { position: absolute; inset: 0; margin: 0; overflow: hidden }
@@ -82,3 +82,9 @@ footer p { margin: 0 0 .4rem }
 }
 @media (max-width: 26rem) { .roles small { display: none } .roles { min-height: 0 } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
+
+/* The join button and the role cards ease between states (still, if motion is reduced). */
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: opacity .28s ease, transform .28s cubic-bezier(.22, 1, .36, 1), background-color .15s ease }
+  .roles label { transition: background-color .15s ease, border-color .15s ease, color .15s ease }
+}

@@ -16,3 +16,19 @@
 .join .invite-row input { flex: 1 1 14rem; min-width: 0; font-size: .9rem }
 /* Not a street: no solar scene behind this page. */
 body:has(main.join) { --scene: none; --scene-live: none; --scene-still: none }
+
+/* Round 5: the join page wears the verifier's hero band (ledger.css), sized for words alone. */
+.join .solar-hero { min-height: 0 }
+.join .solar-hero > div { width: auto; max-width: 44rem }
+.join .solar-hero h1 { font-size: clamp(2.4rem, 5vw, 3.6rem) }
+/* Headings take focus when a step changes; the move is announced, not drawn as a box. */
+.join :is(#joined-heading, #result-heading, #offer-heading):focus { outline: none }
+.join .money input, .join .fields select, .join select#role { height: 2.9rem; box-sizing: border-box }
+.join .tiers li { border-radius: 4px; background: var(--card) }
+@media (prefers-reduced-motion: no-preference) {
+  .join #joined-section:not([hidden]), .join #result:not([hidden]) { animation: join-rise .38s cubic-bezier(.22, 1, .36, 1) both }
+}
+@keyframes join-rise { from { opacity: 0; transform: translateY(10px) } }
+/* The verifier's "one filled button per part" rule also reaches this page: joining stays the filled action. */
+.join .actions #join:not(#create):not(#close) { border: 1px solid var(--cyan); background: var(--cyan); color: var(--on-accent) }
+.join .actions #join:not(#create):not(#close):hover:not(:disabled) { filter: brightness(1.06); background: var(--cyan); color: var(--on-accent) }

@@ -66,7 +66,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3
 footer p { margin: 0 }
 
 @media (max-width: 56rem) {
-  .stage { background: linear-gradient(#7a3826, #7a3826), url(hero.jpg) 62% 30% / cover var(--night); background-blend-mode: multiply, normal }
+  /* The photo keeps its proportions at the top of the stage and fades into the night, instead of being blown up to the whole column. */
+  .stage { background: linear-gradient(rgb(24 9 7 / .1), rgb(24 9 7 / .55) 16rem, var(--night) 34rem), linear-gradient(#8a4330, #8a4330), url(hero.jpg) 46% 0 / auto 34rem no-repeat, var(--night); background-blend-mode: normal, multiply, normal }
   .hero, .lead, .install { grid-template-columns: minmax(0, 1fr) }
   .hero { min-height: 0; padding-top: 2rem }
   .how ol { grid-template-columns: repeat(2, 1fr); gap: 2rem }

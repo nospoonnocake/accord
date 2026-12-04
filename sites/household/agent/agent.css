@@ -148,3 +148,46 @@ main.agent { padding-top: 2.6rem }
   .flow > section + section { margin-top: 0 }
   #say { order: 0 } #limits-section { order: 1 } #work-section { order: 2 } .group { order: 3 } #done-section { order: 4 } #wrong-section { order: 5 }
 }
+
+/* ---- Round 5: the page's cards match the home page's picture of them. ---- */
+/* The limits card: a top rule and a soft shadow, like the card the home page shows; the stamp
+   sits in the corner instead of floating, so the rows keep the card's full width. */
+.agent .card { border: 1px solid var(--line); border-top: 3px solid var(--cyan); border-radius: 4px; box-shadow: 0 16px 36px -22px rgb(7 27 43 / .35) }
+.agent .card.is-approved { border-top-color: var(--ok); border-left-color: var(--line) }
+.agent .card .stamp { float: none; position: absolute; top: 1.15rem; right: 1.3rem; margin: 0; border: 0; padding: .38rem .55rem; background: color-mix(in srgb, var(--ok) 13%, transparent); letter-spacing: .1em }
+.agent .card.is-approved .card-call { padding-right: 8.5rem }
+.agent .card-call b { font: 600 1.2rem/1.25 var(--display, var(--serif)) }
+.agent .card-rest { max-width: none; font-size: .9rem }
+.agent .ranks label, .agent .card .size { padding: .62rem 0 }
+/* Drop-downs drawn by the page, not the browser: a quiet field with a chevron. */
+.agent .card select { appearance: none; -webkit-appearance: none; padding: .48rem 2rem .48rem .7rem; border: 1px solid var(--field-edge); border-radius: 3px; background-color: var(--field); background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: right .95rem center, right .65rem center; background-size: 5px 5px; background-repeat: no-repeat; color: var(--ink); cursor: pointer }
+.agent .card input { border: 1px solid var(--field-edge); border-radius: 3px; background: var(--field); color: var(--ink) }
+.agent .card select:hover { border-color: var(--cyan) }
+.agent .card.is-approved :is(select, input) { background: none; border-color: transparent; padding: .48rem 0; cursor: default }
+
+/* What the page did: the same dark log as the home page's picture, one line per step. */
+.agent #work { display: grid; gap: .1rem; margin-top: 1rem; padding: .9rem 1.2rem; border: 0; border-radius: 4px; background: #071b2b; color: #9fb4c4; font: 500 .84rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace }
+.agent #work li { padding: .45rem 0; border-bottom: 1px solid rgb(255 255 255 / .07) }
+.agent #work li:last-child { border-bottom: 0 }
+.agent #work b { color: #f6f2ea; font-weight: 600 }
+.agent #work li.yes::before { color: #6fd39b }
+.agent #work li.no::before { content: "✗"; color: #ff9b7a }
+:root[data-theme="dark"] .agent #work { background: #071523 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .agent #work { background: #071523 } }
+
+/* Once the limits are approved, the first step is done: the words stay as a quote and the
+   buttons go, so the verdict comes sooner. */
+.flow:has(#limits.is-approved) #say :is(.actions, #say-status, #agent-app) { display: none }
+.flow:has(#limits.is-approved) #wish { resize: none; margin-top: .8rem; padding: .1rem 0 .1rem 1.1rem; border: 0; border-left: 3px solid var(--line); border-radius: 0; background: none; color: var(--muted); font-style: italic; field-sizing: content; min-height: 0 }
+#wish { field-sizing: content; min-height: 6.5rem }
+@media (max-width: 34rem) {
+  .agent .card .stamp { position: static; display: none; margin: 0 0 .7rem }
+  .agent .card.is-approved .stamp { display: inline-block }
+  .agent .card.is-approved .card-call { padding-right: 0 }
+  .agent .card select { width: 9.5rem }
+}
+
+/* The verifier's "one filled button per part" rule (ledger.css) also reaches this page: each step's
+   main action stays filled, the alternative stays quiet. */
+.agent .actions :is(#ask, #approve, #finish, #retry):not(#create):not(#close) { border: 1px solid var(--cyan); background: var(--cyan); color: var(--on-accent) }
+.agent .actions :is(#ask, #approve, #finish, #retry):not(#create):not(#close):hover:not(:disabled) { filter: brightness(1.06); background: var(--cyan); color: var(--on-accent) }
