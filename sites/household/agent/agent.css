@@ -91,3 +91,60 @@ main.agent { padding-top: 2.6rem }
   .agent .actions button { width: 100% }
   .card { padding: 1rem }
 }
+
+/* ---- Motion and state: each step has a moment. Gated on prefers-reduced-motion; the still
+   page carries the same states (the stamp, the locked card, the ringed dot, the verdict). ---- */
+.card { position: relative }
+.card .stamp { display: none; float: right; margin: 0 0 .6rem 1rem; padding: .4rem .6rem; border: 1.5px solid var(--ok); border-radius: 3px; color: var(--ok); font: 700 .72rem/1 var(--sans); letter-spacing: .12em; text-transform: uppercase }
+.card.is-approved { border-left-color: var(--ok) }
+.card.is-approved .stamp { display: inline-block }
+/* Approved limits read as signed text, not as live dropdowns. */
+.card.is-approved :is(select, input) { appearance: none; -webkit-appearance: none; border-color: transparent; background: none; padding-right: 0; text-align: right; text-align-last: right; font-weight: 650 }
+.places i.you.is-new { position: relative }
+.places i.you.is-new::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--cyan); opacity: 0 }
+/* The verdict is a moment of its own. */
+#done-section { margin-left: -1.4rem; margin-right: -1.4rem; padding: 1.6rem 1.4rem 1.4rem; border-top-color: var(--ok); background: color-mix(in srgb, var(--ok) 7%, var(--page)) }
+@media (max-width: 34rem) { #done-section { margin-left: -1rem; margin-right: -1rem; padding-inline: 1rem } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .agent h1 { animation: rise .64s var(--ease-out) both }
+  .agent .intro { animation: rise .64s var(--ease-out) 80ms both }
+  .agent .opening .note, .agent .columns { animation: fade-in .6s ease 200ms both }
+  /* A section rises whenever it is shown (removing [hidden] restarts the animation). */
+  .flow > section:not(#say) { animation: rise .42s var(--ease-out) var(--d, 0ms) both }
+  .card { transition: border-left-color .4s ease }
+  .card.is-approved .stamp { animation: stamp .36s var(--ease-stamp) both }
+  /* Log lines arrive one beat apart (--d is set per line). */
+  #work li { animation: line-in .38s var(--ease-out) var(--d, 0ms) both }
+  #work li::before { animation: pop .26s var(--ease-stamp) calc(var(--d, 0ms) + 120ms) both }
+  /* The roster fills in the first time it is drawn; later redraws don't replay it. */
+  #roster[data-enter] .places i { animation: pop .28s var(--ease-out) calc(var(--n, 0) * 12ms) both }
+  /* The person's place: a pop and one ring, after the log. */
+  .places i.you.is-new { animation: pop .52s var(--ease-stamp) var(--d, 0ms) both }
+  .places i.you.is-new::after { animation: you-ring .7s ease-out calc(var(--d, 0ms) + 200ms) }
+  #wish { transition: border-color .15s ease, box-shadow .2s ease }
+  .agent :is(button, a) { transition: transform .14s var(--ease-out), box-shadow .14s var(--ease-out), background-color .14s ease, border-color .14s ease, color .14s ease }
+}
+@keyframes you-ring { from { opacity: .7; transform: scale(1) } to { opacity: 0; transform: scale(2.4) } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .agent button:not(.secondary, :disabled):hover { transform: translateY(-1px); box-shadow: 0 6px 16px color-mix(in srgb, var(--cyan) 26%, transparent) }
+  #wrong button:not(:disabled):hover { transform: none; box-shadow: none; background-color: color-mix(in srgb, var(--red) 6%, transparent) }
+}
+.agent button:not(:disabled):active { transform: scale(.98); box-shadow: none }
+
+/* The opening: the words on the left, the raid on the right, lined up with the columns below. */
+@media (min-width: 60rem) {
+  .agent .opening { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; column-gap: 4rem; align-items: start }
+  .agent .opening > :not(.opening-art) { grid-column: 1 }
+  .agent .opening-art { grid-column: 2; grid-row: 1 / span 3; align-self: end; display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; box-shadow: 0 18px 40px -24px rgb(7 27 43 / .5) }
+}
+@media (max-width: 60rem) { .agent .opening-art { display: none } }
+@media (min-width: 60rem) and (prefers-reduced-motion: no-preference) { .agent .opening-art { animation: rise .7s var(--ease-out) 160ms both } }
+
+/* On a phone the group sits between the log and the verdict, so the person sees their place fill. */
+@media (max-width: 60rem) {
+  .columns { display: flex; flex-direction: column; gap: 2.6rem }
+  .flow { display: contents }
+  .flow > section + section { margin-top: 0 }
+  #say { order: 0 } #limits-section { order: 1 } #work-section { order: 2 } .group { order: 3 } #done-section { order: 4 } #wrong-section { order: 5 }
+}

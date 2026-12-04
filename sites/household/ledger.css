@@ -1288,3 +1288,65 @@ body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-p
   .home .tour-shot:last-child img { object-view-box: inset(0 0 40% 40.5%) }
   .home .tour-shot:last-child b { display: block; margin-top: .6rem }
 }
+
+/* ---- Home, motion: the hero arrives, the price counts, a few groups reveal on scroll ---- */
+.home .deal-count b { display: inline-block }
+.home #deal-top-state { display: inline-block }
+.home .deal-figure { position: relative }
+.home .deal-figure[data-counting] { color: transparent !important }
+.home .deal-figure[data-counting]::after { content: attr(data-counting); position: absolute; inset: 0; color: var(--band-ink) }
+.home .deal[data-joined="true"] .deal-figure[data-counting]::after { color: var(--sun) }
+/* The second tier fills with a tint as it is reached. */
+.home .deal-tiers #deal-top { background: linear-gradient(90deg, color-mix(in srgb, var(--sun) 16%, transparent), transparent) no-repeat left / 0 100% }
+.home .deal-tiers #deal-top.is-reached { background-size: 100% 100% }
+
+@media (prefers-reduced-motion: no-preference) {
+  .home:not(:has(#pause-scene:checked)) .deal-tiers #deal-top { transition: background-size .55s var(--ease-out) .15s }
+  /* Hero on load: the words, then the price card, then its top rule draws. */
+  .home:not([data-entered], :has(#pause-scene:checked)) .hero-text > * { animation: rise .64s var(--ease-out) both }
+  .home:not([data-entered], :has(#pause-scene:checked)) .hero-text > :nth-child(2) { animation-delay: 70ms }
+  .home:not([data-entered], :has(#pause-scene:checked)) .hero-text > :nth-child(3) { animation-delay: 140ms }
+  .home:not([data-entered], :has(#pause-scene:checked)) .hero-text > :nth-child(4) { animation-delay: 210ms }
+  .home:not([data-entered], :has(#pause-scene:checked)) .hero-text > :nth-child(5) { animation-delay: 280ms }
+  .home:not([data-entered], :has(#pause-scene:checked)) .hero #deal { animation: rise .7s var(--ease-out) .32s both }
+
+  /* Scroll reveals (viz/reveal.js). Only items that start below the fold are ever held back. */
+  .home :is([data-reveal="in"], [data-reveal="pending"]) { transition: opacity .56s var(--ease-out), transform .56s var(--ease-out); transition-delay: calc(var(--i, 0) * 90ms) }
+  .home [data-reveal="pending"] { opacity: 0; transform: translateY(18px) }
+
+  /* The agent mock tells its story: the card, the stamp, then each request and what happened. */
+  .home:not(:has(#pause-scene:checked)) .limits-mock[data-reveal="in"] .lm-ok { animation: stamp .36s var(--ease-stamp) .2s both }
+  .home:not(:has(#pause-scene:checked)) .limits-mock[data-reveal="in"] .lm-log li { animation: line-in .38s var(--ease-out) both }
+  .home:not(:has(#pause-scene:checked)) .limits-mock[data-reveal="in"] .lm-log li:nth-child(1) { animation-delay: .35s }
+  .home:not(:has(#pause-scene:checked)) .limits-mock[data-reveal="in"] .lm-log li:nth-child(2) { animation-delay: .7s }
+  .home:not(:has(#pause-scene:checked)) .limits-mock[data-reveal="in"] .lm-log li:nth-child(3) { animation-delay: 1.05s }
+  /* The verifier card ticks its checks in, and the cheat fails last. */
+  .home:not(:has(#pause-scene:checked)) .demo-card[data-reveal="in"] .verify-art > * { animation: line-in .34s var(--ease-out) both; animation-delay: calc(.2s + var(--k, 0) * .18s) }
+  .home .verify-art > :nth-child(2) { --k: 1 } .home .verify-art > :nth-child(3) { --k: 2 } .home .verify-art > :nth-child(4) { --k: 3 } .home .verify-art > :nth-child(5) { --k: 4 }
+  .home:not(:has(#pause-scene:checked)) .demo-card[data-reveal="in"] .verify-art .va-bad { animation: line-in .34s var(--ease-out) .92s both, nudge .3s ease-out 1.26s }
+}
+.home:has(#pause-scene:checked) :is([data-reveal="in"], [data-reveal="pending"]) { opacity: 1 !important; transform: none !important; transition: none !important }
+
+/* Hover and press: one consistent, quiet response. */
+@media (prefers-reduced-motion: no-preference) {
+  .home :is(.primary-link, .head-cta, #deal-join, .trust .dark-link, button) { transition: transform .14s var(--ease-out), box-shadow .14s var(--ease-out), background-color .14s ease, border-color .14s ease, color .14s ease }
+  .home :is(.text-link, .also a, .home-foot a) { transition: text-underline-offset .18s var(--ease-out), text-decoration-color .18s ease, color .14s ease }
+  .home .demo-card > img { transition: transform .45s var(--ease-out) }
+  .home .explore > summary::after { transition: transform .22s var(--ease-out) }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home :is(.primary-link, .head-cta):hover { transform: translateY(-1px); box-shadow: 0 6px 16px color-mix(in srgb, var(--cyan) 28%, transparent) }
+  .home .trust .dark-link:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgb(0 0 0 / .22) }
+  .home #deal-join:hover { background-color: color-mix(in srgb, var(--sun) 10%, transparent) }
+  .home :is(.text-link, .also a):hover { text-underline-offset: .32em }
+  .home .demo-card:hover > img { transform: scale(1.03) }
+  .home .explore:not([open]) > summary:hover::after { transform: rotate(90deg) }
+}
+.home :is(.primary-link, .head-cta, #deal-join, .trust .dark-link, button):active { transform: scale(.98); box-shadow: none }
+/* The header links: an underline that draws from the left. */
+.home .top-nav a { position: relative; text-decoration: none !important }
+.home .top-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .15rem; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left }
+.home .top-nav a:is(:hover, :focus-visible)::after { transform: scaleX(1) }
+@media (prefers-reduced-motion: no-preference) { .home .top-nav a::after { transition: transform .22s var(--ease-out) } }
+.home .demo-card { overflow: hidden }
+.home .deal-figure { transition: none !important }

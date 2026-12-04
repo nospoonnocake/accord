@@ -171,3 +171,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   :root { --scene: var(--scene-still) }
   .motion-option { display: none }
 }
+
+/* ---- Motion: shared timing and keyframes. Every use is gated on prefers-reduced-motion
+   (and, on the home page, on Pause motion), so the still page says the same thing. ---- */
+:root {
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --ease-stamp: cubic-bezier(.34, 1.2, .64, 1);
+  --ok: #1d6b45;
+}
+:root[data-theme="dark"] { --ok: #6fd39b }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --ok: #6fd39b } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) } }
+@keyframes fade-in { from { opacity: 0 } }
+@keyframes line-in { from { opacity: 0; transform: translateX(-8px) } }
+@keyframes pop { from { opacity: 0; transform: scale(.4) } }
+@keyframes stamp { from { opacity: 0; transform: scale(1.5) rotate(-4deg) } }
+@keyframes nudge { 0%, 100% { transform: none } 35% { transform: translateX(-4px) } 70% { transform: translateX(2px) } }
+@keyframes draw-x { from { transform: scaleX(0) } }
+@keyframes ring-ok { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ok) 40%, transparent) } to { box-shadow: 0 0 0 10px transparent } }

@@ -3,6 +3,8 @@ import {displayOffer, displayDiscoveredOffers, displayPrepared} from './offer-vi
 import {findOffers} from './find-offers.js';
 import {setExpectedHomes} from './site-actions.js';
 import {pounds, t} from './l10n.js';
+import {animate, motionOK} from './viz/motion.js';
+import {revealOnScroll} from './viz/reveal.js';
 
 const status = document.querySelector('#status');
 const offerStatus = document.querySelector('#offer-status');
@@ -48,6 +50,26 @@ const deal = document.querySelector('#deal');
 // The page's HTML says £8,900 in English form; write it the way the page's language writes money.
 document.querySelector('#deal-figure').textContent = pounds(890000);
 document.querySelectorAll('#deal li > b').forEach((b, i) => { b.textContent = pounds([890000, 850000][i]); });
+const EASE_OUT = 'cubic-bezier(.22, 1, .36, 1)';
+let counting = 0;
+/** Count the big figure from one price to the other. The real price is in the text at once;
+ *  only a painted copy (data-counting, drawn by CSS) moves, so readers and checks never see a
+ *  figure in between. */
+function countFigure(figure, from, to) {
+  cancelAnimationFrame(counting);
+  delete figure.dataset.counting;
+  if (!motionOK()) return;
+  const start = performance.now() + 60, span = 650;
+  const frame = (now) => {
+    const k = Math.min(1, Math.max(0, (now - start) / span));
+    const eased = 1 - (1 - k) ** 3;
+    figure.dataset.counting = pounds(Math.round((from + (to - from) * eased) / 1000) * 1000);
+    if (k < 1) counting = requestAnimationFrame(frame);
+    else delete figure.dataset.counting;
+  };
+  figure.dataset.counting = pounds(from);
+  counting = requestAnimationFrame(frame);
+}
 document.querySelector('#deal-join').addEventListener('click', (event) => {
   const joined = deal.dataset.joined !== 'true';
   deal.dataset.joined = String(joined);
@@ -60,7 +82,16 @@ document.querySelector('#deal-join').addEventListener('click', (event) => {
   document.querySelector('#deal-result').textContent = joined
     ? t('With 20 homes, every household pays £8,500 instead of £8,900. Just a preview: nothing is signed.')
     : t('One more home and every household pays £8,500 instead of £8,900.');
+  countFigure(document.querySelector('#deal-figure'), joined ? 890000 : 850000, joined ? 850000 : 890000);
+  animate(document.querySelector('#deal-count'), [{transform: `translateY(${joined ? 60 : -60}%)`, opacity: 0}, {transform: 'none', opacity: 1}], {duration: 320, easing: EASE_OUT});
+  animate(document.querySelector('#deal-top-state'), [{transform: 'translateX(6px)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 360, delay: 150, easing: EASE_OUT, fill: 'backwards'});
+  animate(document.querySelector('#deal-result'), [{transform: 'translateY(4px)', opacity: 0}, {transform: 'none', opacity: 1}], {duration: 380, delay: 420, easing: EASE_OUT, fill: 'backwards'});
 });
+
+// Below the hero, a few groups arrive as they scroll in; the rest of the page simply is there.
+revealOnScroll(['.how-steps > li', '.limits-mock', '.demo-cards > .demo-card', '.tour-shots > .tour-shot']);
+// The hero's entrance runs once: after it, unpausing motion doesn't play it again.
+setTimeout(() => { document.body.dataset.entered = ''; }, 1200);
 
 // ---- The four steps: connect, ask, approve, check -----------------------------------------
 

@@ -7,6 +7,7 @@
 
 import {approveLimits, checkRoles, closeGroup, commit, findCalls, resend, state, watch} from './session.js';
 import {data, t} from '../l10n.js';
+import {animate, motionOK} from '../viz/motion.js';
 
 const el = (id) => document.getElementById(id);
 const node = (tag, properties = {}, ...children) => {
@@ -20,6 +21,7 @@ let card = null;         // { call, order: role IDs }, what the form shows
 let byAgent = false;     // the AI filled in the card, so it carries on after approval
 let busy = false;
 let now = null;          // { people, me: the person's role }, for the picture of the group
+let confirmed = false;   // the relay confirmed the commitment (the verdict may still be on its way in)
 
 const offer = () => (card || state()).call.offer;
 const roleName = (id) => data(offer().roles.find((role) => role.id === id)?.name ?? id);
@@ -31,13 +33,28 @@ const says = (reply) => t('Your agent says: “{reply}”', {reply: reply.trim()
 const shortOf = (missing) => missing.map(({reason, have, need}) => reason === 'size'
   ? t('Players: {have} of {need}.', {have, need}) : t('{role}: {have} of {need}.', {role: roleName(reason), have, need})).join(' ');
 
-function reveal(id) {
+function reveal(id, block = 'nearest') {
   el(id).hidden = false;
-  el(id).scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  el(id).scrollIntoView({block, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 
+// The log is written at once, but its lines are shown one beat apart (CSS reads --d), so the
+// steps read as steps. What comes after the log waits for its last line.
+const BEAT = 340;
+let nextLine = 0;
+const lag = () => Math.max(0, nextLine - performance.now());
 function log(kind, strong, text) {
-  el('work').append(node('li', {className: kind}, node('span', {}, node('b', {textContent: strong}), ' ' + text)));
+  const wait = motionOK() ? Math.min(3 * BEAT, lag()) : 0;
+  nextLine = performance.now() + wait + BEAT;
+  const line = node('li', {className: kind}, node('span', {}, node('b', {textContent: strong}), ' ' + text));
+  line.style.setProperty('--d', wait + 'ms');
+  el('work').append(line);
+}
+const EASE_OUT = 'cubic-bezier(.22, 1, .36, 1)';
+/** One ring in the theme's green: this held. */
+function ring(target) {
+  const ok = getComputedStyle(document.documentElement).getPropertyValue('--ok').trim() || '#1d6b45';
+  animate(target, [{boxShadow: `0 0 0 0 color-mix(in srgb, ${ok} 45%, transparent)`}, {boxShadow: `0 0 0 12px color-mix(in srgb, ${ok} 0%, transparent)`}], {duration: 650, easing: 'ease-out'});
 }
 
 // ---- The group, as a picture ----------------------------------------------------------------
@@ -45,6 +62,9 @@ function log(kind, strong, text) {
 /** Draw everyone who has said yes, by role, the places still needed, and the person. */
 function drawGroup(outcome) {
   const {people, me} = now;
+  const first = el('roster').hidden;
+  const outcomeChanged = el('roster-outcome').textContent !== outcome;
+  if (!first) delete el('roster').dataset.enter;
   const counts = Object.fromEntries(offer().roles.map(({id}) => [id, people.filter(({role}) => role === id).length + (me === id ? 1 : 0)]));
   el('group-heading').textContent = data(offer().supplier.name);
   el('who').hidden = true;
@@ -54,11 +74,17 @@ function drawGroup(outcome) {
     const need = (offer().needs || []).find(({role}) => role === id)?.min || 0;
     const places = Array.from({length: Math.max(counts[id], need)}, (_, i) =>
       node('i', {className: i >= counts[id] ? 'open' : me === id && i === counts[id] - 1 ? 'you' : ''}));
+    if (first) places.forEach((place, i) => place.style.setProperty('--n', String(i)));
     return node('div', {className: 'role-row'},
       node('p', {className: counts[id] < need ? 'short' : ''}, roleName(id), node('span', {textContent: need ? t('{have} of {need}', {have: counts[id], need}) : String(counts[id])})),
       node('div', {className: 'places', ariaHidden: 'true'}, ...places));
   }));
   el('roster-outcome').textContent = outcome;
+  if (first && motionOK()) {
+    el('roster').dataset.enter = '';
+    setTimeout(() => delete el('roster').dataset.enter, 1400);
+  }
+  if (outcomeChanged && outcome) animate(el('roster-outcome'), [{opacity: 0, transform: 'translateY(4px)'}, {opacity: 1, transform: 'none'}], {duration: 380, delay: lag(), easing: EASE_OUT, fill: 'backwards'});
 }
 
 // ---- The card -------------------------------------------------------------------------------
@@ -152,8 +178,14 @@ function showCommitted({terms, people, goes_ahead, missing}) {
   el('verifier').href = page('verify') + new URLSearchParams({coalition: member.coalition_id, h: call.hash});
   el('retry').hidden = el('finish').hidden = true;
   el('work-status').textContent = '';
-  reveal('done-section');
-  el('done-heading').focus({preventScroll: true});
+  confirmed = true;
+  // The person's place fills after the log's last line, then the verdict arrives.
+  const after = lag();
+  const mine = document.querySelector('.places i.you');
+  if (mine && motionOK()) { mine.style.setProperty('--d', after + 'ms'); mine.classList.add('is-new'); }
+  // The verdict waits for the log to finish, so it is the last thing to arrive.
+  const show = () => { reveal('done-section', 'start'); el('done-heading').focus({preventScroll: true}); };
+  if (motionOK() && after > 0) setTimeout(show, Math.min(after + 150, 1300)); else show();
 }
 
 // ---- Steps ------------------------------------------------------------------------------------
@@ -224,6 +256,7 @@ el('limits').addEventListener('submit', (event) => {
     await approveLimits(card.call, {roles, min_group});
     el('limits-status').textContent = '';
     el('limits').classList.add('is-approved');
+    ring(el('limits'));
     el('limits-heading').textContent = t('Your limits, approved');
     el('work-heading').textContent = byAgent ? t('What your agent did') : t('What this page did for you');
     reveal('work-section');
@@ -242,7 +275,7 @@ async function agentCommits() {
   if (!state().member) {
     el('work-status').textContent = t('Your agent stopped before committing you. Nothing was signed.') + (reply ? ' ' + says(reply) : '');
     el('finish').hidden = false;
-  } else if (el('done-section').hidden) {
+  } else if (!confirmed) {
     offerRetry();
   } else if (reply) {
     el('reply').textContent = says(reply);
@@ -300,8 +333,8 @@ function drawWrong() {
     attempts.push([t('Settle for a group of 10'), {role: limits.roles[0], min_group: 10}]);
     if (member) attempts.push([t('Commit me a second time'), {role: limits.roles.at(-1)}]);
   }
-  el('wrong').replaceChildren(...attempts.map(([label, asked]) => node('button', {type: 'button', textContent: label, disabled: busy,
-    onclick: () => step(el('wrong-result'), async () => {
+  el('wrong').replaceChildren(...attempts.map(([label, asked], i) => node('button', {type: 'button', textContent: label, disabled: busy,
+    onclick: () => bounce(i, step(el('wrong-result'), async () => {
       try {
         await commit(asked);
         el('wrong-result').className = 'verdict fail';
@@ -311,7 +344,15 @@ function drawWrong() {
         el('wrong-result').className = 'verdict pass';
         el('wrong-result').textContent = [t('Refused.'), refusal(error.code, asked), t('Nothing was signed.')].join(' ');
       }
-    })})));
+    }))})));
+}
+
+/** After a wrong request the verdict rises under the buttons, and a refusal rings green there,
+ *  because refusing is the page doing its job. */
+async function bounce(i, done) {
+  await done;
+  animate(el('wrong-result'), [{opacity: 0, transform: 'translateY(4px)'}, {opacity: 1, transform: 'none'}], {duration: 260, easing: EASE_OUT});
+  if (el('wrong-result').classList.contains('pass')) ring(el('wrong-result'));
 }
 
 // ---- Loading ----------------------------------------------------------------------------------

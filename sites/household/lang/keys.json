@@ -469,6 +469,13 @@
   ]
  },
  {
+  "key": "✓ Approved",
+  "where": [
+   "agent/index.html",
+   "index.html"
+  ]
+ },
+ {
   "key": "A raid needs 40 players, and 39 have said yes. Your agent works out what’s missing and commits you, only within limits you approve.",
   "where": [
    "agent/index.html"
@@ -1382,12 +1389,6 @@
  },
  {
   "key": "✓ All 20 approval signatures valid",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "✓ Approved",
   "where": [
    "index.html"
   ]
