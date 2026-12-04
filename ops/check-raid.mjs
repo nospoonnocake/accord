@@ -101,7 +101,7 @@ try {
   };
   const tamper = async (kind) => {
     await chrome.evaluate(`document.querySelector('[data-tamper=${kind}]').click()`);
-    await chrome.until(`!document.querySelector('button:disabled') && (document.querySelector('#report .verdict')?.textContent || '').startsWith('Tampering caught')`, `the ${kind} tamper to be caught`, 45000);
+    await chrome.until(`!document.querySelector('button:disabled') && (document.querySelector('#report-head .verdict')?.textContent || '').startsWith('Tampering caught')`, `the ${kind} tamper to be caught`, 45000);
     return chrome.evaluate(text("tamper-note"));
   };
 
@@ -136,7 +136,7 @@ try {
   assert.match(await tamper("settlement"), /claim the group goes ahead with 41 people/);
   await tamper("omit");
   await click("restore");
-  await chrome.until("(document.querySelector('#report .verdict')?.textContent || '').startsWith('Verified')", "the restored records");
+  await chrome.until("(document.querySelector('#report-head .verdict')?.textContent || '').startsWith('Verified')", "the restored records");
   ok("editing a healer’s role, inflating the result and hiding an approval are each caught");
 
   // ---- Conditions, changing and leaving ----
