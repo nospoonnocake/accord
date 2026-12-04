@@ -1102,3 +1102,189 @@ body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-p
 @media (max-width: 40rem) { .verify .part-nav ol { display: flex !important; flex-wrap: nowrap; overflow-x: auto; gap: 1.5rem !important } .verify .part-nav li { flex: none } }
 @media (min-width: 48.01rem) { .site .pdp-spec > div { justify-content: flex-end; padding-top: 1rem } }
 @media (max-width: 40rem) { .verify .part-nav ol { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); padding-right: 2rem } }
+
+/* ---- Home: a fuller page (header navigation, wider content, demo cards, a footer band) ---- */
+/* Width: more of a wide screen, with the reading measure kept on the paragraphs. */
+.home header, .home main { width: min(calc(100% - 4rem), 80rem) }
+@media (max-width: 40rem) { .home header, .home main { width: min(calc(100% - 2.5rem), 80rem) } }
+
+/* Header: brand, a small demo pill, navigation, and two controls of one size and shape. */
+.home header { align-items: center; gap: .6rem 1.4rem; padding: .85rem 0 }
+.home header .demo-pill { padding: .3rem .6rem; border: 1px solid rgb(255 255 255 / .22); border-radius: 999px; font: 600 .68rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--band-muted) }
+.home .top-nav { display: flex; gap: 1.7rem; margin-left: .8rem }
+.home .top-nav a { padding: .5rem 0; color: var(--band-muted); font: 500 .92rem/1 var(--sans); text-decoration: none }
+.home .top-nav a:hover, .home .top-nav a:focus-visible { color: var(--band-ink); text-decoration: underline; text-underline-offset: .35em }
+.home header .prefs { gap: .5rem }
+.home header :is(.theme-toggle, .lang-select) { box-sizing: border-box; height: 2.25rem; margin: 0; border: 1px solid rgb(255 255 255 / .2); border-radius: var(--r); background-color: rgb(255 255 255 / .06); color: var(--band-ink); font: 500 .85rem/1 var(--sans) }
+.home header .theme-toggle { width: 2.25rem; padding: 0; justify-content: center; gap: 0; font-size: 0 }
+.home header .theme-toggle::before { width: 1rem; height: 1rem }
+.home header .lang-select { appearance: none; -webkit-appearance: none; padding: 0 2rem 0 .95rem; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23f6f2ea' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right .85rem center; background-size: .62rem }
+.home header :is(.theme-toggle, .lang-select):hover { border-color: rgb(255 255 255 / .5); background-color: rgb(255 255 255 / .12) }
+.home header :is(.theme-toggle, .lang-select):focus-visible { outline: 2px solid var(--sun); outline-offset: 2px }
+@media (max-width: 64rem) { .home .top-nav { display: none } }
+
+/* Pause motion sits on the picture it pauses. */
+.home .hero .scene-pause { position: absolute; top: 1.2rem; right: 0; z-index: 2; display: inline-flex; align-items: center; gap: .5rem; height: 2.1rem; padding: 0 .9rem 0 .8rem; border: 1px solid rgb(255 255 255 / .22); border-radius: 999px; background: rgb(7 27 43 / .6); color: var(--band-ink); font: 500 .8rem/1 var(--sans); cursor: pointer }
+.home .scene-pause input { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0 }
+.home .scene-pause::before { content: "❚❚"; font-size: .62rem; letter-spacing: -.08em }
+.home .scene-pause:has(input:checked)::before { content: "▶"; font-size: .7rem }
+.home .scene-pause:hover { border-color: rgb(255 255 255 / .5) }
+.home .scene-pause:has(input:focus-visible) { outline: 2px solid var(--sun); outline-offset: 2px }
+@media (prefers-reduced-motion: reduce) { .home .hero .scene-pause { display: none } }
+
+/* The agent side: two cards side by side; an open one takes the full width. */
+.home .agent-folds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; margin-top: 1.1rem }
+.home .agent-folds:has(> details[open]) { grid-template-columns: minmax(0, 1fr) }
+.home .agent-folds > .explore { margin: 0; padding: .3rem 1.5rem; border: 1px solid var(--line); border-radius: 12px; background: var(--card) }
+.home .agent-folds > .explore[open] { padding-bottom: 1.6rem }
+@media (max-width: 60rem) { .home .agent-folds { grid-template-columns: minmax(0, 1fr) } }
+
+/* Trust band: the heading on the left, the points on the right, and a way to check. */
+.home .trust-action { margin: 1.8rem 0 0 }
+.home .trust .dark-link { display: inline-block; padding: .8rem 1.25rem; border-radius: var(--r); background: #15171d; color: #fffdf8 !important; font: 600 .95rem/1 var(--sans); text-decoration: none }
+.home .trust .dark-link:hover { background: #000 }
+@media (min-width: 64rem) {
+  .home .trust { display: grid; grid-template-columns: minmax(14rem, 19rem) minmax(0, 1fr); column-gap: 4rem; align-items: start; padding: 4rem 0 }
+  .home .trust h2 { grid-row: 1 / span 2; margin: 0 }
+  .home .trust .trust-points { grid-column: 2; margin: 0 }
+  .home .trust .trust-action { grid-column: 2 }
+}
+
+/* Not just solar: the other demos as cards with pictures. */
+.home .demo-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.8rem }
+.home .demo-card { display: flex; flex-direction: column; gap: .4rem; padding: 0 0 1.4rem; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); color: var(--ink) !important; text-decoration: none; text-align: left !important }
+.home .demo-card > img, .home .demo-card > .demo-art { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin: 0 0 .9rem; border-bottom: 1px solid var(--line) }
+.home .demo-card > :not(img, .demo-art) { margin-inline: 1.4rem }
+.home .demo-kicker { font: 650 .7rem/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan) }
+.home .demo-card b { font: 600 1.35rem/1.25 var(--display) }
+.home .demo-card > span:last-child { color: var(--muted); font-size: .96rem; line-height: 1.55 }
+.home .demo-card:hover b, .home .demo-card:focus-visible b { text-decoration: underline; text-underline-offset: .2em }
+@media (prefers-reduced-motion: no-preference) {
+  .home .demo-card { transition: transform .2s ease, box-shadow .2s ease }
+  .home .demo-card:hover { transform: translateY(-3px); box-shadow: 0 16px 36px rgb(0 0 0 / .14) }
+}
+.home .verify-art { box-sizing: border-box; display: flex !important; flex-direction: column; justify-content: center; gap: .5rem; padding: 1.2rem 1.5rem; background: #071b2b; color: #cfe3d6; font: 500 .8rem/1.3 ui-monospace, "Cascadia Mono", Consolas, monospace }
+.home .verify-art .va-verdict { margin-bottom: .35rem; padding: .55rem .75rem; border-radius: 4px; background: #1d6b45; color: #fff; font: 650 .88rem/1.2 var(--sans) }
+.home .verify-art .va-bad { color: #ff9b7a }
+.home main > section.beyond .hero-actions { margin-top: 1.6rem }
+@media (max-width: 60rem) { .home .demo-cards { grid-template-columns: minmax(0, 1fr) } }
+
+/* Footer: a dark band like the hero, in three columns. */
+.home .home-foot { --bandbg: #071b2b; display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 5rem; padding: 3.4rem 0 2.2rem; box-shadow: 0 0 0 100vmax var(--bandbg); clip-path: inset(0 -100vmax -100vmax); background: var(--bandbg); color: var(--band-muted); font-size: .92rem }
+.home .home-foot p { margin: 0 }
+.home .home-foot nav { display: flex; flex-direction: column; align-items: flex-start; gap: .6rem }
+.home .home-foot a { color: var(--band-ink) !important; text-decoration: none }
+.home .home-foot a:hover, .home .home-foot a:focus-visible { text-decoration: underline; text-underline-offset: .25em }
+.home .home-foot b { color: var(--band-ink); font: 600 1.5rem/1 var(--display) }
+.home .foot-brand p + p { margin-top: .8rem; max-width: 38ch; line-height: 1.6 }
+.home .foot-head { margin: 0 0 .25rem !important; font: 650 .7rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--band-muted) }
+.home .foot-credit { grid-column: 1 / -1; padding-top: 1.2rem; border-top: 1px solid rgb(255 255 255 / .12); font-size: .8rem }
+@media (max-width: 48rem) { .home .home-foot { grid-template-columns: 1fr 1fr } .home .foot-brand { grid-column: 1 / -1 } }
+/* The pause button says what a click will do. */
+.home .scene-pause .if-paused { display: none }
+.home .scene-pause:has(input:checked) .if-paused { display: inline }
+.home .scene-pause:has(input:checked) .if-moving { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+
+/* ---- Home, round 2: one corner style, navigation on the right, a tinted tour band ---- */
+.home .hero .scene-pause { border-radius: var(--r) }
+.home header .demo-pill { display: inline-flex; align-items: center; gap: .45rem; padding: 0; border: 0; border-radius: 0; color: var(--sun) }
+.home header .demo-pill::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: var(--sun) }
+.home .top-nav { margin-left: auto }
+.home header .prefs { margin-left: 1.4rem }
+.home header .head-cta { display: inline-flex; align-items: center; box-sizing: border-box; height: 2.25rem; margin: 0 .3rem 0 0; padding: 0 1rem; font: 600 .88rem/1 var(--sans) }
+@media (max-width: 64rem) { .home header .prefs { margin-left: auto } }
+@media (max-width: 40rem) {
+  .home header .head-cta { display: none }
+  /* On a phone the pause control is its icon alone, clear of the houses. */
+  .home .hero .scene-pause { width: 2.1rem; padding: 0; justify-content: center; top: .8rem }
+  .home .hero .scene-pause :is(.if-moving, .if-paused) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+}
+
+/* Trust band: the button under the heading, in the left column. */
+@media (min-width: 64rem) {
+  .home .trust .trust-action { grid-column: 1; grid-row: 2; align-self: end; margin: 0 }
+}
+
+/* Not just solar follows the trust band directly. */
+.home main > section.beyond { margin-top: 4.5rem; padding-top: 0; border-top: 0 }
+.home .demo-card, .home .agent-folds > .explore { border-radius: 4px }
+.home .also { max-width: 70ch; margin: 1.6rem 0 0; color: var(--muted); font-size: .95rem; line-height: 1.6 }
+.home .also a { color: var(--cyan) }
+
+/* See it for yourself: a tinted band that runs to the edges, just before the footer. */
+.home main > section.tour { --bandbg: #f1ebdf; margin-top: 5rem; padding: 4rem 0 4.2rem; border-top: 0; box-shadow: 0 0 0 100vmax var(--bandbg); clip-path: inset(0 -100vmax); background: var(--bandbg) }
+:root[data-theme="dark"] .home main > section.tour { --bandbg: #0e1c2d }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home main > section.tour { --bandbg: #0e1c2d } }
+.home main > section.tour + .home-foot, .home .tour + footer.home-foot { margin-top: 0; clip-path: inset(-1px -100vmax -100vmax) }
+:root[data-theme="dark"] .home .tour-shot img.only-dark { filter: brightness(.9) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .tour-shot img.only-dark { filter: brightness(.9) } }
+@media (max-width: 40rem) { .home .tour-shot:last-child img { object-view-box: inset(0 0 40% 38%) } }
+
+/* Footer: the mark beside the name, and the closing line split left and right. */
+.home .foot-brand .mark { width: auto; height: 1.7rem; margin-right: .55rem; vertical-align: -.35rem }
+.home .foot-credit { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 2rem }
+@media (min-width: 64rem) {
+  .home .trust h2 { grid-column: 1; grid-row: 1 }
+  .home .trust .trust-points { grid-column: 2; grid-row: 1 / span 2 }
+  .home .trust .trust-action { grid-column: 1; grid-row: 2; align-self: end }
+}
+
+/* ---- Home, round 3: quieter header settings, the agent side as a band, numbers on each step ---- */
+.home header > .demo-pill { color: var(--sun) }
+.home header .head-cta { order: 2; margin: 0 0 0 .6rem }
+.home header :is(.theme-toggle, .lang-select) { border-color: transparent; background-color: transparent }
+.home header :is(.theme-toggle, .lang-select):hover { border-color: rgb(255 255 255 / .35); background-color: rgb(255 255 255 / .08) }
+.home header .prefs { gap: .2rem }
+/* Pause sits at the foot of the picture, away from the header controls. */
+.home .hero .scene-pause { top: auto; bottom: 1.4rem; border-color: rgb(255 255 255 / .16); background: rgb(7 27 43 / .45); color: var(--band-muted) }
+@media (max-width: 40rem) { .home .hero .scene-pause { top: .8rem; bottom: auto } }
+.home .hero h1 { text-wrap: balance }
+
+/* How it works: each step ends on its numbers. */
+.home .how-steps li { display: flex; flex-direction: column }
+.home .how-chip { align-self: flex-start; margin: auto 0 0; padding: .45rem .7rem; border: 1px solid var(--line); border-left: 3px solid var(--cyan); border-radius: 3px; background: var(--card); color: var(--ink); font: 600 .86rem/1.35 var(--sans); font-variant-numeric: lining-nums }
+.home .how-steps li > p:not(.how-chip) { margin-bottom: 1rem }
+.home .how-chip-ok { border-left-color: #1d6b45 }
+
+/* The agent side: a tinted band with the limits and what the page refused. */
+.home main > section.agents { --bandbg: #e9f0f4; margin-top: 4.5rem; padding: 4.2rem 0 4.4rem; border-top: 0; box-shadow: 0 0 0 100vmax var(--bandbg); clip-path: inset(0 -100vmax); background: var(--bandbg) }
+:root[data-theme="dark"] .home main > section.agents { --bandbg: #0b1a2b }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home main > section.agents { --bandbg: #0b1a2b } }
+.home main > section.agents + .trust { margin-top: 0 }
+.home .agents > h2 { margin: 0 0 1.8rem; font-size: clamp(1.9rem, 3vw, 2.5rem) }
+.home .agents-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 2.5rem 4.5rem; align-items: center; margin-bottom: 2.6rem }
+.home .agents-text p { margin: 0 0 1rem; max-width: 52ch; color: var(--muted); line-height: 1.6 }
+.home .agents-text .agents-motto { max-width: 24ch; margin-bottom: 1.2rem; color: var(--ink); font: 500 clamp(1.45rem, 2.3vw, 1.9rem)/1.28 var(--display) }
+.home .limits-mock { display: grid; gap: .8rem; margin: 0 }
+.home .lm-card { padding: 1.1rem 1.3rem 1rem; border: 1px solid var(--line); border-top: 3px solid var(--cyan); border-radius: 4px; background: var(--card); box-shadow: 0 16px 36px -22px rgb(7 27 43 / .35) }
+.home .lm-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 .9rem }
+.home .lm-head b { font: 600 1.15rem/1.2 var(--display) }
+.home .lm-ok { padding: .35rem .55rem; border-radius: 3px; background: rgb(29 107 69 / .12); color: #1d6b45; font: 650 .7rem/1 var(--sans); letter-spacing: .1em; text-transform: uppercase }
+.home .lm-card dl { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1.5rem; margin: 0 }
+.home .lm-card dt { color: var(--muted); font: 650 .68rem/1.2 var(--sans); letter-spacing: .1em; text-transform: uppercase }
+.home .lm-card dd { margin: .3rem 0 0; font-weight: 600 }
+.home .lm-rest { margin: .9rem 0 0; padding-top: .75rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .86rem }
+.home .lm-log { display: grid; gap: .55rem; margin: 0; padding: 1rem 1.2rem; list-style: none; border-radius: 4px; background: #071b2b; color: #9fb4c4; font: 500 .78rem/1.45 ui-monospace, "Cascadia Mono", Consolas, monospace }
+.home .lm-log li { position: relative; padding-left: 1.4rem }
+.home .lm-log li::before { position: absolute; left: 0; content: "✓"; color: #6fd39b; font-weight: 700 }
+.home .lm-log li.no::before { content: "✗"; color: #ff9b7a }
+.home .lm-log b { display: block; color: #f6f2ea; font-weight: 600 }
+.home .limits-mock figcaption { color: var(--muted); font-size: .82rem }
+.home .agents .agent-folds { margin-top: 0 }
+.home .explore > summary h3 { margin: 0; font-size: 1.35rem }
+:root[data-theme="dark"] .home .lm-ok { background: rgb(111 211 155 / .14); color: #6fd39b }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .lm-ok { background: rgb(111 211 155 / .14); color: #6fd39b } }
+:root[data-theme="dark"] .home .lm-log { background: #071523 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .lm-log { background: #071523 } }
+@media (max-width: 60rem) { .home .agents-intro { grid-template-columns: minmax(0, 1fr) } }
+
+/* Not just solar and the tour: no orphans; dark mode keeps the tour apart from the footer. */
+.home .also { max-width: none }
+:root[data-theme="dark"] .home main > section.tour { --bandbg: #1a2f47 }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home main > section.tour { --bandbg: #1a2f47 } }
+:root[data-theme="dark"] .home .tour-shot:first-child img.only-dark { filter: brightness(.78) }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .home .tour-shot:first-child img.only-dark { filter: brightness(.78) } }
+@media (max-width: 40rem) {
+  .home .tour-shot:last-child img { object-view-box: inset(0 0 40% 40.5%) }
+  .home .tour-shot:last-child b { display: block; margin-top: .6rem }
+}

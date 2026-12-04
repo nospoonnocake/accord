@@ -101,7 +101,8 @@
  {
   "key": "Commit me a second time",
   "where": [
-   "agent/agent.js"
+   "agent/agent.js",
+   "index.html"
   ]
  },
  {
@@ -218,7 +219,8 @@
  {
   "key": "Settle for a group of 10",
   "where": [
-   "agent/agent.js"
+   "agent/agent.js",
+   "index.html"
   ]
  },
  {
@@ -534,7 +536,8 @@
  {
   "key": "Nothing else. One commitment, to this group only, and no money.",
   "where": [
-   "agent/index.html"
+   "agent/index.html",
+   "index.html"
   ]
  },
  {
@@ -546,7 +549,8 @@
  {
   "key": "Roles you’d take",
   "where": [
-   "agent/index.html"
+   "agent/index.html",
+   "index.html"
   ]
  },
  {
@@ -656,7 +660,8 @@
  {
   "key": "Your limits",
   "where": [
-   "agent/index.html"
+   "agent/index.html",
+   "index.html"
   ]
  },
  {
@@ -1238,17 +1243,15 @@
   ]
  },
  {
-  "key": "<1/> homes pledged to Lumenfold’s offer, projected price per home",
+  "key": "“I’m in at up to £8,500 if at least 20 join.”",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "<1/> Pause motion",
+  "key": "<1/> homes pledged to Lumenfold’s offer, projected price per home",
   "where": [
-   "index.html",
-   "street.html",
-   "verify.html"
+   "index.html"
   ]
  },
  {
@@ -1288,20 +1291,7 @@
   ]
  },
  {
-  "key": "<1>Accord.</1> A demo: the suppliers and neighbours are simulated and nothing is bought.",
-  "where": [
-   "index.html",
-   "verify.html"
-  ]
- },
- {
-  "key": "<1>After it settles.</1> Every household keeps a signed receipt, and the supplier gets one list: who is in, at one price. No money moves in this demo.",
-  "where": [
-   "index.html"
-  ]
- },
- {
-  "key": "<1>Anyone can check.</1> Your browser downloads the records and recomputes the result itself.",
+  "key": "<1>After it settles.</1> Every household keeps a signed receipt, and the supplier gets one list: who is in, at one price.",
   "where": [
    "index.html"
   ]
@@ -1361,7 +1351,7 @@
   ]
  },
  {
-  "key": "<1>The relay can’t fake the result.</1> If the relay alters a signed record or inflates the result, any browser that checks will catch it. If it hides your approval, the receipt it signed for you proves it.",
+  "key": "<1>The relay can’t fake it.</1> If the relay alters a signed record or inflates the result, any browser that checks will catch it. If it hides your approval, the receipt it signed for you proves it.",
   "where": [
    "index.html"
   ]
@@ -1373,7 +1363,73 @@
   ]
  },
  {
+  "key": "<1>Your agent can’t overstep.</1> The page signs, not the AI, and refuses anything outside the limits you approved.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "<1>Your budget stays private.</1> Only the price you agree to is published; your real budget never leaves your browser.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "✓ 20 homes in, at £8,500 each",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "✓ All 20 approval signatures valid",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "✓ Approved",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "✓ Recomputed result matches",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "✓ Supplier offer signature valid",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "✓ Verified · 20 households at £8,500",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "✗ Inflated result: signature fails",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "£120 each once 40 fans join, £95 at 60. The offer box is CrowdCheckout, a widget any seller can add to their own website.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "£8,900 from 15 homes · £8,500 from 20",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "40 players",
   "where": [
    "index.html"
   ]
@@ -1385,7 +1441,13 @@
   ]
  },
  {
-  "key": "A few minutes, no account. Every other player, neighbour and supplier is simulated, and nothing is bought.",
+  "key": "A few minutes, no account. Your agent fills a 40-player game raid inside limits you set; the demo street is solar. Everyone else is simulated, and nothing is bought.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "A player at a gaming PC; the game on screen shows 40 of 40 raid places filled, 4 of them healers.",
   "where": [
    "index.html"
   ]
@@ -1397,13 +1459,19 @@
   ]
  },
  {
+  "key": "A raid needs 40 players, at least 4 of them healers, and 39 have said yes. You set your limits; your agent works out what is missing and commits you inside them. No price at all.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "A second route to the same offer. An assistant that runs in this page asks Lumenfold Solar, a simulated supplier on another website, for its signed group offer. It asks you before it makes contact, and your browser checks the supplier’s signature before any price is shown.",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "A working demo<1>: group deals anyone can check</1>",
+  "key": "A working demo. Nothing is bought.",
   "where": [
    "index.html"
   ]
@@ -1421,7 +1489,13 @@
   ]
  },
  {
-  "key": "Add Accord to a seller’s site →",
+  "key": "Also: <1>add CrowdCheckout to a seller’s site</1> · the two simulated solar suppliers, <2>Lumenfold</2> and <3>Sunmere</3>.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "An open protocol for group deals: signed offers, signed terms, and one public rule anyone can re-run. A demo: the suppliers, neighbours and players are simulated.",
   "where": [
    "index.html"
   ]
@@ -1445,7 +1519,44 @@
   ]
  },
  {
+  "key": "Book a band as a group",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Check a settled street",
+  "where": [
+   "index.html",
+   "verify.html"
+  ]
+ },
+ {
+  "key": "Check a settled street yourself →",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Compare and prepare terms",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "CrowdCheckout",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "CrowdCheckout · a gig",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Demos",
   "where": [
    "index.html"
   ]
@@ -1457,13 +1568,31 @@
   ]
  },
  {
+  "key": "Fans with their hands raised in front of a stage under orange and blue lights.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Fill the last place in a raid",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Find and check two signed offers",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Find offers",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "Find two signed offers, the way an agent does",
+  "key": "GitHub",
   "where": [
    "index.html"
   ]
@@ -1475,10 +1604,21 @@
   ]
  },
  {
-  "key": "Guided demo",
+  "key": "Guided demo street",
   "where": [
-   "index.html",
-   "verify.html"
+   "index.html"
+  ]
+ },
+ {
+  "key": "Healer, only if at least 40 go.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Healer, then damage",
+  "where": [
+   "index.html"
   ]
  },
  {
@@ -1506,6 +1646,12 @@
   ]
  },
  {
+  "key": "Larkspur Hall gig",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Let it choose, then you sign",
   "where": [
    "index.html"
@@ -1525,10 +1671,9 @@
   ]
  },
  {
-  "key": "More",
+  "key": "Main",
   "where": [
-   "index.html",
-   "verify.html"
+   "index.html"
   ]
  },
  {
@@ -1557,7 +1702,7 @@
   ]
  },
  {
-  "key": "Optional: your own AI assistant asks the supplier’s assistant for its offer, on your AI provider key.",
+  "key": "Optional: your own AI assistant asks the supplier’s assistant for its offer, using your own AI provider key.",
   "where": [
    "index.html"
   ]
@@ -1570,6 +1715,30 @@
  },
  {
   "key": "or try the demo street →",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Pause motion",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "People set the limits. Their agents act inside them. Accord verifies the agreement.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Photos: Piotr Arnoldes and Vladimir Srajber / Pexels.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Play motion",
   "where": [
    "index.html"
   ]
@@ -1594,6 +1763,24 @@
   ]
  },
  {
+  "key": "Protocol",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Refused. The group size comes from your limits. The AI can’t change it.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Refused. Your limits allow one commitment, and it has been made.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "Request group offer",
   "where": [
    "index.html",
@@ -1613,13 +1800,13 @@
   ]
  },
  {
-  "key": "See the gig demo →",
+  "key": "Send your agent",
   "where": [
    "index.html"
   ]
  },
  {
-  "key": "Send your agent",
+  "key": "Send your agent to the raid →",
   "where": [
    "index.html"
   ]
@@ -1634,6 +1821,21 @@
   "key": "Signature not checked yet",
   "where": [
    "index.html"
+  ]
+ },
+ {
+  "key": "Signed.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Smallest group",
+  "where": [
+   "index.html",
+   "offer-view.js",
+   "viz/evidence.js",
+   "viz/stage.js"
   ]
  },
  {
@@ -1699,7 +1901,7 @@
   ]
  },
  {
-  "key": "The same rule works for any deal that only works at volume: a gig that goes ahead once 40 fans sign up, a broadband upgrade for 40 homes, a bulk order. Sellers can add a signed group offer to their own website with CrowdCheckout, a small widget built on Accord: it is the offer box on the Lumenfold and Sunmere pages.",
+  "key": "The same signed records, relay and rule work for any deal that only happens at volume. Two more deals, and the checker:",
   "where": [
    "index.html"
   ]
@@ -1736,7 +1938,19 @@
   ]
  },
  {
+  "key": "Verifier · try to cheat",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
   "key": "What stops anyone cheating",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "What the AI asked for, and what the page did.",
   "where": [
    "index.html"
   ]
@@ -1748,7 +1962,25 @@
   ]
  },
  {
-  "key": "Your agent",
+  "key": "Working demo",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Your agent · a game raid",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Your agent (raid)",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Your agent’s AI finds the group and works out what to ask for, but it never holds your key. The page signs, and only inside the limits you approved once. Anything else is refused, and nothing is signed.",
   "where": [
    "index.html"
   ]
@@ -1760,7 +1992,13 @@
   ]
  },
  {
-  "key": "Your assistant runs in this page. The supplier’s agent is loaded from the supplier’s website and also runs in your browser, on your AI provider key.",
+  "key": "Your assistant runs in this page. The supplier’s agent is loaded from the supplier’s website and also runs in your browser, using your own AI provider key.",
+  "where": [
+   "index.html"
+  ]
+ },
+ {
+  "key": "Your browser re-checks every signature and re-runs the rule. Then play a dishonest relay and watch the checks catch it.",
   "where": [
    "index.html"
   ]
@@ -2708,14 +2946,6 @@
   ]
  },
  {
-  "key": "Smallest group",
-  "where": [
-   "offer-view.js",
-   "viz/evidence.js",
-   "viz/stage.js"
-  ]
- },
- {
   "key": "Supplier",
   "where": [
    "offer-view.js",
@@ -3515,6 +3745,13 @@
   "key": "<1/> On the website",
   "where": [
    "street.html"
+  ]
+ },
+ {
+  "key": "<1/> Pause motion",
+  "where": [
+   "street.html",
+   "verify.html"
   ]
  },
  {
@@ -5204,6 +5441,12 @@
   ]
  },
  {
+  "key": "<1>Accord.</1> A demo: the suppliers and neighbours are simulated and nothing is bought.",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
   "key": "<1>An example street, not yours.</1> This page only reads its records. Your own street’s receipt links here with its own records.",
   "where": [
    "verify.html"
@@ -5282,12 +5525,6 @@
   ]
  },
  {
-  "key": "Check a settled street",
-  "where": [
-   "verify.html"
-  ]
- },
- {
   "key": "Check every signature",
   "where": [
    "verify.html",
@@ -5320,6 +5557,12 @@
   ]
  },
  {
+  "key": "Guided demo",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
   "key": "Hide one approval",
   "where": [
    "verify.html"
@@ -5345,6 +5588,12 @@
  },
  {
   "key": "Limits",
+  "where": [
+   "verify.html"
+  ]
+ },
+ {
+  "key": "More",
   "where": [
    "verify.html"
   ]
