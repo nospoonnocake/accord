@@ -889,7 +889,7 @@ body.home { overflow-x: clip }
 /* Product step, design round 18 */
 .pdp-spec dd b { font-size: 2.6rem }
 .site .pdp-price #pdp-terms { display: block; margin-top: .3rem }
-.site h3.groups-heading { margin: 2.6rem 0 .9rem; color: var(--ink); font: 600 1.3rem/1.3 var(--display); letter-spacing: 0; text-transform: none }
+.site h3.groups-heading { margin: 1.4rem 0 .9rem; color: var(--ink); font: 600 1.3rem/1.3 var(--display); letter-spacing: 0; text-transform: none }
 /* The listing's data columns start where the product column does */
 @media (min-width: 48.01rem) { .site .group-table thead th:first-child { width: 20% } .site .group-table thead th:last-child { width: 10.5rem } }
 @media (max-width: 48rem) {
@@ -1372,3 +1372,6 @@ body:has(main.verify) > header { box-shadow: 0 1px 0 100vmax var(--band); clip-p
 @media (prefers-reduced-motion: no-preference) {
   .verify #report-head .verdict { animation: ch-rise .34s var(--ease-out, ease-out) backwards }
 }
+/* The part list keeps an edge when the page scrolls under it; the section rules end on the working column. */
+.verify .part-nav { box-shadow: 0 1px 0 var(--line) }
+main.verify:not(.join, .agent) > section { max-width: 58rem }

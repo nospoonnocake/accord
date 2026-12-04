@@ -32,3 +32,18 @@ body:has(main.join) { --scene: none; --scene-live: none; --scene-still: none }
 /* The verifier's "one filled button per part" rule also reaches this page: joining stays the filled action. */
 .join .actions #join:not(#create):not(#close) { border: 1px solid var(--cyan); background: var(--cyan); color: var(--on-accent) }
 .join .actions #join:not(#create):not(#close):hover:not(:disabled) { filter: brightness(1.06); background: var(--cyan); color: var(--on-accent) }
+/* Round 6: one right edge. On a wide screen the offer is a card beside your terms; on a phone
+   every section shares the same measure. */
+.join > section { max-width: 44rem }
+.join .tiers { max-width: none }
+.join #ceiling-field .private { order: 2 }
+.join .invite-row input { padding-inline: .7rem }
+@media (min-width: 60rem) {
+  main.join { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; column-gap: 3.5rem; align-items: start }
+  main.join > .solar-hero { grid-column: 1 / -1; grid-row: 1 }
+  main.join > #status { grid-column: 1 / -1; grid-row: 2 }
+  main.join > :not(.solar-hero, #status, #offer-section) { grid-column: 1 }
+  main.join > #offer-section { grid-column: 2; grid-row: 3 / span 8; position: sticky; top: 1.5rem; margin-top: 2rem; padding: 1.3rem 1.4rem 1.2rem; border: 1px solid var(--line); border-top: 3px solid var(--cyan); border-radius: 4px; background: var(--card); box-shadow: 0 16px 36px -22px rgb(7 27 43 / .35) }
+  main.join > #offer-section h2 { font-size: 1.35rem; line-height: 1.25 }
+}
+.join :is(#ceiling, #minimum, #role, #need) { height: 2.9rem; box-sizing: border-box; padding-block: 0 }
