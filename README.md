@@ -67,7 +67,7 @@ Lumenfold is a simulated supplier, and the neighbours on the demo street are sim
 <crowd-checkout offer="offer.json" signer="…your signer ID…"></crowd-checkout>
 ```
 
-[![The Larkspur Hall example page: "Book the band together", and a CrowdCheckout basket showing a signed group offer checked in the browser: £120 per person once 40 join, £95 at 60, how many have joined, and a button to try joining a demo group.](sites/images/accord-dark-cut-crowdcheckout.png)](https://accord-venue.pages.dev/)
+[![The Larkspur Hall example page: “Book the band together.” over a photo of a concert crowd, and a CrowdCheckout basket with a demo group of 59 simulated people: £120 each is reached, £95 each needs one more, and the button says “Join as number 60”.](sites/images/accord-dark-cut-crowdcheckout.png)](https://accord-venue.pages.dev/)
 
 The basket checks the offer's signature in the visitor's browser, then shows the tiers, how many have joined (from the relay's public record), what the next tier needs and the time left. **Join never happens inside the vendor's page.** Script on a vendor's site could read anything typed into it, so Join opens the buyer's own page, where they choose the most they'd pay; only a tier price is sent. They can close the tab and come back later: the same browser remembers their place, and a receipt link opens the result on any other device. Until the group closes, they can sign new terms or withdraw. Agents join the same group through the relay.
 
@@ -83,6 +83,8 @@ A raid needs 40 players, at least 4 of them healers. 39 simulated players have s
 
 - **As damage:** 40 people have said yes, and there is no raid. It is still a healer short, and nobody is committed.
 - **As a healer:** the raid is on, and anyone can check why.
+
+[![The raid organiser’s page: “Forty players. Four healers. Or nobody goes.” beside a player at a monitor showing an invented fantasy game. 39 simulated players have said yes, “Healer” is chosen, and the page says “The raid is on: 40 players, 4 of them healers.”](sites/images/accord-raid.png)](https://accord-raid.pages.dev/)
 
 A poll would say “40 yes” both times. The organiser’s page publishes a signed call with no price in it, and you sign your role and conditions on your own page. From there it is the same receipt, withdrawal, public log and verifier as the solar street. The group and the game are invented. Roles are self-declared, and Accord settles who agreed, not who turned up. This is the raid the [agent page](https://accord-household.pages.dev/agent/) joins for you. ([Site](sites/raid/), [rules R3a and R6](protocol/semantics.md).)
 
